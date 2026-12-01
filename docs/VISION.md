@@ -1,0 +1,190 @@
+# Daytender — Product Vision & Competitive Differentiation
+
+## Product vision
+
+Daytender is a minimalist, highly customizable personal life planner designed to help people organize their lives with clarity, ease, and intention.
+
+It is inspired by the simplicity, flexibility, and emotional satisfaction of using a physical paper planner, enhanced by the convenience of digital technology.
+
+Our philosophy is not about maximizing productivity, but about gently tending to the different dimensions of our lives.
+
+**Tend your days, gently.**
+
+## Development approach
+
+I am the first and primary user of this product. Build around my actual planning habits, needs, and preferences rather than hypothetical market requirements.
+
+I want to use this product in my everyday life, continuously identify friction points, and refine the experience organically. Commercialization may come later, once the product has demonstrated genuine value in my own life.
+
+Do not overengineer the product in anticipation of future customers.
+
+## Competitive differentiation
+
+The market already has established products such as Notion, Todoist, Google Calendar, Artful Agenda, Structured, Tiimo, and various gentle productivity applications.
+
+Daytender should learn from these products without attempting to replicate them.
+
+| Existing product category | Daytender's differentiation |
+|---|---|
+| Notion and customizable workspaces | Customizable without requiring users to build or maintain their own systems |
+| Todoist and task managers | Whole-life planning rather than task-centric productivity |
+| Google Calendar | A holistic view of commitments, intentions, and activities, not just time-based events |
+| Structured and daily planners | Greater flexibility without requiring every activity to be time-blocked |
+| Artful Agenda and digital paper planners | Clean, understated, functional design without unnecessary decoration |
+| Tiimo and gentle productivity tools | Gentle planning across daily, monthly, and yearly horizons |
+| AI-powered productivity tools | Human agency and intentionality rather than automated optimization |
+
+These distinctions represent our intended positioning, not claims that competing products lack these capabilities entirely.
+
+## Core product differentiators
+
+### 1. Radical simplicity
+
+The product should be intuitive enough to use without onboarding tutorials or instructions.
+
+- Minimize clicks, menus, pop-ups, and navigation.
+- Enable direct, inline editing wherever possible.
+- Make adding an item feel as natural as writing something on paper.
+- Avoid requiring users to assign tags, priorities, deadlines, or categories.
+- Keep the interface visually calm and spacious.
+
+Simplicity is a core feature, not a limitation.
+
+### 2. Customization without complexity
+
+The planner should adapt to the user's life rather than asking the user to adapt to a predefined planning methodology.
+
+Users should be able to customize:
+
+- Column names, numbers, order, and widths.
+- Planning categories.
+- Highlight colors.
+- Recurring activities.
+- Relevant planning sections.
+- The visibility of features they do or do not need.
+
+Provide sensible defaults so that users can begin immediately without configuring anything.
+
+Customization should feel like rearranging a personal notebook, not configuring software.
+
+### 3. Whole-life planning
+
+Daytender should recognize that life cannot be reduced to a list of tasks or scheduled appointments.
+
+It should accommodate different dimensions of life, including:
+
+- Work and professional commitments.
+- Family and relationships.
+- Personal errands and household responsibilities.
+- Learning and personal growth.
+- Health, rest, and nourishment.
+- Travel and meaningful experiences.
+- Financial planning.
+- Long-term intentions and milestones.
+
+These dimensions should coexist naturally without requiring separate, disconnected planning systems.
+
+### 4. Monthly-first planning experience
+
+Unlike many planners that emphasize daily task lists or hourly schedules, Daytender should make the monthly view a central planning experience.
+
+I want to see the rhythm of my entire month at a glance, including what is happening, what needs attention, what I have accomplished, and where I have breathing room.
+
+The daily, monthly, and yearly views should be interconnected perspectives of the same information rather than separate planning systems requiring duplicate entries.
+
+### 5. Recognition instead of performance measurement
+
+A signature interaction of Daytender is highlighting completed activities rather than crossing them out.
+
+**Not crossed out. Lit up.**
+
+This interaction should create a sense of acknowledgment and quiet satisfaction.
+
+Avoid design patterns that create unnecessary psychological pressure:
+
+- Red overdue warnings.
+- Streaks that punish inconsistency.
+- Productivity scores.
+- Competitive gamification.
+- Guilt-inducing notifications.
+- Pressure to complete every planned activity.
+
+Unfinished activities should be easy to move, revise, postpone, or release.
+
+Progress indicators, if included, should be optional and nonjudgmental.
+
+### 6. Psychologically informed design
+
+The emotional experience of using Daytender matters as much as its functional capabilities.
+
+The product should support:
+
+- A sense of personal agency.
+- Reduced cognitive load.
+- Flexibility when life does not go according to plan.
+- Appreciation of small accomplishments.
+- Acceptance of unfinished activities.
+- Intentional living rather than compulsive doing.
+
+The planner should make users feel more grounded, not more accountable to another system.
+
+### 7. Personal ownership and privacy
+
+Daytender should feel like a private, personal space.
+
+Prioritize secure authentication, reliable data persistence, automatic saving, backups, and straightforward data export.
+
+Users should retain ownership and control of their personal information.
+
+AI, if introduced later, should support the user's intentions rather than dictate priorities, evaluate performance, or make decisions on their behalf.
+
+## Feature decision framework
+
+Before proposing or implementing any new feature, evaluate it against the following questions:
+
+1. Does it solve a genuine problem in my current planning experience?
+2. Does it reduce cognitive or operational friction?
+3. Can the same outcome be achieved through a simpler interaction?
+4. Does it preserve the calmness and clarity of the interface?
+5. Does it increase flexibility without increasing complexity?
+6. Can it remain optional for users who do not need it?
+7. Does it reinforce Daytender's differentiation from existing products?
+
+If a feature does not clearly improve the experience, do not implement it simply because competitors offer it.
+
+## Design aesthetic
+
+Maintain the existing visual identity:
+
+- Minimalist, editorial, and paper-inspired.
+- Deep forest green with warm neutral backgrounds.
+- Bright, natural highlighter accents.
+- Clean typography and generous whitespace.
+- Subtle visual feedback.
+- Minimal interface chrome.
+
+The experience should feel like opening a beautiful personal notebook, not logging into a corporate productivity dashboard.
+
+## Success criteria
+
+The primary measure of success is not the number of features, tasks completed, or time spent using the application.
+
+Success means:
+
+- I naturally return to Daytender every day.
+- I can organize my life with minimal effort.
+- I rely less on fragmented planning tools.
+- I feel clearer and calmer after using it.
+- The product remains useful as my life circumstances change.
+
+## Guiding principle
+
+Build a planner that makes life easier to live, not another system that needs to be managed.
+
+**Simplicity over sophistication.
+Flexibility over structure.
+Recognition over achievement.
+Intention over optimization.
+Living over doing.**
+
+Use this document as a standing product strategy and design reference for all future development. Review proposed changes against these principles, proactively identify unnecessary complexity, and recommend simpler alternatives when appropriate.
