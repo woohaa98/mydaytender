@@ -308,7 +308,7 @@ async function load(p,def){
  if(cache[p])return cache[p];
  let v=null;
  try{v=await backend.get(p)}catch(e){
-  try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;status("Couldn't load. Edits won't be saved",1)}}
+  try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;console.error('Daytender load failed',p,e2);status(`Couldn't load (${(e2&&(e2.code||e2.message))||'unknown'}). Edits won't be saved`,1)}}
  cache[p]=v||JSON.parse(JSON.stringify(def));return cache[p];
 }
 const timers={},writing={},dirty={};
