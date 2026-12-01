@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daytender · Tend your days, gently.</title>
+<title>My DayTender · Tend your days, gently.</title>
 <meta name="description" content="A calm, paper-inspired planner for your whole life. See your month at a glance, hold your year in view, and highlight what you do instead of crossing it out.">
-<meta property="og:title" content="Daytender · Tend your days, gently.">
+<meta property="og:title" content="My DayTender · Tend your days, gently.">
 <meta property="og:description" content="A calm, paper-inspired planner for your whole life.">
 <meta property="og:url" content="https://www.mydaytender.com/">
 <meta name="theme-color" content="#1f3a2e">
@@ -32,7 +32,7 @@ p{margin:0}
 /* header */
 .top{background:var(--moss);color:var(--band)}
 nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:22px 0}
-.brand{font-size:26px;color:var(--band);text-decoration:none;margin-right:auto}
+.brand{font-size:26px;color:var(--band);text-decoration:none;margin-right:auto;display:inline-flex;align-items:center;gap:10px}.brand .mark{width:32px;height:32px}
 nav a.l{color:#cfe0d5;text-decoration:none;font-size:15px}nav a.l:hover{color:#fff}
 .pill{background:var(--band);color:var(--moss);text-decoration:none;font-weight:500;font-size:15px;padding:0 18px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .pill:hover{color:var(--moss);background:#fff}
@@ -120,7 +120,7 @@ footer span{margin-right:auto}
 <header class="top">
  <div class="wrap">
   <nav aria-label="Main">
-   <a class="brand disp" href="/">Daytender</a>
+   <a class="brand disp" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a>
    <a class="l" href="#month">Your month</a>
    <a class="l" href="#whole">Whole life</a>
    <a class="l" href="#story">Why I built it</a>
@@ -183,7 +183,7 @@ footer span{margin-right:auto}
  <div class="wrap split">
   <div>
    <h2 class="disp">Your whole month, in one view</h2>
-   <p class="measure" style="margin-bottom:14px">Most planners zoom in on today or slice life into hours. Daytender starts with the month, so you can feel its rhythm: what's coming, what needs attention, what you've done, and where there's breathing room.</p>
+   <p class="measure" style="margin-bottom:14px">Most planners zoom in on today or slice life into hours. My DayTender starts with the month, so you can feel its rhythm: what's coming, what needs attention, what you've done, and where there's breathing room.</p>
    <p class="measure mut">Days, months and the year are views of the same plan. Write something once and it shows up wherever it belongs.</p>
   </div>
   <div class="cal" aria-label="Sample month view">
@@ -234,12 +234,12 @@ footer span{margin-right:auto}
 
 <div class="story" id="story">
  <div class="wrap">
-  <h2 class="disp" style="font-size:40px;margin-bottom:22px">Why I built Daytender</h2>
+  <h2 class="disp" style="font-size:40px;margin-bottom:22px">Why I built My DayTender</h2>
   <p>For years I ran my life from a notebook template I rebuilt by hand every month: three columns for each day, a yearly travel table, and a green highlighter for everything I finished. I loved how it felt. I didn't love maintaining it.</p>
   <p>After almost twenty years building products, and now training as a counselor, I wanted something that keeps the calm of paper and drops the upkeep. A planner that helps me notice what I did, make room for rest, and let go of what doesn't fit.</p>
   <p>I'm its first user, and I use it every day. Soon I'll open it to a few people who might love it too.</p>
   <p class="sig">Woohee</p>
-  <p class="small" style="margin:0">Maker of Daytender, Seattle</p>
+  <p class="small" style="margin:0">Maker of My DayTender, Seattle</p>
  </div>
 </div>
 
@@ -247,7 +247,7 @@ footer span{margin-right:auto}
  <div class="wrap split">
   <div>
    <h2 class="disp" style="margin-bottom:12px">Start tending your days.</h2>
-   <p class="mut" style="max-width:44ch">Join the early list and be among the first to try Daytender.</p>
+   <p class="mut" style="max-width:44ch">Join the early list and be among the first to try My DayTender.</p>
   </div>
   <form class="join" name="early-list" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
    <input type="hidden" name="form-name" value="early-list">
@@ -263,7 +263,7 @@ footer span{margin-right:auto}
 
 <footer>
  <div class="wrap">
-  <span>© 2026 Daytender · mydaytender.com</span>
+  <span>© 2026 My DayTender · mydaytender.com</span>
   <a href="#top" onclick="scrollTo({top:0});return false">Back to top</a>
   <a href="/privacy.html">Privacy</a>
   <a href="/app/">Sign in</a>

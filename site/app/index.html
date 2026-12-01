@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daytender</title>
+<title>My DayTender</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+KR:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: personal, calm, a little tender; her own planner, not a productivity suite
    IDEA: a paper day ledger she marks up with a lime highlighter pen
@@ -17,31 +17,38 @@
    COLOUR and TYPE: white paper, deep moss band, lime highlighter accent; Gowun Dodum + IBM Plex Sans KR (Korean-ready)
    LAYOUT: moss header band with month and progress, then the full-width day ledger; stacks to day cards on phones */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#111613);--ink:light-dark(#1b221e,#e6ece7);--mut:light-dark(#5a675f,#9aa79f);
---line:light-dark(#e2e8e3,#253029);--sage:light-dark(#f3f6f1,#161e19);--acc:light-dark(#2d6a4c,#8fd0a9);
---band:light-dark(#1f3a2e,#172a20);--bink:#f2f7f1;--hl:light-dark(#d6f85c,#c4ec3b);--hlink:#15200d;
---pri:light-dark(#1f3a2e,#cfe8d8);--prink:light-dark(#f2f7f1,#11201a);--chip:light-dark(#e6f0e9,#1d2c23)}
+--bg:light-dark(#f7f3ea,#121612);--ink:light-dark(#1d2621,#ece8de);--mut:light-dark(#66695e,#a3a596);
+--line:light-dark(#e4ddcf,#2a2f28);--sage:light-dark(#f0ebdf,#181d17);--acc:light-dark(#2f5d46,#9fd0b2);
+--band:light-dark(#1b3327,#14241b);--bink:#f4f0e6;--hl:light-dark(#dcf36a,#c8e84a);--hlink:#17200c;
+--pri:light-dark(#1b3327,#d9e8db);--prink:light-dark(#f4f0e6,#13211a);--chip:light-dark(#e9e4d6,#1f271f);
+--serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
-.top{background:var(--band);color:var(--bink)}
+.top{background:radial-gradient(120% 140% at 100% 0%,rgba(220,243,106,.10),transparent 55%),var(--band);color:var(--bink)}
 .bar,.hero,.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,14px)}
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px}
-.brand{font:22px/1 'Gowun Dodum',sans-serif;margin-right:auto}
-.tabs{display:flex;gap:4px}
-.tabs a{color:#cfe0d5;text-decoration:none;padding:9px 16px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
-.tabs a:hover{background:rgba(255,255,255,.08)}
-.tabs a[aria-current=page]{background:var(--bink);color:#1f3a2e;font-weight:500}
+.bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-top:18px;padding-bottom:4px;border-bottom:1px solid rgba(244,240,230,.14)}
+.brand{font:600 26px/1 var(--serif);margin-right:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand a{color:inherit;text-decoration:none;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px}
+.brand .mark{width:30px;height:30px;flex:none;align-self:center}
+.brand .for{font:italic 500 21px/1 var(--serif);color:#c9d3c4;background:none;border:0;padding:4px 2px;cursor:pointer;border-bottom:1px dashed transparent}
+.brand .for:hover{border-bottom-color:rgba(244,240,230,.4)}
+.brand input{font:italic 500 21px/1 var(--serif);color:var(--bink);background:transparent;border:0;border-bottom:1px solid var(--hl);width:9em;padding:4px 2px;outline:none}
+.greet{margin:0 0 4px;font:italic 500 22px/1.2 var(--serif);color:#d6dccd}
+.tabs{display:flex;gap:2px}
+.tabs a{color:#c9d3c4;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;font-size:15px}
+.tabs a:hover{color:var(--bink)}
+.tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
 #status{font-size:13px;color:#b8cdbf;min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
 .hero{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:28px}
-.hero h1{font:400 clamp(38px,6vw,52px)/1.05 'Gowun Dodum',sans-serif;margin:0;text-wrap:balance}
-.sub{margin:6px 0 0;color:#c4d6ca}
+.hero h1{font:500 clamp(46px,7vw,72px)/1 var(--serif);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.sub{margin:8px 0 0;color:#c9d3c4}
 .hctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
 .mnav{display:flex;gap:6px}
-.nb{background:rgba(255,255,255,.08);color:var(--bink);border:1px solid rgba(255,255,255,.22);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
+.nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
 .quiet{margin:0;font-size:15px;color:#c4d6ca;min-height:1.5em}
 .meter{width:min(300px,100%)}
@@ -58,7 +65,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .day{border-bottom:1px solid var(--line)}
 .day.we{background:var(--sage)}
 .dl{padding:10px 8px;display:flex;flex-direction:column;gap:2px}
-.dn{font:24px/1.1 'Gowun Dodum',sans-serif;align-self:flex-start;padding:0 .15em;border-radius:6px}
+.dn{font:500 30px/1 var(--serif);align-self:flex-start;padding:0 .12em;border-radius:6px}
 .dw{font-size:13px;color:var(--mut)}
 .today .dn{background:var(--hl);color:var(--hlink)}
 .today .dw{color:var(--ink);font-weight:600}
@@ -107,7 +114,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .trow{display:grid;grid-template-columns:90px minmax(0,1fr) 230px 120px;gap:8px 18px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 8px;cursor:pointer;align-items:baseline}
 .trow:hover{background:var(--sage)}
 .trow .mo{color:var(--acc);font-weight:600}
-.trow .dest{font:21px/1.3 'Gowun Dodum',sans-serif}
+.trow .dest{font:21px/1.3 var(--serif)}
 .trow .who,.trow .tm{display:block;color:var(--mut);font-size:14px}
 .trow .amt,.ttot .amt{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .trow.past .dest .hl{background-size:100% 100%;color:var(--hlink)}
@@ -122,7 +129,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .yhead{border-bottom:2px solid var(--ink);font-size:14px;font-weight:600}.yhead div{padding:12px 8px}
 .yrow{border-bottom:1px solid var(--line);align-items:start}
 .yrow .ym{padding:16px 8px}
-.yrow .dn{font:22px/1.1 'Gowun Dodum',sans-serif;padding:0 .15em;border-radius:6px}
+.yrow .dn{font:22px/1.1 var(--serif);padding:0 .15em;border-radius:6px}
 .yrow.now .dn{background:var(--hl);color:var(--hlink)}
 .yrow.gone .dn{color:var(--mut)}
 .ycards{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 0}
@@ -130,7 +137,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .ycards .addin{max-width:320px}
 .tcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-width:190px;max-width:340px;cursor:pointer}
 .tcard:hover{border-color:var(--acc)}
-.tcard .dest{font:18px/1.3 'Gowun Dodum',sans-serif}
+.tcard .dest{font:18px/1.3 var(--serif)}
 .tcard .who{font-size:13px;color:var(--mut)}
 .tcard .tb{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 .tcard.past .hl{background-size:100% 100%;color:var(--hlink)}
@@ -141,7 +148,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .btn:hover{border-color:var(--acc)}
 .btn.pri{background:var(--pri);color:var(--prink);border-color:transparent}
 .btn.ghost{border-color:transparent;color:var(--mut)}
-.h1in{font:400 clamp(34px,5.5vw,50px)/1.1 'Gowun Dodum',sans-serif;background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.3);color:var(--bink);width:min(640px,86vw);padding:0 0 4px}
+.h1in{font:400 clamp(34px,5.5vw,50px)/1.1 var(--serif);background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.3);color:var(--bink);width:min(640px,86vw);padding:0 0 4px}
 .back{background:none;border:0;color:#c4d6ca;cursor:pointer;padding:6px 0;min-height:40px;font-size:15px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 24px;padding:26px 0 8px}
 .fld{display:flex;flex-direction:column;gap:2px}
@@ -149,9 +156,9 @@ textarea.editin{resize:vertical;min-height:80px}
 .fld input,.fld select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;width:100%}
 .fld input:focus,.fld select:focus{border-bottom-color:var(--acc);outline:none}
 .fld a{font-size:14px;color:var(--acc)}
-h2.sec{font:400 26px/1.2 'Gowun Dodum',sans-serif;margin:34px 0 12px}
+h2.sec{font:400 26px/1.2 var(--serif);margin:34px 0 12px}
 .share{background:var(--sage);border-radius:14px;padding:22px;margin:34px 0}
-.share h3{font:400 22px 'Gowun Dodum',sans-serif;margin:0 0 12px}
+.share h3{font:400 22px var(--serif);margin:0 0 12px}
 .share .fld{max-width:420px;margin-bottom:14px}
 .share .fld input{border-bottom-color:color-mix(in srgb,var(--ink) 25%,transparent)}
 .hint{font-size:14px;color:var(--mut);margin:10px 0 0}
@@ -178,7 +185,7 @@ summary{cursor:pointer;color:var(--acc);margin-top:12px;min-height:32px}
 .flist{border-top:2px solid var(--ink)}
 .frow{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 110px 36px;gap:4px 16px;align-items:center;padding:12px 8px 14px;border-bottom:1px solid var(--line)}
 .frow.sel{background:var(--sage)}
-.fname{font:19px/1.3 'Gowun Dodum',sans-serif;border:0;border-bottom:1px solid transparent;background:none;padding:6px 0;min-height:40px;width:100%}
+.fname{font:19px/1.3 var(--serif);border:0;border-bottom:1px solid transparent;background:none;padding:6px 0;min-height:40px;width:100%}
 .fname:hover,.fname:focus{border-bottom-color:var(--acc);outline:none}
 span.fname{display:flex;align-items:center}
 .fin{display:flex;flex-direction:column}.fin span,.fspent span,.fleft span{font-size:12px;color:var(--mut);display:block;font-weight:400}
@@ -206,7 +213,7 @@ span.fname{display:flex;align-items:center}
 .acct #who{margin-right:auto;padding:10px 0}
 .acct button,.acct .imlab{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:10px 0;text-decoration:underline}
 .signin{max-width:460px;margin:0 auto;padding:72px 20px}
-.signin h1{font:400 clamp(36px,6vw,48px)/1.1 'Gowun Dodum',sans-serif;margin:0 0 12px}
+.signin h1{font:400 clamp(36px,6vw,48px)/1.1 var(--serif);margin:0 0 12px}
 .signin p{color:var(--mut);margin:0 0 22px}
 .signin form{display:flex;flex-wrap:wrap;gap:10px}
 .signin input{flex:1 1 220px;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font-size:16px;background:var(--bg)}
@@ -214,7 +221,7 @@ span.fname{display:flex;align-items:center}
 /* dialog + toast */
 dialog{border:0;border-radius:16px;padding:22px;width:min(400px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(10,20,14,.45)}
-dialog h3{font:400 22px 'Gowun Dodum',sans-serif;margin:0 0 6px}
+dialog h3{font:400 22px var(--serif);margin:0 0 6px}
 .mvt{color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
 .quick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .quick button{border:1px solid var(--line);background:var(--sage);border-radius:99px;min-height:38px;padding:0 12px;cursor:pointer;font-size:14px}
@@ -246,12 +253,12 @@ dialog .fld{margin-bottom:12px}
 </head>
 <body>
 <header class="top">
- <div class="bar"><a class="brand" href="/app/" style="color:inherit;text-decoration:none">Daytender</a>
+ <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
   <nav class="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a><a href="#finance">Finance</a></nav>
   <span id="status" aria-live="polite"></span></div>
  <div id="hero"></div>
 </header>
-<main id="view"><p class="loading">Opening Daytender…</p></main>
+<main id="view"><p class="loading">Opening My DayTender…</p></main>
 <footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
 
 <dialog id="mv"><form id="mvf">
@@ -308,7 +315,7 @@ async function load(p,def){
  if(cache[p])return cache[p];
  let v=null;
  try{v=await backend.get(p)}catch(e){
-  try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;console.error('Daytender load failed',p,e2);status(`Couldn't load (${(e2&&(e2.code||e2.message))||'unknown'}). Edits won't be saved`,1)}}
+  try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;console.error('MyDayTender load failed',p,e2);status(`Couldn't load (${(e2&&(e2.code||e2.message))||'unknown'}). Edits won't be saved`,1)}}
  cache[p]=v||JSON.parse(JSON.stringify(def));return cache[p];
 }
 const timers={},writing={},dirty={};
@@ -390,7 +397,7 @@ function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate();
- $('#hero').innerHTML=`<div class="hero"><div><h1>${MN[m-1]}</h1><p class="sub">${y} · tap anything you finish to highlight it</p></div>
+ $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button></div>${meter('m','this month')}</div></div>`;
  let rows='';
  for(let d=1;d<=n;d++){
@@ -585,7 +592,17 @@ function finSoft(){const f=cache[fpath(S.fmonth)],st=finStats(f);$('#hero').inne
 function finSave(){save(fpath(S.fmonth))}
 
 /* ---------- routing ---------- */
+const userName=()=>((cache['planner/settings']||{}).name||'').trim();
+function greeting(){const h=new Date().getHours(),n=userName();const g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return n?`${g}, ${n}.`:`${g}.`}
+function renderBrand(){
+ const b=$('#brand');if(!b||!S.ready)return;const n=userName();
+ b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>`;
+ $('#nameBtn').onclick=()=>{const i=document.createElement('input');i.value=n;i.placeholder='your name';i.setAttribute('aria-label','Your name');$('#nameBtn').replaceWith(i);i.focus();
+  let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].name=i.value.trim();save('planner/settings')}renderBrand();if(S.view==='month')render()};
+  i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
+}
 function render(){
+ renderBrand();
  const v=S.view;document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(!S.ready)return;
  ({month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance})[v]();
@@ -783,7 +800,7 @@ let starting=false;
 async function start(session){
  if(starting||S.ready)return;starting=true;
  S.user=session.user;backend=supaBackend(S.sb,session.user.id);S.localOnly=false;
- $('#view').innerHTML='<p class="loading">Opening Daytender…</p>';
+ $('#view').innerHTML='<p class="loading">Opening My DayTender…</p>';
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
  $('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;route();
@@ -796,7 +813,7 @@ async function exportData(){
  const a=document.createElement('a');a.href=url;a.download=`daytender-${today}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 async function importData(file){
- let j;try{j=JSON.parse(await file.text())}catch(e){toast("That file isn't a Daytender export.");return}
+ let j;try{j=JSON.parse(await file.text())}catch(e){toast("That file isn't a My DayTender export.");return}
  const docs=j&&j.docs?j.docs:j;const paths=Object.keys(docs||{}).filter(p=>/^(planner|months|finance)\/[\w.-]+$/.test(p));
  if(!paths.length){toast("Nothing to import in that file.");return}
  if(!confirm(`Import ${paths.length} pages of data? Anything with the same month or page will be replaced.`))return;
