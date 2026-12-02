@@ -90,6 +90,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .grip{flex:none;width:18px;height:36px;display:grid;place-items:center;color:var(--mut);cursor:grab;opacity:0;touch-action:none;margin-left:-6px;transition:opacity .15s}
 .grip svg{width:14px;height:14px}
 .it:hover .grip,.it:focus-within .grip,.it.lifting .grip{opacity:.7}
+.fgrip{position:absolute;left:-20px;top:10px}
+.frow:hover .fgrip,.xrow:hover .fgrip,.lifting .fgrip{opacity:.7}
+.frow.lifting,.xrow.lifting{background:var(--bg);box-shadow:0 8px 24px rgba(20,30,20,.14);z-index:3}
+@media(max-width:600px){.fgrip{left:-16px}}
 .it.lifting{background:var(--bg);box-shadow:0 8px 24px rgba(20,30,20,.14);position:relative;z-index:3;cursor:grabbing}
 @media(hover:none){.grip{opacity:.45;height:44px;width:24px}}
 .rep{display:inline-grid;vertical-align:-2px;margin-left:6px;color:var(--mut)}.rep svg{width:13px;height:13px}
@@ -188,7 +192,7 @@ summary{cursor:pointer;color:var(--acc);margin-top:12px;min-height:32px}
 .ftot{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;margin-bottom:14px}.ftot .fld{width:200px}
 .fleft.neg{font-weight:600}
 .flist{border-top:2px solid var(--ink)}
-.frow{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 110px 36px;gap:4px 16px;align-items:center;padding:12px 8px 14px;border-bottom:1px solid var(--line)}
+.frow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 110px 36px;gap:4px 16px;align-items:center;padding:12px 8px 14px;border-bottom:1px solid var(--line)}
 .frow.sel{background:var(--sage)}
 .fname{font:19px/1.3 var(--serif);border:0;border-bottom:1px solid transparent;background:none;padding:6px 0;min-height:40px;width:100%}
 .fname:hover,.fname:focus{border-bottom-color:var(--acc);outline:none}
@@ -202,7 +206,7 @@ span.fname{display:flex;align-items:center}
 .ftrack{grid-column:1/-1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
 .ftrack i{display:block;height:100%;border-radius:99px;transition:width .4s}
 .xlist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.xrow{display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
+.xrow{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
 .xrow.sel{background:var(--sage)}
 .xd{color:var(--mut);font-size:14px;white-space:nowrap}
 .xn small{display:block;font-size:12px;color:var(--mut)}
@@ -556,7 +560,7 @@ function renderFinance(){
  const ed=S.fedit&&f.exp.find(e=>e.id===S.fedit);
  const first=`${k}-01`,last=`${k}-${pad(dim)}`,defDate=isNow?today:first;
  const opts=sel=>`<option value="">Uncategorized</option>`+f.cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
- const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);return `<div class="frow${S.fcat===c.id?' sel':''}" data-cid="${esc(c.id)}">
+ const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);return `<div class="frow${S.fcat===c.id?' sel':''}" data-cid="${esc(c.id)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>
 <input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">
 <label class="fin"><span>Budget</span><input type="number" inputmode="decimal" min="0" step="0.01" data-cf="target" data-cid="${esc(c.id)}" value="${c.target??''}" placeholder="0" aria-label="Budget for ${esc(c.name)}"></label>
 <button class="fspent" data-act="fcat" data-cid="${esc(c.id)}" title="Show these expenses"><span>Spent</span>${fmt(s)}</button>
@@ -567,7 +571,7 @@ function renderFinance(){
  const catName=id=>{const c=f.cats.find(x=>x.id===id);return c?c.name:'Uncategorized'};
  const shown=f.exp.filter(e=>S.fcat==null||(st.ids.has(e.cat)?e.cat:'')===S.fcat).sort((a,b)=>b.date.localeCompare(a.date));
  const shownSum=shown.reduce((s,e)=>s+(+e.amt||0),0);
- const xrows=shown.map(e=>`<li class="xrow${e.id===S.fedit?' sel':''}"><span class="xd">${esc(dayLabel(e.date))}</span><span class="xn">${esc(e.note||catName(e.cat))}${e.note?`<small>${esc(catName(e.cat))}</small>`:''}</span><span class="xa">${fmt(e.amt)}</span><span class="tools" style="opacity:1"><button class="ic" data-act="x-edit" data-xid="${esc(e.id)}" aria-label="Edit expense">${I.edit}</button><button class="ic" data-act="x-del" data-xid="${esc(e.id)}" aria-label="Delete expense">${I.del}</button></span></li>`).join('');
+ const xrows=shown.map(e=>`<li class="xrow${e.id===S.fedit?' sel':''}" data-xid="${esc(e.id)}" data-date="${esc(e.date)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span><span class="xd">${esc(dayLabel(e.date))}</span><span class="xn">${esc(e.note||catName(e.cat))}${e.note?`<small>${esc(catName(e.cat))}</small>`:''}</span><span class="xa">${fmt(e.amt)}</span><span class="tools" style="opacity:1"><button class="ic" data-act="x-edit" data-xid="${esc(e.id)}" aria-label="Edit expense">${I.edit}</button><button class="ic" data-act="x-del" data-xid="${esc(e.id)}" aria-label="Delete expense">${I.del}</button></span></li>`).join('');
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 <form id="xf" class="xform" autocomplete="off"><h2 class="sec">${ed?'Edit expense':'Log an expense'}</h2><div class="xgrid">
 <label class="fld"><span>Amount ($)</span><input id="xa" type="number" inputmode="decimal" min="0.01" step="0.01" required value="${ed?esc(ed.amt):''}" placeholder="0.00"></label>
@@ -774,7 +778,17 @@ document.addEventListener('keydown',e=>{if(e.target.id==='nt'&&e.key==='Enter'&&
 let pd=null;
 const gripSibs=ul=>[...ul.querySelectorAll(':scope>li.it:not([data-rid])')];
 document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.grip'))e.preventDefault()});
-document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.grip');if(!g)return;const li=g.closest('li.it');e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}pd={li,ul:li.parentElement,start:gripSibs(li.parentElement).map(x=>x.dataset.id).join()};li.classList.add('lifting')});
+let fd=null;
+const fSibs=()=>{const r=fd.row;return fd.kind==='cat'?[...document.querySelectorAll('.flist>.frow[data-cid]')]:[...document.querySelectorAll(`.xlist>.xrow[data-date="${r.dataset.date}"]`)]};
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.fgrip');if(!g)return;const row=g.closest('.frow,.xrow');e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}fd={row,kind:row.classList.contains('frow')?'cat':'exp'};fd.start=fSibs().map(x=>x.dataset.cid||x.dataset.xid).join();row.classList.add('lifting')});
+document.addEventListener('pointermove',e=>{if(!fd)return;e.preventDefault();const sibs=fSibs(),others=sibs.filter(x=>x!==fd.row);let before=null;for(const x of others){const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=x;break}}const par=fd.row.parentElement;if(before){if(fd.row.nextElementSibling!==before)par.insertBefore(fd.row,before)}else{const last=others.at(-1);if(last&&last.nextElementSibling!==fd.row)last.after(fd.row)}},{passive:false});
+const fEnd=()=>{if(!fd)return;const d=fd;fd=null;d.row.classList.remove('lifting');const order=[...(d.kind==='cat'?document.querySelectorAll('.flist>.frow[data-cid]'):document.querySelectorAll(`.xlist>.xrow[data-date="${d.row.dataset.date}"]`))].map(x=>x.dataset.cid||x.dataset.xid);if(order.join()===d.start)return;
+ const f=cache[fpath(S.fmonth)];
+ if(d.kind==='cat'){const m=new Map(f.cats.map(c=>[c.id,c]));const next=order.map(id=>m.get(id)).filter(Boolean);if(next.length===f.cats.length)f.cats.splice(0,f.cats.length,...next)}
+ else{const idx=[];f.exp.forEach((x,i)=>{if(order.includes(x.id))idx.push(i)});const m=new Map(f.exp.map(x=>[x.id,x]));idx.sort((a,b)=>a-b).forEach((pos,k)=>{f.exp[pos]=m.get(order[k])})}
+ finSave();render()};
+document.addEventListener('pointerup',fEnd);document.addEventListener('pointercancel',fEnd);
+document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.grip:not(.fgrip)');if(!g)return;const li=g.closest('li.it');e.preventDefault();try{g.setPointerCapture(e.pointerId)}catch(_){}pd={li,ul:li.parentElement,start:gripSibs(li.parentElement).map(x=>x.dataset.id).join()};li.classList.add('lifting')});
 document.addEventListener('pointermove',e=>{if(!pd)return;e.preventDefault();let before=null;for(const x of gripSibs(pd.ul)){if(x===pd.li)continue;const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=x;break}}if(before){if(pd.li.nextElementSibling!==before)pd.ul.insertBefore(pd.li,before)}else if(pd.ul.lastElementChild!==pd.li)pd.ul.appendChild(pd.li)},{passive:false});
 const gripEnd=()=>{if(!pd)return;const{ul,li,start}=pd;pd=null;li.classList.remove('lifting');const order=gripSibs(ul).map(x=>x.dataset.id);if(order.join()===start)return;const{arr,path}=listFor(ul),m=new Map(arr.map(x=>[x.id,x]));const next=order.map(id=>m.get(id)).filter(Boolean);if(next.length!==arr.length){render();return}arr.splice(0,arr.length,...next);save(path);render()};
 document.addEventListener('pointerup',gripEnd);document.addEventListener('pointercancel',gripEnd);
