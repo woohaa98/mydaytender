@@ -52,6 +52,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgl .ic{width:30px;height:30px}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 dialog#pgd{width:min(460px,94vw)}
+/* media */
+.mform{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:26px 0 8px}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.mchips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;min-height:34px;padding:0 14px;font-size:14px;cursor:pointer}
+.mchips button[aria-pressed=true]{background:var(--pri);color:var(--prink);border-color:transparent}
+.mlist .it{border-bottom:1px solid var(--line);display:flex;align-items:center}
+.mlist .txt{min-height:48px;font-size:17px}
+.mmeta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+.mlist .ic{opacity:.5}.mlist .it:hover .ic{opacity:1}
 /* diary + lists */
 .dentry{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;background:var(--bg)}
 .dentry.now{border-color:var(--acc);box-shadow:0 1px 0 var(--line)}
@@ -695,6 +704,24 @@ function renderList(key){
  $('#view').innerHTML=`<div class="wrap"><div class="lgrid">${items.map(x=>{const n=(x.tasks||[]).length;return `<button class="lcard" data-act="l-open" data-id="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><span>${esc((x.body||'').split('\n')[0])}</span>${n?`<span>${n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`}).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
 }
 const curList=()=>{const key=S.view,doc=cache[lpath(key)];return doc&&{key,doc,it:doc.items.find(x=>x.id===S.lsel[key])}};
+/* ---------- media ---------- */
+const MKINDS=['Show','Movie','Book','Podcast','Other'];
+S.mfilter='';
+function renderMedia(){
+ const p=lpath('media');
+ if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(p,{items:[]}).then(()=>S.view==='media'&&render());return}
+ const items=cache[p].items,f=S.mfilter,show=items.filter(x=>!f||x.kind===f),todo=show.filter(x=>!x.d),done=show.filter(x=>x.d);
+ const row=x=>`<li class="it mrow${x.d?' done':''}" data-mid="${esc(x.id)}"><button class="txt" data-act="m-toggle" aria-pressed="${!!x.d}" title="${x.d?'Tap to move back to your list':'Tap when you have watched it'}"><span class="hl">${esc(x.t)}</span><small class="mmeta">${esc([x.kind,x.where].filter(Boolean).join(' · '))}</small></button><button class="ic" data-act="m-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></li>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Media</h1><p class="sub">${items.filter(x=>!x.d).length} to enjoy · ${items.filter(x=>x.d).length} done</p></div></div>`;
+ $('#view').innerHTML=`<div class="wrap" style="max-width:820px;padding-bottom:60px">
+<form id="mf" class="mform" autocomplete="off"><label class="fld" style="flex:2 1 240px"><span>Title</span><input id="mt" placeholder="The Great British Bake Off" required></label>
+<label class="fld" style="flex:1 1 120px"><span>Kind</span><select id="mk">${MKINDS.map(k=>`<option${k===(S.mlast||'Show')?' selected':''}>${k}</option>`).join('')}</select></label>
+<label class="fld" style="flex:1 1 140px"><span>Where (optional)</span><input id="mw" placeholder="Netflix"></label><button class="btn pri">Add</button></form>
+<div class="mchips" role="group" aria-label="Show only">${['',...MKINDS].map(k=>`<button type="button" data-act="m-filter" data-k="${k}" aria-pressed="${f===k}">${k?k+'s':'All'}</button>`).join('')}</div>
+<h2 class="sec" style="font-size:24px">Up next</h2>${todo.length?`<ul class="items mlist">${todo.map(row).join('')}</ul>`:'<p class="empty">Nothing waiting. Add something you\'d love to watch.</p>'}
+${done.length?`<h2 class="sec" style="font-size:24px">Enjoyed</h2><ul class="items mlist">${done.map(row).join('')}</ul>`:''}</div>`;
+}
+
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
@@ -723,6 +750,7 @@ function renderBrand(){
 /* ---------- pages menu ---------- */
 const PAGES={month:{name:'Month',about:'Your days, side by side'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
  finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
+ media:{name:'Media',about:'Shows, movies and more to enjoy'},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks'}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
@@ -737,7 +765,7 @@ function render(){
  renderBrand();
  const v=S.view;renderTabs();
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
 function route(){const h=location.hash.slice(1);S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render()}
@@ -842,6 +870,9 @@ document.addEventListener('click',e=>{
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'm-toggle':{const it=cache[lpath('media')].items.find(x=>x.id===b.closest('li').dataset.mid);if(!it)return;it.d=!it.d;if(it.d)it.doneAt=Date.now();save(lpath('media'));render();break}
+ case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
+ case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
  case'l-open':S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
  case'l-back':S.lsel[S.view]=null;render();break;
@@ -897,6 +928,7 @@ document.addEventListener('input',e=>{
  else if(el.id==='ftotal'){cache[fpath(S.fmonth)].total=num(el.value);finSave();finSoft()}
 });
 document.addEventListener('submit',e=>{
+ if(e.target.id==='mf'){e.preventDefault();const t=$('#mt').value.trim();if(!t)return;S.mlast=$('#mk').value;cache[lpath('media')].items.unshift({id:uid(),t,kind:$('#mk').value,where:$('#mw').value.trim(),d:false,at:Date.now()});save(lpath('media'));render();$('#mt')&&$('#mt').focus();return}
  if(e.target.id!=='xf')return;e.preventDefault();
  const f=cache[fpath(S.fmonth)],amt=num($('#xa').value);if(!amt||amt<=0){$('#xa').focus();return}
  const rec={date:$('#xd').value,amt,cat:$('#xc').value,note:$('#xn').value.trim()};
