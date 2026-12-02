@@ -69,7 +69,8 @@ dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
 .seth{margin:18px 0 4px;font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .seth:first-of-type{margin-top:10px}
-.setl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.setl .btn{border:1px solid var(--line);border-radius:999px;padding:8px 16px}.setl .btn:hover{border-color:var(--acc)}
+.setl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}[hidden]{display:none!important}
+.setl .btn.ghost{border:1px solid var(--line);border-radius:999px;padding:8px 16px}.setl .btn.ghost:hover{border-color:var(--acc)}
 .tabset{font-size:0}.tabset svg{width:18px;height:18px}
 .thl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .thl button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
@@ -311,6 +312,8 @@ span.fname{display:flex;align-items:center}
 .signin{max-width:460px;margin:0 auto;padding:72px 20px}
 .signin h1{font:400 clamp(36px,6vw,48px)/1.1 var(--serif);margin:0 0 12px}
 .signin p{color:var(--mut);margin:0 0 22px}
+.linkbtn{background:none;border:0;padding:8px 0;color:var(--acc);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.pwrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pwrow input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font-size:16px;background:var(--bg);color:var(--ink)}
 .signin form{display:flex;flex-wrap:wrap;gap:10px}
 .signin input{flex:1 1 220px;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font-size:16px;background:var(--bg)}
 .signin .btn{min-height:48px}
@@ -373,6 +376,8 @@ dialog .fld{margin-bottom:12px}
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
+ <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
@@ -1096,13 +1101,22 @@ function showSignIn(){
  $('#hero').innerHTML='';
  $('#view').innerHTML=`<div class="signin"><h1>Welcome back.</h1><p>Enter your email and you'll get a link to sign in. No password needed.</p>
 <form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p>
-<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the 6-digit code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p></div>`;
+<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the 6-digit code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
+<p style="margin-top:26px"><button type="button" class="linkbtn" id="pwt">Sign in with a password instead</button></p>
+<form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p></div>`;
  $('#sf').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
   const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
   b.disabled=false;
   m.textContent=error?`That didn't go through: ${error.message}`:`Check ${email} for a sign-in link.`;
-  if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email}
+  if(!error)$('#cf').dataset.email=email
+ });
+ $('#pwt').addEventListener('click',()=>{$('#pf').hidden=false;$('#pwt').hidden=true;$('#pe').value=$('#se').value;($('#pe').value?$('#pp'):$('#pe')).focus()});
+ $('#pf').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('#pmsg'),b=$('#pf button');b.disabled=true;m.textContent='Signing in…';
+  const{data,error}=await S.sb.auth.signInWithPassword({email:$('#pe').value.trim(),password:$('#pp').value});
+  b.disabled=false;if(error){m.textContent="That email and password didn't match. You can always use the sign-in link above.";return}
+  m.textContent='';if(data&&data.session)start(data.session);
  });
  $('#cf').addEventListener('submit',async e=>{
   e.preventDefault();const token=$('#ce').value.replace(/\D/g,''),m=$('#cmsg'),b=$('#cf button');if(token.length<6)return;b.disabled=true;m.textContent='Checking…';
@@ -1115,7 +1129,9 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();$('#thd').showModal()}
+function openSettings(){renderThemes();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+$('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm'),v=$('#pwn').value;if(v.length<8)return;m.textContent='Saving…';
+ const{error}=await S.sb.auth.updateUser({password:v});m.textContent=error?`That didn't save: ${error.message}`:'Saved. Use it with "Sign in with a password instead".';if(!error)$('#pwn').value=''});
 $('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
 $('#setwx').addEventListener('click',()=>{$('#thd').close();openWx()});
 $('#thx').addEventListener('click',()=>$('#thd').close());
