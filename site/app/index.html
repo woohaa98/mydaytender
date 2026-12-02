@@ -59,6 +59,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgl .ic{width:30px;height:30px}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 dialog#pgd{width:min(460px,94vw)}
+dialog#thd{width:min(480px,94vw)}
+.seth{margin:18px 0 4px;font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.seth:first-of-type{margin-top:10px}
+.setl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.setl .btn{border:1px solid var(--line);border-radius:999px;padding:8px 16px}.setl .btn:hover{border-color:var(--acc)}
+.tabset{font-size:0}.tabset svg{width:18px;height:18px}
 .thl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .thl button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
 .thl button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
@@ -83,7 +88,14 @@ dialog#pgd{width:min(460px,94vw)}
 .dpast{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:18px 0}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
+.lcard{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .lcard:hover{border-color:var(--acc)}
+.lcard .cgrip{position:absolute;top:10px;right:10px;width:18px;height:18px;color:var(--mut);opacity:0;transition:opacity .15s;display:block;-webkit-line-clamp:unset}
+.lcard .cgrip svg{width:16px;height:16px}
+.lcard:hover .cgrip,.lcard.lifting .cgrip{opacity:.7}
+@media(hover:none){.lcard .cgrip{opacity:.4}}
+.lcard.lifting{box-shadow:0 12px 30px rgba(20,30,20,.18);border-color:var(--acc);transform:scale(1.02);z-index:2;cursor:grabbing}
+body.carding{cursor:grabbing}
 .lcard b{font:600 22px/1.2 var(--serif)}
 .lcard span{color:var(--mut);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .lcard.add{align-items:center;justify-content:center;border-style:dashed;color:var(--mut);font-size:16px}
@@ -336,7 +348,7 @@ dialog .fld{margin-bottom:12px}
  <div id="hero"></div>
 </header>
 <main id="view"><p class="loading">Opening My DayTender…</p></main>
-<footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="thb">Colors</button><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
+<footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
 
 <dialog id="mv"><form id="mvf">
  <h3 id="mvh">Move to another day</h3><p class="mvt" id="mvt"></p>
@@ -349,8 +361,11 @@ dialog .fld{margin-bottom:12px}
  <ul class="pgl" id="pgl"></ul>
  <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
-<dialog id="thd"><div><h3>Colors</h3><p class="mvt">Pick the one that feels like yours. You can change it any time.</p>
+<dialog id="thd"><div><h3>Settings</h3>
+ <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
+ <h4 class="seth">Your planner</h4>
+ <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
@@ -717,7 +732,7 @@ function renderList(key){
   return;
  }
  $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
- $('#view').innerHTML=`<div class="wrap"><div class="lgrid">${items.map(x=>{const n=(x.tasks||[]).length;return `<button class="lcard" data-act="l-open" data-id="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><span>${esc((x.body||'').split('\n')[0])}</span>${n?`<span>${n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`}).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
+ $('#view').innerHTML=`<div class="wrap"><div class="lgrid">${items.map(x=>{const n=(x.tasks||[]).length;return `<button class="lcard" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b>${esc(x.title||'Untitled')}</b><span>${esc((x.body||'').split('\n')[0])}</span>${n?`<span>${n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`}).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
 }
 const curList=()=>{const key=S.view,doc=cache[lpath(key)];return doc&&{key,doc,it:doc.items.find(x=>x.id===S.lsel[key])}};
 /* ---------- media ---------- */
@@ -774,8 +789,8 @@ function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'
 const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;
- t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('')+(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button>`:'');
- const ad=$('#tabadd');if(ad)ad.onclick=openPages;
+ t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('')+(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
+ const ad=$('#tabadd');if(ad)ad.onclick=openPages;const st=$('#tabset');if(st)st.onclick=openSettings;
 }
 function render(){
  renderBrand();
@@ -972,6 +987,25 @@ document.addEventListener('pointermove',e=>{if(!rzd)return;e.preventDefault();co
 const rzEnd=()=>{if(!rzd)return;rzd.h.classList.remove('on');rzd=null;save('planner/settings')};
 document.addEventListener('pointerup',rzEnd);document.addEventListener('pointercancel',rzEnd);
 
+/* ---------- reorder list cards (projects, recipes, your pages) ---------- */
+let cd=null,cdSkip=false;
+const cardSibs=g=>[...g.querySelectorAll(':scope>.lcard[data-id]')];
+document.addEventListener('pointerdown',e=>{if(e.button)return;const c=e.target.closest&&e.target.closest('.lgrid>.lcard[data-id]');if(!c)return;
+ cd={c,g:c.parentElement,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,touch:e.pointerType!=='mouse',start:cardSibs(c.parentElement).map(x=>x.dataset.id).join()};
+ if(cd.touch)cd.t=setTimeout(()=>{if(cd&&!cd.on)cardLift()},380)});
+function cardLift(){cd.on=true;cd.c.classList.add('lifting');document.body.classList.add('carding');try{cd.c.setPointerCapture(cd.id)}catch(_){}if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}}
+document.addEventListener('pointermove',e=>{if(!cd||e.pointerId!==cd.id)return;const dx=e.clientX-cd.x,dy=e.clientY-cd.y,far=Math.hypot(dx,dy)>7;
+ if(!cd.on){if(!far)return;if(cd.touch){clearTimeout(cd.t);cd=null;return}cardLift()}
+ e.preventDefault();cd.c.style.visibility='hidden';const el=document.elementFromPoint(e.clientX,e.clientY);cd.c.style.visibility='';
+ const t=el&&el.closest('.lgrid>.lcard[data-id]');if(!t||t===cd.c)return;const r=t.getBoundingClientRect(),after=e.clientX>r.left+r.width/2;
+ const ref=after?t.nextSibling:t;if(ref!==cd.c&&ref!==cd.c.nextSibling)cd.g.insertBefore(cd.c,ref)},{passive:false});
+document.addEventListener('touchmove',e=>{if(cd&&cd.on)e.preventDefault()},{passive:false});
+const cardEnd=()=>{if(!cd)return;clearTimeout(cd.t);const{c,g,on,start}=cd;cd=null;if(!on)return;c.classList.remove('lifting');document.body.classList.remove('carding');cdSkip=true;setTimeout(()=>cdSkip=false,50);
+ const order=cardSibs(g).map(x=>x.dataset.id);if(order.join()===start)return;const doc=cache[lpath(S.view)];if(!doc)return;const m=new Map(doc.items.map(x=>[x.id,x]));
+ doc.items=[...order.map(id=>m.get(id)).filter(Boolean),...doc.items.filter(x=>!order.includes(x.id))];save(lpath(S.view))};
+document.addEventListener('pointerup',cardEnd);document.addEventListener('pointercancel',cardEnd);
+document.addEventListener('click',e=>{if(cdSkip&&e.target.closest&&e.target.closest('.lcard')){e.stopPropagation();e.preventDefault();cdSkip=false}},true);
+document.addEventListener('contextmenu',e=>{if(cd&&e.target.closest&&e.target.closest('.lcard'))e.preventDefault()});
 /* ---------- reorder with the grip (touch and mouse) ---------- */
 let pd=null;
 const gripSibs=ul=>[...ul.querySelectorAll(':scope>li.it:not([data-rid])')];
@@ -1066,7 +1100,9 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-$('#thb').addEventListener('click',()=>{renderThemes();$('#thd').showModal()});
+function openSettings(){renderThemes();$('#thd').showModal()}
+$('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
+$('#setwx').addEventListener('click',()=>{$('#thd').close();openWx()});
 $('#thx').addEventListener('click',()=>$('#thd').close());
 $('#thl').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const s=cache['planner/settings'];if(s){s.theme=b.dataset.th;save('planner/settings')}applyTheme(b.dataset.th);renderThemes()});
 async function start(session){
