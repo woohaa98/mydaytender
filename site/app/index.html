@@ -59,6 +59,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ledger */
 .ledger{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 60px}
 .lhead,.day{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr))}
+.ledger>.lhead,.ledger>.day{grid-template-columns:96px var(--cols,repeat(3,minmax(0,1fr)))}
 .itin .lhead,.itin .day{grid-template-columns:118px 150px repeat(2,minmax(0,1fr))}
 .lhead{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--ink);font-size:14px;font-weight:600}
 .lhead div{padding:12px 10px}.lhead small{font-weight:400;color:var(--mut)}
@@ -99,7 +100,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rep{display:inline-grid;vertical-align:-2px;margin-left:6px;color:var(--mut)}.rep svg{width:13px;height:13px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .it.dragging{opacity:.35}
-.txt{flex:1;text-align:left;background:none;border:0;padding:6px 4px;min-height:36px;cursor:pointer;line-height:1.45;overflow-wrap:anywhere}
+.txt{flex:1;text-align:left;background:none;border:0;padding:6px 4px;min-height:36px;cursor:pointer;line-height:1.45;overflow-wrap:break-word}
 .hl{padding:.05em .2em;margin:0 -.1em;border-radius:.3em;white-space:pre-wrap;-webkit-box-decoration-break:clone;box-decoration-break:clone;
 background-image:linear-gradient(102deg,transparent 0 .25em,var(--hl) .35em calc(100% - .35em),transparent calc(100% - .25em));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .35s ease,color .2s}
 .it.done .hl{background-size:100% 100%;color:var(--hlink)}
@@ -129,6 +130,22 @@ textarea.editin{resize:vertical;min-height:80px}
 .trow.past .dest .hl{background-size:100% 100%;color:var(--hlink)}
 .colh{background:none;border:0;font-weight:600;text-align:left;cursor:pointer;padding:6px 8px;margin:-6px -8px;border-radius:6px;min-height:36px;display:inline-flex;gap:6px;align-items:baseline;flex-wrap:wrap}
 .colh:hover{background:var(--chip)}
+.ch{position:relative}.lhead .chrow{padding:0}.lhead .cacts{padding:8px 0 0}.chrow{display:flex;align-items:flex-start;gap:2px}
+.cmore{flex:none;width:28px;height:30px;border:0;background:none;color:var(--mut);border-radius:6px;display:grid;place-items:center;cursor:pointer;opacity:0;margin-left:auto}
+.cmore svg{width:15px;height:15px}.ch:hover .cmore,.ch.open .cmore,.cmore:focus-visible{opacity:1}.cmore:hover{background:var(--chip)}
+.cacts{display:none;flex-wrap:wrap;gap:6px;padding-top:8px;font-weight:400}.ch.open .cacts{display:flex}
+.cacts button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;min-height:32px;padding:0 12px;font-size:13px;cursor:pointer}
+.addcol{background:none;border:1px dashed var(--line);color:var(--mut);border-radius:99px;min-height:32px;padding:0 8px;font-size:12.5px;white-space:nowrap;cursor:pointer;font-weight:500}
+.addcol:hover{color:var(--ink);border-color:var(--acc)}
+.rz{position:absolute;top:0;bottom:0;right:-6px;width:12px;cursor:col-resize;touch-action:none;z-index:3}
+.rz::after{content:"";position:absolute;top:8px;bottom:8px;left:5px;width:2px;border-radius:2px;background:transparent;transition:background .15s}
+.rz:hover::after,.rz.on::after{background:var(--acc)}
+.wx{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--mut);margin-top:3px;white-space:nowrap}
+.wx svg{width:17px;height:17px;flex:none}
+.wxset{background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;padding:0}
+.wxr{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.wxr button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:15px;min-height:44px}
+.wxr button:hover{border-color:var(--acc)}.wxr small{color:var(--mut)}
 .pen svg{width:13px;height:13px;opacity:.45}.colh:hover .pen svg{opacity:1}
 .lhead .addin{font-weight:400}
 .seg{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:3px}
@@ -243,7 +260,7 @@ dialog .fld{margin-bottom:12px}
 @media(max-width:760px){
  .itin .lhead{display:none}
  .ledger>.lhead{display:flex;flex-wrap:wrap;gap:2px 14px;position:static;border-bottom:1px solid var(--line);padding:6px 0}
- .ledger>.lhead>div:first-child{display:none}.ledger>.lhead div{padding:8px 6px}
+ .ledger>.lhead div{padding:8px 6px}.ledger>.lhead .cacts,.ledger>.lhead .chrow{padding:0}.rz{display:none}
  .yhead,.yrow{grid-template-columns:52px minmax(0,1fr) auto}
  .tcard{min-width:0;flex:1 1 100%;max-width:none}
  .day,.itin .day{display:flex;flex-wrap:wrap;padding:8px 0 10px}
@@ -277,6 +294,10 @@ dialog .fld{margin-bottom:12px}
  <label class="fld"><span>Column</span><select id="mvc"><option value="ev">Events &amp; meetings</option><option value="wk">Work to do</option><option value="er">Personal errand</option></select></label>
  <div class="btns"><button type="button" class="btn ghost" id="mvx">Cancel</button><button class="btn pri">Move</button></div>
 </form></dialog>
+<dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
+ <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
+ <div class="btns"><button type="button" class="btn ghost" id="wxoff">Turn off</button><button type="button" class="btn ghost" id="wxx">Cancel</button><button class="btn pri">Search</button></div>
+ <ul class="wxr" id="wxr" aria-live="polite"></ul></form></dialog>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tbtn" type="button" hidden></button></div>
 
 <script>
@@ -292,7 +313,10 @@ const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const MS=MN.map(m=>m.slice(0,3));
 const DEFCOLS={ev:'Events & meetings (personal, family)',wk:'Work to do (2–3 hrs)',er:'Personal errands'};
-const colFull=c=>(cache['planner/settings']&&cache['planner/settings'].cols&&cache['planner/settings'].cols[c])||DEFCOLS[c];
+const getCols=()=>{const s=cache['planner/settings']||{};if(Array.isArray(s.columns)&&s.columns.length)return s.columns;return ['ev','wk','er'].map(id=>({id,name:(s.cols&&s.cols[id])||DEFCOLS[id],w:1}))};
+const ensureCols=()=>{const s=cache['planner/settings'];if(!Array.isArray(s.columns)||!s.columns.length)s.columns=getCols().map(c=>({...c}));return s.columns};
+const colVar=cols=>cols.map(c=>`minmax(0,${(+c.w||1).toFixed(3)}fr)`).join(' ');
+const colFull=c=>{const x=getCols().find(k=>k.id===c);return x?x.name:(DEFCOLS[c]||'Column')};
 const colShort=c=>colFull(c).replace(/\s*\(.*\)\s*$/,'')||colFull(c);
 const colHead=c=>{const f=colFull(c),m=f.match(/^(.*?)\s*\((.*)\)\s*$/);return m?`${esc(m[1])} <small>${esc(m[2])}</small>`:esc(f)};
 const newTrip=(name,month)=>({id:uid(),name,who:'',month,start:'',end:'',times:'',budget:null,budgetNote:'',link:'',days:[]});
@@ -407,17 +431,17 @@ function updateProgress(){
 function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
- const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate();
- $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y}</p></div>
+ const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
+ $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button></div>${meter('m','this month')}</div></div>`;
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
   const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<span class="chip">${I.plane}${esc(t.name)}</span>`).join('');
   const at=`data-scope="m" data-key="${date}"`;
-  rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${chips}</div>${['ev','wk','er'].map(c=>cellHTML(at,c,day[c],colShort(c),recFor(date,c,doc.days[dd]))).join('')}</section>`;
+  rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
  }
- $('#view').innerHTML=`<div class="ledger"><div class="lhead"><div></div>${['ev','wk','er'].map(c=>`<div><button class="colh" data-act="col-edit" data-col="${c}" title="Rename this column">${colHead(c)}<span class="pen">${I.edit}</span></button></div>`).join('')}</div>${rows}</div>`;
+ $('#view').innerHTML=`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
  updateProgress();
 }
 async function goMonth(k,scrollTo){
@@ -658,8 +682,8 @@ function openMove(ul,id){
  S.mv={arr,path,id,note,base};
  $('#mvh').textContent=note?'Put this note on a day':'Move to another day';
  $('#mvt').textContent=it.t.length>90?it.t.slice(0,90)+'…':it.t;
- [...$('#mvc').options].forEach(o=>o.textContent=colShort(o.value));
- $('#mvd').value=note?today:addDays(base,1);$('#mvc').value=note?'er':ul.dataset.col;
+ $('#mvc').innerHTML=getCols().map(c=>`<option value="${esc(c.id)}">${esc(colShort(c.id))}</option>`).join('');
+ $('#mvd').value=note?today:addDays(base,1);{const ids=getCols().map(c=>c.id);$('#mvc').value=note?(ids.includes('er')?'er':ids.at(-1)):(ids.includes(ul.dataset.col)?ul.dataset.col:ids[0])}
  $('#mv').showModal();
 }
 document.querySelector('.quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(!q)return;const b=S.mv.base;
@@ -717,11 +741,19 @@ document.addEventListener('click',e=>{
  case'ynext':S.year++;render();break;
  case'trip-open':S.trip=b.dataset.id;render();scrollTo(0,0);break;
  case'trip-back':S.trip=null;render();break;
+ case'wx-open':openWx();break;
  case'tmode':S.tmode=b.dataset.m;render();break;
  case'ytrip':openYAdd(b);break;
  case'col-edit':{const c=b.dataset.col,inp=document.createElement('input');inp.className='addin';inp.value=colFull(c);inp.setAttribute('aria-label','Column name');b.replaceWith(inp);inp.focus();inp.select();
-  let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const s=cache['planner/settings'],v=inp.value.trim(),cur=colFull(c);s.cols=s.cols||{};if(v&&v!==DEFCOLS[c])s.cols[c]=v;else delete s.cols[c];if(colFull(c)!==cur){save('planner/settings');toast(v?'Column renamed':'Column name reset')}}render()};
+  let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const col=ensureCols().find(x=>x.id===c),v=inp.value.trim()||DEFCOLS[c]||col.name;if(col&&v!==col.name){col.name=v;save('planner/settings');toast('Column renamed')}}render()};
   inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true));break}
+ case'col-more':{const ch=b.closest('.ch'),open=!ch.classList.contains('open');document.querySelectorAll('.ch.open').forEach(x=>x.classList.remove('open'));if(open){ch.classList.add('open');b.setAttribute('aria-expanded','true')}break}
+ case'col-left':case'col-right':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id),j=act==='col-left'?i-1:i+1;if(i<0||j<0||j>=cols.length)return;[cols[i],cols[j]]=[cols[j],cols[i]];save('planner/settings');render();break}
+ case'col-del':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id);if(i<0)return;if(cols.length<=1){toast('Keep at least one column.');return}
+  const doc=cache[mpath(S.month)];let n=0;for(const d of Object.values(doc.days||{}))n+=((d&&d[id])||[]).length;
+  if(n&&!confirm(`Delete "${colShort(id)}"? Its ${n} item${n===1?'':'s'} in ${MN[+S.month.slice(5)-1]} will be hidden, not erased.`))return;
+  const[gone]=cols.splice(i,1);save('planner/settings');render();toast(`Deleted ${colShort(gone.id)||'column'}`,{label:'Undo',fn:()=>{ensureCols().splice(i,0,gone);save('planner/settings');render()}});break}
+ case'col-add':{const cols=ensureCols();if(cols.length>=6){toast('Six columns is the most that fit nicely.');return}const c={id:'c'+uid(),name:'New column',w:1};cols.push(c);save('planner/settings');render();const nb=document.querySelector(`.colh[data-col="${c.id}"]`);nb&&nb.click();break}
  case'trip-new':{const nt=newTrip('New trip',`${S.year}-${today.slice(5,7)}`);trips().push(nt);save('planner/trips');S.trip=nt.id;render();const h=$('.h1in');h&&(h.focus(),h.select());break}
  case'trip-del':{const list=trips(),i=list.findIndex(x=>x.id===S.trip);if(i<0)return;const[x]=list.splice(i,1);save('planner/trips');S.trip=null;render();
   toast(`Deleted ${x.name}`,{label:'Undo',fn:()=>{list.splice(i,0,x);save('planner/trips');S.trip=x.id;render()}});break}
@@ -774,6 +806,14 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('keydown',e=>{if(e.target.id==='nt'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();keepNote()}});
 
+/* ---------- column resize ---------- */
+let rzd=null;
+document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.rz');if(!h)return;e.preventDefault();const i=+h.dataset.i,cells=[...document.querySelectorAll('.ledger>.lhead>.ch')];if(!cells[i+1])return;const cols=ensureCols();try{h.setPointerCapture(e.pointerId)}catch(_){}
+ rzd={i,h,x:e.clientX,wa:cells[i].getBoundingClientRect().width,wb:cells[i+1].getBoundingClientRect().width,fa:+cols[i].w||1,fb:+cols[i+1].w||1};h.classList.add('on')});
+document.addEventListener('pointermove',e=>{if(!rzd)return;e.preventDefault();const tot=rzd.wa+rzd.wb,min=110,a=Math.min(tot-min,Math.max(min,rzd.wa+e.clientX-rzd.x)),ft=rzd.fa+rzd.fb,cols=ensureCols();cols[rzd.i].w=+(ft*a/tot).toFixed(3);cols[rzd.i+1].w=+(ft-cols[rzd.i].w).toFixed(3);const L=document.querySelector('.ledger');L&&L.style.setProperty('--cols',colVar(cols))},{passive:false});
+const rzEnd=()=>{if(!rzd)return;rzd.h.classList.remove('on');rzd=null;save('planner/settings')};
+document.addEventListener('pointerup',rzEnd);document.addEventListener('pointercancel',rzEnd);
+
 /* ---------- reorder with the grip (touch and mouse) ---------- */
 let pd=null;
 const gripSibs=ul=>[...ul.querySelectorAll(':scope>li.it:not([data-rid])')];
@@ -810,6 +850,42 @@ document.addEventListener('drop',e=>{
 });
 
 /* ---------- boot ---------- */
+/* ---------- weather (Open-Meteo, optional) ---------- */
+const WXI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+ part:'<circle cx="9" cy="9" r="3.2"/><path d="M9 3v1.5M3 9h1.5M4.8 4.8l1 1M13.2 4.8l-1 1"/><path d="M8 19h9a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.5 1.3A3 3 0 0 0 8 19z"/>',
+ cloud:'<path d="M7 18h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/>',
+ fog:'<path d="M4 9h16M3 13h18M5 17h14"/>',
+ rain:'<path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/>',
+ snow:'<path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M8 18h.01M12 20h.01M16 18h.01"/>',
+ storm:'<path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M12 14l-2 4h3l-2 4"/>'};
+const wxKind=c=>c===0?['sun','Clear']:c<=2?['part','Partly cloudy']:c===3?['cloud','Cloudy']:c<=48?['fog','Fog']:c<=67||(c>=80&&c<=82)?['rain','Rain']:c<=77||c===85||c===86?['snow','Snow']:c>=95?['storm','Thunderstorms']:['cloud','Cloudy'];
+const wxLoc=()=>(cache['planner/settings']||{}).loc||null;
+function wxHTML(date){const w=S.wx&&S.wx[date];if(!w)return'';const[k,d]=wxKind(w.c),u=(wxLoc()||{}).unit||'F';return `<span class="wx" title="${esc(d)}, high ${Math.round(w.hi)}° low ${Math.round(w.lo)}°${u}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WXI[k]}</svg>${Math.round(w.hi)}°<span class="sr"> ${esc(d)}</span></span>`}
+function wxLine(){const l=wxLoc();return l?`<button class="wxset" type="button" data-act="wx-open">Weather: ${esc(l.name)}</button>`:'<button class="wxset" type="button" data-act="wx-open">Add local weather</button>'}
+async function loadWeather(force){
+ const l=wxLoc();if(!l){S.wx=null;return}
+ const key='daytender:wx';
+ if(!force){try{const c=JSON.parse(localStorage.getItem(key)||'null');if(c&&c.lat===l.lat&&c.lon===l.lon&&c.unit===l.unit&&Date.now()-c.at<3*3600e3){S.wx=c.data;return}}catch(_){}}
+ try{
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${l.lat}&longitude=${l.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=16${l.unit==='F'?'&temperature_unit=fahrenheit':''}`;
+  const r=await fetch(u);if(!r.ok)return;const j=await r.json(),d=j.daily||{},out={};
+  (d.time||[]).forEach((t,i)=>{const c=Number(d.weather_code[i]),hi=Number(d.temperature_2m_max[i]),lo=Number(d.temperature_2m_min[i]);if(/^\d{4}-\d{2}-\d{2}$/.test(t)&&isFinite(c)&&isFinite(hi))out[t]={c,hi,lo}});
+  S.wx=out;try{localStorage.setItem(key,JSON.stringify({at:Date.now(),lat:l.lat,lon:l.lon,unit:l.unit,data:out}))}catch(_){}
+ }catch(e){}
+}
+function openWx(){const l=wxLoc();$('#wxq').value=l?l.name:'';$('#wxr').innerHTML='';$('#wxoff').hidden=!l;$('#wxd').showModal();$('#wxq').focus()}
+$('#wxx').addEventListener('click',()=>$('#wxd').close());
+$('#wxoff').addEventListener('click',()=>{delete cache['planner/settings'].loc;save('planner/settings');S.wx=null;$('#wxd').close();render()});
+$('#wxf').addEventListener('submit',async e=>{
+ e.preventDefault();const q=$('#wxq').value.trim(),ul=$('#wxr');if(!q)return;ul.innerHTML='<li class="hint">Searching…</li>';
+ try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=en&format=json`);const j=await r.json(),res=(j.results||[]).filter(x=>isFinite(x.latitude)&&isFinite(x.longitude));
+  if(!res.length){ul.innerHTML='<li class="hint">No places found. Try just the city name.</li>';return}
+  ul.innerHTML='';res.forEach(x=>{const li=document.createElement('li'),bt=document.createElement('button');bt.type='button';const sub=[x.admin1,x.country].filter(Boolean).join(', ');bt.textContent=x.name;if(sub){const sm=document.createElement('small');sm.textContent=' · '+sub;bt.appendChild(sm)}
+   bt.addEventListener('click',async()=>{cache['planner/settings'].loc={name:String(x.name),lat:+(+x.latitude).toFixed(3),lon:+(+x.longitude).toFixed(3),unit:['US','LR','MM'].includes(x.country_code)?'F':'C'};save('planner/settings');$('#wxd').close();await loadWeather(true);render()});
+   li.appendChild(bt);ul.appendChild(li)});
+ }catch(err){ul.innerHTML='<li class="hint">Couldn\'t reach the weather service. Try again in a moment.</li>'}
+});
+
 /* ---------- Supabase ---------- */
 const SUPA_URL='https://kehdzrogtkdjerhremjk.supabase.co';
 const SUPA_KEY='sb_publishable_cizs8JhLPsnUcNIf4LuU4g_M9RGSNQc';
@@ -836,6 +912,7 @@ async function start(session){
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
  $('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;route();
+ loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
 async function exportData(){
  const{data,error}=await S.sb.from('docs').select('path,data,updated_at');
@@ -878,7 +955,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;route();return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
