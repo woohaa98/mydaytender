@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My DayTender</title>
 <meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +17,10 @@
    PICTURE: the month ledger itself; finished items get a slanted highlighter swipe
    COLOUR and TYPE: white paper, deep moss band, lime highlighter accent; Gowun Dodum + IBM Plex Sans KR (Korean-ready)
    LAYOUT: moss header band with month and progress, then the full-width day ledger; stacks to day cards on phones */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#f7f3ea,#121612);--ink:light-dark(#1d2621,#ece8de);--mut:light-dark(#66695e,#a3a596);
 --line:light-dark(#e4ddcf,#2a2f28);--sage:light-dark(#f0ebdf,#181d17);--acc:light-dark(#2f5d46,#9fd0b2);
---band:light-dark(#1b3327,#14241b);--bink:#f4f0e6;--hl:light-dark(#dcf36a,#c8e84a);--hlink:#17200c;
+--band:light-dark(#2b4a3a,#14241b);--bink:#f4f0e6;--hl:light-dark(#dcf36a,#c8e84a);--hlink:#17200c;
 --pri:light-dark(#1b3327,#d9e8db);--prink:light-dark(#f4f0e6,#13211a);--chip:light-dark(#e9e4d6,#1f271f);
 --serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,7 +28,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
-.top{background:radial-gradient(120% 140% at 100% 0%,rgba(220,243,106,.10),transparent 55%),var(--band);color:var(--bink)}
+.top{background:radial-gradient(120% 140% at 100% 0%,rgba(220,243,106,.12),transparent 60%),var(--band);color:var(--bink)}
 .bar,.hero,.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,14px)}
 .bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-top:18px;padding-bottom:4px;border-bottom:1px solid rgba(244,240,230,.14)}
 .brand{font:700 30px/1 var(--serif);margin-right:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -317,7 +318,7 @@ dialog .fld{margin-bottom:12px}
 </head>
 <body>
 <header class="top">
- <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
+ <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
   <nav class="tabs" id="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a></nav>
   <span id="status" aria-live="polite"></span></div>
  <div id="hero"></div>
@@ -742,7 +743,7 @@ const userName=()=>((cache['planner/settings']||{}).name||'').trim();
 function greeting(){const h=new Date().getHours(),n=userName();const g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return n?`${g}, ${n}.`:`${g}.`}
 function renderBrand(){
  const b=$('#brand');if(!b||!S.ready)return;const n=userName();
- b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>`;
+ b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>`;
  $('#nameBtn').onclick=()=>{const i=document.createElement('input');i.value=n;i.placeholder='your name';i.setAttribute('aria-label','Your name');$('#nameBtn').replaceWith(i);i.focus();
   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].name=i.value.trim();save('planner/settings')}renderBrand();if(S.view==='month')render()};
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
