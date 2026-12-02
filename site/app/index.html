@@ -812,12 +812,34 @@ async function exportData(){
  const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download=`daytender-${today}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+function mergeMonth(cur,add){
+ const out=JSON.parse(JSON.stringify(cur||{days:{}}));out.days=out.days||{};
+ for(const[dd,day]of Object.entries((add&&add.days)||{})){
+  const o=out.days[dd]||(out.days[dd]={});
+  for(const[col,items]of Object.entries(day||{})){
+   if(!Array.isArray(items))continue;
+   const list=o[col]||(o[col]=[]),ids=new Set(list.map(x=>x.id)),texts=new Set(list.map(x=>(x.t||'').trim().toLowerCase()));
+   for(const it of items){if(!it||ids.has(it.id)||texts.has((it.t||'').trim().toLowerCase()))continue;list.push(it)}
+  }
+ }
+ return out;
+}
 async function importData(file){
  let j;try{j=JSON.parse(await file.text())}catch(e){toast("That file isn't a My DayTender export.");return}
  const docs=j&&j.docs?j.docs:j;const paths=Object.keys(docs||{}).filter(p=>/^(planner|months|finance)\/[\w.-]+$/.test(p));
  if(!paths.length){toast("Nothing to import in that file.");return}
- if(!confirm(`Import ${paths.length} pages of data? Anything with the same month or page will be replaced.`))return;
- const rows=paths.map(p=>({user_id:S.user.id,path:p,data:docs[p],updated_at:new Date().toISOString()}));
+ const months=paths.filter(p=>p.startsWith('months/')).length,others=paths.length-months;
+ if(!confirm(`Import ${paths.length} page${paths.length===1?'':'s'}?${months?` Plans for ${months} month${months===1?'':'s'} will be added to what's already there.`:''}${others?` ${others} other page${others===1?'':'s'} (trips, notes, settings or budget) will be replaced.`:''}`))return;
+ const rows=[];
+ for(const p of paths){
+  let d=docs[p];
+  if(p.startsWith('months/')){
+   const{data:ex,error:e1}=await S.sb.from('docs').select('data').eq('path',p).maybeSingle();
+   if(e1){toast("Import didn't finish: "+e1.message);return}
+   if(ex&&ex.data)d=mergeMonth(ex.data,d);
+  }
+  rows.push({user_id:S.user.id,path:p,data:d,updated_at:new Date().toISOString()});
+ }
  const{error}=await S.sb.from('docs').upsert(rows);
  if(error){toast("Import didn't finish: "+error.message);return}
  location.reload();
