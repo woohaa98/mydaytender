@@ -41,6 +41,35 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs a{color:#c9d3c4;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;font-size:15px}
 .tabs a:hover{color:var(--bink)}
 .tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
+.tabs{flex-wrap:wrap;align-items:center}
+.tabadd{width:34px;height:34px;margin-left:6px;border-radius:50%;border:1px solid rgba(244,240,230,.3);background:transparent;color:var(--bink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.tabadd:hover{background:rgba(244,240,230,.1)}
+.pgl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
+.pgl li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.pgl label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;min-height:36px}
+.pgl input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.pgl b{font-weight:600}.pgl small{display:block;color:var(--mut);font-size:13px}
+.pgl .ic{width:30px;height:30px}
+.pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
+dialog#pgd{width:min(460px,94vw)}
+/* diary + lists */
+.dentry{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;background:var(--bg)}
+.dentry.now{border-color:var(--acc);box-shadow:0 1px 0 var(--line)}
+.dentry h3{margin:0 0 2px;font:500 24px/1.2 var(--serif)}
+.dentry .prompt{margin:0 0 10px;color:var(--mut);font:italic 500 18px/1.4 var(--serif)}
+.dentry textarea,.ldet textarea{width:100%;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.65;resize:vertical;min-height:120px;outline:none;field-sizing:content;color:var(--ink)}
+.dpast{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:18px 0}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
+.lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
+.lcard:hover{border-color:var(--acc)}
+.lcard b{font:600 22px/1.2 var(--serif)}
+.lcard span{color:var(--mut);font-size:14px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.lcard.add{align-items:center;justify-content:center;border-style:dashed;color:var(--mut);font-size:16px}
+.ldet{padding:22px 0 60px;max-width:820px}
+.ldet h2{font:500 22px/1.2 var(--serif);margin:26px 0 8px}
+.ltasks{list-style:none;margin:0;padding:0}
+.ltasks li{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
+.ltasks .txt{min-height:40px}
 #status{font-size:13px;color:#b8cdbf;min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
 .hero{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:28px}
@@ -280,7 +309,7 @@ dialog .fld{margin-bottom:12px}
 <body>
 <header class="top">
  <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
-  <nav class="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a><a href="#finance">Finance</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a></nav>
   <span id="status" aria-live="polite"></span></div>
  <div id="hero"></div>
 </header>
@@ -294,6 +323,10 @@ dialog .fld{margin-bottom:12px}
  <label class="fld"><span>Column</span><select id="mvc"><option value="ev">Events &amp; meetings</option><option value="wk">Work to do</option><option value="er">Personal errand</option></select></label>
  <div class="btns"><button type="button" class="btn ghost" id="mvx">Cancel</button><button class="btn pri">Move</button></div>
 </form></dialog>
+<dialog id="pgd"><div><h3>Your pages</h3><p class="mvt">Choose what shows in your menu. Turning a page off hides it; nothing is erased.</p>
+ <ul class="pgl" id="pgl"></ul>
+ <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
+ <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
  <div class="btns"><button type="button" class="btn ghost" id="wxoff">Turn off</button><button type="button" class="btn ghost" id="wxx">Cancel</button><button class="btn pri">Search</button></div>
@@ -626,6 +659,57 @@ function finSoft(){const f=cache[fpath(S.fmonth)],st=finStats(f);$('#hero').inne
  for(const c of f.cats){const r=document.querySelector(`.frow[data-cid="${c.id}"]`);if(!r)continue;const L=finLeft(c,st),el=r.querySelector('.fleft');el.className='fleft '+L.cls;el.innerHTML=L.html;const i=r.querySelector('.ftrack i');i.className=L.bar;i.style.width=L.w+'%'}}
 function finSave(){save(fpath(S.fmonth))}
 
+/* ---------- diary ---------- */
+const dpath=k=>`diary/${k}`;
+const PROMPTS=['What do you want to remember about today?','What felt good today, even a little?','What did you let go of today?','Where did you feel most like yourself?','What are you grateful for right now?','What would make tomorrow feel gentle?','What did your body need today?','Who did you feel close to today?'];
+const dayNum=s=>Math.floor(parse(s)/864e5);
+function renderDiary(){
+ S.dmonth=S.dmonth||today.slice(0,7);const k=S.dmonth,p=dpath(k);
+ if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your diary…</p>';load(p,{entries:{}}).then(()=>S.view==='diary'&&render());return}
+ const doc=cache[p],[y,m]=k.split('-').map(Number),isNow=k===today.slice(0,7),en=doc.entries||{};
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Diary</h1><p class="sub">${MN[m-1]} ${y} · ${Object.keys(en).length} ${Object.keys(en).length===1?'entry':'entries'}</p></div><div class="hctl"><div class="mnav"><button class="nb" data-act="dprev" aria-label="Previous month">‹</button><button class="nb" data-act="dtoday">Today</button><button class="nb" data-act="dnext" aria-label="Next month">›</button></div></div></div>`;
+ const card=(dd,now)=>{const date=`${k}-${dd}`,d=parse(date);return `<section class="dentry${now?' now':''}"><h3>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}, ${MN[d.getMonth()]} ${d.getDate()}</h3>${now?`<p class="prompt">${esc(PROMPTS[dayNum(date)%PROMPTS.length])}</p>`:''}<label class="sr" for="de-${dd}">Diary for ${esc(dayLabel(date))}</label><textarea id="de-${dd}" data-dd="${dd}" rows="4" placeholder="${now?'Write a few lines, or just one.':''}">${esc((en[dd]||{}).t||'')}</textarea></section>`};
+ const tdd=today.slice(8),past=Object.keys(en).filter(dd=>!(isNow&&dd===tdd)).sort().reverse();
+ $('#view').innerHTML=`<div class="wrap" style="max-width:820px;padding-bottom:60px">${isNow?card(tdd,true):''}
+<div class="dpast"><label class="fld"><span>Write for another day</span><input type="date" id="dpick" min="${k}-01" max="${k}-${pad(new Date(y,m,0).getDate())}"></label></div>
+${past.map(dd=>card(dd,false)).join('')}${!isNow&&!past.length?'<p class="empty">No entries this month.</p>':''}</div>`;
+}
+/* ---------- list pages (projects, recipes, your own) ---------- */
+const lpath=k=>`lists/${k}`;
+S.lsel={};
+function renderList(key){
+ const info=pageInfo(key),L=info.list,p=lpath(key);
+ if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(p,{items:[]}).then(()=>S.view===key&&render());return}
+ const items=cache[p].items,it=items.find(x=>x.id===S.lsel[key]);
+ if(it){
+  $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="l-back">‹ All ${esc(info.name)}</button><br><input class="h1in" data-lf="title" value="${esc(it.title)}" placeholder="Name this ${esc(L.one)}" aria-label="Title"></div></div>`;
+  const done=(it.tasks||[]).filter(t=>t.d).length;
+  $('#view').innerHTML=`<div class="wrap ldet"><label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
+<h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
+<ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
+<input class="addin" id="ltask" placeholder="Add to ${esc(L.check.toLowerCase())}, then Enter" aria-label="Add to ${esc(L.check)}" style="margin-top:6px">
+<div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;
+  return;
+ }
+ $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
+ $('#view').innerHTML=`<div class="wrap"><div class="lgrid">${items.map(x=>{const n=(x.tasks||[]).length;return `<button class="lcard" data-act="l-open" data-id="${esc(x.id)}"><b>${esc(x.title||'Untitled')}</b><span>${esc((x.body||'').split('\n')[0])}</span>${n?`<span>${n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`}).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
+}
+const curList=()=>{const key=S.view,doc=cache[lpath(key)];return doc&&{key,doc,it:doc.items.find(x=>x.id===S.lsel[key])}};
+/* ---------- pages dialog ---------- */
+function renderPages(){
+ const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
+ const order=[...menu,...all.filter(k=>!menu.includes(k))];
+ $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li><label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
+}
+function setMenu(m){const s=cache['planner/settings'];s.menu=m;save('planner/settings');renderPages();renderTabs()}
+function openPages(){renderPages();$('#pgn').value='';$('#pgd').showModal()}
+$('#pgx').addEventListener('click',()=>{$('#pgd').close();if(!getMenu().includes(S.view)){location.hash='#month'}else render()});
+$('#pgl').addEventListener('change',e=>{const k=e.target.dataset.pg;if(!k)return;const m=getMenu().slice();if(e.target.checked){if(!m.includes(k))m.push(k)}else{const i=m.indexOf(k);if(i>0)m.splice(i,1)}setMenu(m)});
+$('#pgl').addEventListener('click',e=>{const up=e.target.closest('[data-pgup]'),del=e.target.closest('[data-pgdel]');
+ if(up){const m=getMenu().slice(),i=m.indexOf(up.dataset.pgup);if(i>1){[m[i-1],m[i]]=[m[i],m[i-1]];setMenu(m)}}
+ if(del){const k=del.dataset.pgdel,s=cache['planner/settings'],c=customPages().find(x=>'p-'+x.id===k);if(!c||!confirm(`Delete the "${c.name}" page from your menu?`))return;s.custom=customPages().filter(x=>x!==c);setMenu(getMenu().filter(x=>x!==k))}});
+$('#pgf').addEventListener('submit',e=>{e.preventDefault();const n=$('#pgn').value.trim();if(!n)return;const s=cache['planner/settings'],c={id:uid(),name:n};s.custom=[...customPages(),c];$('#pgn').value='';setMenu([...getMenu(),'p-'+c.id])});
+
 /* ---------- routing ---------- */
 const userName=()=>((cache['planner/settings']||{}).name||'').trim();
 function greeting(){const h=new Date().getHours(),n=userName();const g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return n?`${g}, ${n}.`:`${g}.`}
@@ -636,15 +720,30 @@ function renderBrand(){
   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].name=i.value.trim();save('planner/settings')}renderBrand();if(S.view==='month')render()};
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
 }
+/* ---------- pages menu ---------- */
+const PAGES={month:{name:'Month',about:'Your days, side by side'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
+ finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
+ projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks'}},
+ recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
+const customPages=()=>((cache['planner/settings']||{}).custom||[]);
+function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist'},custom:true}:null}
+const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
+function renderTabs(){
+ const t=$('#tabs');if(!t)return;const v=S.view;
+ t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('')+(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button>`:'');
+ const ad=$('#tabadd');if(ad)ad.onclick=openPages;
+}
 function render(){
  renderBrand();
- const v=S.view;document.querySelectorAll('.tabs a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const v=S.view;renderTabs();
  if(!S.ready)return;
- ({month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance})[v]();
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary}[v];
+ if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
-function route(){const h=location.hash.slice(1);S.view=['month','travel','notes','finance'].includes(h)?h:'month';render()}
+function route(){const h=location.hash.slice(1);S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render()}
 addEventListener('hashchange',route);
-document.querySelectorAll('.tabs a').forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){S.trip=null;S.lsel={};render()}});
+[].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
 
 /* ---------- item actions ---------- */
 function openAdd(btn){
@@ -742,6 +841,13 @@ document.addEventListener('click',e=>{
  case'trip-open':S.trip=b.dataset.id;render();scrollTo(0,0);break;
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
+ case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
+ case'l-open':S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
+ case'l-back':S.lsel[S.view]=null;render();break;
+ case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
+ case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
+ case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid;c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
  case'tmode':S.tmode=b.dataset.m;render();break;
  case'ytrip':openYAdd(b);break;
  case'col-edit':{const c=b.dataset.col,inp=document.createElement('input');inp.className='addin';inp.value=colFull(c);inp.setAttribute('aria-label','Column name');b.replaceWith(inp);inp.focus();inp.select();
@@ -780,6 +886,8 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('input',e=>{
+ if(e.target.dataset&&e.target.dataset.dd&&S.view==='diary'){const doc=cache[dpath(S.dmonth)],dd=e.target.dataset.dd,v=e.target.value;doc.entries=doc.entries||{};if(v.trim())doc.entries[dd]={t:v,at:Date.now()};else delete doc.entries[dd];save(dpath(S.dmonth));return}
+ if(e.target.dataset&&e.target.dataset.lf){const c=curList();if(c&&c.it){c.it[e.target.dataset.lf]=e.target.value;save(lpath(c.key))}return}
  const el=e.target;
  if(el.dataset.f&&el.dataset.trip){const t=tripById(el.dataset.trip);if(!t)return;let v=el.value;if(el.dataset.f==='budget')v=v===''?null:Number(v);t[el.dataset.f]=v;save('planner/trips');refreshShare()}
  else if(el.dataset.dayf){const t=tripById(el.dataset.trip),d=t&&t.days.find(x=>x.id===el.dataset.day);if(!d)return;d[el.dataset.dayf]=el.value;save('planner/trips');refreshShare()}
@@ -804,6 +912,8 @@ document.addEventListener('change',e=>{
  if(el.dataset.dayf==='date'){const t=tripById(el.dataset.trip);t.days.sort((a,b)=>(a.date||'').localeCompare(b.date||''));render()}
  else if(el.dataset.f&&['start','end','month','who'].includes(el.dataset.f)){const t=tripById(el.dataset.trip);if(el.dataset.f==='start'&&t.start&&!t.month){t.month=t.start.slice(0,7);save('planner/trips')}render()}
 });
+document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim(),c=curList();if(!v||!c||!c.it)return;(c.it.tasks=c.it.tasks||[]).push({id:uid(),t:v,d:false});save(lpath(c.key));render();const n=$('#ltask');n&&n.focus();return}});
+document.addEventListener('change',e=>{if(e.target.id!=='dpick'||!e.target.value)return;const dd=e.target.value.slice(8),doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()}}render();const ta=document.getElementById('de-'+dd);if(ta){if(ta.value===' ')ta.value='';ta.focus();ta.scrollIntoView({block:'center'})}});
 document.addEventListener('keydown',e=>{if(e.target.id==='nt'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();keepNote()}});
 
 /* ---------- column resize ---------- */
