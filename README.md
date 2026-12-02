@@ -1,4 +1,4 @@
-# Daytender
+# My DayTender
 
 **Tend your days, gently.** A minimalist, paper-inspired personal life planner.
 
