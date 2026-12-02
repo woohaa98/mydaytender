@@ -7,6 +7,13 @@
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DayTender">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2b4a3a" id="tcol">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1088,17 +1095,25 @@ const supaBackend=(sb,uid)=>({
 function showSignIn(){
  $('#hero').innerHTML='';
  $('#view').innerHTML=`<div class="signin"><h1>Welcome back.</h1><p>Enter your email and you'll get a link to sign in. No password needed.</p>
-<form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p></div>`;
+<form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p>
+<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the 6-digit code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p></div>`;
  $('#sf').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
   const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
   b.disabled=false;
-  m.textContent=error?`That didn't go through: ${error.message}`:`Check ${email} for a sign-in link. You can close this tab.`;
+  m.textContent=error?`That didn't go through: ${error.message}`:`Check ${email} for a sign-in link.`;
+  if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email}
+ });
+ $('#cf').addEventListener('submit',async e=>{
+  e.preventDefault();const token=$('#ce').value.replace(/\D/g,''),m=$('#cmsg'),b=$('#cf button');if(token.length<6)return;b.disabled=true;m.textContent='Checking…';
+  const{data,error}=await S.sb.auth.verifyOtp({email:$('#cf').dataset.email,token,type:'email'});
+  b.disabled=false;if(error){m.textContent="That code didn't work. Check the newest email and try again.";return}
+  m.textContent='';if(data&&data.session)start(data.session);
  });
 }
 let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
-function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}}
+function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
 function openSettings(){renderThemes();$('#thd').showModal()}
 $('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
