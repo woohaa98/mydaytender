@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+KR:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("dt-theme");if(t)document.documentElement.dataset.palette=t}catch(e){}</script>
 <style>
 /* VOICE: personal, calm, a little tender; her own planner, not a productivity suite
    IDEA: a paper day ledger she marks up with a lime highlighter pen
@@ -22,24 +23,29 @@
 --line:light-dark(#e4ddcf,#2a2f28);--sage:light-dark(#f0ebdf,#181d17);--acc:light-dark(#2f5d46,#9fd0b2);
 --band:light-dark(#2b4a3a,#14241b);--bink:#f4f0e6;--hl:light-dark(#dcf36a,#c8e84a);--hlink:#17200c;
 --pri:light-dark(#1b3327,#d9e8db);--prink:light-dark(#f4f0e6,#13211a);--chip:light-dark(#e9e4d6,#1f271f);
---serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif}
+--serif:'Cormorant Garamond','Noto Serif KR',Georgia,serif;--bsoft:rgba(244,240,230,.78)}
+:root[data-palette=sage]{--bg:#f6f5ef;--sage:#edf0e5;--line:#dfe2d4;--chip:#e5e9db;--acc:#4a6b55;--band:#5b7864;--pri:#3d5a47;--hl:#e6f68e;--bsoft:rgba(246,244,236,.85)}
+:root[data-palette=clay]{--bg:#f8f2ea;--sage:#f2e8dc;--line:#e8dbcb;--chip:#ecdfcf;--acc:#8a4f3a;--band:#7a4a38;--pri:#5e3628;--hl:#ffdc8a;--hlink:#2a1a0c}
+:root[data-palette=dusk]{--bg:#f4f4ef;--sage:#eaeee9;--line:#dce1dc;--chip:#e2e7e3;--acc:#33607a;--band:#2f4858;--pri:#233a49;--hl:#c5ebf4;--hlink:#0f2430}
+:root[data-palette=plum]{--bg:#f7f3f1;--sage:#f0e8ea;--line:#e5d9dc;--chip:#ebdfe2;--acc:#6a4a73;--band:#4d3755;--pri:#3a2840;--hl:#f6d3e6;--hlink:#2a1430}
+:root[data-palette=night]{color-scheme:dark}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
-.top{background:radial-gradient(120% 140% at 100% 0%,rgba(220,243,106,.12),transparent 60%),var(--band);color:var(--bink)}
+.top{background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--hl) 14%,transparent),transparent 60%),var(--band);color:var(--bink)}
 .bar,.hero,.wrap{max-width:1240px;margin:0 auto;padding-inline:max(3vw,14px)}
 .bar{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-top:18px;padding-bottom:4px;border-bottom:1px solid rgba(244,240,230,.14)}
 .brand{font:700 30px/1 var(--serif);margin-right:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .brand a{color:inherit;text-decoration:none;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px}
 .brand .mark{width:36px;height:36px;flex:none;align-self:center}
-.brand .for{font:italic 500 21px/1 var(--serif);color:#c9d3c4;background:none;border:0;padding:4px 2px;cursor:pointer;border-bottom:1px dashed transparent}
+.brand .for{font:italic 500 21px/1 var(--serif);color:var(--bsoft);background:none;border:0;padding:4px 2px;cursor:pointer;border-bottom:1px dashed transparent}
 .brand .for:hover{border-bottom-color:rgba(244,240,230,.4)}
 .brand input{font:italic 500 21px/1 var(--serif);color:var(--bink);background:transparent;border:0;border-bottom:1px solid var(--hl);width:9em;padding:4px 2px;outline:none}
-.greet{margin:0 0 4px;font:italic 500 22px/1.2 var(--serif);color:#d6dccd}
+.greet{margin:0 0 4px;font:italic 500 22px/1.2 var(--serif);color:var(--bsoft)}
 .tabs{display:flex;gap:2px}
-.tabs a{color:#c9d3c4;text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;font-size:15px}
+.tabs a{color:var(--bsoft);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;font-size:15px}
 .tabs a:hover{color:var(--bink)}
 .tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
 .tabs{flex-wrap:wrap;align-items:center}
@@ -53,6 +59,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgl .ic{width:30px;height:30px}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 dialog#pgd{width:min(460px,94vw)}
+.thl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.thl button{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.thl button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.thl .sw{display:block;width:100%;height:46px;border-radius:9px;position:relative;overflow:hidden}
+.thl .sw i{position:absolute;left:10%;right:30%;bottom:9px;height:9px;transform:skew(-12deg)}
+.thl .sw u{position:absolute;left:0;right:0;bottom:0;height:22px}
 /* media */
 .mform{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;padding:26px 0 8px}
 .mchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
@@ -80,18 +92,18 @@ dialog#pgd{width:min(460px,94vw)}
 .ltasks{list-style:none;margin:0;padding:0}
 .ltasks li{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
 .ltasks .txt{min-height:40px}
-#status{font-size:13px;color:#b8cdbf;min-width:7em;text-align:right}
+#status{font-size:13px;color:var(--bsoft);min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
 .hero{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between;padding-top:26px;padding-bottom:28px}
 .hero h1{font:500 clamp(46px,7vw,72px)/1 var(--serif);margin:0;text-wrap:balance;letter-spacing:-.01em}
-.sub{margin:8px 0 0;color:#c9d3c4}
+.sub{margin:8px 0 0;color:var(--bsoft)}
 .hctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
 .mnav{display:flex;gap:6px}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
-.quiet{margin:0;font-size:15px;color:#c4d6ca;min-height:1.5em}
+.quiet{margin:0;font-size:15px;color:var(--bsoft);min-height:1.5em}
 .meter{width:min(300px,100%)}
-.meter .mt{font-size:14px;color:#c4d6ca;margin-bottom:6px}.meter b{color:var(--bink);font-weight:600}
+.meter .mt{font-size:14px;color:var(--bsoft);margin-bottom:6px}.meter b{color:var(--bink);font-weight:600}
 .meter .track{height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
 .meter i{display:block;height:100%;width:0;background:var(--hl);border-radius:99px;transition:width .45s ease}
 .loading{padding:60px max(3vw,14px);color:var(--mut)}
@@ -214,7 +226,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .btn.pri{background:var(--pri);color:var(--prink);border-color:transparent}
 .btn.ghost{border-color:transparent;color:var(--mut)}
 .h1in{font:400 clamp(34px,5.5vw,50px)/1.1 var(--serif);background:transparent;border:0;border-bottom:1px dashed rgba(255,255,255,.3);color:var(--bink);width:min(640px,86vw);padding:0 0 4px}
-.back{background:none;border:0;color:#c4d6ca;cursor:pointer;padding:6px 0;min-height:40px;font-size:15px}
+.back{background:none;border:0;color:var(--bsoft);cursor:pointer;padding:6px 0;min-height:40px;font-size:15px}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 24px;padding:26px 0 8px}
 .fld{display:flex;flex-direction:column;gap:2px}
 .fld>span{font-size:13px;color:var(--mut)}
@@ -324,7 +336,7 @@ dialog .fld{margin-bottom:12px}
  <div id="hero"></div>
 </header>
 <main id="view"><p class="loading">Opening My DayTender…</p></main>
-<footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
+<footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="thb">Colors</button><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
 
 <dialog id="mv"><form id="mvf">
  <h3 id="mvh">Move to another day</h3><p class="mvt" id="mvt"></p>
@@ -337,6 +349,9 @@ dialog .fld{margin-bottom:12px}
  <ul class="pgl" id="pgl"></ul>
  <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
+<dialog id="thd"><div><h3>Colors</h3><p class="mvt">Pick the one that feels like yours. You can change it any time.</p>
+ <ul class="thl" id="thl"></ul>
+ <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
  <div class="btns"><button type="button" class="btn ghost" id="wxoff">Turn off</button><button type="button" class="btn ghost" id="wxx">Cancel</button><button class="btn pri">Search</button></div>
@@ -1048,12 +1063,18 @@ function showSignIn(){
  });
 }
 let starting=false;
+const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
+function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}}
+function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
+$('#thb').addEventListener('click',()=>{renderThemes();$('#thd').showModal()});
+$('#thx').addEventListener('click',()=>$('#thd').close());
+$('#thl').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const s=cache['planner/settings'];if(s){s.theme=b.dataset.th;save('planner/settings')}applyTheme(b.dataset.th);renderThemes()});
 async function start(session){
  if(starting||S.ready)return;starting=true;
  S.user=session.user;backend=supaBackend(S.sb,session.user.id);S.localOnly=false;
  $('#view').innerHTML='<p class="loading">Opening My DayTender…</p>';
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
- $('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
+ applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
