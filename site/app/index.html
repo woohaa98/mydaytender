@@ -141,6 +141,7 @@ body.carding{cursor:grabbing}
 .dw{font-size:13px;color:var(--mut)}
 .today .dn{background:var(--hl);color:var(--hlink)}
 .today .dw{color:var(--ink);font-weight:600}
+.chipb{border:0;font-family:inherit;cursor:pointer}.chipb:hover{box-shadow:0 0 0 1px var(--acc)}
 .chip{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-size:12px;line-height:1.3;background:var(--chip);color:var(--acc);border-radius:99px;padding:3px 8px;align-self:flex-start;max-width:100%}
 .chip svg{width:12px;height:12px;flex:none}
 .cell{padding:6px 8px;border-left:1px solid var(--line);transition:background .15s}
@@ -522,7 +523,7 @@ function renderMonth(){
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
-  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<span class="chip">${I.plane}${esc(t.name)}</span>`).join('');
+  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('');
   const at=`data-scope="m" data-key="${date}"`;
   rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
  }
@@ -910,6 +911,7 @@ document.addEventListener('click',e=>{
  case'yprev':S.year--;render();break;
  case'ynext':S.year++;render();break;
  case'trip-open':S.trip=b.dataset.id;render();scrollTo(0,0);break;
+ case'chip-trip':S.trip=b.dataset.id;if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
@@ -985,7 +987,9 @@ document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.cf==='name'){const o=$('#xc')&&$('#xc').querySelector(`option[value="${el.dataset.cid}"]`);if(o)o.textContent=el.value;return}
  if(el.dataset.dayf==='date'){const t=tripById(el.dataset.trip);t.days.sort((a,b)=>(a.date||'').localeCompare(b.date||''));render()}
- else if(el.dataset.f&&['start','end','month','who'].includes(el.dataset.f)){const t=tripById(el.dataset.trip);if(el.dataset.f==='start'&&t.start&&!t.month){t.month=t.start.slice(0,7);save('planner/trips')}render()}
+ else if(el.dataset.f&&['start','end','month','who'].includes(el.dataset.f)){const t=tripById(el.dataset.trip);if(el.dataset.f==='start'&&t.start&&(!t.month||t.month!==t.start.slice(0,7))){t.month=t.start.slice(0,7);save('planner/trips')}
+  if(el.dataset.f==='month'&&t.month&&t.start&&t.start.slice(0,7)!==t.month){const o={start:t.start,end:t.end};t.start='';t.end='';save('planner/trips');toast('Cleared the old dates so they match the new month',{label:'Undo',fn:()=>{Object.assign(t,o);save('planner/trips');render()}})}
+  render()}
 });
 document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim(),c=curList();if(!v||!c||!c.it)return;(c.it.tasks=c.it.tasks||[]).push({id:uid(),t:v,d:false});save(lpath(c.key));render();const n=$('#ltask');n&&n.focus();return}});
 document.addEventListener('change',e=>{if(e.target.id!=='dpick'||!e.target.value)return;const dd=e.target.value.slice(8),doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()}}render();const ta=document.getElementById('de-'+dd);if(ta){if(ta.value===' ')ta.value='';ta.focus();ta.scrollIntoView({block:'center'})}});
