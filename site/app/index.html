@@ -137,7 +137,8 @@ body.carding{cursor:grabbing}
 .tkin:hover,.tkin:focus{border-color:var(--line);background:var(--bg);outline:none}.tkin:focus{border-color:var(--acc)}
 .tksec{max-width:110px;font-weight:600}
 .tkdone.met{background:var(--hl);color:var(--hlink)}
-.tkacc{white-space:nowrap}.tkacc span{font-weight:600}.tkacc span:not(:empty)::after{content:' / '}.tkacc small{color:var(--mut);font-size:14px}
+.tkacc{white-space:nowrap}.tkacc b{font-weight:600}.tkacc small{color:var(--mut);font-size:14px}.tkproj{font-style:italic}
+.tktg small{display:block;color:var(--acc);font-size:12px;padding:0 8px 4px;white-space:nowrap}
 @media(max-width:560px){.tktab{font-size:14px}.tktab th,.tktab td{padding:4px 3px}.tkin{min-width:44px;padding:0 5px}.tksec{max-width:70px}}
 .day.today{scroll-margin-top:28px}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
@@ -794,15 +795,39 @@ const tkNum=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
 const tkFmt=n=>String(Math.round(n*100)/100);
 function tkLabel(r){if(!r.from)return'';const a=parse(r.from),b=parse(r.to||r.from),pad=x=>String(x).padStart(2,'0');
  return `${a.getMonth()+1}/${pad(a.getDate())}–${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'/':''}${pad(b.getDate())}`}
-function tkRows(t){let n=0,at=0,ad=0;return t.rows.map((r,i)=>{if(i===0||r.g)n=0;n++;at+=tkNum(r.target);ad+=tkNum(r.done);return{r,n,at,ad}})}
-function tkSum(t){const rows=tkRows(t),cur=rows.filter(x=>x.r.from&&x.r.from<=today).pop();const done=rows.length?rows[rows.length-1].ad:0;
- const goal=tkNum(t.goal)||(rows.length?rows[rows.length-1].at:0);return{rows,done,goal,toDate:cur?cur.at:0}}
+const tkHas=r=>r.done!==''&&r.done!=null;
+const tkF1=n=>String(Math.round(n*10)/10);
+function tkSum(t){
+ let n=0,at=0,ad=0;const rows=t.rows.map((r,i)=>{if(i===0||r.g)n=0;n++;at+=tkNum(r.target);if(tkHas(r))ad+=tkNum(r.done);return{r,n,at,ad}});
+ const done=ad,plan=at,goal=tkNum(t.goal)||plan;
+ const ahead=rows.filter(x=>!tkHas(x.r)&&!(x.r.to&&x.r.to<today));
+ const need=Math.max(0,goal-done),sumT=ahead.reduce((k,x)=>k+tkNum(x.r.target),0);
+ ahead.forEach(x=>x.adj=need<=0?0:sumT>0?tkNum(x.r.target)*need/sumT:need/ahead.length);
+ let c=0;rows.forEach(x=>{c+=tkHas(x.r)?tkNum(x.r.done):(x.adj||0);x.proj=c});
+ const cur=rows.filter(x=>x.r.from&&x.r.from<=today).pop(),last=rows[rows.length-1];
+ const avg=ahead.length?need/ahead.length:0,started=rows.some(x=>tkHas(x.r));
+ return{rows,done,goal,plan,need,ahead,avg,started,toDate:cur?cur.at:0,end:last&&last.r.to}}
+function tkLine(t,m){const u=t.unit||'';
+ if(!m.rows.length)return'';
+ if(m.need<=0&&m.started)return `${tkFmt(m.done)} of ${tkFmt(m.goal)} ${u} done. You've reached your goal.`;
+ const base=`${tkFmt(m.done)} of ${tkFmt(m.goal)} ${u} done`;
+ if(!m.started||!m.ahead.length)return base+(m.toDate?` · planned by this week: ${tkFmt(m.toDate)}`:'');
+ const [ey,em,ed]=(m.end||'').split('-');return `${base} · about ${tkF1(m.avg)} ${u} a week from here to finish by ${+em}/${+ed}`}
+function tkBody(t,m){const curId=(m.rows.filter(x=>x.r.from&&x.r.from<=today).pop()||{}).r?.id;
+ return m.rows.map(({r,n,at,ad,adj,proj},i)=>{const has=tkHas(r),past=r.to&&r.to<today,shift=adj!=null&&Math.abs(adj-tkNum(r.target))>=0.05&&m.started;
+ return `<tr class="${r.id===curId?'tkcur':''}${r.g?' tkg':''}${!has&&!past?' tkfut':''}" data-rid="${esc(r.id)}">
+<td><input class="tkin tksec" data-tkr="g" value="${esc(r.g||'')}" placeholder="${i===0?'Section':''}" aria-label="Section"></td>
+<td class="tkwk"><b>Week ${n}</b><small>${tkLabel(r)}</small></td>
+<td class="tktg"><input class="tkin" data-tkr="target" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.target??'')}" aria-label="Planned, week ${n}">${shift?`<small title="Adjusted to what you've done so far">now ${tkF1(adj)}</small>`:''}</td>
+<td><input class="tkin tkdone${has&&tkNum(r.target)>0&&tkNum(r.done)>=tkNum(r.target)?' met':''}" data-tkr="done" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.done??'')}" placeholder="–" aria-label="Done, week ${n}"></td>
+<td class="tkacc">${has||past?`<b>${tkF1(proj)}</b> <small>/ ${tkFmt(at)}</small>`:`<small class="tkproj">${m.started?'→ ':''}${m.started?tkF1(proj):tkFmt(at)}</small>`}</td>
+<td><button class="ic" data-act="tk-rdel" aria-label="Remove week ${n}">${I.del}</button></td></tr>`}).join('')}
 function renderTrackers(){
  if(!cache[TKP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(TKP,{items:[]}).then(()=>S.view==='trackers'&&render());return}
  const list=cache[TKP].items,t=S.tk&&list.find(x=>x.id===S.tk);
  if(t)return renderTracker(t);S.tk=null;
  $('#hero').innerHTML=`<div class="hero"><div><h1>Trackers</h1><p class="sub">${list.length?`${list.length} ${list.length===1?'tracker':'trackers'}`:'Hours or counts toward a goal'}</p></div></div>`;
- const card=t=>{const m=tkSum(t),pc=m.goal?Math.min(100,m.done/m.goal*100):0;return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkbig"><span class="hl">${tkFmt(m.done)}</span> of ${tkFmt(m.goal)} ${esc(t.unit||'')}</span><span class="tkbar"><i style="width:${pc}%"></i></span>${m.toDate?`<small>Planned by this week: ${tkFmt(m.toDate)}</small>`:''}</button>`};
+ const card=t=>{const m=tkSum(t),pc=m.goal?Math.min(100,m.done/m.goal*100):0;return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkbig"><span class="hl">${tkFmt(m.done)}</span> of ${tkFmt(m.goal)} ${esc(t.unit||'')}</span><span class="tkbar"><i style="width:${pc}%"></i></span>${m.started&&m.need>0&&m.ahead.length?`<small>About ${tkF1(m.avg)} ${esc(t.unit||'')} a week from here</small>`:m.need<=0&&m.started?'<small>Goal reached</small>':''}</button>`};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${list.length?`<div class="lgrid">${list.map(card).join('')}</div>`:''}
 <form id="tkf" class="tknew" autocomplete="off"><h2 class="sec" style="font-size:24px;width:100%;margin:${list.length?'36px':'0'} 0 4px">New tracker</h2>
 <label class="fld" style="flex:2 1 220px"><span>Name</span><input id="tkn" required placeholder="Internship hours"></label>
@@ -816,19 +841,11 @@ function renderTrackers(){
 function renderTracker(t){
  const m=tkSum(t),u=esc(t.unit||'');
  $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="tk-back">‹ Trackers</button><h1><input class="h1in" data-tkf="name" value="${esc(t.name)}" aria-label="Tracker name"></h1>
-<p class="sub">${tkFmt(m.done)} of ${tkFmt(m.goal)} ${u} done${m.toDate?` · planned by this week: ${tkFmt(m.toDate)}`:''}</p></div></div>`;
- const curId=(m.rows.filter(x=>x.r.from&&x.r.from<=today).pop()||{}).r?.id;
- const lastDone=m.rows.reduce((k,x,i)=>x.r.done!==''&&x.r.done!=null?i:k,-1);
- const tr=({r,n,at,ad},i)=>`<tr class="${r.id===curId?'tkcur':''}${r.g?' tkg':''}" data-rid="${esc(r.id)}">
-<td><input class="tkin tksec" data-tkr="g" value="${esc(r.g||'')}" placeholder="${i===0?'Section':''}" aria-label="Section"></td>
-<td class="tkwk"><b>Week ${n}</b><small>${tkLabel(r)}</small></td>
-<td><input class="tkin" data-tkr="target" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.target??'')}" aria-label="Target, week ${n}"></td>
-<td><input class="tkin tkdone${tkNum(r.done)>=tkNum(r.target)&&r.done!==''&&r.done!=null&&tkNum(r.target)>0?' met':''}" data-tkr="done" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.done??'')}" placeholder="–" aria-label="Done, week ${n}"></td>
-<td class="tkacc"><span>${i<=lastDone?tkFmt(ad):''}</span><small>${tkFmt(at)}</small></td>
-<td><button class="ic" data-act="tk-rdel" aria-label="Remove week ${n}">${I.del}</button></td></tr>`;
+<p class="sub">${esc(tkLine(t,m))}</p></div></div>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<div class="tkfields"><label class="fld"><span>Unit</span><input data-tkf="unit" value="${u}"></label><label class="fld"><span>Total goal</span><input data-tkf="goal" type="number" min="0" step="any" inputmode="decimal" value="${esc(t.goal??'')}" placeholder="${tkFmt(m.rows.length?m.rows[m.rows.length-1].at:0)}"></label></div>
-<div class="tkwrap"><table class="tktab"><thead><tr><th>Section</th><th>Week</th><th>Target</th><th>Done</th><th>So far<small>done / planned</small></th><th></th></tr></thead><tbody>${m.rows.map(tr).join('')}</tbody></table></div>
+<div class="tkfields"><label class="fld"><span>Unit</span><input data-tkf="unit" value="${u}"></label><label class="fld"><span>Total goal</span><input data-tkf="goal" type="number" min="0" step="any" inputmode="decimal" value="${esc(t.goal??'')}" placeholder="${tkFmt(m.plan)}"></label></div>
+<div class="tkwrap"><table class="tktab"><thead><tr><th>Section</th><th>Week</th><th>Planned</th><th>Done</th><th>Running total<small>done / planned, then on track</small></th><th></th></tr></thead><tbody>${tkBody(t,m)}</tbody></table></div>
+<p class="mvt" style="margin-top:12px">When a week comes in higher or lower, the weeks ahead show a gently adjusted target ("now 8.6") so you still finish on goal. Your planned numbers stay as you set them.</p>
 <div class="tacts"><button class="btn" data-act="tk-radd">+ Add a week</button><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`;
  const c=$('.tkcur');if(c&&!S.tkScrolled){S.tkScrolled=true;requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}
 }
@@ -840,14 +857,10 @@ document.addEventListener('submit',e=>{if(e.target.id!=='tkf')return;e.preventDe
 document.addEventListener('change',e=>{const el=e.target;const t=S.view==='trackers'&&S.tk&&(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
  if(el.dataset.tkf){t[el.dataset.tkf]=el.value.trim();save(TKP);tkRefresh(t);return}
  if(el.dataset.tkr){const r=t.rows.find(x=>x.id===el.closest('tr').dataset.rid);if(!r)return;r[el.dataset.tkr]=el.value.trim();save(TKP);tkRefresh(t)}});
-function tkRefresh(t){const m=tkSum(t),sub=$('#hero .sub');
- if(sub)sub.textContent=`${tkFmt(m.done)} of ${tkFmt(m.goal)} ${t.unit||''} done${m.toDate?` · planned by this week: ${tkFmt(m.toDate)}`:''}`;
- const gi=document.querySelector('[data-tkf=goal]');if(gi)gi.placeholder=tkFmt(m.rows.length?m.rows[m.rows.length-1].at:0);
- const lastDone=m.rows.reduce((k,x,i)=>x.r.done!==''&&x.r.done!=null?i:k,-1);
- m.rows.forEach(({r,n,at,ad},i)=>{const tr=document.querySelector(`.tktab tr[data-rid="${r.id}"]`);if(!tr)return;
-  tr.classList.toggle('tkg',!!r.g);tr.querySelector('.tkwk b').textContent='Week '+n;
-  tr.querySelector('.tkacc span').textContent=i<=lastDone?tkFmt(ad):'';tr.querySelector('.tkacc small').textContent=tkFmt(at);
-  tr.querySelector('.tkdone').classList.toggle('met',r.done!==''&&r.done!=null&&tkNum(r.target)>0&&tkNum(r.done)>=tkNum(r.target))})}
+function tkRefresh(t){setTimeout(()=>{const m=tkSum(t),sub=$('#hero .sub');if(sub)sub.textContent=tkLine(t,m);
+ const gi=document.querySelector('[data-tkf=goal]');if(gi)gi.placeholder=tkFmt(m.plan);
+ const tb=document.querySelector('.tktab tbody');if(!tb)return;const a=document.activeElement,rid=a&&a.closest&&a.closest('tr')?.dataset.rid,f=a&&a.dataset&&a.dataset.tkr;
+ tb.innerHTML=tkBody(t,m);if(rid&&f){const el=tb.querySelector(`tr[data-rid="${rid}"] [data-tkr="${f}"]`);if(el){el.focus();try{el.select()}catch(_){}}}},0)}
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
