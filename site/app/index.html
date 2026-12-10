@@ -119,6 +119,7 @@ body.carding{cursor:grabbing}
 .sub{margin:8px 0 0;color:var(--bsoft)}
 .hctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
 .mnav{display:flex;gap:6px}
+.day.today{scroll-margin-top:28px}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
 .quiet{margin:0;font-size:15px;color:var(--bsoft);min-height:1.5em}
@@ -441,6 +442,7 @@ async function load(p,def){
 const timers={},writing={},dirty={};
 function save(p){if(failed[p])return;clearTimeout(timers[p]);status('Saving…');timers[p]=setTimeout(()=>flush(p),500)}
 async function flush(p){
+ delete timers[p];
  if(writing[p]){dirty[p]=true;return}
  writing[p]=true;
  try{await backend.set(p,cache[p]);status(S.localOnly?'Saved in this browser':'Saved')}
@@ -812,7 +814,11 @@ function render(){
  const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
-function route(){const h=location.hash.slice(1);S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render()}
+function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render();
+ if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
+function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
+ for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){S.trip=null;S.lsel={};render()}});
 [].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
