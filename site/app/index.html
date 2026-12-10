@@ -56,6 +56,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs a:hover{color:var(--bink)}
 .tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
 .tabs{flex-wrap:wrap;align-items:center}
+@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap;padding:10px 10px}.tabadd{flex:0 0 34px}}
 .tabadd{width:34px;height:34px;margin-left:6px;border-radius:50%;border:1px solid rgba(244,240,230,.3);background:transparent;color:var(--bink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .tabadd:hover{background:rgba(244,240,230,.1)}
 .pgl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
@@ -119,6 +120,25 @@ body.carding{cursor:grabbing}
 .sub{margin:8px 0 0;color:var(--bsoft)}
 .hctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
 .mnav{display:flex;gap:6px}
+.tkcard{gap:6px}.lcard .tkbig{display:block;font-size:15px;color:var(--ink)}.lcard .tkbig .hl{display:inline;font-size:20px;color:var(--hlink)}.lcard .tkbar{display:block}.tkbig .hl{font-weight:600}
+.tkbar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 2px}.tkbar i{display:block;height:100%;background:var(--hl)}
+.tkcard small{color:var(--mut);font-size:13px}
+.tknew{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.tkfields{display:flex;gap:12px;margin:26px 0 18px;flex-wrap:wrap}.tkfields .fld{flex:0 1 160px}
+.tkwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tktab{width:100%;border-collapse:collapse;font-size:15px}
+.tktab th{text-align:left;font:600 12px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:6px 6px 8px;border-bottom:1px solid var(--line)}
+.tktab th small{display:block;text-transform:none;letter-spacing:0;font-weight:400}
+.tktab td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tktab tr.tkg td{border-top:1px solid var(--ink)}
+.tktab tr.tkcur td{background:var(--sage)}
+.tkwk b{display:block;font-weight:500;white-space:nowrap}.tkwk small{color:var(--mut);font-size:13px;white-space:nowrap}
+.tkin{width:100%;min-width:52px;max-width:90px;min-height:38px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink);font:inherit;padding:0 8px}
+.tkin:hover,.tkin:focus{border-color:var(--line);background:var(--bg);outline:none}.tkin:focus{border-color:var(--acc)}
+.tksec{max-width:110px;font-weight:600}
+.tkdone.met{background:var(--hl);color:var(--hlink)}
+.tkacc{white-space:nowrap}.tkacc span{font-weight:600}.tkacc span:not(:empty)::after{content:' / '}.tkacc small{color:var(--mut);font-size:14px}
+@media(max-width:560px){.tktab{font-size:14px}.tktab th,.tktab td{padding:4px 3px}.tkin{min-width:44px;padding:0 5px}.tksec{max-width:70px}}
 .day.today{scroll-margin-top:28px}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
@@ -768,6 +788,66 @@ function renderMedia(){
 ${done.length?`<h2 class="sec" style="font-size:24px">Enjoyed</h2><ul class="items mlist">${done.map(row).join('')}</ul>`:''}</div>`;
 }
 
+/* ---------- trackers ---------- */
+const TKP='lists/trackers';
+const tkNum=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
+const tkFmt=n=>String(Math.round(n*100)/100);
+function tkLabel(r){if(!r.from)return'';const a=parse(r.from),b=parse(r.to||r.from),pad=x=>String(x).padStart(2,'0');
+ return `${a.getMonth()+1}/${pad(a.getDate())}–${b.getMonth()!==a.getMonth()?(b.getMonth()+1)+'/':''}${pad(b.getDate())}`}
+function tkRows(t){let n=0,at=0,ad=0;return t.rows.map((r,i)=>{if(i===0||r.g)n=0;n++;at+=tkNum(r.target);ad+=tkNum(r.done);return{r,n,at,ad}})}
+function tkSum(t){const rows=tkRows(t),cur=rows.filter(x=>x.r.from&&x.r.from<=today).pop();const done=rows.length?rows[rows.length-1].ad:0;
+ const goal=tkNum(t.goal)||(rows.length?rows[rows.length-1].at:0);return{rows,done,goal,toDate:cur?cur.at:0}}
+function renderTrackers(){
+ if(!cache[TKP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(TKP,{items:[]}).then(()=>S.view==='trackers'&&render());return}
+ const list=cache[TKP].items,t=S.tk&&list.find(x=>x.id===S.tk);
+ if(t)return renderTracker(t);S.tk=null;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Trackers</h1><p class="sub">${list.length?`${list.length} ${list.length===1?'tracker':'trackers'}`:'Hours or counts toward a goal'}</p></div></div>`;
+ const card=t=>{const m=tkSum(t),pc=m.goal?Math.min(100,m.done/m.goal*100):0;return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkbig"><span class="hl">${tkFmt(m.done)}</span> of ${tkFmt(m.goal)} ${esc(t.unit||'')}</span><span class="tkbar"><i style="width:${pc}%"></i></span>${m.toDate?`<small>Planned by this week: ${tkFmt(m.toDate)}</small>`:''}</button>`};
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${list.length?`<div class="lgrid">${list.map(card).join('')}</div>`:''}
+<form id="tkf" class="tknew" autocomplete="off"><h2 class="sec" style="font-size:24px;width:100%;margin:${list.length?'36px':'0'} 0 4px">New tracker</h2>
+<label class="fld" style="flex:2 1 220px"><span>Name</span><input id="tkn" required placeholder="Internship hours"></label>
+<label class="fld" style="flex:1 1 90px"><span>Unit</span><input id="tku" value="hrs"></label>
+<label class="fld" style="flex:1 1 150px"><span>First week starts</span><input id="tks" type="date" required value="${today}"></label>
+<label class="fld" style="flex:1 1 90px"><span>Weeks</span><input id="tkw" type="number" min="1" max="104" value="12" inputmode="numeric"></label>
+<label class="fld" style="flex:1 1 110px"><span>Weekly target</span><input id="tkt" type="number" min="0" step="any" value="8" inputmode="decimal"></label>
+<label class="fld" style="flex:1 1 130px"><span>Total goal (optional)</span><input id="tkg" type="number" min="0" step="any" inputmode="decimal"></label>
+<button class="btn pri">Make tracker</button><p class="mvt" style="width:100%;margin:0">You can change any week's target, add weeks and name sections like Winter or Spring afterward.</p></form></div>`;
+}
+function renderTracker(t){
+ const m=tkSum(t),u=esc(t.unit||'');
+ $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="tk-back">‹ Trackers</button><h1><input class="h1in" data-tkf="name" value="${esc(t.name)}" aria-label="Tracker name"></h1>
+<p class="sub">${tkFmt(m.done)} of ${tkFmt(m.goal)} ${u} done${m.toDate?` · planned by this week: ${tkFmt(m.toDate)}`:''}</p></div></div>`;
+ const curId=(m.rows.filter(x=>x.r.from&&x.r.from<=today).pop()||{}).r?.id;
+ const lastDone=m.rows.reduce((k,x,i)=>x.r.done!==''&&x.r.done!=null?i:k,-1);
+ const tr=({r,n,at,ad},i)=>`<tr class="${r.id===curId?'tkcur':''}${r.g?' tkg':''}" data-rid="${esc(r.id)}">
+<td><input class="tkin tksec" data-tkr="g" value="${esc(r.g||'')}" placeholder="${i===0?'Section':''}" aria-label="Section"></td>
+<td class="tkwk"><b>Week ${n}</b><small>${tkLabel(r)}</small></td>
+<td><input class="tkin" data-tkr="target" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.target??'')}" aria-label="Target, week ${n}"></td>
+<td><input class="tkin tkdone${tkNum(r.done)>=tkNum(r.target)&&r.done!==''&&r.done!=null&&tkNum(r.target)>0?' met':''}" data-tkr="done" type="number" min="0" step="any" inputmode="decimal" value="${esc(r.done??'')}" placeholder="–" aria-label="Done, week ${n}"></td>
+<td class="tkacc"><span>${i<=lastDone?tkFmt(ad):''}</span><small>${tkFmt(at)}</small></td>
+<td><button class="ic" data-act="tk-rdel" aria-label="Remove week ${n}">${I.del}</button></td></tr>`;
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
+<div class="tkfields"><label class="fld"><span>Unit</span><input data-tkf="unit" value="${u}"></label><label class="fld"><span>Total goal</span><input data-tkf="goal" type="number" min="0" step="any" inputmode="decimal" value="${esc(t.goal??'')}" placeholder="${tkFmt(m.rows.length?m.rows[m.rows.length-1].at:0)}"></label></div>
+<div class="tkwrap"><table class="tktab"><thead><tr><th>Section</th><th>Week</th><th>Target</th><th>Done</th><th>So far<small>done / planned</small></th><th></th></tr></thead><tbody>${m.rows.map(tr).join('')}</tbody></table></div>
+<div class="tacts"><button class="btn" data-act="tk-radd">+ Add a week</button><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`;
+ const c=$('.tkcur');if(c&&!S.tkScrolled){S.tkScrolled=true;requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}
+}
+document.addEventListener('submit',e=>{if(e.target.id!=='tkf')return;e.preventDefault();
+ const n=Math.max(1,Math.min(104,parseInt($('#tkw').value)||1)),st=$('#tks').value||today,tg=$('#tkt').value;
+ const t={id:uid(),name:$('#tkn').value.trim(),unit:$('#tku').value.trim(),goal:$('#tkg').value,rows:[]};
+ for(let i=0;i<n;i++){const f=addDays(st,i*7);t.rows.push({id:uid(),g:'',from:f,to:addDays(f,6),target:tg,done:''})}
+ cache[TKP].items.push(t);save(TKP);S.tk=t.id;S.tkScrolled=false;render();scrollTo(0,0)});
+document.addEventListener('change',e=>{const el=e.target;const t=S.view==='trackers'&&S.tk&&(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
+ if(el.dataset.tkf){t[el.dataset.tkf]=el.value.trim();save(TKP);tkRefresh(t);return}
+ if(el.dataset.tkr){const r=t.rows.find(x=>x.id===el.closest('tr').dataset.rid);if(!r)return;r[el.dataset.tkr]=el.value.trim();save(TKP);tkRefresh(t)}});
+function tkRefresh(t){const m=tkSum(t),sub=$('#hero .sub');
+ if(sub)sub.textContent=`${tkFmt(m.done)} of ${tkFmt(m.goal)} ${t.unit||''} done${m.toDate?` · planned by this week: ${tkFmt(m.toDate)}`:''}`;
+ const gi=document.querySelector('[data-tkf=goal]');if(gi)gi.placeholder=tkFmt(m.rows.length?m.rows[m.rows.length-1].at:0);
+ const lastDone=m.rows.reduce((k,x,i)=>x.r.done!==''&&x.r.done!=null?i:k,-1);
+ m.rows.forEach(({r,n,at,ad},i)=>{const tr=document.querySelector(`.tktab tr[data-rid="${r.id}"]`);if(!tr)return;
+  tr.classList.toggle('tkg',!!r.g);tr.querySelector('.tkwk b').textContent='Week '+n;
+  tr.querySelector('.tkacc span').textContent=i<=lastDone?tkFmt(ad):'';tr.querySelector('.tkacc small').textContent=tkFmt(at);
+  tr.querySelector('.tkdone').classList.toggle('met',r.done!==''&&r.done!=null&&tkNum(r.target)>0&&tkNum(r.done)>=tkNum(r.target))})}
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
@@ -797,6 +877,7 @@ function renderBrand(){
 const PAGES={month:{name:'Month',about:'Your days, side by side'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
  finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
+ trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks'}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
@@ -811,7 +892,7 @@ function render(){
  renderBrand();
  const v=S.view;renderTabs();
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
 function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render();
@@ -820,7 +901,7 @@ function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){S.trip=null;S.lsel={};render()}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){S.trip=null;S.tk=null;S.lsel={};render()}});
 [].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
 
 /* ---------- item actions ---------- */
@@ -926,6 +1007,11 @@ document.addEventListener('click',e=>{
  case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
  case'l-open':S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
+ case'tk-open':S.tk=b.dataset.id;S.tkScrolled=false;render();scrollTo(0,0);break;
+ case'tk-back':S.tk=null;render();scrollTo(0,0);break;
+ case'tk-radd':{const t=cache[TKP].items.find(x=>x.id===S.tk),l=t.rows[t.rows.length-1],f=l&&l.from?addDays(l.from,7):today;t.rows.push({id:uid(),g:'',from:f,to:addDays(f,6),target:l?l.target:'',done:''});save(TKP);render();break}
+ case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed a week',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
+ case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
  case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
  case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
