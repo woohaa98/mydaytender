@@ -821,13 +821,11 @@ function tkSum(t){
  return{rows,done,goal,plan,need,ahead,avg,started,toDate:cur?cur.at:0,end:last&&last.r.to}}
 const tkAuto=t=>t.auto!==false&&tkNum(t.goal)>0;
 const tkFut=r=>!tkHas(r)&&!(r.to&&r.to<today);
-function tkBalance(t,fixedId){if(!tkAuto(t))return false;
- const fut=t.rows.filter(tkFut),fixed=fut.find(r=>r.id===fixedId),fi=fixed?t.rows.indexOf(fixed):-1,before=fixed?fut.filter(r=>t.rows.indexOf(r)<fi):[],others=fut.filter(r=>r!==fixed&&!before.includes(r));if(!others.length)return false;
- const done=t.rows.reduce((k,r)=>k+(tkHas(r)?tkNum(r.done):0),0);
- const need=Math.max(0,tkNum(t.goal)-done-(fixed?tkNum(fixed.target):0)-before.reduce((k,r)=>k+tkNum(r.target),0)),sumT=others.reduce((k,r)=>k+tkNum(r.target),0);
- let v=others.map(r=>sumT>0?tkNum(r.target)*need/sumT:need/others.length).map(x=>Math.round(x*10)/10);
- const diff=Math.round((need-v.reduce((a,b)=>a+b,0))*100)/100;if(diff){let i=v.length-1;while(i>0&&!v[i])i--;v[i]=Math.max(0,Math.round((v[i]+diff)*100)/100)}
- let changed=false;others.forEach((r,i)=>{const nv=tkFmt(v[i]);if(String(r.target)!==nv){r.target=nv;changed=true}});return changed}
+function tkBalance(t){if(!tkAuto(t))return false;
+ const fut=t.rows.filter(tkFut),free=fut.filter(r=>!r.man);if(!free.length)return false;
+ const done=t.rows.reduce((k,r)=>k+(tkHas(r)?tkNum(r.done):0),0),locked=fut.filter(r=>r.man).reduce((k,r)=>k+tkNum(r.target),0);
+ const need=Math.max(0,Math.ceil(tkNum(t.goal)-done-locked-1e-9)),base=Math.floor(need/free.length);let extra=need-base*free.length;
+ let changed=false;free.forEach(r=>{const nv=String(base+(extra-->0?1:0));if(String(r.target)!==nv){r.target=nv;changed=true}});return changed}
 function tkLine(t,m){const u=t.unit||'';
  if(!m.rows.length)return'';
  if(m.need<=0&&m.started)return `${tkFmt(m.done)} of ${tkFmt(m.goal)} ${u} done. You've reached your goal.`;
@@ -879,7 +877,7 @@ function renderTracker(t){
 <p class="mvt">Sets the planned amount in one go. You can still change any single row in the table.</p>
 </div>
 <div class="tkgrid"><label class="fld"><span>Unit</span><input data-tkf="unit" value="${u}"></label><label class="fld"><span>Total goal</span><input data-tkf="goal" type="number" min="0" step="any" inputmode="decimal" value="${esc(t.goal??'')}" placeholder="${tkFmt(m.plan)}"></label>
-<label class="tkauto"><input type="checkbox" id="tsa"${t.auto!==false?' checked':''}><span>Keep planned on track with the total goal<small>As you fill in Done, the planned amounts ahead adjust so you still reach your goal. Rows planned as 0 stay 0.</small></span></label></div></details>
+<label class="tkauto"><input type="checkbox" id="tsa"${t.auto!==false?' checked':''}><span>Keep planned on track with the total goal<small>As you fill in Done, the planned amounts ahead adjust so you still reach your goal. Weeks you set by hand, like a 0 for a holiday, stay as you set them.</small></span></label></div></details>
 <div style="height:18px"></div>
 
 <div class="tkwrap"><table class="tktab"><thead><tr><th>Section</th><th>${TKPER[tkP(t)].one}</th><th>Planned</th><th>Done</th><th>Running total<small>done / planned, then on track</small></th><th></th></tr></thead><tbody>${tkBody(t,m)}</tbody></table></div>
@@ -896,7 +894,7 @@ document.addEventListener('change',e=>{if(e.target.id!=='tsa')return;const t=(ca
  if(ch)toast('Planned amounts adjusted to reach your goal',{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}})});
 document.addEventListener('change',e=>{const el=e.target;const t=S.view==='trackers'&&S.tk&&(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
  if(el.dataset.tkf){t[el.dataset.tkf]=el.value.trim();if(el.dataset.tkf==='goal')tkBalance(t);save(TKP);tkRefresh(t);return}
- if(el.dataset.tkr){const r=t.rows.find(x=>x.id===el.closest('tr').dataset.rid);if(!r)return;r[el.dataset.tkr]=el.value.trim();if(el.dataset.tkr==='done')tkBalance(t);else if(el.dataset.tkr==='target'&&tkFut(r))tkBalance(t,r.id);save(TKP);tkRefresh(t)}});
+ if(el.dataset.tkr){const r=t.rows.find(x=>x.id===el.closest('tr').dataset.rid);if(!r)return;r[el.dataset.tkr]=el.value.trim();if(el.dataset.tkr==='done')tkBalance(t);else if(el.dataset.tkr==='target'){r.man=r.target!=='';if(tkFut(r))tkBalance(t)}save(TKP);tkRefresh(t)}});
 function tkRefresh(t){setTimeout(()=>{const m=tkSum(t),sub=$('#hero .sub');if(sub)sub.textContent=tkLine(t,m);
  const gi=document.querySelector('[data-tkf=goal]');if(gi)gi.placeholder=tkFmt(m.plan);
  const tb=document.querySelector('.tktab tbody');if(!tb)return;const a=document.activeElement,rid=a&&a.closest&&a.closest('tr')?.dataset.rid,f=a&&a.dataset&&a.dataset.tkr;
@@ -1070,7 +1068,7 @@ document.addEventListener('click',e=>{
   if(t.rows.length>n)t.rows.length=n;tkBalance(t);
   S.tkSet=true;save(TKP);render();toast('Updated',{label:'Undo',fn:()=>{Object.assign(t,JSON.parse(old));save(TKP);render()}});break}
  case'tk-bulk':{const t=cache[TKP].items.find(x=>x.id===S.tk),v=$('#tsv').value.trim();if(!t||v==='')break;const old=t.rows.map(r=>r.target);
-  t.rows.forEach(r=>{if(b.dataset.w==='all'||!(r.to&&r.to<today))r.target=v});tkBalance(t);S.tkSet=true;save(TKP);render();
+  t.rows.forEach(r=>{if(b.dataset.w==='all'||!(r.to&&r.to<today)){r.target=v;r.man=false}});if(t.auto!==false&&tkNum(t.goal)>0){t.rows.forEach(r=>{if(tkFut(r))r.man=false})}tkBalance(t);S.tkSet=true;save(TKP);render();
   toast('Planned amounts updated',{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}});break}
  case'tk-radd':{const t=cache[TKP].items.find(x=>x.id===S.tk),p=tkP(t),l=t.rows[t.rows.length-1],f=l&&l.from?tkNext(l.from,p):today;t.rows.push({id:uid(),g:'',from:f,to:tkTo(f,p),target:l?l.target:'',done:''});save(TKP);render();break}
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
