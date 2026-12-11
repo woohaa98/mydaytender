@@ -94,6 +94,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
+dialog#qad{width:min(520px,94vw)}
+body{padding-bottom:72px}
+.qab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:var(--band);color:var(--bink);font:inherit;font-weight:600;font-size:15px;padding:12px 18px;min-height:46px;box-shadow:0 8px 24px rgba(20,30,20,.22);cursor:pointer}
+.qab:hover{filter:brightness(1.1)}
+.qarow{display:flex;gap:8px;align-items:center;margin-top:12px}.qarow input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
+.qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
+.qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
+.qacols{display:flex;flex-wrap:wrap;gap:6px}.qacol{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:36px}.qacol.on{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:600}
 .seth{margin:18px 0 4px;font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .seth:first-of-type{margin-top:10px}
 .setl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}[hidden]{display:none!important}
@@ -455,6 +463,16 @@ dialog .fld{margin-bottom:12px}
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
+<button type="button" class="qab" id="qab" hidden aria-label="Remind me">+ Remind me</button>
+<dialog id="qad"><form id="qaf" autocomplete="off"><h3>Remind me</h3>
+ <p class="mvt">Type it, or tap the microphone on your keyboard. Say when, like "on Monday", "tomorrow" or "before next Friday".</p>
+ <div class="qarow"><input id="qai" placeholder="Pick up the mail on Monday, before Thursday" enterkeyhint="done" aria-label="What to remember"><button type="button" class="ic qamic" id="qamic" hidden aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+ <div class="qap" id="qap" hidden>
+  <label class="fld"><span>Shows as</span><input id="qat" aria-label="Item text"></label>
+  <div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qadl"></p></div>
+  <div class="qacols" id="qacols" role="group" aria-label="Column"></div>
+ </div>
+ <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="qax">Cancel</button><button class="btn pri" id="qago">Add</button></div></form></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
  <div class="btns"><button type="button" class="btn ghost" id="wxoff">Turn off</button><button type="button" class="btn ghost" id="wxx">Cancel</button><button class="btn pri">Search</button></div>
@@ -1037,6 +1055,74 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.rn)retur
  const sb=t.subs.find(x=>x.id===el.closest('[data-sid]').dataset.sid);if(!sb)return;const f=el.dataset.rn,v=el.value.trim();
  if(f==='renew'){const oldBy=sb.by,oldR=sb.renew;sb.renew=v;if(v&&(!oldBy||(oldR&&oldBy===addDays(oldR,-7))))sb.by=addDays(v,-7)}else sb[f]=v;
  save(TKP);if(f!=='name')setTimeout(render,0)});
+/* ---------- remind me (quick add) ---------- */
+const QWD={sun:0,sunday:0,mon:1,monday:1,tue:2,tues:2,tuesday:2,wed:3,wednesday:3,thu:4,thur:4,thurs:4,thursday:4,fri:5,friday:5,sat:6,saturday:6};
+const QMO={jan:0,january:0,feb:1,february:1,mar:2,march:2,apr:3,april:3,may:4,jun:5,june:5,jul:6,july:6,aug:7,august:7,sep:8,sept:8,september:8,oct:9,october:9,nov:10,november:10,dec:11,december:11};
+const QSTOP=new Set('the and for with from that this then than have need want will would should could just about into onto your mine our their them they there before after until till next week day days today tomorrow tonight remind remember please also some something thing things make sure going get got'.split(' '));
+const qTok=t=>(t.toLowerCase().match(/[a-zㄱ-힝]{3,}/g)||[]).filter(w=>!QSTOP.has(w)&&!(w in QWD)&&!(w in QMO));
+const qDow=d=>parse(d).getDay();
+function qUpcoming(wd,incl){let d=incl?today:addDays(today,1);for(let i=0;i<7&&qDow(d)!==wd;i++)d=addDays(d,1);return d}
+function qResolve(ph){const p=ph.toLowerCase().replace(/\s+/g,' ').trim();let m;
+ if(/^(today|tonight)$/.test(p))return today;if(/^(tomorrow|tmrw|tmr)$/.test(p))return addDays(today,1);if(p==='day after tomorrow')return addDays(today,2);
+ if(m=p.match(/^in (\d+|a|one|two|three) (day|days|week|weeks)$/)){const n={a:1,one:1,two:2,three:3}[m[1]]||+m[1];return addDays(today,n*(m[2][0]==='w'?7:1))}
+ if(/^next week$/.test(p)){const k=((8-qDow(today))%7)||7;return addDays(today,k)}
+ if(/weekend$/.test(p))return qUpcoming(6,true);if(/^end of (the )?week$/.test(p))return qUpcoming(5,true);
+ if(m=p.match(/^(this |next |coming |this coming )?([a-z]+)$/)){if(m[2] in QWD){const wd=QWD[m[2]];if(m[1]&&m[1].trim()==='this')return qUpcoming(wd,true);let u=qUpcoming(wd,false);
+  if(m[1]&&m[1].trim()==='next'){const k=((8-qDow(today))%7)||7,nm=addDays(today,k);if(u<nm)u=addDays(u,7)}return u}}
+ if(m=p.match(/^([a-z]+)\.? (\d{1,2})(st|nd|rd|th)?$/)){if(m[1] in QMO){const y=+today.slice(0,4);let d=ymd(new Date(y,QMO[m[1]],+m[2]));if(d<today)d=ymd(new Date(y+1,QMO[m[1]],+m[2]));return d}}
+ if(m=p.match(/^(\d{1,2})\/(\d{1,2})$/)){const y=+today.slice(0,4);let d=ymd(new Date(y,+m[1]-1,+m[2]));if(d<today)d=ymd(new Date(y+1,+m[1]-1,+m[2]));return d}
+ return null}
+const QDATE="(?:day after tomorrow|today|tonight|tomorrow|tmrw|tmr|in (?:\\d+|a|one|two|three) (?:days?|weeks?)|next week|(?:this )?weekend|end of (?:the )?week|(?:this coming |this |next |coming )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.? \\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}\\/\\d{1,2})";
+function qParse(raw){let t=' '+raw.trim()+' ',dd=null,dl=null;
+ const re=new RegExp("[,]?\\s*\\b(?:(before|by|no later than|not later than|until|till|due(?: on| by)?)\\s+|(?:on|for)\\s+)?("+QDATE+")\\b","gi");
+ t=t.replace(re,(all,mk,ph)=>{const d=qResolve(ph);if(!d)return all;if(mk&&!dl)dl=d;else if(!mk&&!dd)dd=d;else return all;return ' '});
+ t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s+(and|so|to|,)$/i,'');
+ t=t.charAt(0).toUpperCase()+t.slice(1);
+ if(!dd)dd=dl?(addDays(dl,-2)<today?today:addDays(dl,-2)):today;if(dl&&dd>dl)dd=dl;
+ const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b/i.test(raw);
+ return{text:t,dd,dl,timed}}
+const QEV=/\b(meet|meeting|call with|coffee|lunch|dinner|breakfast|appointment|appt|doctor|dentist|class|session|interview|party|zoom|visit|game|practice|lesson|concert|flight|pickup|drop off|drop-off)\b/i;
+const QWK=/\b(draft|write|report|review|deck|slides|spec|email|study|homework|assignment|essay|read|prep|research|project|edit|outline|notes)\b/i;
+const QTD=/\b(pick up|buy|return|pay|book|order|renew|mail|post office|groceries|schedule|call|text|send|cancel|fix|clean|drop|bank|pharmacy|refill|ship|sign)\b/i;
+function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},learn=st.qa||{},toks=qTok(raw);const sc={};cols.forEach(c=>sc[c.id]=0);
+ const nm=c=>colFull(c.id).toLowerCase();
+ cols.forEach(c=>{const n=nm(c);
+  if((p.timed||QEV.test(raw))&&/event|meet|appoint|schedule|calendar|plan|class|family/.test(n))sc[c.id]+=3;
+  if(QWK.test(raw)&&/work|study|school|focus|project|deep|homework|task/.test(n))sc[c.id]+=2;
+  if(QTD.test(raw)&&/to-?do|errand|personal|remind|task|life|home|admin|chore/.test(n))sc[c.id]+=2;
+  qTok(n).forEach(w=>{if(toks.includes(w))sc[c.id]+=2});
+  const fw=(p.text.toLowerCase().match(/^[a-z]+/)||[''])[0];
+  if(!p.timed&&/^(schedule|call|book|pay|buy|return|order|renew|mail|send|text|cancel|fix|clean|pick|drop|get|make|sign|ship|reply|confirm|check|register|submit|print|email|grab|bring|take|find|ask|set|update|change|file)$/.test(fw)&&/to-?do|errand|personal|remind|task|life|home|admin|chore/.test(n))sc[c.id]+=4;
+  if(/^(draft|write|review|prepare|prep|read|edit|finish|outline|study|research|practice|work)$/.test(fw)&&/work|study|school|focus|project|deep|homework|task/.test(n))sc[c.id]+=4});
+ toks.forEach(w=>{if(learn[w]&&w in sc===false&&sc[learn[w]]!=null)sc[learn[w]]+=3});
+ const seen={};Object.keys(cache).filter(k=>k.startsWith('months/')).forEach(k=>{const D=cache[k].days||{};for(const dd in D)for(const cid in D[dd]){if(!Array.isArray(D[dd][cid])||sc[cid]==null)continue;D[dd][cid].forEach(it=>qTok(it.t||'').forEach(w=>{if(toks.includes(w)){const key=cid+'|'+w;if(!seen[key]){seen[key]=1;sc[cid]+=1}}}))}});
+ let best=null;cols.forEach(c=>{if(best==null||sc[c.id]>sc[best])best=c.id});
+ if(sc[best]===0){const nonEv=cols.find(c=>/to-?do|errand|personal|remind/.test(nm(c)));best=(st.qaLast&&sc[st.qaLast]!=null)?st.qaLast:(nonEv||cols[cols.length-1]).id}
+ return best}
+const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false};
+function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
+function qaPreview(){const raw=$('#qai').value;if(!raw.trim()){$('#qap').hidden=true;return}const p=qParse(raw);Q.p=p;
+ if(!Q.tEdited)$('#qat').value=p.text;if(!Q.dEdited)$('#qadd').value=p.dd;
+ $('#qadl').textContent=p.dl?`Deadline ${WD[qDow(p.dl)]} ${md(p.dl)}`:'';
+ if(!Q.picked)Q.col=qGuess(p,raw);
+ $('#qacols').innerHTML=getCols().map(c=>`<button type="button" class="qacol${c.id===Q.col?' on':''}" data-qcol="${esc(c.id)}" aria-pressed="${c.id===Q.col}">${esc(colShort(c.id))}</button>`).join('');$('#qap').hidden=false}
+$('#qab').addEventListener('click',qaOpen);
+$('#qax').addEventListener('click',()=>$('#qad').close());
+$('#qai').addEventListener('input',qaPreview);
+$('#qat').addEventListener('input',()=>Q.tEdited=true);
+$('#qadd').addEventListener('input',()=>Q.dEdited=true);
+$('#qacols').addEventListener('click',e=>{const b=e.target.closest('[data-qcol]');if(!b)return;Q.col=b.dataset.qcol;Q.picked=true;qaPreview()});
+$('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPreview();if(!Q.p)return;
+ let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text||!col)return;
+ if(Q.p.dl&&!/\(by /.test(text))text+=` (by ${WD[qDow(Q.p.dl)]} ${md(Q.p.dl)})`;
+ const k=dd.slice(0,7),path=mpath(k);$('#qad').close();
+ if(!cache[path])await load(path,{days:{}});const doc=cache[path],day=doc.days[dd.slice(8)]||(doc.days[dd.slice(8)]={}),arr=day[col]||(day[col]=[]),it={id:uid(),t:text,d:false};arr.push(it);save(path);
+ const st=cache['planner/settings'];if(st){st.qaLast=col;if(Q.picked){st.qa=st.qa||{};qTok($('#qai').value).forEach(w=>st.qa[w]=col);const ks=Object.keys(st.qa);if(ks.length>400)ks.slice(0,ks.length-400).forEach(w=>delete st.qa[w])}save('planner/settings')}
+ if(S.view==='month'&&S.month===k)render();
+ toast(`Added to ${WD[qDow(dd)]} ${md(dd)} · ${colShort(col)}`,{label:'Undo',fn:()=>{const i=arr.indexOf(it);if(i>=0)arr.splice(i,1);save(path);if(S.view==='month')render()}})});
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const b=$('#qamic');b.hidden=false;let r=null;
+ b.addEventListener('click',()=>{if(r){r.stop();return}r=new SR();r.lang=navigator.language||'en-US';r.interimResults=true;b.classList.add('on');
+  r.onresult=ev=>{$('#qai').value=[...ev.results].map(x=>x[0].transcript).join('');qaPreview()};r.onend=()=>{r=null;b.classList.remove('on')};r.onerror=()=>{r=null;b.classList.remove('on')};try{r.start()}catch(_){r=null;b.classList.remove('on')}})})();
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
@@ -1477,7 +1563,7 @@ async function start(session){
  $('#view').innerHTML='<p class="loading">Opening My DayTender…</p>';
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;route();
+ S.ready=true;$('#qab').hidden=false;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
 async function exportData(){
@@ -1521,7 +1607,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
