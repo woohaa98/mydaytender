@@ -54,6 +54,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs{display:flex;gap:2px}
 .tabs a{color:var(--bsoft);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:2px solid transparent;font-size:15px}
 .tabs a:hover{color:var(--bink)}
+.tabs a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tabs a.lifting{background:rgba(244,240,230,.14);border-radius:10px;color:var(--bink);cursor:grabbing}
 .tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
 .tabs{flex-wrap:wrap;align-items:center}
 .tools{display:flex;align-items:center;gap:6px}.tools .tabadd{margin-left:0}
@@ -87,6 +89,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgl input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
 .pgl b{font-weight:600}.pgl small{display:block;color:var(--mut);font-size:13px}
 .pgl .ic{width:30px;height:30px}
+.pgrip{flex:none;width:22px;height:30px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}.pgrip svg{width:16px;height:16px}
+.pgl li.lifting{box-shadow:0 10px 24px rgba(20,30,20,.16);border-color:var(--acc);background:var(--bg);position:relative;z-index:2}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
 dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
@@ -433,7 +437,7 @@ dialog .fld{margin-bottom:12px}
  <label class="fld"><span>Column</span><select id="mvc"><option value="ev">Events &amp; meetings</option><option value="wk">Work to do</option><option value="er">Personal errand</option></select></label>
  <div class="btns"><button type="button" class="btn ghost" id="mvx">Cancel</button><button class="btn pri">Move</button></div>
 </form></dialog>
-<dialog id="pgd"><div><h3>Your pages</h3><p class="mvt">Choose what shows in your menu. Turning a page off hides it; nothing is erased.</p>
+<dialog id="pgd"><div><h3>Your pages</h3><p class="mvt">Choose what shows in your menu. To change the order, drag the dots here or drag a tab in the menu itself (press and hold on a phone). Turning a page off hides it, and nothing is erased.</p>
  <ul class="pgl" id="pgl"></ul>
  <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
@@ -1000,15 +1004,43 @@ document.addEventListener('change',e=>{const el=e.target,t=S.view==='trackers'&&
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
  const order=[...menu,...all.filter(k=>!menu.includes(k))];
- $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li><label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
+ $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
 }
 function setMenu(m){const s=cache['planner/settings'];s.menu=m;save('planner/settings');renderPages();renderTabs()}
 function openPages(){renderPages();$('#pgn').value='';$('#pgd').showModal()}
 $('#pgx').addEventListener('click',()=>{$('#pgd').close();if(!getMenu().includes(S.view)){location.hash='#month'}else render()});
 $('#pgl').addEventListener('change',e=>{const k=e.target.dataset.pg;if(!k)return;const m=getMenu().slice();if(e.target.checked){if(!m.includes(k))m.push(k)}else{const i=m.indexOf(k);if(i>0)m.splice(i,1)}setMenu(m)});
 $('#pgl').addEventListener('click',e=>{const up=e.target.closest('[data-pgup]'),del=e.target.closest('[data-pgdel]');
- if(up){const m=getMenu().slice(),i=m.indexOf(up.dataset.pgup);if(i>1){[m[i-1],m[i]]=[m[i],m[i-1]];setMenu(m)}}
+ if(up){const m=getMenu().slice(),i=m.indexOf(up.dataset.pgup);if(i>0){[m[i-1],m[i]]=[m[i],m[i-1]];setMenu(m)}}
  if(del){const k=del.dataset.pgdel,s=cache['planner/settings'],c=customPages().find(x=>'p-'+x.id===k);if(!c||!confirm(`Delete the "${c.name}" page from your menu?`))return;s.custom=customPages().filter(x=>x!==c);setMenu(getMenu().filter(x=>x!==k))}});
+(()=>{let d=null;const L=$('#pgl');
+ L.addEventListener('pointerdown',e=>{const g=e.target.closest('.pgh');if(!g)return;const li=g.closest('li[data-pk]');if(!li)return;e.preventDefault();
+  d={li,id:e.pointerId,start:getMenu().join()};li.classList.add('lifting');try{g.setPointerCapture(e.pointerId)}catch(_){}});
+ L.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();
+  const r=L.getBoundingClientRect();if(e.clientY<r.top+24)L.scrollTop-=8;else if(e.clientY>r.bottom-24)L.scrollTop+=8;
+  const sibs=[...L.querySelectorAll('li[data-pk]')].filter(x=>x!==d.li);let before=null;
+  for(const x of sibs){const b=x.getBoundingClientRect();if(e.clientY<b.top+b.height/2){before=x;break}}
+  if(before){if(before!==d.li.nextSibling)L.insertBefore(d.li,before)}else{const last=sibs[sibs.length-1];if(last&&last.nextSibling!==d.li)L.insertBefore(d.li,last.nextSibling)}});
+ const end=()=>{if(!d)return;d.li.classList.remove('lifting');const m=[...L.querySelectorAll('li[data-pk]')].map(x=>x.dataset.pk);const ch=m.join()!==d.start;d=null;if(ch)setMenu(m)};
+ L.addEventListener('pointerup',end);L.addEventListener('pointercancel',end)})();
+(()=>{let d=null,skip=false;const T=$('#tabs');
+ T.addEventListener('pointerdown',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.button)return;
+  d={a,id:e.pointerId,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType!=='mouse',start:getMenu().join()};
+  if(d.touch)d.t=setTimeout(()=>{if(d&&!d.on)lift()},380)});
+ const lift=()=>{d.on=true;d.a.classList.add('lifting');document.body.classList.add('carding');try{d.a.setPointerCapture(d.id)}catch(_){}if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}};
+ T.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;const far=Math.hypot(e.clientX-d.x,e.clientY-d.y)>8;
+  if(!d.on){if(!far)return;if(d.touch){clearTimeout(d.t);d=null;return}lift()}
+  e.preventDefault();const r=T.getBoundingClientRect();if(e.clientX<r.left+30)T.scrollLeft-=8;else if(e.clientX>r.right-30)T.scrollLeft+=8;
+  const sibs=[...T.querySelectorAll('a[href^="#"]')].filter(x=>x!==d.a);let before=null;
+  for(const x of sibs){const b=x.getBoundingClientRect();if(e.clientX<b.left+b.width/2){before=x;break}}
+  if(before){if(before!==d.a.nextSibling)T.insertBefore(d.a,before)}else{const l=sibs[sibs.length-1];if(l&&l.nextSibling!==d.a)T.insertBefore(d.a,l.nextSibling)}},{passive:false});
+ T.addEventListener('touchmove',e=>{if(d&&d.on)e.preventDefault()},{passive:false});
+ const end=()=>{if(!d)return;clearTimeout(d.t);const{a,on,start}=d;d=null;if(!on)return;a.classList.remove('lifting');document.body.classList.remove('carding');skip=true;setTimeout(()=>skip=false,60);
+  const m=[...T.querySelectorAll('a[href^="#"]')].map(x=>x.getAttribute('href').slice(1));if(m.join()!==start){const s=cache['planner/settings'];s.menu=m;save('planner/settings')}};
+ T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);
+ T.addEventListener('click',e=>{if(skip){e.preventDefault();e.stopPropagation();skip=false}},true);
+ T.addEventListener('contextmenu',e=>{if(e.target.closest('a'))e.preventDefault()});
+ T.addEventListener('dragstart',e=>e.preventDefault())})();
 $('#pgf').addEventListener('submit',e=>{e.preventDefault();const n=$('#pgn').value.trim();if(!n)return;const s=cache['planner/settings'],c={id:uid(),name:n};s.custom=[...customPages(),c];$('#pgn').value='';setMenu([...getMenu(),'p-'+c.id])});
 
 /* ---------- routing ---------- */
