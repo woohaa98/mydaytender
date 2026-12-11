@@ -102,6 +102,8 @@ body{padding-bottom:72px}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
 .tsaved{margin-bottom:10px}
+.coll{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.coll li{display:flex;align-items:center;gap:4px}.colin{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}.colin:focus{outline:none;border-color:var(--acc)}.coll .ic[disabled]{opacity:.25}
+.colsbtn{display:none}
 .shlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.shrow{border-bottom:1px solid var(--line);padding:6px 2px}.shrow.done .shtxt{opacity:.8}
 .shmain{display:flex;align-items:center;gap:10px}.shtxt{flex:1;min-width:0;background:none;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:6px 0}.shtxt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .shrow.done .shtxt .hl{background:var(--hl);color:var(--hlink);padding:0 4px;border-radius:3px}
@@ -424,7 +426,8 @@ dialog .fld{margin-bottom:12px}
 #toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer}
 @media(max-width:760px){
  .itin .lhead{display:none}
- .ledger>.lhead{display:flex;flex-wrap:wrap;gap:2px 14px;position:static;border-bottom:1px solid var(--line);padding:6px 0}
+ .ledger>.lhead{display:none}
+ .colsbtn{display:inline-flex!important;align-items:center;justify-content:center}
  .ledger>.lhead div{padding:8px 6px}.ledger>.lhead .cacts,.ledger>.lhead .chrow{padding:0}.rz{display:none}
  .yhead,.yrow{grid-template-columns:52px minmax(0,1fr) auto}
  .tcard{min-width:0;flex:1 1 100%;max-width:none}
@@ -468,7 +471,7 @@ dialog .fld{margin-bottom:12px}
  <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
- <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Month columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
@@ -487,6 +490,9 @@ dialog .fld{margin-bottom:12px}
   <label class="fld" id="qamk" hidden><span>Kind</span><select id="qakind"></select></label>
  </div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="qax">Cancel</button><button class="btn pri" id="qago">Add</button></div></form></dialog>
+<dialog id="cold"><div><h3>Month columns</h3><p class="mvt">The columns on your Month page. Put a short note in brackets to show it small, like "Work to do (2–3 hrs)".</p>
+ <ul class="coll" id="coll"></ul>
+ <div class="btns" style="margin-top:14px;justify-content:space-between"><button type="button" class="btn" id="coladd">+ Add a column</button><button type="button" class="btn pri" id="colx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
  <label class="fld"><span>City</span><input id="wxq" placeholder="Seattle" autocomplete="off"></label>
  <div class="btns"><button type="button" class="btn ghost" id="wxoff">Turn off</button><button type="button" class="btn ghost" id="wxx">Cancel</button><button class="btn pri">Search</button></div>
@@ -629,7 +635,7 @@ function renderMonth(){
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button></div>${meter('m','this month')}</div></div>`;
+<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><button class="nb colsbtn" data-act="cols-open" aria-label="Edit month columns" title="Month columns">Columns</button></div>${meter('m','this month')}</div></div>`;
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
@@ -1509,6 +1515,7 @@ document.addEventListener('click',e=>{
   let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const col=ensureCols().find(x=>x.id===c),v=inp.value.trim()||DEFCOLS[c]||col.name;if(col&&v!==col.name){col.name=v;save('planner/settings');toast('Column renamed')}}render()};
   inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true));break}
  case'col-more':{const ch=b.closest('.ch'),open=!ch.classList.contains('open');document.querySelectorAll('.ch.open').forEach(x=>x.classList.remove('open'));if(open){ch.classList.add('open');b.setAttribute('aria-expanded','true')}break}
+ case'cols-open':openCols();break;
  case'col-left':case'col-right':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id),j=act==='col-left'?i-1:i+1;if(i<0||j<0||j>=cols.length)return;[cols[i],cols[j]]=[cols[j],cols[i]];save('planner/settings');render();break}
  case'col-del':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id);if(i<0)return;if(cols.length<=1){toast('Keep at least one column.');return}
   const doc=cache[mpath(S.month)];let n=0;for(const d of Object.values(doc.days||{}))n+=((d&&d[id])||[]).length;
@@ -1718,6 +1725,17 @@ $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm
  const{error}=await S.sb.auth.updateUser({password:v});m.textContent=error?`That didn't save: ${error.message}`:'Saved. Use it with "Sign in with a password instead".';if(!error)$('#pwn').value=''});
 $('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
 $('#setwx').addEventListener('click',()=>{$('#thd').close();openWx()});
+$('#setcol').addEventListener('click',()=>{$('#thd').close();openCols()});
+function renderCols(){const cols=ensureCols();$('#coll').innerHTML=cols.map((c,i)=>`<li data-cid="${esc(c.id)}"><input class="colin" value="${esc(colFull(c.id))}" aria-label="Column name">
+<button type="button" class="ic" data-cm="up" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="ic" data-cm="down" ${i<cols.length-1?'':'disabled'} aria-label="Move down">↓</button><button type="button" class="ic" data-cm="del" aria-label="Delete">${I.del}</button></li>`).join('')}
+function openCols(){renderCols();$('#cold').showModal()}
+$('#colx').addEventListener('click',()=>{$('#cold').close();if(S.view==='month')render()});
+$('#cold').addEventListener('close',()=>{if(S.view==='month')render()});
+$('#coll').addEventListener('change',e=>{if(!e.target.classList.contains('colin'))return;const c=ensureCols().find(x=>x.id===e.target.closest('li').dataset.cid),v=e.target.value.trim();if(c&&v){c.name=v;save('planner/settings')}});
+$('#coll').addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b)return;const cols=ensureCols(),id=b.closest('li').dataset.cid,i=cols.findIndex(x=>x.id===id);if(i<0)return;
+ if(b.dataset.cm==='del'){if(cols.length<=1){toast('Keep at least one column.');return}if(!confirm(`Delete "${colShort(id)}"? Its items are hidden, not erased, and come back if you add the column again with Undo.`))return;const[g]=cols.splice(i,1);save('planner/settings');renderCols();toast(`Deleted ${colShort(g.id)}`,{label:'Undo',fn:()=>{ensureCols().splice(i,0,g);save('planner/settings');renderCols();if(S.view==='month')render()}});return}
+ const j=b.dataset.cm==='up'?i-1:i+1;if(j<0||j>=cols.length)return;[cols[i],cols[j]]=[cols[j],cols[i]];save('planner/settings');renderCols()});
+$('#coladd').addEventListener('click',()=>{const cols=ensureCols();if(cols.length>=6){toast('Six columns is the most that fit nicely.');return}cols.push({id:'c'+uid(),name:'New column',w:1});save('planner/settings');renderCols();const a=document.querySelectorAll('.colin');const l=a[a.length-1];l&&(l.focus(),l.select())});
 $('#thx').addEventListener('click',()=>$('#thd').close());
 $('#thl').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;const s=cache['planner/settings'];if(s){s.theme=b.dataset.th;save('planner/settings')}applyTheme(b.dataset.th);renderThemes()});
 async function start(session){
