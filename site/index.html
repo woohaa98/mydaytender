@@ -85,10 +85,15 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .legend i{width:18px;height:5px;border-radius:3px;background:#c9d4cc}
 .cards{display:flex;flex-wrap:wrap;gap:20px;margin-top:36px}
 .card{flex:1 1 460px;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.card h3{font:400 28px 'Fraunces','Noto Serif KR',Georgia,serif}
+.says{flex:1 1 380px;display:flex;flex-direction:column;gap:10px;max-width:520px}
+.say{border:1px solid var(--line);border-radius:16px;padding:14px 18px;background:#fff}
+.say .q{margin:0 0 6px;font:italic 400 18px/1.4 'Fraunces','Noto Serif KR',Georgia,serif}
+.say .a{margin:0;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.say .a b{background:var(--hl);color:var(--hlink);font-weight:600;border-radius:6px;padding:2px 8px;font-size:13px}
+.card h3{font:500 28px 'Fraunces','Noto Serif KR',Georgia,serif}
 .card p{color:#3d4842}
 .well{background:var(--sage);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .well.row{flex-direction:row;flex-wrap:wrap}
+.sw{width:28px;height:28px;border-radius:50%;display:inline-block;box-shadow:inset 0 -6px 0 rgba(220,243,106,.9)}
 .chip{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600}
 .chip span{font-weight:400;color:var(--mut)}
 .yr{display:flex;align-items:center;gap:12px;font-size:14px}.yr b{width:36px;font-weight:400;color:var(--mut)}.yr span{background:#fff;border-radius:8px;padding:6px 12px;flex:1}
@@ -96,7 +101,7 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .bar .t{display:flex;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}
 .bar .tr{height:8px;border-radius:999px;background:#dfe6e0;margin-top:4px;overflow:hidden}.bar .tr i{display:block;height:100%;border-radius:999px;background:var(--acc)}
 .princ{display:flex;flex-wrap:wrap;gap:28px 36px;border-top:2px solid var(--ink);padding-top:32px}
-.princ div{flex:1 1 200px}.princ h3{font-size:18px;font-weight:600;margin-bottom:6px}.princ p{color:var(--mut);font-size:16px}
+.princ div{flex:1 1 170px}.princ h3{font-size:18px;font-weight:600;margin-bottom:6px}.princ p{color:var(--mut);font-size:16px}
 .creed{background:var(--moss);color:var(--band);padding:80px 0}
 .creed .split>p:first-child{font-size:19px;color:var(--soft);max-width:32ch;flex:1 1 300px}
 .creed .lines{font:400 clamp(26px,3.2vw,36px)/1.35 'Fraunces','Noto Serif KR',Georgia,serif;flex:1 1 460px}
@@ -195,28 +200,53 @@ footer span{margin-right:auto}
  </div>
 </section>
 
+<section id="say">
+ <div class="wrap split">
+  <div>
+   <h2 class="disp">Just say it. It finds its place.</h2>
+   <p class="measure" style="margin-bottom:14px">Tap + Add, then type or use your phone's microphone. Say it the way you'd tell a friend, and My DayTender puts it where it belongs.</p>
+   <p class="measure mut">A day goes on your month, in the right column. Spending goes to your budget. Something to buy goes on your shopping list. A show, a book or a restaurant for your next trip is kept for later. You check the preview, then tap Add.</p>
+  </div>
+  <div class="says" aria-label="Examples of + Add">
+   <div class="say"><p class="q">"Pick up the mail on Monday, before Thursday"</p><p class="a"><b>Month</b>Mon · Personal to-dos · by Thu</p></div>
+   <div class="say"><p class="q">"School pickup Monday, Tuesday and Wednesday next week"</p><p class="a"><b>Month</b>Three days · Events &amp; meetings</p></div>
+   <div class="say"><p class="q">"I spent $20 at the restaurant yesterday"</p><p class="a"><b>Finance</b>$20 · Dining out · yesterday</p></div>
+   <div class="say"><p class="q">"Rain boots for Leo, about $40"</p><p class="a"><b>Shopping</b>This month · for Leo · ~$40</p></div>
+   <div class="say"><p class="q">"That café in Seoul they mentioned on the show"</p><p class="a"><b>Travel ideas</b>Seoul</p></div>
+  </div>
+ </div>
+</section>
+
 <section id="whole">
  <div class="wrap">
   <h2 class="disp" style="margin-bottom:10px">One notebook for your whole life</h2>
-  <p class="mut measure">Start with Month, Travel and Notes. Add the pages your life needs, and leave out the rest.</p>
+  <p class="mut measure">Start with Month, Travel and Notes. Add the pages your life needs, put them in the order you like, and leave out the rest.</p>
   <div class="cards">
    <article class="card"><h3>Month</h3><p>A day-by-day ledger with columns you name, add, move and resize. Weekly routines repeat on their own, and the local forecast sits beside each day.</p>
     <div class="well row"><span class="chip">Family &amp; friends</span><span class="chip">Study &amp; practice <span>2–3 hrs</span></span><span class="chip">Self-care</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Column</span></div>
     <div class="well"><div class="nt" style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap"><span><b style="font-weight:600;margin-right:8px">Tue 2</b>Weekly consultation 8 am <small style="display:inline;color:var(--mut)">↻ weekly</small></span><span style="color:var(--mut);white-space:nowrap;font-size:14px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg> 48°</span></div></div></article>
-   <article class="card"><h3>Travel</h3><p>Trips and milestones by month, each with a day-by-day plan you can email to your partner.</p>
-    <div class="well"><div class="yr"><b>Apr</b><span>Seoul · family · 10 days</span></div><div class="yr"><b>Jun</b><span>Graduation weekend</span></div><div class="yr"><b>Dec</b><span>Maui · in 19 days</span></div></div></article>
+   <article class="card"><h3>Travel</h3><p>Trips and milestones by month, each with a day-by-day plan you can email to your partner. Plus a someday list of places and things to do, kept by city.</p>
+    <div class="well"><div class="yr"><b>Apr</b><span>Seoul · family · 10 days</span></div><div class="yr"><b>Dec</b><span>Maui · in 19 days</span></div><div class="nt">Onion café, the bakery from the show<small>Someday · Seoul</small></div></div></article>
    <article class="card"><h3>Notes</h3><p>Catch the little things to remember, and place any of them on the right day when it's time.</p>
     <div class="well"><div class="nt">Gift idea for Mom: the blue scarf from Seochon<small>Pinned</small></div><div class="nt">Renew passports before spring<small style="color:var(--acc)">On Thu, Jan 8</small></div></div></article>
    <article class="card"><h3>Diary</h3><p>A few lines of reflection each day, with a gentle prompt. Skip a day whenever you like.</p>
     <div class="well"><div class="nt"><small style="font-style:italic;font-size:14px;margin-bottom:4px">What felt good today, even a little?</small>A slow walk with the dog before the rain came in.</div></div></article>
-   <article class="card"><h3>Finance</h3><p>A monthly target, split however you like, with spending logged as it happens. Clear, never alarming.</p>
+   <article class="card"><h3>Finance</h3><p>A monthly target, split however you like, with spending logged as it happens. Fixed amounts like a transfer to family are one tap: Paid. Clear, never alarming.</p>
     <div class="well" style="gap:12px">
      <div class="bar"><div class="t"><span>Groceries</span><span>$740 of $1,200</span></div><div class="tr"><i style="width:62%"></i></div></div>
      <div class="bar"><div class="t"><span>Dining out</span><span>$430 of $500</span></div><div class="tr"><i style="width:86%"></i></div></div>
      <div class="bar"><div class="t"><span>Kids &amp; activities</span><span>$50 past plan</span></div><div class="tr"><i style="width:100%;background:#8f8470"></i></div></div>
     </div></article>
-   <article class="card"><h3>Pages you choose</h3><p>Turn on only what you'll use, in the order you like. Make your own list pages too.</p>
-    <div class="well row"><span class="chip">Finance</span><span class="chip">Diary</span><span class="chip">Media <span>shows, movies, books</span></span><span class="chip">Projects</span><span class="chip">Recipes</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Books to read</span></div></article>
+   <article class="card"><h3>Trackers</h3><p>For the things you keep an eye on over time. Hours toward a goal that gently re-plan the weeks ahead, a cycle with its usual rhythm, prescription refills, and renewals to cancel before they charge.</p>
+    <div class="well">
+     <div class="bar"><div class="t"><span>Internship hours</span><span>96 of 255</span></div><div class="tr"><i style="width:38%;background:var(--hl)"></i></div></div>
+     <div class="nt">Order a prescription refill<small>by Mon, Jan 4 · shows on your month</small></div>
+     <div class="nt">Cancel a streaming trial<small>by Jan 3 · renews Jan 10</small></div></div></article>
+   <article class="card"><h3>Shopping</h3><p>What you need to buy, sorted by this month, next month or someday. See what's left in your budget, and log it in Finance when you buy.</p>
+    <div class="well"><div class="nt">Rain boots<small>for Leo · ~$40 · this month</small></div><div class="nt">Winter jacket<small>for June · ~$80 · next month</small></div><div class="nt" style="display:flex;justify-content:space-between;align-items:center"><span class="hlt">Printer ink</span><small style="display:inline">Bought · logged</small></div></div></article>
+   <article class="card"><h3>Pages you choose</h3><p>Turn on only what you'll use, and drag the tabs into the order you like. Pick a color you love. Make your own list pages too.</p>
+    <div class="well row"><span class="chip">Diary</span><span class="chip">Media <span>shows, movies, books</span></span><span class="chip">Projects</span><span class="chip">Recipes</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Books to read</span></div>
+    <div class="well row" aria-label="Color themes"><span class="sw" style="background:#2b4a3a"></span><span class="sw" style="background:#5b7864"></span><span class="sw" style="background:#7a4a38"></span><span class="sw" style="background:#2f4858"></span><span class="sw" style="background:#4d3755"></span><span class="sw" style="background:#14241b"></span></div></article>
   </div>
   <p class="small" style="margin-top:18px">Examples above are sample content.</p>
  </div>
@@ -228,6 +258,7 @@ footer span{margin-right:auto}
   <div><h3>Shaped like your life</h3><p>Name your columns, choose your pages, keep only what you use. No system to build or maintain.</p></div>
   <div><h3>Nothing required</h3><p>No tags, priorities or deadlines unless you want them.</p></div>
   <div><h3>A private space</h3><p>Your plans are yours. Write in English, 한국어, or both.</p></div>
+  <div><h3>Made for your phone too</h3><p>Add it to your home screen and it opens like an app, right at today.</p></div>
  </div>
 </section>
 
