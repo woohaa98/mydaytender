@@ -101,7 +101,8 @@ body{padding-bottom:72px}
 .qarow{display:flex;gap:8px;align-items:center;margin-top:12px}.qarow input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
-.tsaved{margin-bottom:10px}.tsaved .it{display:flex;align-items:center;gap:6px}
+.tsaved{margin-bottom:10px}
+.ideas{margin-top:40px}.ideaf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 14px}.ideah{font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}.ideas .it{display:flex;align-items:center;gap:6px}.tsaved .it{display:flex;align-items:center;gap:6px}
 .qadest{display:flex;flex-wrap:wrap;gap:6px}.qalab{font-size:12px;color:var(--mut);margin:0 0 4px}
 .qafin{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:10px}.qafin .fld{min-width:0}.qafin input,.qafin select{min-width:0;width:100%}@media(max-width:420px){.qafin{grid-template-columns:1fr 1fr}.qafin .fld:last-child{grid-column:1/-1}}
 .qacols{display:flex;flex-wrap:wrap;gap:6px}.qacol{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:36px}.qacol.on{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:600}
@@ -476,6 +477,7 @@ dialog .fld{margin-bottom:12px}
   <div id="qamonth"><div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qamulti"></p><p class="qadl" id="qadl"></p></div>
   <div class="qacols" id="qacols" role="group" aria-label="Column"></div></div>
   <div class="qafin" id="qafin" hidden><label class="fld"><span>Amount ($)</span><input id="qaamt" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="fld"><span>Category</span><select id="qacat"></select></label><label class="fld"><span>Date</span><input id="qafd" type="date"></label></div>
+  <label class="fld" id="qaidw" hidden><span>Where</span><input id="qaw" placeholder="Seoul"></label>
   <label class="fld" id="qamk" hidden><span>Kind</span><select id="qakind"></select></label>
  </div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="qax">Cancel</button><button class="btn pri" id="qago">Add</button></div></form></dialog>
@@ -652,7 +654,7 @@ function renderTravel(){
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
    return `<section class="yrow${mk===now?' now':''}${mk<now?' gone':''}"><div class="ym"><span class="dn">${name}</span></div><div class="ycards">${ts.map(card).join('')}<button class="add" data-act="ytrip" data-m="${mk}">+ <span>${ts.length?'Add':'Plan something'}</span></button></div><div class="yamt">${sum?money(sum):''}</div></section>`}).join('');
   S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
-  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="ylist"><div class="yhead"><div>Month</div><div>Plans</div><div class="yamt">Budget</div></div>${yrows}</div><div class="ttot"><span>Total for ${S.year}</span><span class="amt">${money(total)}</span></div>${list.length?shareHTML('Share the year plan'):''}</div>`;
+  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="ylist"><div class="yhead"><div>Month</div><div>Plans</div><div class="yamt">Budget</div></div>${yrows}</div><div class="ttot"><span>Total for ${S.year}</span><span class="amt">${money(total)}</span></div>${ideasHTML()}${list.length?shareHTML('Share the year plan'):''}</div>`;
   return;
  }
  const rows=list.map(t=>{const mo=tripMonth(t);return `<button class="trow${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}">
@@ -663,7 +665,7 @@ function renderTravel(){
  S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px">
 ${list.length?`<div class="trips">${rows}</div><div class="ttot"><span>Total</span><span class="amt">${money(total)}</span></div>`:`<p class="empty">No trips for ${S.year} yet. Add one with “New trip”.</p>`}
-${list.length?shareHTML('Share the year plan'):''}</div>`;
+${ideasHTML()}${list.length?shareHTML('Share the year plan'):''}</div>`;
 }
 function yearText(list,total){
  const L=[`${S.year} travel plan`,''];
@@ -722,6 +724,20 @@ ${shareHTML('Email this trip to your partner')}</div>`;
  updateProgress();
 }
 
+/* ---------- travel ideas (someday backlog) ---------- */
+const ideas=()=>{const T=cache['planner/trips'];return T.ideas||(T.ideas=[])};
+function ideaWhere(raw){const known=[...new Set([...ideas().map(x=>x.where).filter(Boolean),...trips().map(t=>(t.name||'').replace(/\s*(trip|vacation|visit)\s*$/i,'').trim()).filter(n=>n&&!/^new$/i.test(n))])];
+ const low=raw.toLowerCase();for(const k of known.sort((a,b)=>b.length-a.length))if(new RegExp('\\b'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(low))return k;
+ const m=raw.match(/\b(?:in|at|near|around|to)\s+((?:[A-Z][\w'-]+)(?:\s+[A-Z][\w'-]+){0,2})/);return m?m[1]:''}
+function ideasHTML(){const L=ideas();const f=S.ifilter||'',places=[...new Set(L.map(x=>x.where||''))].filter(Boolean).sort();
+ const shown=L.filter(x=>!f||x.where===f),groups={};shown.forEach(x=>{(groups[x.where||'']=groups[x.where||'']||[]).push(x)});
+ const keys=Object.keys(groups).sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
+ const li=x=>`<li class="it${x.d?' done':''}" data-iid="${esc(x.id)}"><button class="txt" data-act="idea-toggle" aria-pressed="${!!x.d}" title="${x.d?'Been there':'Tap once you have been'}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="idea-del" aria-label="Remove">${I.del}</button></li>`;
+ return `<section class="ideas"><h2 class="sec">Places and things to do someday</h2><p class="mvt">Ideas you come across, kept by place. They don't need a trip yet.</p>
+<form id="idf" class="ideaf" autocomplete="off"><label class="fld" style="flex:2 1 220px"><span>Idea</span><input id="idt" placeholder="Mingles, the restaurant from the show" required></label><label class="fld" style="flex:1 1 140px"><span>Where</span><input id="idw" placeholder="Seoul" list="idwl"></label><datalist id="idwl">${places.map(w=>`<option value="${esc(w)}">`).join('')}</datalist><button class="btn">Add</button></form>
+${places.length>1?`<div class="mchips" role="group" aria-label="Show only">${['',...places].map(w=>`<button type="button" data-act="idea-filter" data-w="${esc(w)}" aria-pressed="${f===w}">${w?esc(w):'All'}</button>`).join('')}</div>`:''}
+${keys.length?keys.map(k=>`<h3 class="ideah">${k?esc(k):'Anywhere'}</h3><ul class="items">${groups[k].map(li).join('')}</ul>`).join(''):'<p class="empty">Nothing saved yet. Use + Add or the box above when something catches your eye.</p>'}</section>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='idf')return;e.preventDefault();const t=$('#idt').value.trim();if(!t)return;const w=$('#idw').value.trim()||ideaWhere(t);ideas().push({id:uid(),t,where:w,d:false,at:Date.now()});save('planner/trips');render()});
 /* ---------- notes ---------- */
 function renderNotes(){
  const list=cache['planner/notes'].list;
@@ -1133,25 +1149,25 @@ function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},lea
 const QMED=[[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
 function qTripsList(){const L=(cache['planner/trips']||{list:[]}).list;return L.filter(t=>!(t.end&&t.end<today)).concat(L.filter(t=>t.end&&t.end<today))}
 function qDestGuess(p,raw){const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
- for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='media'||d==='month'||d==='finance'||qTripsList().some(t=>'trip:'+t.id===d))return d}
+ for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='media'||d==='month'||d==='finance'||d==='travel'||qTripsList().some(t=>'trip:'+t.id===d))return d}
  if(p.amt&&!p.dl&&(QSPEND.test(raw)||!p.has||p.dd<=today))return'finance';
  if(p.every.length)return'month';
  if(p.has&&(p.marked||!QMED.some(([re])=>re.test(raw))))return'month';
- for(const t of qTripsList()){const ws=qTok(t.name||'');if(ws.some(w=>toks.includes(w)))return'trip:'+t.id}
+ if(ideaWhere(raw)&&(/\b(restaurant|cafe|café|bakery|bar|hotel|museum|beach|hike|trail|market|temple|palace|park|shop|spa|gallery|street|neighborhood|island|visit|go to|eat|try)\b/i.test(raw)||qTripsList().some(t=>qTok(t.name||'').some(w=>toks.includes(w)))))return'travel';
+ if(/\b(restaurant|cafe|café|bakery|hotel|museum|beach|hike|trail|temple|palace|island)\b/i.test(raw)&&!QMED.some(([re])=>re.test(raw.replace(/on the show|on tv|on netflix/ig,''))))return'travel';
  if(QMED.some(([re])=>re.test(raw)))return'media';
  return'notes'}
 qParse.clean=qCleanLead;
 const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
 function qMedText(t){return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
 const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
-function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
+function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
 function qaPreview(){const raw=$('#qai').value;if(!raw.trim()){$('#qap').hidden=true;return}const p=qParse(raw);Q.p=p;
- if(!Q.destPicked)Q.dest=qDestGuess(p,raw);
+ if(!Q.destPicked)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
  if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const tl=(cache['planner/trips']||{list:[]}).list.filter(t=>t.name&&!/^new trip$/i.test(t.name.trim())&&(t.end?t.end>=today:(t.start?t.start>=today:true))).sort((a,b)=>(a.start||'9')<(b.start||'9')?-1:1).slice(0,2),dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],...tl.map(t=>['trip:'+t.id,'Trip: '+(t.name||'trip')])];
- if(Q.dest.startsWith('trip:')&&!tl.some(t=>'trip:'+t.id===Q.dest)){const t=trips().find(x=>'trip:'+x.id===Q.dest);if(t)dests.push([Q.dest,'Trip: '+t.name])}
+ const dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
- $('#qamonth').hidden=Q.dest!=='month';$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
+ $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
  const multi=p.every.length||p.dds.length>1;$('#qadd').closest('.fld').hidden=!!multi;
  $('#qamulti').textContent=p.every.length?`Repeats every ${p.every.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>WD[d]).join(', ')}`:p.dds.length>1?`On ${p.dds.map(d=>`${WD[qDow(d)]} ${md(d)}`).join(', ')}`:'';
  if(Q.dest==='finance'){const fd=(Q.fdEdited&&$('#qafd').value)||(p.dds[0]||today);if(!Q.fdEdited)$('#qafd').value=fd;if(!Q.amtEdited)$('#qaamt').value=p.amt||'';
@@ -1168,7 +1184,7 @@ $('#qat').addEventListener('input',()=>Q.tEdited=true);
 $('#qadd').addEventListener('input',()=>Q.dEdited=true);
 $('#qadest').addEventListener('click',e=>{const b=e.target.closest('[data-qdest]');if(!b)return;Q.dest=b.dataset.qdest;Q.destPicked=true;qaPreview()});
 $('#qakind').addEventListener('change',()=>Q.mkPicked=true);
-$('#qacat').addEventListener('change',()=>Q.catPicked=true);$('#qaamt').addEventListener('input',()=>Q.amtEdited=true);$('#qafd').addEventListener('input',()=>{Q.fdEdited=true;Q.catPicked=true});
+$('#qacat').addEventListener('change',()=>Q.catPicked=true);$('#qaw').addEventListener('input',()=>Q.wEdited=true);$('#qaamt').addEventListener('input',()=>Q.amtEdited=true);$('#qafd').addEventListener('input',()=>{Q.fdEdited=true;Q.catPicked=true});
 $('#qacols').addEventListener('click',e=>{const b=e.target.closest('[data-qcol]');if(!b)return;Q.col=b.dataset.qcol;Q.picked=true;qaPreview()});
 $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPreview();if(!Q.p)return;
  let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text)return;
@@ -1180,6 +1196,8 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPrevi
   toast('Saved to Notes',{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/notes');if(S.view==='notes')render()}});return}
  if(Q.dest==='media'){$('#qad').close();const mp=lpath('media');if(!cache[mp])await load(mp,{items:[]});const L=cache[mp].items,it={id:uid(),t:text,kind:$('#qakind').value||'Other',where:'',d:false};L.push(it);save(mp);if(S.view==='media')render();
   toast(`Saved to Media${getMenu().includes('media')?'':' (turn it on with +)'}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save(mp);if(S.view==='media')render()}});return}
+ if(Q.dest==='travel'){$('#qad').close();const L=ideas(),it={id:uid(),t:text,where:$('#qaw').value.trim(),d:false,at:Date.now()};L.push(it);save('planner/trips');if(S.view==='travel')render();
+  toast(`Saved to Travel ideas${it.where?` · ${it.where}`:''}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
  if(Q.dest&&Q.dest.startsWith('trip:')){$('#qad').close();const t=trips().find(x=>'trip:'+x.id===Q.dest);if(!t)return;const L=t.saved||(t.saved=[]),it={id:uid(),t:text,d:false};L.push(it);save('planner/trips');if(S.view==='travel')render();
   toast(`Saved to ${t.name}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
  if(!col)return;
@@ -1378,6 +1396,9 @@ document.addEventListener('click',e=>{
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'idea-filter':S.ifilter=b.dataset.w;render();break;
+ case'idea-toggle':case'idea-del':{const L=ideas(),i=L.findIndex(x=>x.id===b.closest('li').dataset.iid);if(i<0)break;
+  if(act==='idea-toggle'){L[i].d=!L[i].d;save('planner/trips');render()}else{const[x]=L.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{L.splice(i,0,x);save('planner/trips');render()}})}break}
  case'ts-toggle':case'ts-del':{const t=trips().find(x=>x.id===S.trip),i=t&&(t.saved||[]).findIndex(x=>x.id===b.closest('li').dataset.sid);if(!t||i<0)break;
   if(act==='ts-toggle'){t.saved[i].d=!t.saved[i].d;save('planner/trips');render()}else{const[x]=t.saved.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{t.saved.splice(i,0,x);save('planner/trips');render()}})}break}
  case'm-toggle':{const it=cache[lpath('media')].items.find(x=>x.id===b.closest('li').dataset.mid);if(!it)return;it.d=!it.d;if(it.d)it.doneAt=Date.now();save(lpath('media'));render();break}
