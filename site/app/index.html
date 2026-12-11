@@ -155,6 +155,12 @@ body.carding{cursor:grabbing}
 .rfset{font-size:14px;color:var(--mut);margin:6px 0 10px}.tkin.rfnum{width:56px;min-width:0;max-width:60px;min-height:32px;display:inline-block;text-align:center;border-color:var(--line);padding:0 4px;margin:2px 2px}
 .rfstat{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 12px}.rfstat div{min-width:80px}.rfstat dt{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.rfstat dd{margin:2px 0 0;font-size:18px}.rfstat small{display:block;font-size:12px;color:var(--mut)}
 .rfstat .hl{padding:0 6px;border-radius:4px}
+.rngrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;margin-top:22px}
+.rncard{border:1px solid var(--line);border-radius:16px;padding:12px 16px 14px;background:var(--bg)}.rncard.done{opacity:.75}
+.rncard .rfhead .fpaid{margin-left:4px}
+.rngrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:8px}.rngrid .fld{min-width:0}.rngrid .fld input,.rngrid .fld select{min-width:0;width:100%}
+.rnnote{margin:10px 0 0;font-size:14px;color:var(--mut)}.rnnote .hl{padding:0 6px;border-radius:4px}
+@media(max-width:420px){.rngrid2{grid-template-columns:1fr}}
 .rflog{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tkin.rfdate{max-width:175px;min-width:150px;width:auto;border-color:var(--line)}
 .rfhist{font-size:13px;color:var(--mut);margin:10px 0 0;display:flex;flex-wrap:wrap;gap:4px 10px}.rfhist span{display:inline-flex;align-items:center}.rfhist .ic{width:24px;height:24px}.rfhist .ic svg{width:12px;height:12px}.lcard .tkbig{display:block;font-size:15px;color:var(--ink)}.lcard .tkbig .hl{display:inline;font-size:20px;color:var(--hlink)}.lcard .tkbar{display:block}.tkbig .hl{font-weight:600}
 .tkbar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 2px}.tkbar i{display:block;height:100%;background:var(--hl)}
@@ -892,7 +898,7 @@ function renderTrackers(){
  const card=t=>{if(tkKind(t)!=='amount')return kindCard(t);const m=tkSum(t),pc=m.goal?Math.min(100,m.done/m.goal*100):0;return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkbig"><span class="hl">${tkFmt(m.done)}</span> of ${tkFmt(m.goal)} ${esc(t.unit||'')}</span><span class="tkbar"><i style="width:${pc}%"></i></span>${m.started&&m.need>0&&m.ahead.length?`<small>About ${tkF1(m.avg)} ${esc(t.unit||'')} ${TKPER[tkP(t)].per} from here</small>`:m.need<=0&&m.started?'<small>Goal reached</small>':''}</button>`};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${list.length?`<div class="lgrid">${list.map(card).join('')}</div>`:''}
 <form id="tkf" class="tknew" autocomplete="off"><h2 class="sec" style="font-size:24px;width:100%;margin:${list.length?'36px':'0'} 0 4px">New tracker</h2>
-<label class="fld" style="flex:1 1 100%"><span>What to track</span><select id="tkk"><option value="amount">Amounts toward a goal (like internship hours)</option><option value="dates">Start and end dates (like a cycle)</option><option value="refill">Refills (like prescriptions)</option></select></label>
+<label class="fld" style="flex:1 1 100%"><span>What to track</span><select id="tkk"><option value="amount">Amounts toward a goal (like internship hours)</option><option value="dates">Start and end dates (like a cycle)</option><option value="refill">Refills (like prescriptions)</option><option value="renew">Renewals (like annual fees and subscriptions)</option></select></label>
 <label class="fld" style="flex:2 1 220px"><span>Name</span><input id="tkn" required placeholder="Internship hours"></label>
 <label class="fld tkamt" style="flex:1 1 90px"><span>Unit</span><input id="tku" value="hrs"></label>
 <label class="fld tkamt" style="flex:1 1 110px"><span>Track by</span><select id="tkp"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></label>
@@ -903,7 +909,7 @@ function renderTrackers(){
 <button class="btn pri">Make tracker</button><p class="mvt tkamt" style="width:100%;margin:0">You can change any week's target, add weeks and name sections like Winter or Spring afterward.</p></form></div>`;
 }
 function renderTracker(t){
- if(tkKind(t)==='dates')return renderDates(t);if(tkKind(t)==='refill')return renderRefill(t);
+ if(tkKind(t)==='dates')return renderDates(t);if(tkKind(t)==='refill')return renderRefill(t);if(tkKind(t)==='renew')return renderRenew(t);
  const m=tkSum(t),u=esc(t.unit||'');
  $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="tk-back">‹ Trackers</button><h1><input class="h1in" data-tkf="name" value="${esc(t.name)}" aria-label="Tracker name"></h1>
 <p class="sub">${esc(tkLine(t,m))}</p></div></div>`;
@@ -930,12 +936,12 @@ function renderTracker(t){
 <div class="tacts"><button class="btn" data-act="tk-radd">+ Add a ${TKPER[tkP(t)].one.toLowerCase()}</button><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`;
  const c=$('.tkcur');if(c&&!S.tkScrolled){S.tkScrolled=true;requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}
 }
-document.addEventListener('change',e=>{if(e.target.id!=='tkk')return;const k=e.target.value;document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder={amount:'Internship hours',dates:'Cycle',refill:'Prescriptions'}[k];
+document.addEventListener('change',e=>{if(e.target.id!=='tkk')return;const k=e.target.value;document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder={amount:'Internship hours',dates:'Cycle',refill:'Prescriptions',renew:'Cards and subscriptions'}[k];
  document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'});
 document.addEventListener('submit',e=>{if(e.target.id!=='tkf')return;e.preventDefault();
  const n=Math.max(1,Math.min(400,parseInt($('#tkw').value)||1)),st=$('#tks').value||today,tg=$('#tkt').value;
- const kind=$('#tkk').value;if(kind!=='amount'){const t=kind==='dates'?{id:uid(),name:$('#tkn').value.trim(),kind,logs:[],cal:false}:{id:uid(),name:$('#tkn').value.trim(),kind,cal:true,meds:[{id:uid(),name:'',days:'90',lead:'7',fills:[]}]};
-  cache[TKP].items.push(t);save(TKP);S.tk=t.id;render();scrollTo(0,0);if(kind==='refill')setTimeout(()=>{const x=$('[data-rf=name]');x&&x.focus()},50);return}
+ const kind=$('#tkk').value;if(kind!=='amount'){const t=kind==='renew'?{id:uid(),name:$('#tkn').value.trim(),kind,cal:true,subs:[rnNew()]}:kind==='dates'?{id:uid(),name:$('#tkn').value.trim(),kind,logs:[],cal:false}:{id:uid(),name:$('#tkn').value.trim(),kind,cal:true,meds:[{id:uid(),name:'',days:'90',lead:'7',fills:[]}]};
+  cache[TKP].items.push(t);save(TKP);S.tk=t.id;render();scrollTo(0,0);if(kind!=='dates')setTimeout(()=>{const x=$('[data-rf=name],[data-rn=name]');x&&x.focus()},50);return}
  const per=$('#tkp').value||'week',t={id:uid(),name:$('#tkn').value.trim(),unit:$('#tku').value.trim(),goal:$('#tkg').value,period:per,rows:tkMake(st,n,per,tg)};tkBalance(t);
  cache[TKP].items.push(t);save(TKP);S.tk=t.id;S.tkScrolled=false;render();scrollTo(0,0)});
 document.addEventListener('change',e=>{if(e.target.id!=='tsa')return;const t=(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
@@ -962,6 +968,7 @@ function rfStat(m){const f=[...(m.fills||[])].sort(),last=f[f.length-1];if(!last
 function kindCard(t){let line='';
  if(tkKind(t)==='dates'){const s=dtStats(t);line=s.open?`Started ${md(s.open.from)} · day ${dDiff(s.open.from,today)+1}`:s.next?`Next expected around ${md(s.next)}`:s.L.length?`${s.L.length} logged`:'Nothing logged yet';
   if(s.aGap)line+=`<br><small>Typical cycle ${s.aGap} days${s.aLen?` · lasts ${s.aLen} days`:''}</small>`}
+ else if(tkKind(t)==='renew'){const n=rnList(t).filter(x=>!x.s.done)[0];line=n?`${n.s.plan==='cancel'?'Cancel':'Check'} ${esc(n.s.name||'item')} by ${md(n.by)}`:'Nothing coming up'}
  else{line=(t.meds||[]).filter(m=>m.name||m.fills.length).map(m=>{const r=rfStat(m);return `${esc(m.name||'Medication')}: ${r.last?(r.toBy<=0?`<span class="hl">order now</span>`:`order by ${md(r.by)}`):'no refill logged'}`}).join('<br>')||'No medications yet'}
  return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkline">${line}</span></button>`}
 function kindHero(t,sub){$('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="tk-back">‹ Trackers</button><h1><input class="h1in" data-tkf="name" value="${esc(t.name)}" aria-label="Tracker name"></h1><p class="sub">${sub}</p></div></div>`}
@@ -991,6 +998,7 @@ ${calBox(t,'Puts "Order …" on the order-by date. If that day has passed, it sh
 <div class="tacts"><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`}
 function tkCalChips(date){const L=cache[TKP];if(!L)return'';let out='';
  L.items.forEach(t=>{if(!t.cal)return;
+  if(tkKind(t)==='renew')rnList(t).forEach(x=>{if(x.s.done)return;const on=x.by>=today?x.by:(x.renew>=today?today:null);if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}" title="Renews ${md(x.renew)}">${x.s.plan==='cancel'?'Cancel':'Renews:'} ${esc(x.s.name||'item')}</button>`});
   if(tkKind(t)==='dates'){const s=dtStats(t);if(s.next&&!s.open&&s.next===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">${esc(t.name)} expected</button>`}
   if(tkKind(t)==='refill')(t.meds||[]).forEach(m=>{const r=rfStat(m);if(!r.last)return;const on=r.by>=today?r.by:today;if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">Order ${esc(m.name||'refill')}</button>`})});
  return out}
@@ -1000,6 +1008,35 @@ document.addEventListener('change',e=>{const el=e.target,t=S.view==='trackers'&&
  if(el.id==='tkcal'){t.cal=el.checked;save(TKP);return}
  if(el.dataset.dl){const x=t.logs.find(l=>l.id===el.closest('tr').dataset.lid);if(!x)return;x[el.dataset.dl]=el.value;if(x.to&&x.to<x.from)x.to='';save(TKP);setTimeout(render,0);return}
  if(el.dataset.rf){const m=t.meds.find(q=>q.id===el.closest('[data-mid]').dataset.mid);if(!m)return;m[el.dataset.rf]=el.value.trim();save(TKP);if(el.dataset.rf!=='name')setTimeout(render,0)}});
+/* ---------- renewals ---------- */
+const rnNew=()=>({id:uid(),name:'',renew:'',repeat:'year',fee:'',plan:'cancel',by:'',done:false});
+function addMonths(d,n){const x=parse(d),day=x.getDate(),y=new Date(x.getFullYear(),x.getMonth()+n,1);y.setDate(Math.min(day,new Date(y.getFullYear(),y.getMonth()+1,0).getDate()));return ymd(y)}
+function rnNext(sb){let renew=sb.renew,by=sb.by||(renew?addDays(renew,-7):'');if(!renew)return{renew:'',by};
+ if(sb.repeat!=='none'&&!sb.done){const step=sb.repeat==='month'?1:12;let k=0;while(renew<today&&k<600){renew=addMonths(sb.renew,step*++k)}if(k&&sb.by)by=addMonths(sb.by,step*k);else if(k)by=addDays(renew,-7)}
+ return{renew,by}}
+function rnList(t){return(t.subs||[]).map(sb=>({s:sb,...rnNext(sb)})).sort((a,b)=>(a.s.done-b.s.done)||((a.by||'9')<(b.by||'9')?-1:1))}
+function renderRenew(t){const L=rnList(t),nx=L.filter(x=>!x.s.done&&x.by)[0];
+ const yearly=(t.subs||[]).filter(sb=>!sb.done&&sb.plan==='keep').reduce((k,sb)=>k+tkNum(sb.fee)*(sb.repeat==='month'?12:1),0);
+ kindHero(t,esc(nx?`Next: ${nx.s.plan==='cancel'?'cancel':'check'} ${nx.s.name||'item'} by ${md(nx.by)} (renews ${md(nx.renew)})`:'Add a card or subscription with its renewal date.')+(yearly?` · ${esc(fmt(yearly))} a year in fees you're keeping`:''));
+ const row=({s:sb,renew,by})=>{const left=by?dDiff(today,by):null;return `<article class="rncard${sb.done?' done':''}" data-sid="${esc(sb.id)}">
+<div class="rfhead"><input class="rfname" data-rn="name" value="${esc(sb.name)}" placeholder="Card or subscription" aria-label="Name">
+<button type="button" class="fpaid${sb.done?' on':''}" data-act="rn-done" aria-pressed="${!!sb.done}">${sb.done?(sb.plan==='cancel'?'Cancelled':'Done'):(sb.plan==='cancel'?'Mark cancelled':'Mark done')}</button>
+<button class="ic" data-act="rn-del" aria-label="Remove">${I.del}</button></div>
+<div class="rngrid">
+<label class="fld"><span>Renews on</span><input type="date" data-rn="renew" value="${esc(renew||sb.renew)}"></label>
+<label class="fld"><span>Repeats</span><select data-rn="repeat"><option value="year"${sb.repeat==='year'?' selected':''}>Every year</option><option value="month"${sb.repeat==='month'?' selected':''}>Every month</option><option value="none"${sb.repeat==='none'?' selected':''}>Doesn't repeat</option></select></label>
+<label class="fld"><span>Fee ($)</span><input type="number" min="0" step="0.01" inputmode="decimal" data-rn="fee" value="${esc(sb.fee)}" placeholder="0"></label>
+<label class="fld"><span>Plan</span><select data-rn="plan"><option value="cancel"${sb.plan==='cancel'?' selected':''}>Cancel before it renews</option><option value="keep"${sb.plan==='keep'?' selected':''}>Keep, just remind me</option></select></label>
+<label class="fld"><span>${sb.plan==='cancel'?'Cancel by':'Remind me on'}</span><input type="date" data-rn="by" value="${esc(by||'')}"></label>
+</div>${!sb.done&&by?`<p class="rnnote">${left>0?`${left} days to go`:left===0?'<span class="hl">Today</span>':`<span class="hl">Now</span>, renews ${md(renew)}`}</p>`:''}</article>`};
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="rngrid2">${L.map(row).join('')}</div>
+<div class="tacts"><button class="btn" data-act="rn-add">+ Add a card or subscription</button></div>
+${calBox(t,'Puts "Cancel …" on the cancel-by date (or "Renews: …" on your remind date). If that day has passed, it shows on today until you mark it done.')}
+<div class="tacts"><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`}
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.rn)return;const t=(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
+ const sb=t.subs.find(x=>x.id===el.closest('[data-sid]').dataset.sid);if(!sb)return;const f=el.dataset.rn,v=el.value.trim();
+ if(f==='renew'){const oldBy=sb.by,oldR=sb.renew;sb.renew=v;if(v&&(!oldBy||(oldR&&oldBy===addDays(oldR,-7))))sb.by=addDays(v,-7)}else sb[f]=v;
+ save(TKP);if(f!=='name')setTimeout(render,0)});
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
@@ -1192,6 +1229,11 @@ document.addEventListener('click',e=>{
  case'tk-back':S.tk=null;render();scrollTo(0,0);break;
  case'dt-end':{const t=cache[TKP].items.find(x=>x.id===S.tk),x=t&&t.logs.find(l=>l.id===b.closest('tr').dataset.lid);if(x){x.to=today<x.from?x.from:today;save(TKP);render()}break}
  case'dt-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.logs.findIndex(l=>l.id===b.closest('tr').dataset.lid);if(i<0)break;const[x]=t.logs.splice(i,1);save(TKP);render();toast('Removed',{label:'Undo',fn:()=>{t.logs.splice(i,0,x);save(TKP);render()}});break}
+ case'rn-add':{const t=cache[TKP].items.find(x=>x.id===S.tk);t.subs.push(rnNew());save(TKP);render();const a=document.querySelectorAll('[data-rn=name]');a.length&&a[a.length-1].focus();break}
+ case'rn-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.subs.findIndex(x=>x.id===b.closest('[data-sid]').dataset.sid);if(i<0)break;const[x]=t.subs.splice(i,1);save(TKP);render();toast(`Removed ${x.name||'item'}`,{label:'Undo',fn:()=>{t.subs.splice(i,0,x);save(TKP);render()}});break}
+ case'rn-done':{const t=cache[TKP].items.find(x=>x.id===S.tk),sb=t.subs.find(x=>x.id===b.closest('[data-sid]').dataset.sid);if(!sb)break;
+  if(!sb.done&&sb.plan==='keep'&&sb.repeat!=='none'){const n=rnNext(sb),step=sb.repeat==='month'?1:12;sb.renew=addMonths(n.renew,step);sb.by=n.by?addMonths(n.by,step):'';save(TKP);render();toast(`Got it. Next reminder ${md(sb.by||sb.renew)}`);break}
+  sb.done=!sb.done;if(sb.done)sb.doneOn=today;save(TKP);render();break}
  case'rf-add':{const t=cache[TKP].items.find(x=>x.id===S.tk);t.meds.push({id:uid(),name:'',days:'90',lead:'7',fills:[]});save(TKP);render();const a=document.querySelectorAll('[data-rf=name]');a.length&&a[a.length-1].focus();break}
  case'rf-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.meds.findIndex(m=>m.id===b.closest('[data-mid]').dataset.mid);if(i<0)break;const[x]=t.meds.splice(i,1);save(TKP);render();toast(`Removed ${x.name||'medication'}`,{label:'Undo',fn:()=>{t.meds.splice(i,0,x);save(TKP);render()}});break}
  case'rf-fill':{const t=cache[TKP].items.find(x=>x.id===S.tk),c=b.closest('[data-mid]'),m=t.meds.find(q=>q.id===c.dataset.mid),d=c.querySelector('.rfdate').value||today;if(!m.fills.includes(d))m.fills.push(d);save(TKP);render();toast(`Refill logged for ${md(d)}`);break}
