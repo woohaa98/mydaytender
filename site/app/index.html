@@ -1479,8 +1479,8 @@ document.addEventListener('click',e=>{
  case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
  case'l-open':S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
- case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&t.rows.map(r=>r.target);
-  if(t&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
+ case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
+  if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
  case'tk-back':S.tk=null;render();scrollTo(0,0);break;
  case'dt-end':{const t=cache[TKP].items.find(x=>x.id===S.tk),x=t&&t.logs.find(l=>l.id===b.closest('tr').dataset.lid);if(x){x.to=today<x.from?x.from:today;save(TKP);render()}break}
  case'dt-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.logs.findIndex(l=>l.id===b.closest('tr').dataset.lid);if(i<0)break;const[x]=t.logs.splice(i,1);save(TKP);render();toast('Removed',{label:'Undo',fn:()=>{t.logs.splice(i,0,x);save(TKP);render()}});break}
