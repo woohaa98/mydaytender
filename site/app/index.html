@@ -345,6 +345,10 @@ summary{cursor:pointer;color:var(--acc);margin-top:12px;min-height:32px}
 .frow.sel{background:var(--sage)}
 .fname{font:19px/1.3 var(--serif);border:0;border-bottom:1px solid transparent;background:none;padding:6px 0;min-height:40px;width:100%}
 .fname:hover,.fname:focus{border-bottom-color:var(--acc);outline:none}
+.fnm{display:flex;align-items:center;gap:8px;min-width:0}.fnm .fname{flex:1;min-width:0}
+.fpaid{flex:none;border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer;min-height:30px;white-space:nowrap}
+.fpaid:hover{border-color:var(--acc);color:var(--acc)}
+.fpaid.on{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:600}
 span.fname{display:flex;align-items:center}
 .fin{display:flex;flex-direction:column}.fin span,.fspent span,.fleft span{font-size:12px;color:var(--mut);display:block;font-weight:400}
 .fin input{border:0;border-bottom:1px solid var(--line);background:none;padding:4px 0;min-height:36px;font-size:16px;text-align:right;width:100%;font-variant-numeric:tabular-nums}
@@ -364,7 +368,7 @@ span.fname{display:flex;align-items:center}
 @media(max-width:900px){.xgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.xnote,.xbtn{grid-column:1/-1}}
 @media(max-width:600px){
  .frow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 36px}
- .frow .fname{grid-column:1/-1;grid-row:1}
+ .frow .fnm{grid-column:1/-1;grid-row:1}
  .xrow{grid-template-columns:minmax(0,1fr) auto;padding:10px 4px}.xrow .xd{grid-column:1/-1}.xrow .tools{grid-column:1/-1;justify-self:end;margin-top:-6px}}
 /* account + sign-in */
 .acct{max-width:1240px;margin:0 auto;padding:8px max(3vw,14px) 40px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
@@ -710,6 +714,7 @@ const num=v=>v===''||v==null?null:Math.round(Number(v)*100)/100;
 function finStats(f){
  const by={};let spent=0;const ids=new Set(f.cats.map(c=>c.id));
  for(const e of f.exp){const a=+e.amt||0,c=ids.has(e.cat)?e.cat:'';spent+=a;by[c]=(by[c]||0)+a}
+ for(const c of f.cats)if(c.paid){const a=+c.target||0;spent+=a;by[c.id]=(by[c.id]||0)+a}
  const alloc=f.cats.reduce((s,c)=>s+(+c.target||0),0);
  const target=f.total!=null?+f.total:alloc;
  return{by,spent,alloc,target,ids};
@@ -734,7 +739,7 @@ function renderFinance(){
  const first=`${k}-01`,last=`${k}-${pad(dim)}`,defDate=isNow?today:first;
  const opts=sel=>`<option value="">Uncategorized</option>`+f.cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
  const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);return `<div class="frow${S.fcat===c.id?' sel':''}" data-cid="${esc(c.id)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>
-<input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">
+<div class="fnm"><input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">${c.paid?`<button type="button" class="fpaid on" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="true" title="Tap to undo">Paid</button>`:(!f.exp.some(e=>e.cat===c.id)&&+c.target>0?`<button type="button" class="fpaid" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="false" title="Counts the full budget as spent, no entry needed">Mark paid</button>`:'')}</div>
 <label class="fin"><span>Budget</span><input type="number" inputmode="decimal" min="0" step="0.01" data-cf="target" data-cid="${esc(c.id)}" value="${c.target??''}" placeholder="0" aria-label="Budget for ${esc(c.name)}"></label>
 <button class="fspent" data-act="fcat" data-cid="${esc(c.id)}" title="Show these expenses"><span>Spent</span>${fmt(s)}</button>
 <span class="fleft ${L.cls}">${L.html}</span>
@@ -1197,9 +1202,10 @@ document.addEventListener('click',e=>{
  case'note-keep':keepNote();break;
  case'fprev':case'fnext':case'ftoday':S.fmonth=act==='ftoday'?today.slice(0,7):shiftMonth(S.fmonth,act==='fprev'?-1:1);S.fcat=null;S.fedit=null;render();break;
  case'f-copy':case'f-suggest':case'f-blank':{const f=cache[fpath(S.fmonth)];
-  if(act==='f-copy'){const pv=cache[fpath(shiftMonth(S.fmonth,-1))];f.cats=pv.cats.map(c=>({...c}));f.total=pv.total??null}
+  if(act==='f-copy'){const pv=cache[fpath(shiftMonth(S.fmonth,-1))];f.cats=pv.cats.map(c=>({...c,paid:false}));f.total=pv.total??null}
   else if(act==='f-suggest')f.cats=SUGGEST.map(n=>({id:uid(),name:n,target:null}));
   f.started=true;finSave();render();break}
+ case'f-paid':{const f=cache[fpath(S.fmonth)],c=f.cats.find(x=>x.id===b.dataset.cid);if(!c)break;c.paid=!c.paid;finSave();render();break}
  case'cat-add':{const f=cache[fpath(S.fmonth)],c={id:uid(),name:'New category',target:null};f.cats.push(c);finSave();render();const el=document.querySelector(`.fname[data-cid="${c.id}"]`);el&&(el.focus(),el.select());break}
  case'cat-del':{const f=cache[fpath(S.fmonth)],i=f.cats.findIndex(c=>c.id===b.dataset.cid);if(i<0)return;const[c]=f.cats.splice(i,1);if(S.fcat===c.id)S.fcat=null;finSave();render();
   toast(`Deleted ${c.name}. Its expenses are now uncategorized.`,{label:'Undo',fn:()=>{f.cats.splice(i,0,c);finSave();render()}});break}
