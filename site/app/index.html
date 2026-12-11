@@ -56,7 +56,29 @@ button,input,select,textarea{font:inherit;color:inherit}
 .tabs a:hover{color:var(--bink)}
 .tabs a[aria-current=page]{color:var(--bink);border-bottom-color:var(--hl);font-weight:500}
 .tabs{flex-wrap:wrap;align-items:center}
-@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs a{white-space:nowrap;padding:10px 10px}.tabadd{flex:0 0 34px}}
+.tools{display:flex;align-items:center;gap:6px}.tools .tabadd{margin-left:0}
+.tabs+.tools{margin-left:-14px}
+@media(min-width:701px){.bar{flex-wrap:nowrap}.brand{flex:none;flex-wrap:nowrap;white-space:nowrap}.tabs{margin-left:auto}
+ .tabs{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;white-space:nowrap;padding:10px 10px}
+ .tools{flex:none}.bar #status{min-width:4.5em;flex:none}}
+@media(min-width:701px) and (max-width:1180px){.brand{font-size:26px}.brand .for{font-size:18px}.tabs a{font-size:14px;padding:10px 8px}}
+@media(max-width:700px){
+ .bar{gap:4px 10px;padding-top:12px}
+ .brand{font-size:26px;order:1;flex:1 1 0;min-width:0}
+ .brand .mark{width:32px;height:32px}.brand .for{font-size:18px}
+}
+@media(max-width:480px){.brand .for,.brand input{display:none}
+}
+@media(max-width:700px){
+ .tools{order:2;margin-left:0}.tabs+.tools{margin-left:0}
+ .tabs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);gap:0}
+ .tabs::-webkit-scrollbar{display:none}
+ .tabs a{flex:0 0 auto;white-space:nowrap;padding:10px 11px;font-size:15px}
+ .tabs a:first-child{padding-left:0}
+ .tabs::after{content:'';flex:0 0 max(3vw,14px)}
+ .bar #status{order:4;flex:1 1 100%;min-width:0;text-align:left;font-size:12px;margin-top:-2px}.bar #status:empty{display:none}
+ .brand{flex-wrap:nowrap;white-space:nowrap}
+}
 .tabadd{width:34px;height:34px;margin-left:6px;border-radius:50%;border:1px solid rgba(244,240,230,.3);background:transparent;color:var(--bink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .tabadd:hover{background:rgba(244,240,230,.1)}
 .pgl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}
@@ -383,6 +405,7 @@ dialog .fld{margin-bottom:12px}
 <header class="top">
  <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
   <nav class="tabs" id="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a></nav>
+  <span class="tools" id="tools"></span>
   <span id="status" aria-live="polite"></span></div>
  <div id="hero"></div>
 </header>
@@ -936,8 +959,8 @@ function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'
 const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;
- t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('')+(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
- const ad=$('#tabadd');if(ad)ad.onclick=openPages;const st=$('#tabset');if(st)st.onclick=openSettings;
+ t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('');$('#tools').innerHTML=(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
+ const ad=$('#tabadd');if(ad)ad.onclick=openPages;const cur=t.querySelector('[aria-current]');if(cur&&t.scrollWidth>t.clientWidth){const l=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;t.scrollLeft=Math.max(0,l)}const st=$('#tabset');if(st)st.onclick=openSettings;
 }
 function render(){
  renderBrand();
