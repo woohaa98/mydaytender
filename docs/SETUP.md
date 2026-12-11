@@ -23,3 +23,12 @@ notify pgrst, 'reload schema';
 ## Working rules
 - Small fixes: push to `main`. Bigger changes: push a branch, share the Netlify deploy preview, merge only after Woohee approves.
 - Code changes never touch user data, but suggest "Download my data" before big changes.
+
+## Who can join (requests and approval)
+
+Run `docs/access.sql` once in Supabase > SQL Editor. It adds an `access` list, approves everyone who already has an account, and makes planner data open only for approved people.
+
+- The homepage "Ask to join" box adds an email to the list as pending.
+- In the app, the owner (woohaa98@gmail.com) sees "People who asked to join" in Settings. Approve sends that person a sign-in link (needs the Resend email sender and "Allow new users to sign up" on).
+- The app's own sign-in screen only sends links to existing accounts, so strangers can't get in by typing an email there.
+- To change the owner email, edit it in `docs/access.sql` (rerun it) and `OWNER` in `site/app/index.html`.

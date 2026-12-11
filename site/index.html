@@ -44,6 +44,8 @@ h1{font-size:clamp(30px,3.5vw,46px);line-height:1.08;margin-bottom:18px}
 .lede{font-size:19px;color:var(--soft);max-width:36ch;margin-bottom:28px}
 .join{display:flex;flex-wrap:wrap;gap:10px;max-width:470px}
 .join input{flex:1 1 220px;min-height:50px;border-radius:999px;padding:0 20px;font:inherit;font-size:16px}
+.jmsg{flex:1 1 100%;margin:2px 4px 0;font-size:15px;min-height:1.4em}.top .jmsg{color:#e8f0d8}.end .jmsg{color:var(--mut)}
+.join button[disabled]{opacity:.6}
 .join button{min-height:50px;border-radius:999px;border:0;font:inherit;font-weight:600;font-size:16px;padding:0 24px;cursor:pointer}
 .top .join input{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--band)}
 .top .join input::placeholder{color:#a9c2b2}
@@ -130,22 +132,20 @@ footer span{margin-right:auto}
    <a class="l" href="#month">Your month</a>
    <a class="l" href="#whole">Whole life</a>
    <a class="l" href="#story">Why I built it</a>
-   <a class="pill" href="#join">Join the early list</a>
+   <a class="pill" href="#join">Ask to join</a>
   </nav>
   <div class="hero">
    <div class="copy">
     <p class="eyebrow">A personal life planner</p>
     <h1 class="disp">Tend your days, gently.</h1>
     <p class="lede">A calm, paper-inspired planner for your whole life. See your month at a glance, hold your year in view, and highlight what you do instead of crossing it out.</p>
-    <form class="join" name="early-list" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
-     <input type="hidden" name="form-name" value="early-list">
-     <input type="hidden" name="where" value="top">
-     <p class="hp"><label>Leave this empty <input name="company"></label></p>
+    <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-     <button type="submit">Join the early list</button>
+     <button type="submit">Ask to join</button>
+     <p class="jmsg" aria-live="polite"></p>
     </form>
-    <p class="note">Early access is coming soon. One note when it's ready, nothing else.</p>
+    <p class="note">A small, free trial for now. Leave your email, and you'll get a sign-in link once you're approved.</p>
    </div>
    <div class="demo">
     <div class="date"><b>1</b><span class="mut">Tuesday, December</span></div>
@@ -284,16 +284,14 @@ footer span{margin-right:auto}
  <div class="wrap split">
   <div>
    <h2 class="disp" style="margin-bottom:12px">Start tending your days.</h2>
-   <p class="mut" style="max-width:44ch">Join the early list and be among the first to try My DayTender.</p>
+   <p class="mut" style="max-width:44ch">Leave your email to join the trial. Once you're approved, you'll get a link to sign in, no password needed.</p>
   </div>
-  <form class="join" name="early-list" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="company">
-   <input type="hidden" name="form-name" value="early-list">
-   <input type="hidden" name="where" value="bottom">
-   <p class="hp"><label>Leave this empty <input name="company"></label></p>
-   <label class="sr" for="e2">Email address</label>
-   <input id="e2" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-   <button type="submit">Join the early list</button>
-  </form>
+  <form class="join" data-signup>
+     <label class="sr" for="e2">Email address</label>
+     <input id="e2" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+     <button type="submit">Ask to join</button>
+     <p class="jmsg" aria-live="polite"></p>
+    </form>
  </div>
 </div>
 </main>
@@ -307,6 +305,18 @@ footer span{margin-right:auto}
  </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script>
+(()=>{const URL='https://kehdzrogtkdjerhremjk.supabase.co',KEY='sb_publishable_cizs8JhLPsnUcNIf4LuU4g_M9RGSNQc';let sb=null;
+ document.querySelectorAll('form[data-signup]').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+  const inp=f.querySelector('input[type=email]'),email=inp.value.trim().toLowerCase(),b=f.querySelector('button'),m=f.querySelector('.jmsg');if(!email)return;
+  if(!window.supabase){m.textContent="Something didn't load. Please refresh and try again.";return}
+  sb=sb||window.supabase.createClient(URL,KEY,{auth:{persistSession:false}});b.disabled=true;m.textContent='Sending…';
+  const{error}=await sb.from('access').insert({email});
+  b.disabled=false;
+  if(error&&error.code!=='23505'){m.textContent="That didn't go through. Please try again in a moment.";return}
+  m.textContent=error?`You're already on the list with ${email}. You'll get an email once you're in.`:`Thank you. You're on the list, and you'll get an email at ${email} once you're approved.`;inp.value=''}))})();
+</script>
 <script>
 {
  for (const b of document.querySelectorAll('.col button')) b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));

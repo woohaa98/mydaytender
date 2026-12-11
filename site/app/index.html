@@ -102,6 +102,7 @@ body{padding-bottom:72px}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
 .tsaved{margin-bottom:10px}
+.admlist{list-style:none;margin:8px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}.admlist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.admlist li span{flex:1;min-width:160px;word-break:break-all}.admlist small{display:block;color:var(--mut);font-size:12px}.admlist .btn{min-height:34px;padding:0 12px;font-size:14px}.admlist li.admsub,.admlist li.mvt{border:0;padding:2px 0;font-size:13px;color:var(--mut)}
 .coll{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.coll li{display:flex;align-items:center;gap:4px}.colin{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg);color:var(--ink)}.colin:focus{outline:none;border-color:var(--acc)}.coll .ic[disabled]{opacity:.25}
 .colsbtn{display:none}
 .shlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.shrow{border-bottom:1px solid var(--line);padding:6px 2px}.shrow.done .shtxt{opacity:.8}
@@ -472,6 +473,8 @@ dialog .fld{margin-bottom:12px}
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Month columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
+ <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
@@ -1688,19 +1691,23 @@ const supaBackend=(sb,uid)=>({
  async get(p){const{data,error}=await sb.from('docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return data?data.data:null},
  async set(p,v){const{error}=await sb.from('docs').upsert({user_id:uid,path:p,data:JSON.parse(JSON.stringify(v)),updated_at:new Date().toISOString()});if(error)throw error}
 });
+function showWaiting(em,st){$('#hero').innerHTML='';$('#tabs').innerHTML='';
+ $('#view').innerHTML=`<div class="signin"><h1>${st==='declined'?'Not open just yet.':'Almost there.'}</h1><p>${st==='declined'?`My DayTender is in a small, private trial for now. Thank you for your interest, and we'll reach out to ${esc(em)} if more spots open.`:`Thanks for signing up with ${esc(em)}. My DayTender is in a small trial, and your request is waiting for approval. You'll get an email as soon as you're in.`}</p>
+<p><button type="button" class="linkbtn" id="wso">Use a different email</button></p></div>`;
+ $('#wso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()})}
 function showSignIn(){
- $('#hero').innerHTML='';
+ $('#hero').innerHTML='';$('#tabs').innerHTML='';
  $('#view').innerHTML=`<div class="signin"><h1>Welcome back.</h1><p>Enter your email and you'll get a link to sign in. No password needed.</p>
 <form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p>
-<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the 6-digit code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
+<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
 <p style="margin-top:26px"><button type="button" class="linkbtn" id="pwt">Sign in with a password instead</button></p>
 <form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p></div>`;
  $('#sf').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
-  const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});
+  const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}});
   b.disabled=false;
-  m.textContent=error?`That didn't go through: ${error.message}`:`Check ${email} for a sign-in link.`;
-  if(!error)$('#cf').dataset.email=email
+  m.innerHTML=error?(/not found|signups not allowed|not allowed/i.test(error.message)?`That email isn't on the list yet. <a href="/#join">Ask to join on the homepage</a>, and you'll get an email once you're approved.`:`That didn't go through. Please try again in a moment.`):`Check ${esc(email)} for a sign-in link.`;
+  if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email}
  });
  $('#pwt').addEventListener('click',()=>{$('#pf').hidden=false;$('#pwt').hidden=true;$('#pe').value=$('#se').value;($('#pe').value?$('#pp'):$('#pe')).focus()});
  $('#pf').addEventListener('submit',async e=>{
@@ -1720,7 +1727,26 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){renderThemes();renderAdmin();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+const OWNER='woohaa98@gmail.com';
+const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
+async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
+ const{data,error}=await S.sb.from('access').select('*').order('created_at',{ascending:false});
+ if(error){L.innerHTML=`<li class="mvt">Run docs/access.sql in Supabase to turn this on.</li>`;return}
+ const pend=data.filter(x=>x.status==='pending'),appr=data.filter(x=>x.status==='approved'),dec=data.filter(x=>x.status==='declined');
+ const row=(x,btns)=>`<li data-em="${esc(x.email)}"><span>${esc(x.email)}<small>${x.status==='pending'?'asked '+md(x.created_at.slice(0,10)):x.status}</small></span>${btns}</li>`;
+ L.innerHTML=(pend.length?pend.map(x=>row(x,'<button type="button" class="btn pri" data-adm="approve">Approve</button><button type="button" class="btn ghost" data-adm="decline">Not now</button>')).join(''):'<li class="mvt">No one is waiting right now.</li>')
+  +(appr.length?`<li class="admsub">${appr.length} approved: ${appr.map(x=>esc(x.email)).join(', ')}</li>`:'')
+  +(dec.length?dec.map(x=>row(x,'<button type="button" class="btn ghost" data-adm="approve">Approve</button>')).join(''):'')}
+async function sendInvite(em){const c=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dt-invite'}});
+ const{error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});return error}
+async function approve(em){const m=$('#admm');m.textContent='Approving…';
+ const{error}=await S.sb.from('access').upsert({email:em,status:'approved',decided_at:new Date().toISOString()});if(error){m.textContent=`That didn't save: ${error.message}`;return}
+ const e2=await sendInvite(em);m.textContent=e2?`Approved ${em}. The email couldn't be sent yet (${e2.message}). Once your email sender is set up, approve again to resend.`:`Approved. ${em} has been sent a sign-in link.`;renderAdmin()}
+$('#admlist').addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b)return;const em=b.closest('li').dataset.em;
+ if(b.dataset.adm==='approve')return approve(em);
+ const{error}=await S.sb.from('access').update({status:'declined',decided_at:new Date().toISOString()}).eq('email',em);$('#admm').textContent=error?`That didn't save: ${error.message}`:`${em} won't be let in for now. You can still approve them later.`;renderAdmin()});
+$('#admf').addEventListener('submit',e=>{e.preventDefault();const em=$('#adme').value.trim().toLowerCase();if(!em)return;$('#adme').value='';approve(em)});
 $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm'),v=$('#pwn').value;if(v.length<8)return;m.textContent='Saving…';
  const{error}=await S.sb.auth.updateUser({password:v});m.textContent=error?`That didn't save: ${error.message}`:'Saved. Use it with "Sign in with a password instead".';if(!error)$('#pwn').value=''});
 $('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
@@ -1742,6 +1768,9 @@ async function start(session){
  if(starting||S.ready)return;starting=true;
  S.user=session.user;backend=supaBackend(S.sb,session.user.id);S.localOnly=false;
  $('#view').innerHTML='<p class="loading">Opening My DayTender…</p>';
+ const em=(session.user.email||'').toLowerCase();
+ try{const{data,error}=await S.sb.from('access').select('status').eq('email',em).maybeSingle();
+  if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;$('#qab').hidden=false;route();
