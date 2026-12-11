@@ -102,6 +102,11 @@ body{padding-bottom:72px}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
 .tsaved{margin-bottom:10px}
+.shlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.shrow{border-bottom:1px solid var(--line);padding:6px 2px}.shrow.done .shtxt{opacity:.8}
+.shmain{display:flex;align-items:center;gap:10px}.shtxt{flex:1;min-width:0;background:none;border:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;padding:6px 0}.shtxt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.shrow.done .shtxt .hl{background:var(--hl);color:var(--hlink);padding:0 4px;border-radius:3px}
+.shwhen{border:1px solid var(--line);border-radius:99px;background:none;padding:4px 8px;font:inherit;font-size:13px;color:var(--ink);max-width:120px}
+.shedit{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 14px;padding:6px 0 10px}.shedit .fld{min-width:0}.shedit input,.shedit select{min-width:0;width:100%}
 .ideas{margin-top:40px}.ideaf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:12px 0 14px}.ideah{font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:18px 0 4px}.ideas .it{display:flex;align-items:center;gap:6px}.tsaved .it{display:flex;align-items:center;gap:6px}
 .qadest{display:flex;flex-wrap:wrap;gap:6px}.qalab{font-size:12px;color:var(--mut);margin:0 0 4px}
 .qafin{display:grid;grid-template-columns:1fr 1.4fr 1.4fr;gap:10px}.qafin .fld{min-width:0}.qafin input,.qafin select{min-width:0;width:100%}@media(max-width:420px){.qafin{grid-template-columns:1fr 1fr}.qafin .fld:last-child{grid-column:1/-1}}
@@ -477,6 +482,7 @@ dialog .fld{margin-bottom:12px}
   <div id="qamonth"><div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qamulti"></p><p class="qadl" id="qadl"></p></div>
   <div class="qacols" id="qacols" role="group" aria-label="Column"></div></div>
   <div class="qafin" id="qafin" hidden><label class="fld"><span>Amount ($)</span><input id="qaamt" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="fld"><span>Category</span><select id="qacat"></select></label><label class="fld"><span>Date</span><input id="qafd" type="date"></label></div>
+  <div class="qafin" id="qashop" hidden><label class="fld"><span>For</span><input id="qasfor"></label><label class="fld"><span>About ($)</span><input id="qasp" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="fld"><span>When</span><select id="qasw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><label class="fld" style="grid-column:1/-1"><span>Buy on (optional)</span><input id="qasd" type="date"></label></div>
   <label class="fld" id="qaidw" hidden><span>Where</span><input id="qaw" placeholder="Seoul"></label>
   <label class="fld" id="qamk" hidden><span>Kind</span><select id="qakind"></select></label>
  </div>
@@ -620,13 +626,14 @@ function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
  if(!cache[TKP]&&!S.tkLoad){S.tkLoad=true;load(TKP,{items:[]}).then(()=>S.view==='month'&&render())}
+ if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button></div>${meter('m','this month')}</div></div>`;
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
-  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date);
+  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
   const at=`data-scope="m" data-key="${date}"`;
   rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
  }
@@ -724,6 +731,45 @@ ${shareHTML('Email this trip to your partner')}</div>`;
  updateProgress();
 }
 
+/* ---------- shopping ---------- */
+const SHP='planner/shopping';
+const nextMonthKey=()=>shiftMonth(today.slice(0,7),1);
+const shGroup=x=>x.bought?'bought':!x.month?'someday':x.month<=today.slice(0,7)?'now':'later';
+function shopChips(date){const D=cache[SHP];if(!D)return'';return D.items.filter(x=>!x.bought&&x.date===date).map(x=>`<button type="button" class="chip chipb" data-act="shop-go" data-id="${esc(x.id)}">Buy: ${esc(x.t)}</button>`).join('')}
+function shopCat(f){if(!f||!f.cats)return null;return f.cats.find(c=>/shop/i.test(c.name))||f.cats.find(c=>/cloth|kid|personal|misc/i.test(c.name))||null}
+function renderShop(){
+ if(!cache[SHP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(SHP,{items:[]}).then(()=>S.view==='shopping'&&render());return}
+ const fk=fpath(today.slice(0,7));if(!cache[fk]&&!S.shF){S.shF=true;load(fk,fdef()).then(()=>S.view==='shopping'&&render())}
+ const L=cache[SHP].items,flt=S.shfilt||'',vis=L.filter(x=>!flt||x.where===flt);
+ const G={now:[],later:[],someday:[],bought:[]};vis.forEach(x=>G[shGroup(x)].push(x));G.bought.sort((a,b)=>(b.boughtOn||'').localeCompare(a.boughtOn||''));
+ const planned=L.filter(x=>shGroup(x)==='now').reduce((k,x)=>k+tkNum(x.price),0);
+ const f=cache[fk],sc=shopCat(f);let budget='';if(f&&f.started&&sc){const st=finStats(f),left=(+sc.target||0)-(st.by[sc.id]||0);budget=` · ${fmt(Math.max(0,left))} left in ${esc(sc.name)}`}
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Shopping</h1><p class="sub">${G.now.length} to buy this month${planned?` · about ${fmt(planned)} planned`:''}${budget}</p></div></div>`;
+ const meta=x=>[x.for?`for ${esc(x.for)}`:'',x.price?`~${fmt(x.price)}`:'',x.where==='online'?'Online':x.where==='store'?'In store':'',x.date&&!x.bought?`buy on ${WD[parse(x.date).getDay()]} ${md(x.date)}`:'',x.bought&&x.boughtOn?`bought ${md(x.boughtOn)}`:''].filter(Boolean).join(' · ');
+ const row=x=>`<li class="shrow${x.bought?' done':''}${S.shEdit===x.id?' open':''}" data-sid="${esc(x.id)}">
+<div class="shmain"><button type="button" class="fpaid${x.bought?' on':''}" data-act="shop-bought" aria-pressed="${!!x.bought}">${x.bought?'Bought':'Bought?'}</button>
+<button type="button" class="shtxt" data-act="shop-edit" aria-expanded="${S.shEdit===x.id}"><span class="hl">${esc(x.t)}</span><small>${meta(x)}</small></button>
+${x.bought?'':`<select class="shwhen" data-sh="when" aria-label="When"><option value="now"${shGroup(x)==='now'?' selected':''}>This month</option><option value="later"${shGroup(x)==='later'?' selected':''}>Next month</option><option value="someday"${shGroup(x)==='someday'?' selected':''}>Someday</option></select>`}
+<button class="ic" data-act="shop-del" aria-label="Remove">${I.del}</button></div>
+${S.shEdit===x.id?`<div class="shedit"><label class="fld"><span>Item</span><input data-sh="t" value="${esc(x.t)}"></label><label class="fld"><span>For</span><input data-sh="for" value="${esc(x.for||'')}" placeholder="Euan"></label>
+<label class="fld"><span>About ($)</span><input data-sh="price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(x.price||'')}"></label>
+<label class="fld"><span>Where</span><select data-sh="where"><option value="">Either</option><option value="online"${x.where==='online'?' selected':''}>Online</option><option value="store"${x.where==='store'?' selected':''}>In store</option></select></label>
+<label class="fld"><span>Buy on (shows on Month)</span><input type="date" data-sh="date" value="${esc(x.date||'')}"></label></div>`:''}</li>`;
+ const sec=(k,title,empty)=>G[k].length||k==='now'?`<h2 class="sec" style="font-size:24px">${title}</h2>${G[k].length?`<ul class="shlist">${G[k].map(row).join('')}</ul>`:`<p class="empty">${empty}</p>`}`:'';
+ $('#view').innerHTML=`<div class="wrap" style="max-width:860px;padding-bottom:60px">
+<form id="shf" class="ideaf" autocomplete="off"><label class="fld" style="flex:2 1 200px"><span>Item</span><input id="sht" required placeholder="Rain boots"></label><label class="fld" style="flex:1 1 100px"><span>For</span><input id="shfor" placeholder="Euan"></label><label class="fld" style="flex:1 1 90px"><span>About ($)</span><input id="shp" type="number" min="0" step="0.01" inputmode="decimal"></label>
+<label class="fld" style="flex:1 1 120px"><span>When</span><select id="shw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><button class="btn pri">Add</button></form>
+<div class="mchips" role="group" aria-label="Show only">${[['','All'],['online','Online'],['store','In store']].map(([k,n])=>`<button type="button" data-act="shop-filter" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
+${sec('now','This month','Nothing to buy this month.')}${sec('later','Next month','')}${sec('someday','Someday','')}${sec('bought','Bought','')}
+<p class="mvt" style="margin-top:22px">Tap an item to add a price, who it's for, online or in store, or a day to buy it. A buy day shows on your Month. When you tap Bought, you can log it in Finance in one step.</p></div>`}
+function shSetWhen(x,w){if(w==='now')x.month=today.slice(0,7);else if(w==='later')x.month=nextMonthKey();else x.month=null;if(x.date&&shGroup(x)!=='now'&&x.date.slice(0,7)!==x.month)x.date=''}
+document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();const t=$('#sht').value.trim();if(!t)return;const x={id:uid(),t,for:$('#shfor').value.trim(),price:$('#shp').value,where:'',date:'',bought:false,at:Date.now()};shSetWhen(x,$('#shw').value);cache[SHP].items.push(x);save(SHP);render();setTimeout(()=>{const i=$('#sht');i&&i.focus()},0)});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.sh||S.view!=='shopping')return;const x=cache[SHP].items.find(q=>q.id===el.closest('[data-sid]').dataset.sid);if(!x)return;const f=el.dataset.sh,v=el.value.trim();
+ if(f==='when')shSetWhen(x,v);else if(f==='date'){x.date=v;if(v)x.month=v.slice(0,7)}else x[f]=v;save(SHP);if(f!=='t'&&f!=='for')setTimeout(render,0)});
+function shBought(x){x.bought=!x.bought;if(!x.bought){x.boughtOn='';save(SHP);render();return}x.boughtOn=today;save(SHP);render();
+ const fk=fpath(today.slice(0,7));const go=async()=>{if(!cache[fk])await load(fk,fdef());const f=cache[fk],c=shopCat(f),amt=tkNum(x.price);if(!(amt>0)){toast('Add a price first to log it');return}
+  const e2={id:uid(),date:today,amt,cat:c?c.id:'',note:x.t+(x.for?` (${x.for})`:'')};f.exp.push(e2);x.expId=e2.id;save(fk);save(SHP);render();toast(`Logged ${fmt(amt)}${c?` in ${c.name}`:''}`,{label:'Undo',fn:()=>{const i=f.exp.indexOf(e2);if(i>=0)f.exp.splice(i,1);x.expId='';save(fk);save(SHP);render()}})};
+ if(tkNum(x.price)>0)toast(`Bought. Log ${fmt(x.price)} in Finance?`,{label:'Log it',fn:go});else toast('Bought')}
 /* ---------- travel ideas (someday backlog) ---------- */
 const ideas=()=>{const T=cache['planner/trips'];return T.ideas||(T.ideas=[])};
 function ideaWhere(raw){const known=[...new Set([...ideas().map(x=>x.where).filter(Boolean),...trips().map(t=>(t.name||'').replace(/\s*(trip|vacation|visit)\s*$/i,'').trim()).filter(n=>n&&!/^new$/i.test(n))])];
@@ -1120,7 +1166,14 @@ function qParse(raw){let t=' '+raw.trim()+' ',dds=[],dl=null;const every=[];
  const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b/i.test(raw);
  const mm=raw.match(/\$\s?(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s?(?:dollars|bucks|usd)\b/i),amt=mm?+(mm[1]||mm[2]).replace(/,/g,''):null;
  return{text:t,dd,dds,dl,timed,has,marked,every,amt}}
+const QSHOP=/\b(buy|purchase|order|shopping|shop for|need (?:a|an|new|some)|want (?:a|an|new))\b/i;
 const QSPEND=/\b(spent|spend|paid|bought|cost|charged|tip|tipped|expense|purchase|purchased)\b/i;
+function qShop(raw,p){let t=raw,fr='';const m=t.match(/\bfor\s+(me|myself|home|the house|mom|dad|[A-Z][\w'-]+(?:\s+and\s+[A-Z][\w'-]+)?|(?:the |my )?(?:kids|boys|son|sons|husband|daughter))\b/);if(m){fr=m[1].replace(/^(the|my)\s+/i,'');fr=fr.charAt(0).toUpperCase()+fr.slice(1);t=t.replace(m[0],' ')}
+ const when=/\bnext month\b/i.test(t)?'later':/\b(someday|sometime|eventually|later)\b/i.test(t)?'someday':'now';
+ const date=p.has&&p.dds.length?p.dds[0]:'';
+ t=t.replace(/\b(?:about|around|maybe|~)?\s*\$\s?\d[\d,]*(?:\.\d{1,2})?|\b(?:about|around)?\s*\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars|bucks)\b/gi,' ').replace(/\b(next month|this month|someday|sometime|eventually|later)\b/gi,' ');
+ const pq=qParse(t);t=pq.text.replace(/^(i\s+)?(need to buy|want to buy|need to get|have to buy|should buy|buy|purchase|order|get|shop for|need|want)\s+(a\s+|an\s+|some\s+|new\s+)?/i,'').replace(/\s*,\s*$/,'').replace(/\s{2,}/g,' ').trim();
+ return{t:t.charAt(0).toUpperCase()+t.slice(1),for:fr,price:p.amt||'',when:date&&date.slice(0,7)>today.slice(0,7)?'later':when,date}}
 function qFinText(t){t=t.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars|bucks|usd)\b/gi,' ').replace(/\b(i|we)\s+(just\s+)?/gi,' ').replace(/\b(spent|spend|paid|bought|cost|charged|tipped|purchased|a total of)\b/gi,' ').replace(/\s{2,}/g,' ').trim().replace(/^(on|at|in|for|from|to)\s+(the\s+|a\s+)?/i,'').replace(/^(the|a)\s+/i,'').replace(/[\s,.]+$/,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 const QCATS=[[/restaurant|lunch|dinner|brunch|breakfast|takeout|take-out|cafe|café|coffee|starbucks|boba|bar|pizza|sushi|ramen|doordash|uber eats/i,/din|eat|restaurant|food|meal|coffee/i],[/grocer|costco|trader|safeway|qfc|whole foods|h ?mart|market|fred meyer/i,/grocer|food|market/i],[/gas|fuel|uber|lyft|parking|toll|bus|train|car wash|ferry/i,/gas|transport|car|travel|commute/i],[/amazon|target|clothes|shoes|mall|shop/i,/shop|cloth|personal|misc/i],[/pharmacy|doctor|dentist|medicine|copay|clinic/i,/health|medical|pharm/i],[/kid|school|tuition|lesson|class|camp/i,/kid|child|school|educ/i],[/movie|netflix|concert|ticket|game/i,/fun|entertain|leisure|hobby/i],[/gift|present/i,/gift/i],[/rent|mortgage|electric|water|internet|phone|utility/i,/home|util|house|bill/i]];
 function qCat(f,raw){if(!f||!f.cats.length)return'';const toks=qTok(raw);let best='',bs=0;
@@ -1148,8 +1201,12 @@ function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},lea
  return best}
 const QMED=[[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
 function qTripsList(){const L=(cache['planner/trips']||{list:[]}).list;return L.filter(t=>!(t.end&&t.end<today)).concat(L.filter(t=>t.end&&t.end<today))}
-function qDestGuess(p,raw){const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
- for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='media'||d==='month'||d==='finance'||d==='travel'||qTripsList().some(t=>'trip:'+t.id===d))return d}
+const QSAY=[[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?(?:shopping(?: list)?|shop list|buy list)\b/i,'shop'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?notes?\b/i,'notes'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:media|watch ?list|reading list)\b/i,'media'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?travel(?: ideas| list)?\b/i,'travel'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:finance|budget|expenses?)\b/i,'finance'],[/\b(?:to|on|in)\s+(?:the\s+|my\s+)?(?:month|calendar|planner)\b/i,'month']];
+const qSaid=raw=>{for(const[re,d]of QSAY)if(re.test(raw))return d;return null};
+const qUnsay=raw=>{let t=raw;QSAY.forEach(([re])=>t=t.replace(re,' '));return t.replace(/^\s*(?:please\s+)?(?:add|put|save)\s+/i,'').replace(/\s{2,}/g,' ').trim()};
+function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
+ for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='media'||d==='month'||d==='finance'||d==='travel'||d==='shop'||qTripsList().some(t=>'trip:'+t.id===d))return d}
+ if(!QSPEND.test(raw)&&(QSHOP.test(raw)||(p.amt&&/\b(about|around|roughly|maybe|~)\s*\$|\$\s?\d[\d,.]*\s*(?:or so|ish)\b|\bnext month\b/i.test(raw))))return'shop';
  if(p.amt&&!p.dl&&(QSPEND.test(raw)||!p.has||p.dd<=today))return'finance';
  if(p.every.length)return'month';
  if(p.has&&(p.marked||!QMED.some(([re])=>re.test(raw))))return'month';
@@ -1161,12 +1218,13 @@ qParse.clean=qCleanLead;
 const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
 function qMedText(t){return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
 const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
-function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
-function qaPreview(){const raw=$('#qai').value;if(!raw.trim()){$('#qap').hidden=true;return}const p=qParse(raw);Q.p=p;
- if(!Q.destPicked)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
- if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas']];
+function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,shEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
+function qaPreview(){const raw0=$('#qai').value;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
+ if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
+ if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
+ const dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
+ $('#qashop').hidden=Q.dest!=='shop';if(Q.dest==='shop'&&!Q.shEdited){const sp=qShop(raw,p);$('#qasfor').value=sp.for;$('#qasp').value=sp.price;$('#qasw').value=sp.when;$('#qasd').value=sp.date}
  $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
  const multi=p.every.length||p.dds.length>1;$('#qadd').closest('.fld').hidden=!!multi;
  $('#qamulti').textContent=p.every.length?`Repeats every ${p.every.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>WD[d]).join(', ')}`:p.dds.length>1?`On ${p.dds.map(d=>`${WD[qDow(d)]} ${md(d)}`).join(', ')}`:'';
@@ -1184,7 +1242,7 @@ $('#qat').addEventListener('input',()=>Q.tEdited=true);
 $('#qadd').addEventListener('input',()=>Q.dEdited=true);
 $('#qadest').addEventListener('click',e=>{const b=e.target.closest('[data-qdest]');if(!b)return;Q.dest=b.dataset.qdest;Q.destPicked=true;qaPreview()});
 $('#qakind').addEventListener('change',()=>Q.mkPicked=true);
-$('#qacat').addEventListener('change',()=>Q.catPicked=true);$('#qaw').addEventListener('input',()=>Q.wEdited=true);$('#qaamt').addEventListener('input',()=>Q.amtEdited=true);$('#qafd').addEventListener('input',()=>{Q.fdEdited=true;Q.catPicked=true});
+$('#qacat').addEventListener('change',()=>Q.catPicked=true);$('#qaw').addEventListener('input',()=>Q.wEdited=true);['#qasfor','#qasp','#qasw','#qasd'].forEach(id=>$(id).addEventListener('input',()=>Q.shEdited=true));$('#qaamt').addEventListener('input',()=>Q.amtEdited=true);$('#qafd').addEventListener('input',()=>{Q.fdEdited=true;Q.catPicked=true});
 $('#qacols').addEventListener('click',e=>{const b=e.target.closest('[data-qcol]');if(!b)return;Q.col=b.dataset.qcol;Q.picked=true;qaPreview()});
 $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPreview();if(!Q.p)return;
  let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text)return;
@@ -1196,6 +1254,9 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPrevi
   toast('Saved to Notes',{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/notes');if(S.view==='notes')render()}});return}
  if(Q.dest==='media'){$('#qad').close();const mp=lpath('media');if(!cache[mp])await load(mp,{items:[]});const L=cache[mp].items,it={id:uid(),t:text,kind:$('#qakind').value||'Other',where:'',d:false};L.push(it);save(mp);if(S.view==='media')render();
   toast(`Saved to Media${getMenu().includes('media')?'':' (turn it on with +)'}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save(mp);if(S.view==='media')render()}});return}
+ if(Q.dest==='shop'){$('#qad').close();if(!cache[SHP])await load(SHP,{items:[]});const x={id:uid(),t:text,for:$('#qasfor').value.trim(),price:$('#qasp').value,where:'',date:$('#qasd').value,bought:false,at:Date.now()};shSetWhen(x,$('#qasw').value);if(x.date){x.month=x.date.slice(0,7)}
+  cache[SHP].items.push(x);save(SHP);let added='';if(!getMenu().includes('shopping')){setMenu([...getMenu(),'shopping']);added=' (added Shopping to your menu)'}if(S.view==='shopping'||S.view==='month')render();
+  toast(`Saved to Shopping${added}`,{label:'Undo',fn:()=>{const L=cache[SHP].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(SHP);render()}});return}
  if(Q.dest==='travel'){$('#qad').close();const L=ideas(),it={id:uid(),t:text,where:$('#qaw').value.trim(),d:false,at:Date.now()};L.push(it);save('planner/trips');if(S.view==='travel')render();
   toast(`Saved to Travel ideas${it.where?` · ${it.where}`:''}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
  if(Q.dest&&Q.dest.startsWith('trip:')){$('#qad').close();const t=trips().find(x=>'trip:'+x.id===Q.dest);if(!t)return;const L=t.saved||(t.saved=[]),it={id:uid(),t:text,d:false};L.push(it);save('planner/trips');if(S.view==='travel')render();
@@ -1272,6 +1333,7 @@ const PAGES={month:{name:'Month',about:'Your days, side by side'},travel:{name:'
  finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
+ shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks'}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
@@ -1286,7 +1348,7 @@ function render(){
  renderBrand();
  const v=S.view;renderTabs();
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
 function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render();
@@ -1396,6 +1458,11 @@ document.addEventListener('click',e=>{
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'shop-filter':S.shfilt=b.dataset.k;render();break;
+ case'shop-edit':{const id=b.closest('[data-sid]').dataset.sid;S.shEdit=S.shEdit===id?null:id;render();break}
+ case'shop-bought':{const x=cache[SHP].items.find(q=>q.id===b.closest('[data-sid]').dataset.sid);if(x)shBought(x);break}
+ case'shop-del':{const L=cache[SHP].items,i=L.findIndex(q=>q.id===b.closest('[data-sid]').dataset.sid);if(i<0)break;const[x]=L.splice(i,1);save(SHP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(SHP);render()}});break}
+ case'shop-go':{S.shEdit=b.dataset.id;if(getMenu().includes('shopping'))location.hash='#shopping';else{S.view='shopping';render()}scrollTo(0,0);break}
  case'idea-filter':S.ifilter=b.dataset.w;render();break;
  case'idea-toggle':case'idea-del':{const L=ideas(),i=L.findIndex(x=>x.id===b.closest('li').dataset.iid);if(i<0)break;
   if(act==='idea-toggle'){L[i].d=!L[i].d;save('planner/trips');render()}else{const[x]=L.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{L.splice(i,0,x);save('planner/trips');render()}})}break}
