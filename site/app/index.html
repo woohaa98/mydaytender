@@ -101,6 +101,8 @@ body{padding-bottom:72px}
 .qarow{display:flex;gap:8px;align-items:center;margin-top:12px}.qarow input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
+.tsaved{margin-bottom:10px}.tsaved .it{display:flex;align-items:center;gap:6px}
+.qadest{display:flex;flex-wrap:wrap;gap:6px}.qalab{font-size:12px;color:var(--mut);margin:0 0 4px}
 .qacols{display:flex;flex-wrap:wrap;gap:6px}.qacol{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;min-height:36px}.qacol.on{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:600}
 .seth{margin:18px 0 4px;font:600 13px/1.3 'IBM Plex Sans KR',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .seth:first-of-type{margin-top:10px}
@@ -463,14 +465,16 @@ dialog .fld{margin-bottom:12px}
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
-<button type="button" class="qab" id="qab" hidden aria-label="Remind me">+ Remind me</button>
-<dialog id="qad"><form id="qaf" autocomplete="off"><h3>Remind me</h3>
- <p class="mvt">Type it, or tap the microphone on your keyboard. Say when, like "on Monday", "tomorrow" or "before next Friday".</p>
+<button type="button" class="qab" id="qab" hidden aria-label="Add">+ Add</button>
+<dialog id="qad"><form id="qaf" autocomplete="off"><h3>Add</h3>
+ <p class="mvt">Type it, or tap your keyboard's microphone. Say a day and it goes on your Month. Otherwise it's saved where it fits.</p>
  <div class="qarow"><input id="qai" placeholder="Pick up the mail on Monday, before Thursday" enterkeyhint="done" aria-label="What to remember"><button type="button" class="ic qamic" id="qamic" hidden aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
  <div class="qap" id="qap" hidden>
+  <div><p class="qalab">Goes to</p><div class="qadest" id="qadest" role="group" aria-label="Where it goes"></div></div>
   <label class="fld"><span>Shows as</span><input id="qat" aria-label="Item text"></label>
-  <div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qadl"></p></div>
-  <div class="qacols" id="qacols" role="group" aria-label="Column"></div>
+  <div id="qamonth"><div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qadl"></p></div>
+  <div class="qacols" id="qacols" role="group" aria-label="Column"></div></div>
+  <label class="fld" id="qamk" hidden><span>Kind</span><select id="qakind"></select></label>
  </div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="qax">Cancel</button><button class="btn pri" id="qago">Add</button></div></form></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
@@ -672,6 +676,7 @@ function tripText(t){
  const r=rangeText(t);if(r||t.times)L.push(`When: ${[r,t.times].filter(Boolean).join(' · ')}`);
  if(t.budget!=null&&t.budget!=='')L.push(`Budget: ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`);
  if(t.link)L.push(`Link: ${t.link}`);
+ if(t.saved&&t.saved.length){L.push('','Saved for this trip');t.saved.forEach(x=>L.push(`  ${x.t}`))}
  if(t.days&&t.days.length){L.push('','Itinerary');
   for(const d of t.days){L.push('',`${dayLabel(d.date)}${d.place?` · ${d.place}`:''}`);
    if(d.am&&d.am.length)L.push(`  Day: ${d.am.map(x=>x.t).join('; ')}`);
@@ -707,6 +712,7 @@ function renderTrip(t){
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 <div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${f('start','Starts','date')}${f('end','Ends','date')}${f('times','Flight times or notes','text','Depart 9 am')}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
+${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">Delete trip</button></div>
@@ -1073,14 +1079,15 @@ function qResolve(ph){const p=ph.toLowerCase().replace(/\s+/g,' ').trim();let m;
  if(m=p.match(/^(\d{1,2})\/(\d{1,2})$/)){const y=+today.slice(0,4);let d=ymd(new Date(y,+m[1]-1,+m[2]));if(d<today)d=ymd(new Date(y+1,+m[1]-1,+m[2]));return d}
  return null}
 const QDATE="(?:day after tomorrow|today|tonight|tomorrow|tmrw|tmr|in (?:\\d+|a|one|two|three) (?:days?|weeks?)|next week|(?:this )?weekend|end of (?:the )?week|(?:this coming |this |next |coming )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.? \\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}\\/\\d{1,2})";
+function qCleanLead(t){t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 function qParse(raw){let t=' '+raw.trim()+' ',dd=null,dl=null;
  const re=new RegExp("[,]?\\s*\\b(?:(before|by|no later than|not later than|until|till|due(?: on| by)?)\\s+|(?:on|for)\\s+)?("+QDATE+")\\b","gi");
- t=t.replace(re,(all,mk,ph)=>{const d=qResolve(ph);if(!d)return all;if(mk&&!dl)dl=d;else if(!mk&&!dd)dd=d;else return all;return ' '});
- t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s+(and|so|to|,)$/i,'');
+ let has=false,marked=false;t=t.replace(re,(all,mk,ph)=>{const d=qResolve(ph);if(!d)return all;has=true;if(mk||/^\s*,?\s*(on|for)\s/i.test(all))marked=true;if(mk&&!dl)dl=d;else if(!mk&&!dd)dd=d;else return all;return ' '});
+ t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s+(and|so|to|,)$/i,'');
  t=t.charAt(0).toUpperCase()+t.slice(1);
  if(!dd)dd=dl?(addDays(dl,-2)<today?today:addDays(dl,-2)):today;if(dl&&dd>dl)dd=dl;
  const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b/i.test(raw);
- return{text:t,dd,dl,timed}}
+ return{text:t,dd,dl,timed,has,marked}}
 const QEV=/\b(meet|meeting|call with|coffee|lunch|dinner|breakfast|appointment|appt|doctor|dentist|class|session|interview|party|zoom|visit|game|practice|lesson|concert|flight|pickup|drop off|drop-off)\b/i;
 const QWK=/\b(draft|write|report|review|deck|slides|spec|email|study|homework|assignment|essay|read|prep|research|project|edit|outline|notes)\b/i;
 const QTD=/\b(pick up|buy|return|pay|book|order|renew|mail|post office|groceries|schedule|call|text|send|cancel|fix|clean|drop|bank|pharmacy|refill|ship|sign)\b/i;
@@ -1099,10 +1106,27 @@ function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},lea
  let best=null;cols.forEach(c=>{if(best==null||sc[c.id]>sc[best])best=c.id});
  if(sc[best]===0){const nonEv=cols.find(c=>/to-?do|errand|personal|remind/.test(nm(c)));best=(st.qaLast&&sc[st.qaLast]!=null)?st.qaLast:(nonEv||cols[cols.length-1]).id}
  return best}
-const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false};
-function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
+const QMED=[[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
+function qTripsList(){const L=(cache['planner/trips']||{list:[]}).list;return L.filter(t=>!(t.end&&t.end<today)).concat(L.filter(t=>t.end&&t.end<today))}
+function qDestGuess(p,raw){const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
+ for(const w of toks)if(learn[w]){const d=learn[w];if(d==='notes'||d==='media'||d==='month'||qTripsList().some(t=>'trip:'+t.id===d))return d}
+ if(p.has&&(p.marked||!QMED.some(([re])=>re.test(raw))))return'month';
+ for(const t of qTripsList()){const ws=qTok(t.name||'');if(ws.some(w=>toks.includes(w)))return'trip:'+t.id}
+ if(QMED.some(([re])=>re.test(raw)))return'media';
+ return'notes'}
+qParse.clean=qCleanLead;
+const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
+function qMedText(t){return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
+const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
+function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
 function qaPreview(){const raw=$('#qai').value;if(!raw.trim()){$('#qap').hidden=true;return}const p=qParse(raw);Q.p=p;
- if(!Q.tEdited)$('#qat').value=p.text;if(!Q.dEdited)$('#qadd').value=p.dd;
+ if(!Q.destPicked)Q.dest=qDestGuess(p,raw);
+ if(!Q.tEdited){const c=Q.dest==='month'?p.text:qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
+ const tl=qTripsList().slice(0,4),dests=[['month','Month'],['notes','Notes'],['media','Media'],...tl.map(t=>['trip:'+t.id,'Trip: '+(t.name||'trip')])];
+ if(Q.dest.startsWith('trip:')&&!tl.some(t=>'trip:'+t.id===Q.dest)){const t=trips().find(x=>'trip:'+x.id===Q.dest);if(t)dests.push([Q.dest,'Trip: '+t.name])}
+ $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
+ $('#qamonth').hidden=Q.dest!=='month';$('#qamk').hidden=Q.dest!=='media';
+ if(Q.dest==='media'){const k=Q.mkPicked?$('#qakind').value:qMedKind(raw);$('#qakind').innerHTML=MKINDS.map(x=>`<option${x===k?' selected':''}>${x}</option>`).join('')}
  $('#qadl').textContent=p.dl?`Deadline ${WD[qDow(p.dl)]} ${md(p.dl)}`:'';
  if(!Q.picked)Q.col=qGuess(p,raw);
  $('#qacols').innerHTML=getCols().map(c=>`<button type="button" class="qacol${c.id===Q.col?' on':''}" data-qcol="${esc(c.id)}" aria-pressed="${c.id===Q.col}">${esc(colShort(c.id))}</button>`).join('');$('#qap').hidden=false}
@@ -1111,9 +1135,19 @@ $('#qax').addEventListener('click',()=>$('#qad').close());
 $('#qai').addEventListener('input',qaPreview);
 $('#qat').addEventListener('input',()=>Q.tEdited=true);
 $('#qadd').addEventListener('input',()=>Q.dEdited=true);
+$('#qadest').addEventListener('click',e=>{const b=e.target.closest('[data-qdest]');if(!b)return;Q.dest=b.dataset.qdest;Q.destPicked=true;qaPreview()});
+$('#qakind').addEventListener('change',()=>Q.mkPicked=true);
 $('#qacols').addEventListener('click',e=>{const b=e.target.closest('[data-qcol]');if(!b)return;Q.col=b.dataset.qcol;Q.picked=true;qaPreview()});
 $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPreview();if(!Q.p)return;
- let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text||!col)return;
+ let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text)return;
+ const st0=cache['planner/settings'];if(st0&&Q.destPicked){st0.qad=st0.qad||{};qTok($('#qai').value).forEach(w=>st0.qad[w]=Q.dest);const ks=Object.keys(st0.qad);if(ks.length>400)ks.slice(0,ks.length-400).forEach(w=>delete st0.qad[w]);save('planner/settings')}
+ if(Q.dest==='notes'){$('#qad').close();const L=cache['planner/notes'].list,it={id:uid(),t:text,d:false,pin:false,at:Date.now()};L.push(it);save('planner/notes');if(S.view==='notes')render();
+  toast('Saved to Notes',{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/notes');if(S.view==='notes')render()}});return}
+ if(Q.dest==='media'){$('#qad').close();const mp=lpath('media');if(!cache[mp])await load(mp,{items:[]});const L=cache[mp].items,it={id:uid(),t:text,kind:$('#qakind').value||'Other',where:'',d:false};L.push(it);save(mp);if(S.view==='media')render();
+  toast(`Saved to Media${getMenu().includes('media')?'':' (turn it on with +)'}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save(mp);if(S.view==='media')render()}});return}
+ if(Q.dest&&Q.dest.startsWith('trip:')){$('#qad').close();const t=trips().find(x=>'trip:'+x.id===Q.dest);if(!t)return;const L=t.saved||(t.saved=[]),it={id:uid(),t:text,d:false};L.push(it);save('planner/trips');if(S.view==='travel')render();
+  toast(`Saved to ${t.name}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
+ if(!col)return;
  if(Q.p.dl&&!/\(by /.test(text))text+=` (by ${WD[qDow(Q.p.dl)]} ${md(Q.p.dl)})`;
  const k=dd.slice(0,7),path=mpath(k);$('#qad').close();
  if(!cache[path])await load(path,{days:{}});const doc=cache[path],day=doc.days[dd.slice(8)]||(doc.days[dd.slice(8)]={}),arr=day[col]||(day[col]=[]),it={id:uid(),t:text,d:false};arr.push(it);save(path);
@@ -1305,6 +1339,8 @@ document.addEventListener('click',e=>{
  case'trip-back':S.trip=null;render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'ts-toggle':case'ts-del':{const t=trips().find(x=>x.id===S.trip),i=t&&(t.saved||[]).findIndex(x=>x.id===b.closest('li').dataset.sid);if(!t||i<0)break;
+  if(act==='ts-toggle'){t.saved[i].d=!t.saved[i].d;save('planner/trips');render()}else{const[x]=t.saved.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{t.saved.splice(i,0,x);save('planner/trips');render()}})}break}
  case'm-toggle':{const it=cache[lpath('media')].items.find(x=>x.id===b.closest('li').dataset.mid);if(!it)return;it.d=!it.d;if(it.d)it.doneAt=Date.now();save(lpath('media'));render();break}
  case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
  case'm-filter':S.mfilter=b.dataset.k;render();break;
