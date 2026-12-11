@@ -100,6 +100,7 @@ body{padding-bottom:72px}
 .qab:hover{filter:brightness(1.1)}
 .qarow{display:flex;gap:8px;align-items:center;margin-top:12px}.qarow input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
 .qarow input:focus{outline:none;border-color:var(--acc)}.qamic.on{background:var(--hl);border-radius:50%}
+.qamsg{margin:6px 2px 0;font-size:14px;color:var(--acc);min-height:0}.qamsg:empty{display:none}
 .qap{margin-top:14px;display:flex;flex-direction:column;gap:10px}.qadates{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap}.qadates .fld{flex:0 1 190px}.qadl{margin:0 0 8px;color:var(--acc);font-size:14px}
 .tsaved{margin-bottom:10px}
 .admlist{list-style:none;margin:8px 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}.admlist li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.admlist li span{flex:1;min-width:160px;word-break:break-all}.admlist small{display:block;color:var(--mut);font-size:12px}.admlist .btn{min-height:34px;padding:0 12px;font-size:14px}.admlist li.admsub,.admlist li.mvt{border:0;padding:2px 0;font-size:13px;color:var(--mut)}
@@ -480,8 +481,9 @@ dialog .fld{margin-bottom:12px}
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
 <button type="button" class="qab" id="qab" hidden aria-label="Add">+ Add</button>
 <dialog id="qad"><form id="qaf" autocomplete="off"><h3>Add</h3>
- <p class="mvt">Type it, or tap your keyboard's microphone. Say a day and it goes on your Month. Otherwise it's saved where it fits.</p>
+ <p class="mvt">Type it, or tap the box and then the microphone on your keyboard. Say a day and it goes on your Month. Otherwise it's saved where it fits.</p>
  <div class="qarow"><input id="qai" placeholder="Pick up the mail on Monday, before Thursday" enterkeyhint="done" aria-label="What to remember"><button type="button" class="ic qamic" id="qamic" hidden aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+ <p class="qamsg" id="qamsg" aria-live="polite"></p>
  <div class="qap" id="qap" hidden>
   <div><p class="qalab">Goes to</p><div class="qadest" id="qadest" role="group" aria-label="Where it goes"></div></div>
   <label class="fld"><span>Shows as</span><input id="qat" aria-label="Item text"></label>
@@ -1227,8 +1229,9 @@ qParse.clean=qCleanLead;
 const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
 function qMedText(t){return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
 const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
-function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,shEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30)}
-function qaPreview(){const raw0=$('#qai').value;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
+function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,shEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';Q.raw='';$('#qamsg').textContent='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30);
+ clearInterval(Q.poll);Q.poll=setInterval(()=>{if(!$('#qad').open){clearInterval(Q.poll);return}if($('#qai').value!==Q.raw)qaPreview()},350)}
+function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
  if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
  if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
  const dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping']];
@@ -1246,14 +1249,14 @@ function qaPreview(){const raw0=$('#qai').value;if(!raw0.trim()){$('#qap').hidde
  $('#qacols').innerHTML=getCols().map(c=>`<button type="button" class="qacol${c.id===Q.col?' on':''}" data-qcol="${esc(c.id)}" aria-pressed="${c.id===Q.col}">${esc(colShort(c.id))}</button>`).join('');$('#qap').hidden=false}
 $('#qab').addEventListener('click',qaOpen);
 $('#qax').addEventListener('click',()=>$('#qad').close());
-$('#qai').addEventListener('input',qaPreview);
+['input','change','keyup','compositionend','paste'].forEach(ev=>$('#qai').addEventListener(ev,()=>setTimeout(qaPreview,0)));
 $('#qat').addEventListener('input',()=>Q.tEdited=true);
 $('#qadd').addEventListener('input',()=>Q.dEdited=true);
 $('#qadest').addEventListener('click',e=>{const b=e.target.closest('[data-qdest]');if(!b)return;Q.dest=b.dataset.qdest;Q.destPicked=true;qaPreview()});
 $('#qakind').addEventListener('change',()=>Q.mkPicked=true);
 $('#qacat').addEventListener('change',()=>Q.catPicked=true);$('#qaw').addEventListener('input',()=>Q.wEdited=true);['#qasfor','#qasp','#qasw','#qasd'].forEach(id=>$(id).addEventListener('input',()=>Q.shEdited=true));$('#qaamt').addEventListener('input',()=>Q.amtEdited=true);$('#qafd').addEventListener('input',()=>{Q.fdEdited=true;Q.catPicked=true});
 $('#qacols').addEventListener('click',e=>{const b=e.target.closest('[data-qcol]');if(!b)return;Q.col=b.dataset.qcol;Q.picked=true;qaPreview()});
-$('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPreview();if(!Q.p)return;
+$('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qai').value!==Q.raw)qaPreview();if(!Q.p){$('#qamsg').textContent='Type or say something first.';$('#qai').focus();return}
  let text=$('#qat').value.trim();const dd=$('#qadd').value||Q.p.dd,col=Q.col;if(!text)return;
  const st0=cache['planner/settings'];if(st0&&Q.destPicked){st0.qad=st0.qad||{};qTok($('#qai').value).forEach(w=>st0.qad[w]=Q.dest);const ks=Object.keys(st0.qad);if(ks.length>400)ks.slice(0,ks.length-400).forEach(w=>delete st0.qad[w]);save('planner/settings')}
  if(Q.dest==='finance'){const amt=+$('#qaamt').value;if(!(amt>0)){$('#qaamt').focus();return}const fd=$('#qafd').value||today,fp=fpath(fd.slice(0,7));$('#qad').close();if(!cache[fp])await load(fp,fdef());
@@ -1281,9 +1284,9 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p)qaPrevi
  const st=cache['planner/settings'];if(st){st.qaLast=col;if(Q.picked){st.qa=st.qa||{};qTok($('#qai').value).forEach(w=>st.qa[w]=col);const ks=Object.keys(st.qa);if(ks.length>400)ks.slice(0,ks.length-400).forEach(w=>delete st.qa[w])}save('planner/settings')}
  if(S.view==='month'&&S.month===k)render();
  toast(`Added to ${WD[qDow(dd)]} ${md(dd)} · ${colShort(col)}`,{label:'Undo',fn:()=>{const i=arr.indexOf(it);if(i>=0)arr.splice(i,1);save(path);if(S.view==='month')render()}})});
-(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const b=$('#qamic');b.hidden=false;let r=null;
+(()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition,iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!SR||iOS)return;const b=$('#qamic');b.hidden=false;let r=null;
  b.addEventListener('click',()=>{if(r){r.stop();return}r=new SR();r.lang=navigator.language||'en-US';r.interimResults=true;b.classList.add('on');
-  r.onresult=ev=>{$('#qai').value=[...ev.results].map(x=>x[0].transcript).join('');qaPreview()};r.onend=()=>{r=null;b.classList.remove('on')};r.onerror=()=>{r=null;b.classList.remove('on')};try{r.start()}catch(_){r=null;b.classList.remove('on')}})})();
+  r.onresult=ev=>{$('#qai').value=[...ev.results].map(x=>x[0].transcript).join('');qaPreview()};r.onend=()=>{r=null;b.classList.remove('on');if($('#qamsg').textContent==='Listening…')$('#qamsg').textContent=''};r.onerror=ev=>{r=null;b.classList.remove('on');$('#qamsg').textContent=ev&&/not-allowed|service/.test(ev.error)?'This browser blocked the microphone. Allow it in the address bar, or use your keyboard\'s microphone.':'Voice didn\'t catch that. Try again, or type it.'};try{r.start();$('#qamsg').textContent='Listening…'}catch(_){r=null;b.classList.remove('on')}})})();
 /* ---------- pages dialog ---------- */
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
