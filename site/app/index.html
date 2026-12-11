@@ -96,6 +96,12 @@ dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
 dialog#qad{width:min(520px,94vw)}
 body{padding-bottom:72px}
+.mini{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;gap:6px;background:var(--band);color:var(--bink);padding:calc(6px + env(safe-area-inset-top)) max(3vw,14px) 6px;box-shadow:0 4px 18px rgba(20,30,20,.18)}
+.mini[hidden]{display:none}
+.mtabs{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mtabs::-webkit-scrollbar{display:none}
+.mtabs a{flex:0 0 auto;white-space:nowrap;color:var(--bsoft);text-decoration:none;padding:9px 11px;font-size:15px;border-bottom:2px solid transparent}
+.mtabs a[aria-current]{color:var(--bink);border-bottom-color:var(--hl);font-weight:600}
+.mini .tabadd{flex:none;width:36px;height:36px}
 .qab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:999px;background:var(--band);color:var(--bink);font:inherit;font-weight:600;font-size:15px;padding:12px 18px;min-height:46px;box-shadow:0 8px 24px rgba(20,30,20,.22);cursor:pointer}
 .qab:hover{filter:brightness(1.1)}
 .qarow{display:flex;gap:8px;align-items:center;margin-top:12px}.qarow input{flex:1;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;background:var(--bg);color:var(--ink)}
@@ -209,7 +215,7 @@ body.carding{cursor:grabbing}
 .tkacc{white-space:nowrap}.tkacc b{font-weight:600}.tkacc small{color:var(--mut);font-size:14px}.tkproj{font-style:italic}
 .tktg small{display:block;color:var(--acc);font-size:12px;padding:0 8px 4px;white-space:nowrap}
 @media(max-width:560px){.tktab{font-size:14px}.tktab th,.tktab td{padding:4px 3px}.tkin{min-width:44px;padding:0 5px}.tksec{max-width:70px}}
-.day.today{scroll-margin-top:28px}
+.day.today{scroll-margin-top:72px}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
 .quiet{margin:0;font-size:15px;color:var(--bsoft);min-height:1.5em}
@@ -480,6 +486,7 @@ dialog .fld{margin-bottom:12px}
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
 <button type="button" class="qab" id="qab" hidden aria-label="Add">+ Add</button>
+<nav class="mini" id="mini" aria-label="Pages" hidden><div class="mtabs" id="mtabs"></div><button type="button" class="tabadd tabset" id="mset" aria-label="Settings" title="Settings"></button></nav>
 <dialog id="qad"><form id="qaf" autocomplete="off"><h3>Add</h3>
  <p class="mvt">Type it, or tap the box and then the microphone on your keyboard. Say a day and it goes on your Month. Otherwise it's saved where it fits.</p>
  <div class="qarow"><input id="qai" placeholder="Pick up the mail on Monday, before Thursday" enterkeyhint="done" aria-label="What to remember"><button type="button" class="ic qamic" id="qamic" hidden aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
@@ -1356,9 +1363,15 @@ function renderTabs(){
  t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('');$('#tools').innerHTML=(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
  const ad=$('#tabadd');if(ad)ad.onclick=openPages;const cur=t.querySelector('[aria-current]');if(cur&&t.scrollWidth>t.clientWidth){const l=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;t.scrollLeft=Math.max(0,l)}const st=$('#tabset');if(st)st.onclick=openSettings;
 }
+function renderMini(){const m=$('#mtabs');if(!m||!S.ready)return;m.innerHTML=$('#tabs').innerHTML;const g=$('#tabset');if(g)$('#mset').innerHTML=g.innerHTML;
+ const cur=m.querySelector('[aria-current]');if(cur&&m.scrollWidth>m.clientWidth)m.scrollLeft=Math.max(0,cur.offsetLeft-m.clientWidth/2+cur.offsetWidth/2)}
+function miniCheck(){const mn=$('#mini');if(!mn||!S.ready){if(mn)mn.hidden=true;return}const t=$('#tabs').getBoundingClientRect();mn.hidden=t.bottom>0}
+window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
+document.addEventListener('click',e=>{const a=e.target.closest('#mtabs a');if(!a)return;const h=a.getAttribute('href');if(h==='#month'&&location.hash==='#month'){toToday();return}
+ if(h!=='#month')setTimeout(()=>scrollTo(0,0),0)});
 function render(){
  renderBrand();
- const v=S.view;renderTabs();
+ const v=S.view;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
  const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
@@ -1754,6 +1767,7 @@ $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm
  const{error}=await S.sb.auth.updateUser({password:v});m.textContent=error?`That didn't save: ${error.message}`:'Saved. Use it with "Sign in with a password instead".';if(!error)$('#pwn').value=''});
 $('#setpg').addEventListener('click',()=>{$('#thd').close();openPages()});
 $('#setwx').addEventListener('click',()=>{$('#thd').close();openWx()});
+$('#mset').addEventListener('click',()=>openSettings());
 $('#setcol').addEventListener('click',()=>{$('#thd').close();openCols()});
 function renderCols(){const cols=ensureCols();$('#coll').innerHTML=cols.map((c,i)=>`<li data-cid="${esc(c.id)}"><input class="colin" value="${esc(colFull(c.id))}" aria-label="Column name">
 <button type="button" class="ic" data-cm="up" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" class="ic" data-cm="down" ${i<cols.length-1?'':'disabled'} aria-label="Move down">↓</button><button type="button" class="ic" data-cm="del" aria-label="Delete">${I.del}</button></li>`).join('')}
