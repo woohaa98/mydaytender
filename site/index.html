@@ -73,6 +73,10 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .state small{font-size:13px;color:var(--mut);width:92px;flex:none}
 .state span{font-size:18px}
 .cal{border:1px solid var(--line);border-radius:20px;padding:22px}
+.today{flex:1 1 380px;max-width:520px;border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+.today .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.today .head b{font:500 26px/1.1 'Fraunces','Noto Serif KR',Georgia,serif}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.tl li:last-child{border-bottom:0}
+.tl em{font-style:normal;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap;flex:none}
 .cal .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
 .cal .head b{font:400 26px 'Fraunces','Noto Serif KR',Georgia,serif}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -129,7 +133,7 @@ footer span{margin-right:auto}
  <div class="wrap">
   <nav aria-label="Main">
    <a class="brand disp" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a>
-   <a class="l" href="#month">Your month</a>
+   <a class="l" href="#oneview">How it helps</a>
    <a class="l" href="#whole">Whole life</a>
    <a class="l" href="#story">Why I built it</a>
    <a class="pill" href="#join">Ask to join</a>
@@ -138,7 +142,7 @@ footer span{margin-right:auto}
    <div class="copy">
     <p class="eyebrow">A personal life planner</p>
     <h1 class="disp">Tend your days, gently.</h1>
-    <p class="lede">A calm, paper-inspired planner for your whole life. See your month at a glance, hold your year in view, and highlight what you do instead of crossing it out.</p>
+    <p class="lede">One calm place for everything you're keeping track of. Your to-dos, plans, trips, budget, refills and little things to remember come together in your day, so there's less to hold in your head.</p>
     <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
@@ -185,17 +189,26 @@ footer span{margin-right:auto}
  </div>
 </section>
 
-<section id="month">
+<section id="oneview">
  <div class="wrap split">
   <div>
-   <h2 class="disp">Your whole month, in one view</h2>
-   <p class="measure" style="margin-bottom:14px">Most planners zoom in on today or slice life into hours. My DayTender starts with the month, so you can feel its rhythm: what's coming, what needs attention, what you've done, and where there's breathing room.</p>
-   <p class="measure mut">Days, months and the year are views of the same plan. Write something once and it shows up wherever it belongs.</p>
+   <h2 class="disp">Less to hold in your head</h2>
+   <p class="measure" style="margin-bottom:14px">A busy life is spread across a dozen places: a calendar, a notes app, a budget sheet, reminders, receipts, a list of restaurants someone mentioned. Keeping it all in mind is its own quiet weight.</p>
+   <p class="measure" style="margin-bottom:14px">My DayTender gathers it into one place and brings each thing into your day when it matters. The refill to order, the trial to cancel, the gift to buy, the trip you're on. You see what's next, decide what comes first, and let the rest wait without worry.</p>
+   <p class="measure mut">And it's yours to shape. Keep the pages you need, name things your way, and leave out everything else.</p>
   </div>
-  <div class="cal" aria-label="Sample month view">
-   <div class="head"><b>November</b><span class="small" style="margin:0">Sample month</span></div>
-   <div class="grid7" id="cal"></div>
-   <div class="legend"><span><i style="background:var(--hl)"></i>Done</span><span><i></i>Planned</span><span><i style="width:14px;height:14px;border-radius:4px;background:var(--sage)"></i>Breathing room</span></div>
+  <div class="today" aria-label="A sample day that brings everything together">
+   <div class="head"><b>Monday, Jan 4</b><span class="small" style="margin:0">Your day</span></div>
+   <ul class="tl">
+    <li><span><span class="hlt">School drop off</span></span><em>Month</em></li>
+    <li><span>Coffee with Mina, 11 am</span><em>Month</em></li>
+    <li><span><span class="hlt">Session notes, 2 hrs</span></span><em>Month</em></li>
+    <li><span>Order a prescription refill</span><em>Trackers</em></li>
+    <li><span>Cancel the streaming trial before it renews</span><em>Trackers</em></li>
+    <li><span>Buy: birthday gift for Mom</span><em>Shopping</em></li>
+    <li><span>Seoul trip</span><em>Travel</em></li>
+   </ul>
+   <p class="small" style="margin:14px 0 0">Everything above was added once, in its own place, and shows up here on the day it matters.</p>
   </div>
  </div>
 </section>
@@ -321,7 +334,7 @@ footer span{margin-right:auto}
 {
  for (const b of document.querySelectorAll('.col button')) b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
  const pattern = [2,3,1,0,3,2,0,3,2,2,1,3,0,0,2,3,2,3,2,1,0,1,2,0,1,0,0,2,1,1], now = 18;
- const cal = document.getElementById('cal');
+ const cal = document.getElementById('cal');if(cal){
  let h = 'SMTWTFS'.split('').map(d => `<div class="wd" aria-hidden="true">${d}</div>`).join('');
  pattern.forEach((n, i) => {
   const d = i + 1;
@@ -329,7 +342,7 @@ footer span{margin-right:auto}
   for (let k = 0; k < n; k++) bars += `<i class="${d < now ? ((d * 7 + k) % 9 ? 'd' : '') : (d === now && k === 0 ? 'd' : '')}"></i>`;
   h += `<div class="dc${n === 0 ? ' free' : ''}${d === now ? ' now' : ''}">${d}${bars}</div>`;
  });
- cal.innerHTML = h;
+ cal.innerHTML = h;}
 }
 </script>
 </body>
