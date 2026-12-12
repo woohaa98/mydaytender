@@ -456,7 +456,7 @@ dialog .fld{margin-bottom:12px}
 <body>
 <header class="top">
  <div class="bar"><span class="brand" id="brand"><a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a></span>
-  <nav class="tabs" id="tabs" aria-label="Sections"><a href="#month">Month</a><a href="#travel">Travel</a><a href="#notes">Notes</a></nav>
+  <nav class="tabs" id="tabs" aria-label="Sections"><a href="#month">Days</a><a href="#travel">Travel</a><a href="#notes">Notes</a></nav>
   <span class="tools" id="tools"></span>
   <span id="status" aria-live="polite"></span></div>
  <div id="hero"></div>
@@ -479,7 +479,7 @@ dialog .fld{margin-bottom:12px}
  <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
- <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Month columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Day columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
  <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
  <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
@@ -488,7 +488,7 @@ dialog .fld{margin-bottom:12px}
 <button type="button" class="qab" id="qab" hidden aria-label="Add">+ Add</button>
 <nav class="mini" id="mini" aria-label="Pages" hidden><div class="mtabs" id="mtabs"></div><button type="button" class="tabadd tabset" id="mset" aria-label="Settings" title="Settings"></button></nav>
 <dialog id="qad"><form id="qaf" autocomplete="off"><h3>Add</h3>
- <p class="mvt">Type it, or tap the box and then the microphone on your keyboard. Say a day and it goes on your Month. Otherwise it's saved where it fits.</p>
+ <p class="mvt">Type it, or tap the box and then the microphone on your keyboard. Say a day and it goes on your Days page. Otherwise it's saved where it fits.</p>
  <div class="qarow"><input id="qai" placeholder="Pick up the mail on Monday, before Thursday" enterkeyhint="done" aria-label="What to remember"><button type="button" class="ic qamic" id="qamic" hidden aria-label="Speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
  <p class="qamsg" id="qamsg" aria-live="polite"></p>
  <div class="qap" id="qap" hidden>
@@ -502,7 +502,7 @@ dialog .fld{margin-bottom:12px}
   <label class="fld" id="qamk" hidden><span>Kind</span><select id="qakind"></select></label>
  </div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="qax">Cancel</button><button class="btn pri" id="qago">Add</button></div></form></dialog>
-<dialog id="cold"><div><h3>Month columns</h3><p class="mvt">The columns on your Month page. Put a short note in brackets to show it small, like "Work to do (2–3 hrs)".</p>
+<dialog id="cold"><div><h3>Day columns</h3><p class="mvt">The columns on your Days page. Put a short note in brackets to show it small, like "Work to do (2–3 hrs)".</p>
  <ul class="coll" id="coll"></ul>
  <div class="btns" style="margin-top:14px;justify-content:space-between"><button type="button" class="btn" id="coladd">+ Add a column</button><button type="button" class="btn pri" id="colx">Done</button></div></div></dialog>
 <dialog id="wxd"><form id="wxf"><h3>Local weather</h3><p class="mvt">Optional. Shows a small forecast on the next two weeks of your month.</p>
@@ -647,7 +647,7 @@ function renderMonth(){
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><button class="nb colsbtn" data-act="cols-open" aria-label="Edit month columns" title="Month columns">Columns</button></div>${meter('m','this month')}</div></div>`;
+<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button></div>${meter('m','this month')}</div></div>`;
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
@@ -772,14 +772,14 @@ ${x.bought?'':`<select class="shwhen" data-sh="when" aria-label="When"><option v
 ${S.shEdit===x.id?`<div class="shedit"><label class="fld"><span>Item</span><input data-sh="t" value="${esc(x.t)}"></label><label class="fld"><span>For</span><input data-sh="for" value="${esc(x.for||'')}" placeholder="Euan"></label>
 <label class="fld"><span>About ($)</span><input data-sh="price" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(x.price||'')}"></label>
 <label class="fld"><span>Where</span><select data-sh="where"><option value="">Either</option><option value="online"${x.where==='online'?' selected':''}>Online</option><option value="store"${x.where==='store'?' selected':''}>In store</option></select></label>
-<label class="fld"><span>Buy on (shows on Month)</span><input type="date" data-sh="date" value="${esc(x.date||'')}"></label></div>`:''}</li>`;
+<label class="fld"><span>Buy on (shows on Days)</span><input type="date" data-sh="date" value="${esc(x.date||'')}"></label></div>`:''}</li>`;
  const sec=(k,title,empty)=>G[k].length||k==='now'?`<h2 class="sec" style="font-size:24px">${title}</h2>${G[k].length?`<ul class="shlist">${G[k].map(row).join('')}</ul>`:`<p class="empty">${empty}</p>`}`:'';
  $('#view').innerHTML=`<div class="wrap" style="max-width:860px;padding-bottom:60px">
 <form id="shf" class="ideaf" autocomplete="off"><label class="fld" style="flex:2 1 200px"><span>Item</span><input id="sht" required placeholder="Rain boots"></label><label class="fld" style="flex:1 1 100px"><span>For</span><input id="shfor" placeholder="Euan"></label><label class="fld" style="flex:1 1 90px"><span>About ($)</span><input id="shp" type="number" min="0" step="0.01" inputmode="decimal"></label>
 <label class="fld" style="flex:1 1 120px"><span>When</span><select id="shw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><button class="btn pri">Add</button></form>
 <div class="mchips" role="group" aria-label="Show only">${[['','All'],['online','Online'],['store','In store']].map(([k,n])=>`<button type="button" data-act="shop-filter" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
 ${sec('now','This month','Nothing to buy this month.')}${sec('later','Next month','')}${sec('someday','Someday','')}${sec('bought','Bought','')}
-<p class="mvt" style="margin-top:22px">Tap an item to add a price, who it's for, online or in store, or a day to buy it. A buy day shows on your Month. When you tap Bought, you can log it in Finance in one step.</p></div>`}
+<p class="mvt" style="margin-top:22px">Tap an item to add a price, who it's for, online or in store, or a day to buy it. A buy day shows on your Days page. When you tap Bought, you can log it in Finance in one step.</p></div>`}
 function shSetWhen(x,w){if(w==='now')x.month=today.slice(0,7);else if(w==='later')x.month=nextMonthKey();else x.month=null;if(x.date&&shGroup(x)!=='now'&&x.date.slice(0,7)!==x.month)x.date=''}
 document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();const t=$('#sht').value.trim();if(!t)return;const x={id:uid(),t,for:$('#shfor').value.trim(),price:$('#shp').value,where:'',date:'',bought:false,at:Date.now()};shSetWhen(x,$('#shw').value);cache[SHP].items.push(x);save(SHP);render();setTimeout(()=>{const i=$('#sht');i&&i.focus()},0)});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.sh||S.view!=='shopping')return;const x=cache[SHP].items.find(q=>q.id===el.closest('[data-sid]').dataset.sid);if(!x)return;const f=el.dataset.sh,v=el.value.trim();
@@ -1078,7 +1078,7 @@ function kindCard(t){let line='';
  else{line=(t.meds||[]).filter(m=>m.name||m.fills.length).map(m=>{const r=rfStat(m);return `${esc(m.name||'Medication')}: ${r.last?(r.toBy<=0?`<span class="hl">order now</span>`:`order by ${md(r.by)}`):'no refill logged'}`}).join('<br>')||'No medications yet'}
  return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkline">${line}</span></button>`}
 function kindHero(t,sub){$('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="tk-back">‹ Trackers</button><h1><input class="h1in" data-tkf="name" value="${esc(t.name)}" aria-label="Tracker name"></h1><p class="sub">${sub}</p></div></div>`}
-const calBox=(t,txt)=>`<label class="tkauto" style="margin:22px 0 0"><input type="checkbox" id="tkcal"${t.cal?' checked':''}><span>Show on my Month calendar<small>${txt}</small></span></label>`;
+const calBox=(t,txt)=>`<label class="tkauto" style="margin:22px 0 0"><input type="checkbox" id="tkcal"${t.cal?' checked':''}><span>Show on my Days page<small>${txt}</small></span></label>`;
 function renderDates(t){const s=dtStats(t);
  const sub=[s.open?`Started ${md(s.open.from)}, day ${dDiff(s.open.from,today)+1}`:'',s.aGap?`typical cycle ${s.aGap} days`:'',s.aLen?`typical length ${s.aLen} days`:'',!s.open&&s.next?`next expected around ${md(s.next)}`:''].filter(Boolean).join(' · ')||'Log a start date to begin. Averages appear after two entries.';
  kindHero(t,esc(sub.charAt(0).toUpperCase()+sub.slice(1)));
@@ -1241,7 +1241,7 @@ function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dE
 function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
  if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
  if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const dests=[['month','Month'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping']];
+ const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
  $('#qashop').hidden=Q.dest!=='shop';if(Q.dest==='shop'&&!Q.shEdited){const sp=qShop(raw,p);$('#qasfor').value=sp.for;$('#qasp').value=sp.price;$('#qasw').value=sp.when;$('#qasd').value=sp.date}
  $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
@@ -1348,7 +1348,7 @@ function renderBrand(){
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
 }
 /* ---------- pages menu ---------- */
-const PAGES={month:{name:'Month',about:'Your days, side by side'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
+const PAGES={month:{name:'Days',about:'Your days, with everything in one place'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
  finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},

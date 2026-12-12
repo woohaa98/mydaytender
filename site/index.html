@@ -73,7 +73,13 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .state small{font-size:13px;color:var(--mut);width:92px;flex:none}
 .state span{font-size:18px}
 .cal{border:1px solid var(--line);border-radius:20px;padding:22px}
-.today{flex:1 1 380px;max-width:520px;border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
+.flow{flex:1 1 380px;max-width:520px}
+.flab{margin:0 0 8px;font-size:13px;color:var(--mut);letter-spacing:.02em}
+.srcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.srcs div{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35;background:rgba(255,255,255,.5)}
+.srcs b{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.flab.arr{margin:14px 0 10px;text-align:center}.flab.arr::before{content:'';display:block;width:1px;height:22px;background:var(--line);margin:0 auto 6px}.flab.arr::after{content:'';display:block;width:1px;height:14px;background:var(--line);margin:6px auto 0}
+.today{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
 .today .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.today .head b{font:500 26px/1.1 'Fraunces','Noto Serif KR',Georgia,serif}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.tl li:last-child{border-bottom:0}
 .tl em{font-style:normal;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 9px;white-space:nowrap;flex:none}
@@ -197,18 +203,27 @@ footer span{margin-right:auto}
    <p class="measure" style="margin-bottom:14px">My DayTender gathers it into one place and brings each thing into your day when it matters. The refill to order, the trial to cancel, the gift to buy, the trip you're on. You see what's next, decide what comes first, and let the rest wait without worry.</p>
    <p class="measure mut">And it's yours to shape. Keep the pages you need, name things your way, and leave out everything else.</p>
   </div>
-  <div class="today" aria-label="A sample day that brings everything together">
-   <div class="head"><b>Monday, Jan 4</b><span class="small" style="margin:0">Your day</span></div>
-   <ul class="tl">
-    <li><span><span class="hlt">School drop off</span></span><em>Month</em></li>
-    <li><span>Coffee with Mina, 11 am</span><em>Month</em></li>
-    <li><span><span class="hlt">Session notes, 2 hrs</span></span><em>Month</em></li>
-    <li><span>Order a prescription refill</span><em>Trackers</em></li>
-    <li><span>Cancel the streaming trial before it renews</span><em>Trackers</em></li>
-    <li><span>Buy: birthday gift for Mom</span><em>Shopping</em></li>
-    <li><span>Seoul trip</span><em>Travel</em></li>
-   </ul>
-   <p class="small" style="margin:14px 0 0">Everything above was added once, in its own place, and shows up here on the day it matters.</p>
+  <div class="flow" aria-label="Things kept in different places, arriving on one day">
+   <p class="flab">Kept where it belongs</p>
+   <div class="srcs">
+    <div><b>Trackers</b>Refill every 90 days</div>
+    <div><b>Trackers</b>Trial renews Jan 10</div>
+    <div><b>Shopping</b>Gift for Mom</div>
+    <div><b>Travel</b>Seoul, Jan 4 to 14</div>
+    <div><b>+ Add</b>"Coffee with Mina Monday at 11"</div>
+   </div>
+   <p class="flab arr" aria-hidden="true">Comes to you on the day it matters</p>
+   <div class="today">
+    <div class="head"><b>Monday, Jan 4</b><span class="small" style="margin:0">Your day</span></div>
+    <ul class="tl">
+     <li><span class="hlt">School drop off</span></li>
+     <li>Coffee with Mina, 11 am</li>
+     <li>Order your refill</li>
+     <li>Cancel the trial before it renews</li>
+     <li>Buy a gift for Mom</li>
+     <li>Seoul trip begins</li>
+    </ul>
+   </div>
   </div>
  </div>
 </section>
@@ -218,11 +233,11 @@ footer span{margin-right:auto}
   <div>
    <h2 class="disp">Just say it. It finds its place.</h2>
    <p class="measure" style="margin-bottom:14px">Tap + Add, then type or use your phone's microphone. Say it the way you'd tell a friend, and My DayTender puts it where it belongs.</p>
-   <p class="measure mut">A day goes on your month, in the right column. Spending goes to your budget. Something to buy goes on your shopping list. A show, a book or a restaurant for your next trip is kept for later. You check the preview, then tap Add.</p>
+   <p class="measure mut">Anything with a day lands on that day, in the right column. Spending goes to your budget. Something to buy goes on your shopping list. A show, a book or a restaurant for your next trip is kept for later. You check the preview, then tap Add.</p>
   </div>
   <div class="says" aria-label="Examples of + Add">
-   <div class="say"><p class="q">"Pick up the mail on Monday, before Thursday"</p><p class="a"><b>Month</b>Mon · Personal to-dos · by Thu</p></div>
-   <div class="say"><p class="q">"School pickup Monday, Tuesday and Wednesday next week"</p><p class="a"><b>Month</b>Three days · Events &amp; meetings</p></div>
+   <div class="say"><p class="q">"Pick up the mail on Monday, before Thursday"</p><p class="a"><b>Days</b>Mon · Personal to-dos · by Thu</p></div>
+   <div class="say"><p class="q">"School pickup Monday, Tuesday and Wednesday next week"</p><p class="a"><b>Days</b>Three days · Events &amp; meetings</p></div>
    <div class="say"><p class="q">"I spent $20 at the restaurant yesterday"</p><p class="a"><b>Finance</b>$20 · Dining out · yesterday</p></div>
    <div class="say"><p class="q">"Rain boots for Leo, about $40"</p><p class="a"><b>Shopping</b>This month · for Leo · ~$40</p></div>
    <div class="say"><p class="q">"That café in Seoul they mentioned on the show"</p><p class="a"><b>Travel ideas</b>Seoul</p></div>
@@ -233,9 +248,9 @@ footer span{margin-right:auto}
 <section id="whole">
  <div class="wrap">
   <h2 class="disp" style="margin-bottom:10px">One notebook for your whole life</h2>
-  <p class="mut measure">Start with Month, Travel and Notes. Add the pages your life needs, put them in the order you like, and leave out the rest.</p>
+  <p class="mut measure">Start with Days, Travel and Notes. Add the pages your life needs, put them in the order you like, and leave out the rest.</p>
   <div class="cards">
-   <article class="card"><h3>Month</h3><p>A day-by-day ledger with columns you name, add, move and resize. Weekly routines repeat on their own, and the local forecast sits beside each day.</p>
+   <article class="card"><h3>Days</h3><p>Your month, day by day, opening at today. A ledger with columns you name, add, move and resize. Weekly routines repeat on their own, and the local forecast sits beside each day.</p>
     <div class="well row"><span class="chip">Family &amp; friends</span><span class="chip">Study &amp; practice <span>2–3 hrs</span></span><span class="chip">Self-care</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Column</span></div>
     <div class="well"><div class="nt" style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap"><span><b style="font-weight:600;margin-right:8px">Tue 2</b>Weekly consultation 8 am <small style="display:inline;color:var(--mut)">↻ weekly</small></span><span style="color:var(--mut);white-space:nowrap;font-size:14px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg> 48°</span></div></div></article>
    <article class="card"><h3>Travel</h3><p>Trips and milestones by month, each with a day-by-day plan you can email to your partner. Plus a someday list of places and things to do, kept by city.</p>
