@@ -96,6 +96,18 @@ dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
 dialog#qad{width:min(520px,94vw)}
 body{padding-bottom:72px}
+.mnav{flex-wrap:wrap;row-gap:8px}
+.seg{display:inline-flex;border:1px solid rgba(244,240,230,.35);border-radius:999px;overflow:hidden;margin-left:6px}.seg button{border:0;background:none;color:var(--bsoft);font:inherit;font-size:14px;padding:0 14px;min-height:40px;cursor:pointer}.seg button[aria-pressed=true]{background:rgba(244,240,230,.16);color:var(--bink);font-weight:600}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:24px}
+.gw{text-align:center;font-size:13px;color:var(--mut);padding-bottom:2px}
+.gc{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:104px;padding:10px 10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gc:hover{border-color:var(--acc)}.gx{border:0;background:none;cursor:default}
+.gc.br{background:var(--sage);border-color:transparent}.gc.gt{border:2px solid var(--acc);background:color-mix(in srgb,var(--hl) 14%,var(--bg))}.gc.gt .gn{font-weight:700}
+.gn{font-size:15px;color:var(--mut)}.gc.gt .gn{color:var(--ink)}
+.gb{display:flex;flex-direction:column;gap:4px}.gb i,.glegend i{display:block;height:6px;border-radius:4px}.bd{background:var(--hl)}.bp{background:color-mix(in srgb,var(--mut) 32%,transparent)}
+.gm{font-size:11px;color:var(--mut)}.gtrip{position:absolute;top:8px;right:8px;width:14px;height:14px;color:var(--acc)}.gtrip svg{width:14px;height:14px}
+.glegend{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:18px;font-size:14px;color:var(--mut)}.glegend span{display:inline-flex;align-items:center;gap:8px}.glegend i{width:28px}.glegend .gbr{width:18px;height:18px;border-radius:5px;background:var(--sage)}.glegend .mvt{margin:0}
+@media(max-width:700px){.grid7{gap:5px;margin-top:16px}.gc{min-height:66px;padding:6px 5px;border-radius:10px;gap:4px}.gn{font-size:13px}.gb i{height:4px}.gtrip{top:5px;right:4px;width:11px;height:11px}.gtrip svg{width:11px;height:11px}.seg button{padding:0 10px;font-size:13px;min-height:36px}}
 .mini{position:fixed;top:0;left:0;right:0;z-index:25;display:flex;align-items:center;gap:6px;background:var(--band);color:var(--bink);padding:calc(6px + env(safe-area-inset-top)) max(3vw,14px) 6px;box-shadow:0 4px 18px rgba(20,30,20,.18)}
 .mini[hidden]{display:none}
 .mmon{flex:none;border:0;background:none;color:var(--bink);font:500 22px/1 var(--serif);padding:4px 12px 4px 0;margin-right:4px;border-right:1px solid rgba(244,240,230,.25);cursor:pointer}.mmon[hidden]{display:none}
@@ -217,8 +229,8 @@ body.carding{cursor:grabbing}
 .tkacc{white-space:nowrap}.tkacc b{font-weight:600}.tkacc small{color:var(--mut);font-size:14px}.tkproj{font-style:italic}
 .tktg small{display:block;color:var(--acc);font-size:12px;padding:0 8px 4px;white-space:nowrap}
 @media(max-width:560px){.tktab{font-size:14px}.tktab th,.tktab td{padding:4px 3px}.tkin{min-width:44px;padding:0 5px}.tksec{max-width:70px}}
-.day.today{scroll-margin-top:calc(72px + 50px)}
-@media(max-width:700px){.day.today{scroll-margin-top:72px}}
+.day{scroll-margin-top:calc(72px + 50px)}
+@media(max-width:700px){.day{scroll-margin-top:72px}}
 .nb{background:transparent;color:var(--bink);border:1px solid rgba(244,240,230,.28);border-radius:99px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer;font-size:15px}
 .nb:hover{background:rgba(255,255,255,.16)}
 .quiet{margin:0;font-size:15px;color:var(--bsoft);min-height:1.5em}
@@ -650,7 +662,8 @@ function renderMonth(){
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button></div>${meter('m','this month')}</div></div>`;
+<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">List</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Overview</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
+ if(S.mview==='grid'){$('#view').innerHTML=gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
@@ -1388,6 +1401,16 @@ function renderTabs(){
  t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('');$('#tools').innerHTML=(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
  const ad=$('#tabadd');if(ad)ad.onclick=openPages;const cur=t.querySelector('[aria-current]');if(cur&&t.scrollWidth>t.clientWidth){const l=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;t.scrollLeft=Math.max(0,l)}const st=$('#tabset');if(st)st.onclick=openSettings;
 }
+function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let cells='';
+ for(let i=0;i<first;i++)cells+='<div class="gc gx" aria-hidden="true"></div>';
+ for(let d=1;d<=n;d++){const dd=pad(d),date=`${k}-${dd}`,day=doc.days[dd]||{};let done=0,plan=0;const names=[];
+  cols.forEach(c=>{(day[c.id]||[]).forEach(it=>{it.d?done++:plan++;names.push(it.t)});recFor(date,c.id,day).forEach(it=>{if(it.r)return;it.d?done++:plan++;names.push(it.t)})});
+  const trip=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start)),extra=((tkCalChips(date)+shopChips(date)).match(/<button/g)||[]).length;plan+=extra;
+  const tot=done+plan,max=4,bars=[];for(let i=0;i<Math.min(done,max);i++)bars.push('<i class="bd"></i>');for(let i=0;i<Math.min(plan,max-bars.length);i++)bars.push('<i class="bp"></i>');
+  const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
+  cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb">${bars.join('')}</span>${tot>max?`<span class="gm">+${tot-max}</span>`:''}</button>`}
+ return `<div class="wrap" style="padding-bottom:60px"><div class="grid7"><div class="gw">S</div><div class="gw">M</div><div class="gw">T</div><div class="gw">W</div><div class="gw">T</div><div class="gw">F</div><div class="gw">S</div>${cells}</div>
+<div class="glegend"><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span class="mvt">Tap a day to open it.</span></div></div>`}
 function renderMini(){const m=$('#mtabs');if(!m||!S.ready)return;const mm=$('#mmon');if(S.view==='month'&&S.month){const[y,mo]=S.month.split('-').map(Number);mm.textContent=new Date(y,mo-1,1).toLocaleString('en-US',{month:'long'})+(y!==+today.slice(0,4)?' '+y:'');mm.hidden=false}else mm.hidden=true;m.innerHTML=$('#tabs').innerHTML;const g=$('#tabset');if(g)$('#mset').innerHTML=g.innerHTML;
  const cur=m.querySelector('[aria-current]');if(cur&&m.scrollWidth>m.clientWidth)m.scrollLeft=Math.max(0,cur.offsetLeft-m.clientWidth/2+cur.offsetWidth/2)}
 function miniCheck(){const mn=$('#mini');if(!mn||!S.ready){if(mn)mn.hidden=true;return}const t=$('#tabs').getBoundingClientRect();mn.hidden=t.bottom>0;document.documentElement.style.setProperty('--minih',mn.hidden?'0px':mn.offsetHeight+'px')}
@@ -1560,6 +1583,8 @@ document.addEventListener('click',e=>{
   inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();done(true)}else if(e.key==='Escape')done(false)});inp.addEventListener('blur',()=>done(true));break}
  case'col-more':{const ch=b.closest('.ch'),open=!ch.classList.contains('open');document.querySelectorAll('.ch.open').forEach(x=>x.classList.remove('open'));if(open){ch.classList.add('open');b.setAttribute('aria-expanded','true')}break}
  case'cols-open':openCols();break;
+ case'mview':{S.mview=b.dataset.v;const st=cache['planner/settings'];if(st){st.mview=S.mview;save('planner/settings')}render();if(S.mview==='list')toToday();break}
+ case'mgo':{S.mview='list';const st=cache['planner/settings'];if(st){st.mview='list';save('planner/settings')}render();const d=b.dataset.date;requestAnimationFrame(()=>{const el=document.getElementById('d-'+d);if(el)el.scrollIntoView({block:'start'})});break}
  case'col-left':case'col-right':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id),j=act==='col-left'?i-1:i+1;if(i<0||j<0||j>=cols.length)return;[cols[i],cols[j]]=[cols[j],cols[i]];save('planner/settings');render();break}
  case'col-del':{const cols=ensureCols(),id=b.closest('.ch').dataset.col,i=cols.findIndex(x=>x.id===id);if(i<0)return;if(cols.length<=1){toast('Keep at least one column.');return}
   const doc=cache[mpath(S.month)];let n=0;for(const d of Object.values(doc.days||{}))n+=((d&&d[id])||[]).length;
@@ -1816,7 +1841,7 @@ async function start(session){
   if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;$('#qab').hidden=false;route();
+ S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
 async function exportData(){
@@ -1860,7 +1885,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
