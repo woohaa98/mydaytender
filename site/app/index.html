@@ -793,7 +793,9 @@ function shBought(x){x.bought=!x.bought;if(!x.bought){x.boughtOn='';save(SHP);re
  if(tkNum(x.price)>0)toast(`Bought. Log ${fmt(x.price)} in Finance?`,{label:'Log it',fn:go});else toast('Bought')}
 /* ---------- travel ideas (someday backlog) ---------- */
 const ideas=()=>{const T=cache['planner/trips'];return T.ideas||(T.ideas=[])};
-function ideaWhere(raw){const known=[...new Set([...ideas().map(x=>x.where).filter(Boolean),...trips().map(t=>(t.name||'').replace(/\s*(trip|vacation|visit)\s*$/i,'').trim()).filter(n=>n&&!/^new$/i.test(n))])];
+const KCITY={'서울':'Seoul','부산':'Busan','제주':'Jeju','경주':'Gyeongju','강릉':'Gangneung','하와이':'Hawaii','도쿄':'Tokyo','오사카':'Osaka','교토':'Kyoto','뉴욕':'New York','파리':'Paris','런던':'London','시애틀':'Seattle','밴쿠버':'Vancouver','샌프란시스코':'San Francisco','엘에이':'LA','로스앤젤레스':'Los Angeles'};
+function ideaWhere(raw){for(const[k,e]of Object.entries(KCITY))if(raw.includes(k)){const ex=[...ideas().map(x=>x.where),...trips().map(t=>t.name)].find(w=>w&&(w===k||w.toLowerCase().startsWith(e.toLowerCase())));return ex&&ex===k?k:e}
+ const known=[...new Set([...ideas().map(x=>x.where).filter(Boolean),...trips().map(t=>(t.name||'').replace(/\s*(trip|vacation|visit)\s*$/i,'').trim()).filter(n=>n&&!/^new$/i.test(n))])];
  const low=raw.toLowerCase();for(const k of known.sort((a,b)=>b.length-a.length))if(new RegExp('\\b'+k.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(low))return k;
  const m=raw.match(/\b(?:in|at|near|around|to)\s+((?:[A-Z][\w'-]+)(?:\s+[A-Z][\w'-]+){0,2})/);return m?m[1]:''}
 function ideasHTML(){const L=ideas();const f=S.ifilter||'',places=[...new Set(L.map(x=>x.where||''))].filter(Boolean).sort();
@@ -1165,8 +1167,24 @@ function qResolve(ph){const p=ph.toLowerCase().replace(/\s+/g,' ').trim();let m;
  if(m=p.match(/^(\d{1,2})\/(\d{1,2})$/)){const y=+today.slice(0,4);let d=ymd(new Date(y,+m[1]-1,+m[2]));if(d<today)d=ymd(new Date(y+1,+m[1]-1,+m[2]));return d}
  return null}
 const QDATE="(?:day after tomorrow|yesterday|last (?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)|this week|today|tonight|tomorrow|tmrw|tmr|in (?:\\d+|a|one|two|three) (?:days?|weeks?)|next week|(?:this )?weekend|end of (?:the )?week|(?:this coming |this |next |coming )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun)|(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.? \\d{1,2}(?:st|nd|rd|th)?|\\d{1,2}\\/\\d{1,2})";
-function qCleanLead(t){t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}
-function qParse(raw){let t=' '+raw.trim()+' ',dds=[],dl=null;const every=[];
+const KWD={'월':'monday','화':'tuesday','수':'wednesday','목':'thursday','금':'friday','토':'saturday','일':'sunday'},KMO=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function qKo(s){if(!/[가-힣]/.test(s))return s;
+ s=s.replace(/매일/g,' every day ').replace(/평일마다|주중마다/g,' weekdays ')
+  .replace(/매주\s*((?:[월화수목금토일](?:요일)?\s*(?:,|와|과|이랑|랑|하고|및)?\s*)+)/g,(a,l)=>' every '+[...l.matchAll(/([월화수목금토일])(?:요일)?/g)].map(m=>KWD[m[1]]).join(' and ')+' ')
+  .replace(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/g,(a,m,d)=>` ${KMO[+m-1]||''} ${+d} `)
+  .replace(/(\d+)\s*일\s*(후|뒤)에?/g,' in $1 days ').replace(/(\d+)\s*주\s*(후|뒤)에?/g,' in $1 weeks ')
+  .replace(/(다음|담)\s*주\s*([월화수목금토일])요일\s*(까지|전까지|이전에|전에)/g,(a,x,d)=>` by next ${KWD[d]} `)
+  .replace(/(다음|담)\s*주\s*([월화수목금토일])요일/g,(a,x,d)=>` ${KWD[d]} next week `)
+  .replace(/이번\s*주\s*([월화수목금토일])요일/g,(a,d)=>` this ${KWD[d]} `)
+  .replace(/지난\s*주?\s*([월화수목금토일])요일/g,(a,d)=>` last ${KWD[d]} `)
+  .replace(/(다음|담)\s*주말|이번\s*주말|주말/g,' weekend ').replace(/(다음|담)\s*주/g,' next week ').replace(/이번\s*주/g,' this week ').replace(/(다음|담)\s*달/g,' next month ').replace(/이번\s*달/g,' this month ')
+  .replace(/([월화수목금토일])요일/g,(a,d)=>` ${KWD[d]} `)
+  .replace(/오늘/g,' today ').replace(/내일\s*모레|모레/g,' day after tomorrow ').replace(/내일/g,' tomorrow ').replace(/어제/g,' yesterday ');
+ s=s.replace(new RegExp('('+QDATE+')\\s*(까지|전까지|이전에|전에)','gi'),' by $1 ').replace(new RegExp('('+QDATE+')\\s*(에는|에|엔|날)(?=[\\s,.]|$)','gi'),' on $1 ');
+ return s.replace(/\s{2,}/g,' ').trim()}
+const QKOEND=/\s*(기억해\s*줘|알려\s*줘|리마인드(\s*해\s*줘)?|메모해\s*줘|추가해\s*줘|넣어\s*줘|저장해\s*줘)\s*[.!]?\s*$/;
+function qCleanLead(t){t=t.replace(QKOEND,'');t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}
+function qParse(raw){let t=' '+qKo(raw.trim()).replace(QKOEND,'')+' ',dds=[],dl=null;const every=[];
  const WDN='monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun';
  t=t.replace(new RegExp("\\b(?:every|each)\\s+((?:(?:"+WDN+")s?(?:\\s*(?:,|and|&)\\s*)?)+)","gi"),(all,list)=>{(list.match(new RegExp(WDN,'gi'))||[]).forEach(w=>{const d=QWD[w.toLowerCase()];if(!every.includes(d))every.push(d)});return ' '});
  t=t.replace(/\b(?:every ?day|daily)\b/gi,()=>{[0,1,2,3,4,5,6].forEach(d=>every.includes(d)||every.push(d));return ' '});
@@ -1184,27 +1202,27 @@ function qParse(raw){let t=' '+raw.trim()+' ',dds=[],dl=null;const every=[];
  t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s+(and|so|to|on|for|,)$/i,'');
  t=t.charAt(0).toUpperCase()+t.slice(1);
  dds.sort();let dd=dds[0];if(!dd)dd=dl?(addDays(dl,-2)<today?today:addDays(dl,-2)):today;if(dl&&dd>dl)dd=dl;
- const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b/i.test(raw);
- const mm=raw.match(/\$\s?(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s?(?:dollars|bucks|usd)\b/i),amt=mm?+(mm[1]||mm[2]).replace(/,/g,''):null;
+ const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b|(오전|오후|아침|저녁)\s*\d|\d{1,2}\s*시/i.test(raw);
+ const mm=raw.match(/\$\s?(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s?(?:dollars|bucks|usd)\b|(\d[\d,]*(?:\.\d{1,2})?)\s*(?:달러|불)/i),amt=mm?+(mm[1]||mm[2]||mm[3]).replace(/,/g,''):null;
  return{text:t,dd,dds,dl,timed,has,marked,every,amt}}
-const QSHOP=/\b(buy|purchase|order|shopping|shop for|need (?:a|an|new|some)|want (?:a|an|new))\b/i;
-const QSPEND=/\b(spent|spend|paid|bought|cost|charged|tip|tipped|expense|purchase|purchased)\b/i;
-function qShop(raw,p){let t=raw,fr='';const m=t.match(/\bfor\s+(me|myself|home|the house|mom|dad|[A-Z][\w'-]+(?:\s+and\s+[A-Z][\w'-]+)?|(?:the |my )?(?:kids|boys|son|sons|husband|daughter))\b/);if(m){fr=m[1].replace(/^(the|my)\s+/i,'');fr=fr.charAt(0).toUpperCase()+fr.slice(1);t=t.replace(m[0],' ')}
+const QSHOP=(()=>{const en=/\b(buy|purchase|order|shopping|shop for|need (?:a|an|new|some)|want (?:a|an|new))\b/i,ko=/사야|사기|살 것|살것|구매|주문|장보기|쇼핑/;return{test:x=>en.test(x)||ko.test(x)}})();
+const QSPEND=(()=>{const en=/\b(spent|spend|paid|bought|cost|charged|tip|tipped|expense|purchase|purchased)\b/i,ko=/썼|결제했|결제함|지출|냈어|냈음|샀어|샀음|샀다/;return{test:x=>en.test(x)||ko.test(x)}})();
+function qShop(raw,p){let t=qKo(raw),fr='';const km=t.match(/(\S+?)(?:한테|에게|을 위한|를 위한|을 위해|를 위해|용으로|꺼|거)(?=[\s,]|$)/);if(km&&/[가-힣A-Za-z]/.test(km[1])){fr=km[1];t=t.replace(km[0],' ')}const m=t.match(/\bfor\s+(me|myself|home|the house|mom|dad|[A-Z][\w'-]+(?:\s+and\s+[A-Z][\w'-]+)?|(?:the |my )?(?:kids|boys|son|sons|husband|daughter))\b/);if(m){fr=m[1].replace(/^(the|my)\s+/i,'');fr=fr.charAt(0).toUpperCase()+fr.slice(1);t=t.replace(m[0],' ')}
  const when=/\bnext month\b/i.test(t)?'later':/\b(someday|sometime|eventually|later)\b/i.test(t)?'someday':'now';
  const date=p.has&&p.dds.length?p.dds[0]:'';
  t=t.replace(/\b(?:about|around|maybe|~)?\s*\$\s?\d[\d,]*(?:\.\d{1,2})?|\b(?:about|around)?\s*\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars|bucks)\b/gi,' ').replace(/\b(next month|this month|someday|sometime|eventually|later)\b/gi,' ');
- const pq=qParse(t);t=pq.text.replace(/^(i\s+)?(need to buy|want to buy|need to get|have to buy|should buy|buy|purchase|order|get|shop for|need|want)\s+(a\s+|an\s+|some\s+|new\s+)?/i,'').replace(/\s*,\s*$/,'').replace(/\s{2,}/g,' ').trim();
+ t=t.replace(/(약|대략|한)?\s*\d[\d,]*(?:\.\d+)?\s*(달러|불)\s*(정도|쯤|가량|내외)?/g,' ');const pq=qParse(t);t=pq.text.replace(/[\s,]+$/,'').replace(/\s*(사기|사야\s*(해|함|돼|겠다)|살\s*것|구매(하기)?|주문(하기)?|쇼핑)\s*[.!]?\s*$/,'').replace(/\s*(달러|불)\s*$/,'').replace(/^(i\s+)?(need to buy|want to buy|need to get|have to buy|should buy|buy|purchase|order|get|shop for|need|want)\s+(a\s+|an\s+|some\s+|new\s+)?/i,'').replace(/\s*,\s*$/,'').replace(/\s{2,}/g,' ').trim();
  return{t:t.charAt(0).toUpperCase()+t.slice(1),for:fr,price:p.amt||'',when:date&&date.slice(0,7)>today.slice(0,7)?'later':when,date}}
-function qFinText(t){t=t.replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars|bucks|usd)\b/gi,' ').replace(/\b(i|we)\s+(just\s+)?/gi,' ').replace(/\b(spent|spend|paid|bought|cost|charged|tipped|purchased|a total of)\b/gi,' ').replace(/\s{2,}/g,' ').trim().replace(/^(on|at|in|for|from|to)\s+(the\s+|a\s+)?/i,'').replace(/^(the|a)\s+/i,'').replace(/[\s,.]+$/,'');return t.charAt(0).toUpperCase()+t.slice(1)}
-const QCATS=[[/restaurant|lunch|dinner|brunch|breakfast|takeout|take-out|cafe|café|coffee|starbucks|boba|bar|pizza|sushi|ramen|doordash|uber eats/i,/din|eat|restaurant|food|meal|coffee/i],[/grocer|costco|trader|safeway|qfc|whole foods|h ?mart|market|fred meyer/i,/grocer|food|market/i],[/gas|fuel|uber|lyft|parking|toll|bus|train|car wash|ferry/i,/gas|transport|car|travel|commute/i],[/amazon|target|clothes|shoes|mall|shop/i,/shop|cloth|personal|misc/i],[/pharmacy|doctor|dentist|medicine|copay|clinic/i,/health|medical|pharm/i],[/kid|school|tuition|lesson|class|camp/i,/kid|child|school|educ/i],[/movie|netflix|concert|ticket|game/i,/fun|entertain|leisure|hobby/i],[/gift|present/i,/gift/i],[/rent|mortgage|electric|water|internet|phone|utility/i,/home|util|house|bill/i]];
+function qFinText(t){t=t.replace(/(\d[\d,]*(?:\.\d+)?)\s*(달러|불)/g,' ').replace(/\s*(썼어요|썼어|썼음|썼다|썼|결제했어요|결제했어|결제함|결제|냈어|냈음|지출했어|지출|샀어|샀음)\s*[.!]?\s*$/,'').replace(/(에서|에|으로|로)\s*$/,'').replace(/\$\s?\d[\d,]*(?:\.\d{1,2})?|\b\d[\d,]*(?:\.\d{1,2})?\s?(?:dollars|bucks|usd)\b/gi,' ').replace(/\b(i|we)\s+(just\s+)?/gi,' ').replace(/\b(spent|spend|paid|bought|cost|charged|tipped|purchased|a total of)\b/gi,' ').replace(/\s{2,}/g,' ').trim().replace(/^(on|at|in|for|from|to)\s+(the\s+|a\s+)?/i,'').replace(/^(the|a)\s+/i,'').replace(/[\s,.]+$/,'');return t.charAt(0).toUpperCase()+t.slice(1)}
+const QCATS=[[/식당|외식|점심|저녁|카페|커피|배달|맛집/,/din|eat|restaurant|food|meal|coffee|외식|식비/i],[/장보기|마트|코스트코|한인마트|H마트|식료품/,/grocer|food|market|장보기|식료품/i],[/주유|기름|우버|주차|톨비/,/gas|transport|car|교통|차/i],[/약국|병원|치과|진료/,/health|medical|pharm|의료|병원/i],[/학원|레슨|수업|학교/,/kid|child|school|educ|아이|교육/i],[/restaurant|lunch|dinner|brunch|breakfast|takeout|take-out|cafe|café|coffee|starbucks|boba|bar|pizza|sushi|ramen|doordash|uber eats/i,/din|eat|restaurant|food|meal|coffee/i],[/grocer|costco|trader|safeway|qfc|whole foods|h ?mart|market|fred meyer/i,/grocer|food|market/i],[/gas|fuel|uber|lyft|parking|toll|bus|train|car wash|ferry/i,/gas|transport|car|travel|commute/i],[/amazon|target|clothes|shoes|mall|shop/i,/shop|cloth|personal|misc/i],[/pharmacy|doctor|dentist|medicine|copay|clinic/i,/health|medical|pharm/i],[/kid|school|tuition|lesson|class|camp/i,/kid|child|school|educ/i],[/movie|netflix|concert|ticket|game/i,/fun|entertain|leisure|hobby/i],[/gift|present/i,/gift/i],[/rent|mortgage|electric|water|internet|phone|utility/i,/home|util|house|bill/i]];
 function qCat(f,raw){if(!f||!f.cats.length)return'';const toks=qTok(raw);let best='',bs=0;
  f.cats.forEach(c=>{let sc=0;const n=(c.name||'').toLowerCase();qTok(n).forEach(w=>{if(toks.includes(w))sc+=3});
   QCATS.forEach(([a,b])=>{if(a.test(raw)&&b.test(n))sc+=3});
   const seen=new Set();f.exp.filter(e=>e.cat===c.id).forEach(e=>qTok(e.note||'').forEach(w=>{if(toks.includes(w)&&!seen.has(w)){seen.add(w);sc+=1}}));
   if(sc>bs){bs=sc;best=c.id}});return best}
-const QEV=/\b(meet|meeting|call with|coffee|lunch|dinner|breakfast|appointment|appt|doctor|dentist|class|session|interview|party|zoom|visit|game|practice|lesson|concert|flight|pickup|drop off|drop-off)\b/i;
-const QWK=/\b(draft|write|report|review|deck|slides|spec|email|study|homework|assignment|essay|read|prep|research|project|edit|outline|notes)\b/i;
-const QTD=/\b(pick up|buy|return|pay|book|order|renew|mail|post office|groceries|schedule|call|text|send|cancel|fix|clean|drop|bank|pharmacy|refill|ship|sign)\b/i;
+const QEV=(()=>{const en=/\b(meet|meeting|call with|coffee|lunch|dinner|breakfast|appointment|appt|doctor|dentist|class|session|interview|party|zoom|visit|game|practice|lesson|concert|flight|pickup|drop off|drop-off)\b/i,ko=/미팅|회의|약속|점심|저녁 식사|커피|병원|치과|수업|상담|픽업|드롭|만나|파티|레슨|진료/;return{test:x=>en.test(x)||ko.test(x)}})();
+const QWK=(()=>{const en=/\b(draft|write|report|review|deck|slides|spec|email|study|homework|assignment|essay|read|prep|research|project|edit|outline|notes)\b/i,ko=/작성|정리|리뷰|검토|공부|숙제|과제|준비|읽기|초안|보고서|발표/;return{test:x=>en.test(x)||ko.test(x)}})();
+const QTD=(()=>{const en=/\b(pick up|buy|return|pay|book|order|renew|mail|post office|groceries|schedule|call|text|send|cancel|fix|clean|drop|bank|pharmacy|refill|ship|sign)\b/i,ko=/찾기|찾아|가기|사기|예약|취소|전화|보내기|결제하기|반납|등록|신청|우체국|은행|약국|주문|갱신|청소|고치/;return{test:x=>en.test(x)||ko.test(x)}})();
 function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},learn=st.qa||{},toks=qTok(raw);const sc={};cols.forEach(c=>sc[c.id]=0);
  const nm=c=>colFull(c.id).toLowerCase();
  cols.forEach(c=>{const n=nm(c);
@@ -1214,15 +1232,18 @@ function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},lea
   qTok(n).forEach(w=>{if(toks.includes(w))sc[c.id]+=2});
   const fw=(p.text.toLowerCase().match(/^[a-z]+/)||[''])[0];
   if(!p.timed&&/^(schedule|call|book|pay|buy|return|order|renew|mail|send|text|cancel|fix|clean|pick|drop|get|make|sign|ship|reply|confirm|check|register|submit|print|email|grab|bring|take|find|ask|set|update|change|file)$/.test(fw)&&/to-?do|errand|personal|remind|task|life|home|admin|chore/.test(n))sc[c.id]+=4;
+  if(/[가-힣]/.test(raw)&&!p.timed&&/(잡기|찾기|가기|사기|보내기|하기|내기|받기|걸기|신청|예약|취소|반납)\s*[.!]?\s*$/.test(p.text)&&/to-?do|errand|personal|remind|task|life|home|admin|chore|할\s*일|개인/.test(n))sc[c.id]+=5;
+  if(/[가-힣]/.test(raw)&&!p.timed&&/찾기|찾아|가기|사기|예약|취소|전화|보내|반납|등록|신청|우체국|은행|약국|주문/.test(raw)&&/to-?do|errand|personal|remind|task|life|home|admin|chore|할\s*일|개인/.test(n))sc[c.id]+=3;
+  if(/[가-힣]/.test(raw)&&/작성|정리|리뷰|검토|공부|숙제|과제|준비|읽기|초안/.test(raw)&&/work|study|school|focus|project|deep|homework|task|업무|공부/.test(n))sc[c.id]+=3;
   if(/^(draft|write|review|prepare|prep|read|edit|finish|outline|study|research|practice|work)$/.test(fw)&&/work|study|school|focus|project|deep|homework|task/.test(n))sc[c.id]+=4});
  toks.forEach(w=>{if(learn[w]&&w in sc===false&&sc[learn[w]]!=null)sc[learn[w]]+=3});
  const seen={};Object.keys(cache).filter(k=>k.startsWith('months/')).forEach(k=>{const D=cache[k].days||{};for(const dd in D)for(const cid in D[dd]){if(!Array.isArray(D[dd][cid])||sc[cid]==null)continue;D[dd][cid].forEach(it=>qTok(it.t||'').forEach(w=>{if(toks.includes(w)){const key=cid+'|'+w;if(!seen[key]){seen[key]=1;sc[cid]+=1}}}))}});
  let best=null;cols.forEach(c=>{if(best==null||sc[c.id]>sc[best])best=c.id});
  if(sc[best]===0){const nonEv=cols.find(c=>/to-?do|errand|personal|remind/.test(nm(c)));best=(st.qaLast&&sc[st.qaLast]!=null)?st.qaLast:(nonEv||cols[cols.length-1]).id}
  return best}
-const QMED=[[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
+const QMED=[[/영화/,'Movie'],[/드라마|넷플릭스|예능|시리즈|다큐/,'Show'],[/책|소설|에세이/,'Book'],[/팟캐스트/,'Podcast'],[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
 function qTripsList(){const L=(cache['planner/trips']||{list:[]}).list;return L.filter(t=>!(t.end&&t.end<today)).concat(L.filter(t=>t.end&&t.end<today))}
-const QSAY=[[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?(?:shopping(?: list)?|shop list|buy list)\b/i,'shop'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?notes?\b/i,'notes'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:media|watch ?list|reading list)\b/i,'media'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?travel(?: ideas| list)?\b/i,'travel'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:finance|budget|expenses?)\b/i,'finance'],[/\b(?:to|on|in)\s+(?:the\s+|my\s+)?(?:month|calendar|planner)\b/i,'month']];
+const QSAY=[[/(쇼핑\s*(리스트|목록)|장보기\s*(리스트|목록)|살\s*것\s*(목록|리스트))\s*(에|으로|로)?/,'shop'],[/메모(장)?\s*(에|로)/,'notes'],[/여행\s*(아이디어|목록|리스트)\s*(에|로)?/,'travel'],[/(가계부|지출|예산)\s*(에|로)/,'finance'],[/(일정|캘린더|달력)\s*(에|으로|로)/,'month'],[/(미디어|볼\s*것|읽을\s*것)\s*(목록|리스트)?\s*(에|으로|로)/,'media'],[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?(?:shopping(?: list)?|shop list|buy list)\b/i,'shop'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?notes?\b/i,'notes'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:media|watch ?list|reading list)\b/i,'media'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?travel(?: ideas| list)?\b/i,'travel'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:finance|budget|expenses?)\b/i,'finance'],[/\b(?:to|on|in)\s+(?:the\s+|my\s+)?(?:month|calendar|planner)\b/i,'month']];
 const qSaid=raw=>{for(const[re,d]of QSAY)if(re.test(raw))return d;return null};
 const qUnsay=raw=>{let t=raw;QSAY.forEach(([re])=>t=t.replace(re,' '));return t.replace(/^\s*(?:please\s+)?(?:add|put|save)\s+/i,'').replace(/\s{2,}/g,' ').trim()};
 function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
@@ -1231,13 +1252,14 @@ function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;const st=ca
  if(p.amt&&!p.dl&&(QSPEND.test(raw)||!p.has||p.dd<=today))return'finance';
  if(p.every.length)return'month';
  if(p.has&&(p.marked||!QMED.some(([re])=>re.test(raw))))return'month';
- if(ideaWhere(raw)&&(/\b(restaurant|cafe|café|bakery|bar|hotel|museum|beach|hike|trail|market|temple|palace|park|shop|spa|gallery|street|neighborhood|island|visit|go to|eat|try)\b/i.test(raw)||qTripsList().some(t=>qTok(t.name||'').some(w=>toks.includes(w)))))return'travel';
+ if(ideaWhere(raw)&&(/맛집|식당|카페|빵집|호텔|가볼|가 볼|가보고|여행/.test(raw)||/\b(restaurant|cafe|café|bakery|bar|hotel|museum|beach|hike|trail|market|temple|palace|park|shop|spa|gallery|street|neighborhood|island|visit|go to|eat|try)\b/i.test(raw)||qTripsList().some(t=>qTok(t.name||'').some(w=>toks.includes(w)))))return'travel';
+ if(/맛집|식당|레스토랑|카페|빵집|베이커리|호텔|숙소|박물관|미술관|해변|등산|궁|가볼|가 볼|가보고/.test(raw)&&!QMED.some(([re])=>re.test(raw)))return'travel';
  if(/\b(restaurant|cafe|café|bakery|hotel|museum|beach|hike|trail|temple|palace|island)\b/i.test(raw)&&!QMED.some(([re])=>re.test(raw.replace(/on the show|on tv|on netflix/ig,''))))return'travel';
  if(QMED.some(([re])=>re.test(raw)))return'media';
  return'notes'}
 qParse.clean=qCleanLead;
 const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
-function qMedText(t){return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
+function qMedText(t){t=t.replace(/^(영화|드라마|책|소설|팟캐스트|다큐)\s+/,'').replace(/\s+(영화|드라마|책|소설)\s*(보기|읽기)?$/,'');return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
 const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
 function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,shEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';Q.raw='';$('#qamsg').textContent='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30);
  clearInterval(Q.poll);Q.poll=setInterval(()=>{if(!$('#qad').open){clearInterval(Q.poll);return}if($('#qai').value!==Q.raw)qaPreview()},350)}
