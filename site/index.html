@@ -79,6 +79,9 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .srcs div{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35;background:rgba(255,255,255,.5)}
 .srcs b{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .flab.arr{margin:14px 0 10px;text-align:center}.flab.arr::before{content:'';display:block;width:1px;height:22px;background:var(--line);margin:0 auto 6px}.flab.arr::after{content:'';display:block;width:1px;height:14px;background:var(--line);margin:6px auto 0}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:900px}
+.ct{display:block;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s}
+.ct:hover{border-color:var(--forest,#1f3a2e)}.ct b{display:block;font:500 20px/1.2 'Fraunces','Noto Serif KR',Georgia,serif;margin-bottom:4px}.ct span{font-size:14px;color:var(--mut)}
 .today{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff}
 .today .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.today .head b{font:500 26px/1.1 'Fraunces','Noto Serif KR',Georgia,serif}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}.tl li:last-child{border-bottom:0}
@@ -142,7 +145,8 @@ footer span{margin-right:auto}
    <a class="l" href="#oneview">How it helps</a>
    <a class="l" href="#whole">Whole life</a>
    <a class="l" href="#story">Why I built it</a>
-   <a class="pill" href="#join">Ask to join</a>
+   <a class="l" href="/app/">Sign in</a>
+   <a class="pill" href="#contact">Get in touch</a>
   </nav>
   <div class="hero">
    <div class="copy">
@@ -324,12 +328,26 @@ footer span{margin-right:auto}
 </div>
 </main>
 
+<section id="contact" style="padding-top:20px">
+ <div class="wrap">
+  <h2 class="disp" style="font-size:40px;margin-bottom:10px">Get in touch</h2>
+  <p class="measure mut" style="margin-bottom:22px">An idea for a feature, a way to work together, or just a note about how your days are going. Every message is read by me, Elise.</p>
+  <div class="contacts">
+   <a class="ct" href="mailto:hello@mydaytender.com?subject=Feature%20idea%20for%20My%20DayTender"><b>Share a feature idea</b><span>Something that would make your days easier</span></a>
+   <a class="ct" href="mailto:hello@mydaytender.com?subject=Partnership%20with%20My%20DayTender"><b>Partnership</b><span>Collaborations, research, or bringing it to your community</span></a>
+   <a class="ct" href="mailto:hello@mydaytender.com?subject=Hello%20from%20a%20reader"><b>Say hello</b><span>Questions, thoughts, or a kind word</span></a>
+  </div>
+  <p class="small" style="margin-top:14px">Or write to <a href="mailto:hello@mydaytender.com">hello@mydaytender.com</a></p>
+ </div>
+</section>
+
 <footer>
  <div class="wrap">
   <span>© 2026 My DayTender · mydaytender.com</span>
   <a href="#top" onclick="scrollTo({top:0});return false">Back to top</a>
   <a href="/privacy.html">Privacy</a>
   <a href="/app/">Sign in</a>
+  <a href="#contact">Contact</a>
  </div>
 </footer>
 
