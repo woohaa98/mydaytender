@@ -496,7 +496,7 @@ span.fname{display:flex;align-items:center}
 /* account + sign-in */
 .acct{max-width:1240px;margin:0 auto;padding:8px max(3vw,14px) 40px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
 .acct #who{margin-right:auto;padding:10px 0}
-.acct button,.acct .imlab{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:10px 0;text-decoration:underline}
+.acct button,.acct .imlab,.acct .sitel{background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:10px 0;text-decoration:underline}
 .signin{max-width:460px;margin:0 auto;padding:72px 20px}
 .signin h1{font:400 clamp(36px,6vw,48px)/1.1 var(--serif);margin:0 0 12px}
 .signin p{color:var(--mut);margin:0 0 22px}
@@ -548,7 +548,7 @@ dialog .fld{margin-bottom:12px}
  <div id="hero"></div>
 </header>
 <main id="view"><p class="loading">Opening My DayTender…</p></main>
-<footer class="acct" id="acct" hidden><span id="who"></span><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
+<footer class="acct" id="acct" hidden><span id="who"></span><a href="/" target="_blank" rel="noopener" class="sitel">About My DayTender</a><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
 
 <dialog id="mv"><form id="mvf">
  <h3 id="mvh">Move to another day</h3><p class="mvt" id="mvt"></p>
@@ -566,6 +566,7 @@ dialog .fld{margin-bottom:12px}
  <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
+ <p class="mvt">New here, or showing someone around? <a href="/" target="_blank" rel="noopener">Visit mydaytender.com</a> for what each page does and how to get started.</p>
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Day columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
  <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
  <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
@@ -2083,7 +2084,7 @@ function showSignIn(){
 <form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p>
 <form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
 <p style="margin-top:26px"><button type="button" class="linkbtn" id="pwt">Sign in with a password instead</button></p>
-<form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p></div>`;
+<form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p><p class="hint" style="margin-top:30px">New to My DayTender? <a href="/">See how it works</a></p></div>`;
  $('#sf').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
   const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}});
