@@ -860,7 +860,7 @@ function mailHref(){
 function shareHTML(title){
  const to=cache['planner/settings'].partner||'';
  return `<section class="share"><h3>${esc(title)}</h3>
-<label class="fld"><span>Partner's email</span><input type="email" id="partner" value="${esc(to)}" placeholder="name@example.com" autocomplete="email"></label>
+<label class="fld"><span>Send to</span><input type="email" id="partner" value="${esc(to)}" placeholder="name@example.com" autocomplete="email"></label>
 <div class="btns"><a class="btn pri" id="mailto" href="${esc(mailHref())}" target="_blank" rel="noopener">Open in email</a><button class="btn" data-act="copy">Copy plan text</button></div>
 <p class="hint" id="mailhint">Starts a new message in your mail app${to?` to ${esc(to)}`:''}. If nothing opens, copy the text and paste it into an email.</p>
 <details><summary>Preview the email</summary><pre id="shareBody">${esc(S.share.body)}</pre></details></section>`;
@@ -888,7 +888,7 @@ ${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
 ${planTogetherHTML(t)}<div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
-${shareHTML('Email this trip to your partner')}</div>`;
+${shareHTML('Email a copy of this plan')}</div>`;
  updateProgress();
 }
 
