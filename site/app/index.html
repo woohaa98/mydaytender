@@ -163,6 +163,18 @@ body{padding-bottom:72px}
 .dentry .prompt{margin:0 0 10px;color:var(--mut);font:italic 400 18px/1.4 var(--serif)}
 .dentry textarea,.ldet textarea{width:100%;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.65;resize:vertical;min-height:120px;outline:none;field-sizing:content;color:var(--ink)}
 .dpast{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:18px 0}
+.lcard b .hl{display:inline;font:inherit;color:inherit;overflow:visible;-webkit-line-clamp:unset}
+.lcard.did b .hl,.lmark.on .hl{background-size:100% 100%;color:var(--hlink)}
+.lcard .ldid,.lcard .lplan{font-size:13px;color:var(--acc);font-weight:600}
+.ldone{font:500 22px 'Fraunces','Noto Serif KR',serif;margin:6px 0 0;color:var(--ink)}.ldone small{font:14px 'Figtree',sans-serif;color:var(--mut);margin-left:6px}
+.lgdone{padding-top:14px}.lgdone .lcard{min-height:90px}
+.lmark{margin:4px 0 26px}.lmark p{margin:0 0 10px;font-size:17px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.lmark .mdate{color:var(--mut);font-size:15px}.lmark .mdate input{font:inherit;color:var(--ink);border:0;border-bottom:1px solid var(--line);background:none;padding:2px 0}
+.lmark textarea{width:100%;font:16px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.lnk{background:none;border:0;color:var(--acc);font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 2px}
+.sdplan{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:4px 0 18px;background:var(--bg)}.sdplan p{margin:0 0 10px}.sdplan .sdq{font-weight:600}
+.sdbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.sdbtns .fld{margin:0;flex:1 1 150px}.sdplan.on{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
+.day.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:color-mix(in srgb,var(--hl) 45%,transparent)}100%{background:transparent}}
+.sdhint{color:var(--mut);max-width:560px;margin:22px 0 0;line-height:1.55}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
 .lcard{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -687,7 +699,7 @@ function nextTrip(){const L=trips(),m=today.slice(0,7);
   ||L.filter(t=>t.start&&t.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0]
   ||L.filter(t=>!t.start&&tripMonth(t)&&tripMonth(t)>=m).sort((a,b)=>tripMonth(a).localeCompare(tripMonth(b)))[0]||null}
 const travSeg=a=>`<div class="seg tseg" role="group" aria-label="Travel view">${[['next','Next trip'],['year','By month'],['list','All trips'],['ideas','Ideas']].map(([k,n])=>`<button data-act="tmode" data-m="${k}" aria-pressed="${a===k}">${n}</button>`).join('')}</div>`;
-function renderIdeas(){const n=ideas().length;$('#hero').innerHTML=`<div class="hero"><div><h1>Travel ideas</h1><p class="sub">${n?`${n} place${n===1?'':'s'} and things to do someday`:'Places and things to do someday'}</p></div><div class="hctl">${travSeg('ideas')}</div></div>`;
+function renderIdeas(){const n=ideas().length;$('#hero').innerHTML=`<div class="hero"><div><h1>Travel ideas</h1><p class="sub">${n?`${n} idea${n===1?'':'s'} for future trips`:'Places to go and things to try'}</p></div><div class="hctl">${travSeg('ideas')}</div></div>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${ideasHTML()}</div>`}
 function renderTravel(){
  if(!S.tmode)S.tmode='next';
@@ -951,16 +963,29 @@ function renderList(key){
  if(it){
   $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="l-back">‹ All ${esc(info.name)}</button><br><input class="h1in" data-lf="title" value="${esc(it.title)}" placeholder="Name this ${esc(L.one)}" aria-label="Title"></div></div>`;
   const done=(it.tasks||[]).filter(t=>t.d).length;
-  $('#view').innerHTML=`<div class="wrap ldet"><label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
+  $('#view').innerHTML=`<div class="wrap ldet">${L.someday?sdPlanHTML(it):''}${L.mark?markHTML(it,L):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 <h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
 <ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
 <input class="addin" id="ltask" placeholder="Add to ${esc(L.check.toLowerCase())}, then Enter" aria-label="Add to ${esc(L.check)}" style="margin-top:6px">
 <div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;
   return;
  }
- $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
- $('#view').innerHTML=`<div class="wrap"><div class="lgrid">${items.map(x=>{const n=(x.tasks||[]).length;return `<button class="lcard" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b>${esc(x.title||'Untitled')}</b><span>${esc((x.body||'').split('\n')[0])}</span>${n?`<span>${n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`}).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${L.mark?`${items.filter(x=>!x.did).length} to go · ${items.filter(x=>x.did).length} done`:`${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}`}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
+ const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;return `<button class="lcard${x.did?' did':''}" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b><span class="hl">${esc(x.title||'Untitled')}</span></b>${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:''}<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>${n?`<span>${L.someday||L.mark?`${nd} of ${n}`:n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`};
+ const open=L.mark?items.filter(x=>!x.did):items,fin=L.mark?items.filter(x=>x.did):[];
+ $('#view').innerHTML=`<div class="wrap">${L.someday&&!items.length?`<p class="sdhint">Things you want to get to at some point, like clearing out the garage or learning a piano piece. Drag to put them in the order you care about, then pick a day when one feels right.</p>`:''}<div class="lgrid">${open.map(card).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div>${fin.length?`<h2 class="ldone">${esc(L.mark)} <small>${fin.length}</small></h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;
 }
+const fmtLong=d=>{if(!d)return'';const x=parse(d);return `${WD[x.getDay()]}, ${MN[x.getMonth()].slice(0,3)} ${x.getDate()}${d.slice(0,4)!==today.slice(0,4)?', '+d.slice(0,4):''}`};
+function markHTML(it,L){
+ if(!it.did)return `<div class="lmark"><button class="btn pri" data-act="l-did">${esc(L.mark)}</button></div>`;
+ return `<div class="lmark on"><p><span class="hl">${esc(L.mark)}</span> <label class="mdate">on <input type="date" data-lf="did" value="${esc(it.did)}" aria-label="Date"></label> <button class="lnk" data-act="l-undid">Not yet</button></p>${L.felt?`<label class="sr" for="lfelt">How it felt</label><textarea id="lfelt" data-lf="felt" rows="2" placeholder="How it felt, who you were with, what you want to remember…">${esc(it.felt||'')}</textarea>`:''}</div>`}
+function sdPlanHTML(it){const cols=getCols(),st=cache['planner/settings']||{},pc=it.plan&&it.plan.col||st.qaLast||cols[0].id;
+ if(it.plan)return `<div class="sdplan on"><p>On <b>${esc(fmtLong(it.plan.date))}</b> · ${esc(colShort(it.plan.col))}</p><div class="sdbtns"><button class="btn ghost" data-act="sd-go">See it in Days</button><button class="lnk" data-act="sd-move">Pick another day</button><button class="lnk" data-act="sd-off">Back to someday</button></div></div>`;
+ return `<div class="sdplan"><p class="sdq">Ready to do this?</p><div class="sdbtns"><label class="fld"><span>Pick a day</span><input type="date" id="sdd" value="${esc(S.sdd||'')}" min="${today}"></label><label class="fld"><span>Column</span><select id="sdc">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===pc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><button class="btn pri" data-act="sd-plan">Put on Days</button></div></div>`}
+async function sdUnplan(it){const pl=it.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)];if(dy&&Array.isArray(dy[pl.col])){const i=dy[pl.col].findIndex(x=>x.id===pl.iid);if(i>=0){dy[pl.col].splice(i,1);save(pp)}}it.plan=null}
+async function sdPlan(it,date,col){if(it.plan)await sdUnplan(it);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),x={id:uid(),t:it.title||'Someday to-do',d:!!it.did,sd:it.id};A.push(x);save(pp);it.plan={date,col,iid:x.id}}
+async function sdSetDone(it,on){it.did=on?(it.plan?it.plan.date:today):'';const pl=it.plan;if(pl){const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],x=dy&&Array.isArray(dy[pl.col])&&dy[pl.col].find(y=>y.id===pl.iid);if(x){x.d=on;save(pp)}}}
+async function sdFromDays(mi,date){const p=lpath('someday');if(!cache[p])await load(p,{items:[]});const it=cache[p].items.find(x=>x.id===mi.sd);if(!it)return;it.did=mi.d?date:'';save(p)}
 const curList=()=>{const key=S.view,doc=cache[lpath(key)];return doc&&{key,doc,it:doc.items.find(x=>x.id===S.lsel[key])}};
 /* ---------- media ---------- */
 const MKINDS=['Show','Movie','Book','Podcast','Other'];
@@ -1268,14 +1293,17 @@ function qGuess(p,raw){const cols=getCols(),st=cache['planner/settings']||{},lea
  return best}
 const QMED=[[/영화/,'Movie'],[/드라마|넷플릭스|예능|시리즈|다큐/,'Show'],[/책|소설|에세이/,'Book'],[/팟캐스트/,'Podcast'],[/\b(movie|film)\b/i,'Movie'],[/\b(show|series|tv|drama|k-?drama|documentary|docuseries|sitcom|netflix|hulu|hbo|disney\+?|apple tv)\b/i,'Show'],[/\b(book|novel|memoir|author|read)\b/i,'Book'],[/\b(podcast|episode)\b/i,'Podcast']];
 function qTripsList(){const L=(cache['planner/trips']||{list:[]}).list;return L.filter(t=>!(t.end&&t.end<today)).concat(L.filter(t=>t.end&&t.end<today))}
-const QSAY=[[/(쇼핑\s*(리스트|목록)|장보기\s*(리스트|목록)|살\s*것\s*(목록|리스트))\s*(에|으로|로)?/,'shop'],[/메모(장)?\s*(에|로)/,'notes'],[/여행\s*(아이디어|목록|리스트)\s*(에|로)?/,'travel'],[/(가계부|지출|예산)\s*(에|로)/,'finance'],[/(일정|캘린더|달력)\s*(에|으로|로)/,'month'],[/(미디어|볼\s*것|읽을\s*것)\s*(목록|리스트)?\s*(에|으로|로)/,'media'],[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?(?:shopping(?: list)?|shop list|buy list)\b/i,'shop'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?notes?\b/i,'notes'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:media|watch ?list|reading list)\b/i,'media'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?travel(?: ideas| list)?\b/i,'travel'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:finance|budget|expenses?)\b/i,'finance'],[/\b(?:to|on|in)\s+(?:the\s+|my\s+)?(?:month|calendar|planner)\b/i,'month']];
+const QSAY=[[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?some ?day(?: list)?\b/i,'someday'],[/언젠가\s*(할\s*일|목록|리스트)\s*(에|으로|로)?/,'someday'],[/(쇼핑\s*(리스트|목록)|장보기\s*(리스트|목록)|살\s*것\s*(목록|리스트))\s*(에|으로|로)?/,'shop'],[/메모(장)?\s*(에|로)/,'notes'],[/여행\s*(아이디어|목록|리스트)\s*(에|로)?/,'travel'],[/(가계부|지출|예산)\s*(에|로)/,'finance'],[/(일정|캘린더|달력)\s*(에|으로|로)/,'month'],[/(미디어|볼\s*것|읽을\s*것)\s*(목록|리스트)?\s*(에|으로|로)/,'media'],[/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?(?:shopping(?: list)?|shop list|buy list)\b/i,'shop'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?notes?\b/i,'notes'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:media|watch ?list|reading list)\b/i,'media'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?travel(?: ideas| list)?\b/i,'travel'],[/\b(?:to|in|on)\s+(?:the\s+|my\s+)?(?:finance|budget|expenses?)\b/i,'finance'],[/\b(?:to|on|in)\s+(?:the\s+|my\s+)?(?:month|calendar|planner)\b/i,'month']];
+const QSOME=/\b(some ?day|at some point|eventually|one of these days|when i (?:have|get) (?:the )?time)\b|언젠가|시간\s*(날|될|있을)\s*때/i;
+function qSomeText(t){return t.replace(/\b(?:to|on|in)\s+(?:the\s+|my\s+)?some ?day(?: list)?\b/ig,' ').replace(QSOME,' ').replace(/^\s*(?:i (?:want|need|would like|'d like) to|i should)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.]+|[\s,.]+$/g,'').replace(/^./,c=>c.toUpperCase())}
 const qSaid=raw=>{for(const[re,d]of QSAY)if(re.test(raw))return d;return null};
 const qUnsay=raw=>{let t=raw;QSAY.forEach(([re])=>t=t.replace(re,' '));return t.replace(/^\s*(?:please\s+)?(?:add|put|save)\s+/i,'').replace(/\s{2,}/g,' ').trim()};
 function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
- for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='media'||d==='month'||d==='finance'||d==='travel'||d==='shop'||qTripsList().some(t=>'trip:'+t.id===d))return d}
+ for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='someday'||d==='media'||d==='month'||d==='finance'||d==='travel'||d==='shop'||qTripsList().some(t=>'trip:'+t.id===d))return d}
  if(!QSPEND.test(raw)&&(QSHOP.test(raw)||(p.amt&&/\b(about|around|roughly|maybe|~)\s*\$|\$\s?\d[\d,.]*\s*(?:or so|ish)\b|\bnext month\b/i.test(raw))))return'shop';
  if(p.amt&&!p.dl&&(QSPEND.test(raw)||!p.has||p.dd<=today))return'finance';
  if(p.every.length)return'month';
+ if(!p.has&&QSOME.test(raw)&&!ideaWhere(raw))return'someday';
  if(p.has&&(p.marked||!QMED.some(([re])=>re.test(raw))))return'month';
  if(ideaWhere(raw)&&(/맛집|식당|카페|빵집|호텔|가볼|가 볼|가보고|여행/.test(raw)||/\b(restaurant|cafe|café|bakery|bar|hotel|museum|beach|hike|trail|market|temple|palace|park|shop|spa|gallery|street|neighborhood|island|visit|go to|eat|try)\b/i.test(raw)||qTripsList().some(t=>qTok(t.name||'').some(w=>toks.includes(w)))))return'travel';
  if(/맛집|식당|레스토랑|카페|빵집|베이커리|호텔|숙소|박물관|미술관|해변|등산|궁|가볼|가 볼|가보고/.test(raw)&&!QMED.some(([re])=>re.test(raw)))return'travel';
@@ -1290,8 +1318,8 @@ function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dE
  clearInterval(Q.poll);Q.poll=setInterval(()=>{if(!$('#qad').open){clearInterval(Q.poll);return}if($('#qai').value!==Q.raw)qaPreview()},350)}
 function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
  if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
- if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping']];
+ if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:Q.dest==='someday'?qSomeText(qParse.clean(raw)):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
+ const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping'],['someday','Someday']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
  $('#qashop').hidden=Q.dest!=='shop';if(Q.dest==='shop'&&!Q.shEdited){const sp=qShop(raw,p);$('#qasfor').value=sp.for;$('#qasp').value=sp.price;$('#qasw').value=sp.when;$('#qasd').value=sp.date}
  $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
@@ -1326,6 +1354,8 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
  if(Q.dest==='shop'){$('#qad').close();if(!cache[SHP])await load(SHP,{items:[]});const x={id:uid(),t:text,for:$('#qasfor').value.trim(),price:$('#qasp').value,where:'',date:$('#qasd').value,bought:false,at:Date.now()};shSetWhen(x,$('#qasw').value);if(x.date){x.month=x.date.slice(0,7)}
   cache[SHP].items.push(x);save(SHP);let added='';if(!getMenu().includes('shopping')){setMenu([...getMenu(),'shopping']);added=' (added Shopping to your menu)'}if(S.view==='shopping'||S.view==='month')render();
   toast(`Saved to Shopping${added}`,{label:'Undo',fn:()=>{const L=cache[SHP].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(SHP);render()}});return}
+ if(Q.dest==='someday'){$('#qad').close();const sp=lpath('someday');if(!cache[sp])await load(sp,{items:[]});const x={id:uid(),title:text,body:'',tasks:[],at:Date.now()};cache[sp].items.push(x);save(sp);let added='';if(!getMenu().includes('someday')){setMenu([...getMenu(),'someday']);added=' (added Someday to your menu)'}if(S.view==='someday')render();
+  toast(`Saved to Someday${added}`,{label:'Undo',fn:()=>{const L=cache[sp].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(sp);render()}});return}
  if(Q.dest==='travel'){$('#qad').close();const L=ideas(),it={id:uid(),t:text,where:$('#qaw').value.trim(),d:false,at:Date.now()};L.push(it);save('planner/trips');if(S.view==='travel')render();
   toast(`Saved to Travel ideas${it.where?` · ${it.where}`:''}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
  if(Q.dest&&Q.dest.startsWith('trip:')){$('#qad').close();const t=trips().find(x=>'trip:'+x.id===Q.dest);if(!t)return;const L=t.saved||(t.saved=[]),it={id:uid(),t:text,d:false};L.push(it);save('planner/trips');if(S.view==='travel')render();
@@ -1403,10 +1433,11 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
- projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks'}},
+ someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Notes',check:'Steps',mark:'Done',someday:true}},
+ projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished'}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
-function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist'},custom:true}:null}
+function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
 const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;
@@ -1511,7 +1542,7 @@ document.addEventListener('click',e=>{
    save(mpath(date.slice(0,7)));updateProgress();break}
   const{arr,path}=listFor(ul),it=arr.find(x=>x.id===li.dataset.id);if(!it)return;
   if(it.r){it.r=false;save(path);render();break}
-  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();break}
+  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);break}
  case'more':{const open=!li.classList.contains('open');document.querySelectorAll('li.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more').setAttribute('aria-expanded','false')});if(open){li.classList.add('open');b.setAttribute('aria-expanded','true');li.querySelector('.acts button')?.focus()}break}
  case'up':case'down':{const{arr,path}=listFor(ul),id=li.dataset.id,i=arr.findIndex(x=>x.id===id),j=act==='up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save(path);render();
   const nl=document.querySelector(`li.it[data-id="${id}"]`);if(nl){nl.classList.add('open');const bb=nl.querySelector(`[data-act="${act}"]`);bb&&bb.focus()}break}
@@ -1585,6 +1616,12 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'l-did':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,true);else c.it.did=today;save(lpath(c.key));render();const f=$('#lfelt');f&&f.focus();})();break}
+ case'l-undid':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,false);else c.it.did='';save(lpath(c.key));render();})();break}
+ case'sd-plan':{(async()=>{const c=curList();if(!c||!c.it)return;const d=$('#sdd').value,col=$('#sdc').value;if(!d){$('#sdd').focus();$('#sdd').showPicker&&$('#sdd').showPicker();return}S.sdd='';await sdPlan(c.it,d,col);save(lpath(c.key));render();toast(`Added to ${fmtLong(d)} · ${colShort(col)}`);})();break}
+ case'sd-move':{(async()=>{const c=curList();if(!c||!c.it)return;S.sdd=c.it.plan.date;await sdUnplan(c.it);save(lpath(c.key));render();})();break}
+ case'sd-off':{(async()=>{const c=curList();if(!c||!c.it)return;await sdUnplan(c.it);save(lpath(c.key));render();toast('Back on your Someday list');})();break}
+ case'sd-go':{const c=curList();if(!c||!c.it||!c.it.plan)return;const d=c.it.plan.date;S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60);break}
  case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
  case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
  case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid;c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
