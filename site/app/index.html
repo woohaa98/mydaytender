@@ -429,7 +429,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .fld input,.fld select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;width:100%}
 .fld input:focus,.fld select:focus{border-bottom-color:var(--acc);outline:none}
 .fld a{font-size:14px;color:var(--acc)}
-.ptog{border:1px solid var(--line);border-radius:18px;padding:6px 20px 18px;margin:30px 0 10px;background:var(--bg)}.ptog .sec{margin-top:14px}.ptog p{margin:6px 0 12px;line-height:1.5}
+.ptog{border:1px solid var(--line);border-radius:18px;padding:6px 20px 18px;margin:18px 0 22px;background:var(--bg)}.ptog .sec{margin-top:14px}.ptog p{margin:6px 0 12px;line-height:1.5}
 .ptmem{list-style:none;padding:0;margin:0 0 12px}.ptmem li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.ptmem span{overflow-wrap:anywhere}
 .ptadd{display:flex;gap:10px;flex-wrap:wrap}.ptadd input{flex:1 1 220px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;color:var(--ink)}.ptadd input:focus{outline:none;border-bottom-color:var(--acc)}
 .dtrow{display:flex;gap:10px}.dtrow input[type=date]{flex:1.5 1 0;min-width:0}.dtrow input[type=time]{flex:1 1 0;min-width:0}
@@ -884,10 +884,10 @@ function renderTrip(t){
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 <div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${dtf('start','startTime','Departs')}${dtf('end','endTime','Returns')}${t.times?f('times','Earlier time note','text',''):''}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
-${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
+${planTogetherHTML(t)}${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
-${planTogetherHTML(t)}<div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
+<div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
 ${shareHTML('Email a copy of this plan')}</div>`;
  updateProgress();
 }
