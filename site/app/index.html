@@ -418,6 +418,11 @@ textarea.editin{resize:vertical;min-height:80px}
 .ycards .addin{max-width:320px}
 .tcard{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-width:190px;max-width:340px;cursor:pointer}
 .tcard:hover{border-color:var(--acc)}
+.tcard .tcimg{display:block;width:calc(100% + 28px);margin:-10px -14px 8px;height:110px;border-radius:11px 11px 0 0;overflow:hidden;background:var(--line)}.tcard .tcimg img{width:100%;height:100%;object-fit:cover;display:block}.tcard.hasimg{min-width:220px}
+.tnm{display:flex;gap:12px;align-items:center;min-width:0}.tnm>span{min-width:0}.tthumb{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;align-self:center}
+.tcov{margin:22px 0 4px}.tcov img{width:100%;height:min(340px,46vw);object-fit:cover;border-radius:20px;display:block}.tcov figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:6px}.tcov figcaption a{color:var(--mut)}
+.tcovb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tcov.empty{border:1.5px dashed var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.tcovq{color:var(--mut);font:italic 400 18px/1.3 var(--serif)}
 .tcard .dest{font:18px/1.3 var(--serif)}
 .tcard .who{font-size:13px;color:var(--mut)}
 .tcard .tb{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
@@ -827,7 +832,7 @@ function renderTravel(){
 <div class="hctl">${travSeg(S.tmode==='list'?'list':'year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
  if(S.tmode!=='list'){
   const now=today.slice(0,7);
-  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t),shRowOf(t.id)?'Shared':''].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
+  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}${t.cover?' hasimg':''}" data-act="trip-open" data-id="${esc(t.id)}">${t.cover?`<span class="tcimg">${coverSrc(t)?`<img src="${esc(coverSrc(t))}" alt="" loading="lazy">`:''}</span>`:''}<span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t),shRowOf(t.id)?'Shared':''].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
    return `<section class="yrow${mk===now?' now':''}${mk<now?' gone':''}"><div class="ym"><span class="dn">${name}</span></div><div class="ycards">${ts.map(card).join('')}<button class="add" data-act="ytrip" data-m="${mk}">+ <span>${ts.length?'Add':'Plan something'}</span></button></div><div class="yamt">${sum?money(sum):''}</div></section>`}).join('');
   S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
@@ -836,7 +841,7 @@ function renderTravel(){
  }
  const rows=list.map(t=>{const mo=tripMonth(t);return `<button class="trow${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}">
 <span class="mo">${mo?MS[+mo.slice(5)-1]:''}</span>
-<span><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc(t.who)}</span></span>
+<span class="tnm">${t.cover&&coverSrc(t)?`<img class="tthumb" src="${esc(coverSrc(t))}" alt="" loading="lazy">`:''}<span><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc(t.who)}</span></span></span>
 <span class="when">${esc(rangeText(t))}<span class="tm">${esc(tripTimes(t))}</span></span>
 <span class="amt">${t.budget!=null&&t.budget!==''?money(t.budget):''}<span class="who">${esc(t.budgetNote||'')}</span></span></button>`}).join('');
  S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
@@ -894,7 +899,7 @@ function renderTrip(t){
 <div class="cell place" data-l="Place"><input data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.place)}" placeholder="Where" aria-label="Place"></div>${cellHTML(at(d),'am',d.am,'Daytime')}${cellHTML(at(d),'pm',d.pm,'Evening')}</section>`}).join('');
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${dtf('start','startTime','Departs')}${dtf('end','endTime','Returns')}${t.times?f('times','Earlier time note','text',''):''}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
+${coverHTML(t)}<div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${dtf('start','startTime','Departs')}${dtf('end','endTime','Returns')}${t.times?f('times','Earlier time note','text',''):''}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
 ${planTogetherHTML(t)}${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
@@ -1156,6 +1161,22 @@ document.addEventListener('change',async e=>{const inp=e.target;if(!inp.dataset|
 function renderAvSet(){const el=$('#setav');if(!el)return;const st=cache['planner/settings']||{},src=st.avatar?imgSrc(st.avatar):'';
  el.innerHTML=`<span class="av big${st.avatar?' has':''}">${src?`<img src="${esc(src)}" alt="">`:`<span>${esc(((st.name||'').trim()[0]||'+').toUpperCase())}</span>`}</span><label class="btn ghost">${st.avatar?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-avatar="1" hidden></label>${st.avatar?'<button type="button" class="btn ghost" id="avdel">Remove</button>':''}`;
  const d=$('#avdel');if(d)d.onclick=()=>{const old=st.avatar;delete st.avatar;save('planner/settings');if(old&&!old.startsWith('data:')&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});renderBrand();renderAvSet()}}
+const coverSrc=t=>!t.cover?'':/^https:/.test(t.cover)?t.cover:imgSrc(t.cover);
+const tripQ=t=>(t.name||'').replace(/\b(trip|vacation|visit|holiday|getaway|family|summer|winter|spring|fall|\d{4})\b/ig,' ').replace(/\s{2,}/g,' ').trim();
+function coverHTML(t){const src=coverSrc(t),q=tripQ(t);
+ if(t.cover)return `<figure class="tcov">${src?`<img src="${esc(src)}" alt="${esc(t.name)}">`:'<span class="phw">Loading…</span>'}<figcaption>${t.coverBy?`<a href="${esc(t.coverBy)}" target="_blank" rel="noopener">Photo from Wikipedia</a>`:'<span></span>'}<span class="tcovb">${t.coverBy&&q?`<button class="lnk" data-act="cov-find">Try another</button>`:''}<label class="lnk">Use my own<input type="file" accept="image/*" data-cover="1" hidden></label><button class="lnk" data-act="cov-del">Remove</button></span></figcaption></figure>`;
+ return `<div class="tcov empty"><span class="tcovq">A picture of where you're going</span><div class="tcovb">${q?`<button class="btn ghost" data-act="cov-find">Find a photo of ${esc(q)}</button>`:''}<label class="btn ghost">Upload a photo<input type="file" accept="image/*" data-cover="1" hidden></label></div></div>`}
+async function coverFind(t){const q=tripQ(t);if(!q)return;const seen=t.coverSeen||(t.coverSeen=[]);
+ const u=`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(q)}&gsrlimit=8&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=1600&format=json&origin=*`;
+ const r=await fetch(u);if(!r.ok)throw new Error('search '+r.status);const j=await r.json();
+ const pages=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index).filter(p=>p.thumbnail&&p.thumbnail.width>=600&&!/\.svg/i.test(p.thumbnail.source));
+ let pick=pages.find(p=>!seen.includes(p.thumbnail.source));if(!pick&&pages.length){t.coverSeen=[];pick=pages[0]}
+ if(!pick)return false;seen.push(pick.thumbnail.source);if(t.cover&&!/^https:|^data:/.test(t.cover)&&S.sb)S.sb.storage.from('photos').remove([t.cover]).catch(()=>{});
+ t.cover=pick.thumbnail.source;t.coverBy=pick.fullurl||`https://en.wikipedia.org/wiki/${encodeURIComponent(pick.title)}`;return true}
+document.addEventListener('change',async e=>{const inp=e.target;if(!inp.dataset||!inp.dataset.cover)return;const f=inp.files&&inp.files[0];const t=S.trip&&tripById(S.trip);if(!f||!t)return;status('Saving photo…');
+ try{const old=t.cover;if(S.localOnly||!S.sb){const b=await imgShrink(f,900);t.cover=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(b)})}
+  else{const b=await imgShrink(f,1800),path=`${S.user.id}/travel/${t.id}-${Date.now().toString(36)}.jpg`;const{error}=await S.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:true});if(error)throw error;IMG.url[path]=URL.createObjectURL(b);t.cover=path;if(old&&!/^https:|^data:/.test(old))S.sb.storage.from('photos').remove([old]).catch(()=>{})}
+  delete t.coverBy;save('planner/trips');render();status(S.localOnly?'Saved in this browser':'Saved')}catch(err){console.error(err);status("Couldn't save the photo",1);toast("Couldn't save the photo. Try another one.")}});
 function photoSlot(it,slot,label,hint){const src=imgSrc((it.img||{})[slot]),has=!!(it.img||{})[slot];
  return `<div class="phs"><span class="phl">${label}</span>${has?`<figure class="phf">${src?`<img src="${esc(src)}" alt="${esc(label)}">`:'<span class="phw">Loading…</span>'}<figcaption><label class="lnk">Change<input type="file" accept="image/*" data-photo="${slot}" hidden></label><button class="lnk" data-act="ph-del" data-slot="${slot}">Remove</button></figcaption></figure>`:`<label class="phadd"><input type="file" accept="image/*" data-photo="${slot}" hidden><span>+ Add a photo</span><small>${hint}</small></label>`}</div>`}
 function photosHTML(it){return `<section class="phs2">${photoSlot(it,'inspo','For inspiration','A place, a picture or anything that pulls you toward it')}</section>`}
@@ -1882,6 +1903,8 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'cov-find':{const t=S.trip&&tripById(S.trip);if(!t)return;b.disabled=true;const was=b.textContent;b.textContent='Looking…';(async()=>{try{const ok=await coverFind(t);if(ok){save('planner/trips');render()}else{b.disabled=false;b.textContent=was;toast(`No photo found for ${tripQ(t)}. Try renaming the trip to the place, or upload your own.`)}}catch(err){console.error(err);b.disabled=false;b.textContent=was;toast("Couldn't reach the photo search right now.")}})();break}
+ case'cov-del':{const t=S.trip&&tripById(S.trip);if(!t)return;if(t.cover&&!/^https:|^data:/.test(t.cover)&&S.sb)S.sb.storage.from('photos').remove([t.cover]).catch(()=>{});delete t.cover;delete t.coverBy;save('planner/trips');render();break}
  case'ph-del':{const c=curList();if(!c||!c.it)return;imgDel(c.it,b.dataset.slot);save(lpath(c.key));render();break}
  case'bk-cat':{const c=curList();if(!c||!c.it)return;c.it.cat=b.dataset.k;save(lpath(c.key));render();break}
  case'prj-did':{const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===b.dataset.id);if(!x)return;const W=x.worked||(x.worked=[]),d=b.dataset.date,i=W.indexOf(d);if(i>=0)W.splice(i,1);else W.push(d);save(lpath('projects'));const li=b.closest('li');li.classList.toggle('done',i<0);b.setAttribute('aria-pressed',i<0);updateProgress();break}
