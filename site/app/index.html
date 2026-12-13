@@ -51,6 +51,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .av{width:34px;height:34px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:rgba(244,240,230,.14);border:1.5px solid rgba(244,240,230,.35);font:600 15px 'Figtree',sans-serif;color:var(--bink);margin-left:4px}
 .av.has{border-color:color-mix(in srgb,var(--hl) 70%,transparent)}.av img{width:100%;height:100%;object-fit:cover;display:block}.av:hover{border-color:var(--hl)}
 .setav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}.av.big{width:64px;height:64px;font-size:24px;cursor:default;background:var(--line);color:var(--ink);border-color:var(--line)}
+.motto{font:italic 400 17px/1.2 var(--serif);color:var(--bsoft);background:none;border:0;border-left:1px solid rgba(244,240,230,.28);padding:4px 0 4px 14px;margin-left:6px;cursor:pointer;letter-spacing:.01em;white-space:nowrap;max-width:24em;overflow:hidden;text-overflow:ellipsis}
+.motto:hover{color:var(--bink)}.motto::before{content:'“'}.motto::after{content:'”'}
+.brand input.mottoin{width:14em;font:italic 400 17px/1.2 var(--serif)}
+@media(max-width:900px){.motto{display:none}}.gmotto{display:none;margin:-2px 0 8px;font:italic 400 16px/1.3 var(--serif);color:var(--bsoft)}@media(max-width:900px){.gmotto{display:block}}
 .brand .for:hover{border-bottom-color:rgba(244,240,230,.4)}
 .brand input{font:italic 400 19px/1 var(--serif);color:var(--bink);background:transparent;border:0;border-bottom:1px solid var(--hl);width:9em;padding:4px 2px;outline:none}
 .greet{margin:0 0 4px;font:italic 400 21px/1.2 var(--serif);color:var(--bsoft)}
@@ -563,6 +567,8 @@ dialog .fld{margin-bottom:12px}
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
 <dialog id="thd"><div><h3>Settings</h3>
  <h4 class="seth">Your photo</h4><div class="setav" id="setav"></div>
+ <h4 class="seth">A line that grounds you</h4><p class="mvt">A few words to keep in view, shown beside your name. Leave it empty to hide it.</p>
+ <label class="fld"><span class="sr">Your grounding line</span><input id="mottof" maxlength="80" placeholder="Nous sommes nos choix" autocomplete="off"></label>
  <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
@@ -781,7 +787,7 @@ function renderMonth(){
  if(!cache[lpath('projects')]&&!S.pjLoad&&getMenu().includes('projects')){S.pjLoad=true;load(lpath('projects'),{items:[]}).then(()=>S.view==='month'&&render())}
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
- $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
+ $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>${mottoOf()?`<p class="gmotto">“${esc(mottoOf())}”</p>`:''}`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(S.mview==='grid'){$('#view').innerHTML=gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
@@ -1640,11 +1646,15 @@ const userName=()=>((cache['planner/settings']||{}).name||'').trim();
 function greeting(){const h=new Date().getHours(),n=userName();const g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return n?`${g}, ${n}.`:`${g}.`}
 function renderBrand(){
  const b=$('#brand');if(!b||!S.ready)return;const n=userName();
- b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>${S.ready?avatarHTML(n):''}`;
+ b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>${S.ready?avatarHTML(n):''}${S.ready&&mottoOf()?`<button type="button" class="motto" id="mottoBtn" title="Change your line">${esc(mottoOf())}</button>`:''}`;
  $('#nameBtn').onclick=()=>{const i=document.createElement('input');i.value=n;i.placeholder='your name';i.setAttribute('aria-label','Your name');$('#nameBtn').replaceWith(i);i.focus();
   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].name=i.value.trim();save('planner/settings')}renderBrand();if(S.view==='month')render()};
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
+ const mb=$('#mottoBtn');if(mb)mb.onclick=()=>{const i=document.createElement('input');i.value=mottoOf();i.className='mottoin';i.placeholder='a line that grounds you';i.setAttribute('aria-label','Your grounding line');mb.replaceWith(i);i.focus();
+  let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].motto=i.value.trim();save('planner/settings')}renderBrand();tabsFit()};
+  i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
 }
+const mottoOf=()=>((cache['planner/settings']||{}).motto||'').trim();
 /* ---------- pages menu ---------- */
 const PAGES={month:{name:'Days',about:'Your days, with everything in one place'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
  finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
@@ -1696,6 +1706,7 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
   cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
  return `<div class="wrap" style="padding-bottom:60px"><div class="grid7"><div class="gw">S</div><div class="gw">M</div><div class="gw">T</div><div class="gw">W</div><div class="gw">T</div><div class="gw">F</div><div class="gw">S</div>${cells}</div>
 <div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span class="mvt">Tap a day to open it.</span></div></div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='mottof')return;cache['planner/settings'].motto=e.target.value.trim();save('planner/settings');renderBrand();tabsFit()});
 document.addEventListener('change',e=>{if(e.target.id!=='gmcol')return;const st=cache['planner/settings'];st.mcol=e.target.value;save('planner/settings');render()});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mmv'))return;S.mview='grid';const st=cache['planner/settings'];if(st){st.mview='grid';save('planner/settings')}render();scrollTo(0,0)});
 function renderMini(){const m=$('#mtabs');if(!m||!S.ready)return;const mm=$('#mmon');if(S.view==='month'&&S.month){const[y,mo]=S.month.split('-').map(Number);mm.textContent=new Date(y,mo-1,1).toLocaleString('en-US',{month:'long'})+(y!==+today.slice(0,4)?' '+y:'');mm.hidden=false}else mm.hidden=true;$('#mmv').hidden=!(S.view==='month'&&S.mview!=='grid');m.innerHTML=$('#tabs').innerHTML;const g=$('#tabset');if(g)$('#mset').innerHTML=g.innerHTML;
@@ -2110,7 +2121,7 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
 async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
