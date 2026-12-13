@@ -65,6 +65,7 @@ h1{font-size:clamp(30px,3.5vw,46px);line-height:1.08;margin-bottom:18px}
 .top .join input::placeholder{color:#a9c2b2}
 .top .join button{background:var(--hl);color:var(--hlink)}
 .note{margin-top:14px;font-size:14px;color:#a9c2b2}
+.tour{flex:1 1 520px;margin:0;align-self:center;padding-bottom:48px}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#1f3a2e;box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(244,240,230,.12)}.tour figcaption{font-size:14px;opacity:.8;margin-top:12px}
 .demo{flex:1 1 470px;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:24px 24px 26px;box-shadow:0 -10px 50px rgba(0,0,0,.25)}
 .demo .date{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
 .demo .date b{font:400 34px/1 'Fraunces','Noto Serif KR',Georgia,serif}
@@ -183,24 +184,10 @@ footer span{margin-right:auto}
     </form>
     <p class="note">A small, free trial for now. Leave your email, and you'll get a sign-in link once you're approved.</p>
    </div>
-   <div class="demo">
-    <div class="date"><b>1</b><span class="mut">Tuesday, December</span></div>
-    <div class="cols">
-     <div class="col"><h3>Events &amp; meetings <span>personal, family</span></h3>
-      <button type="button" aria-pressed="true"><span class="mark">School drop off 8:15</span></button>
-      <button type="button" aria-pressed="true"><span class="mark">Coffee with Mina 11 am</span></button>
-      <button type="button" aria-pressed="false"><span class="mark">Walk with the dog</span></button></div>
-     <div class="col"><h3>Work to do <span>2–3 hrs</span></h3>
-      <button type="button" aria-pressed="true"><span class="mark">Draft session notes</span></button>
-      <button type="button" aria-pressed="false"><span class="mark">Read chapter 4</span></button>
-      <button type="button" aria-pressed="false"><span class="mark">Reply to group practice</span></button></div>
-     <div class="col"><h3>Errands</h3>
-      <button type="button" aria-pressed="true"><span class="mark">Groceries</span></button>
-      <button type="button" aria-pressed="false"><span class="mark">Book flights home</span></button>
-      <button type="button" aria-pressed="false"><span class="mark">Pay quarterly tax</span></button></div>
-    </div>
-    <p class="small">Sample day. Tap anything you've done.</p>
-   </div>
+   <figure class="tour">
+    <video src="/intro.mp4" poster="/intro-poster.jpg" controls muted playsinline preload="metadata" aria-label="A 70 second tour of My DayTender"></video>
+    <figcaption>A 70 second tour: what it does, and how to make it yours.</figcaption>
+   </figure>
   </div>
  </div>
 </header>
