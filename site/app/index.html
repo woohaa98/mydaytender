@@ -158,9 +158,32 @@ body{padding-bottom:72px}
 .mmeta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .mlist .ic{opacity:.5}.mlist .it:hover .ic{opacity:1}
 /* diary + lists */
-.dentry{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:14px 0;background:var(--bg)}
-.dentry.now{border-color:var(--acc);box-shadow:0 1px 0 var(--line)}
-.dentry h3{margin:0 0 2px;font:500 24px/1.2 var(--serif)}
+.dentry{border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:16px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--mc,var(--line)) 16%,var(--bg)) 0%,var(--bg) 55%);transition:background .4s}
+.dentry.now{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 10px 30px -18px color-mix(in srgb,var(--acc) 55%,transparent);padding:26px 28px}
+.dentry h3{margin:0 0 2px;font:500 26px/1.2 var(--serif)}
+.dhead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
+.diary .dentry textarea{font-size:18px;line-height:1.8;min-height:140px;background-image:linear-gradient(transparent calc(1.8em - 1px),color-mix(in srgb,var(--line) 55%,transparent) 1.8em);background-size:100% 1.8em;background-attachment:local}
+.dmood{margin:14px 0 18px}.dq{margin:0 0 10px;font:italic 400 19px/1.3 var(--serif);color:var(--ink)}
+.mrow{display:flex;gap:4px;justify-content:space-between;max-width:420px}
+.mdot{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:6px 8px;border-radius:14px;cursor:pointer;color:var(--mut);font:13px 'Figtree','IBM Plex Sans KR',sans-serif;flex:1 1 0;min-width:0}
+.mdot i{width:34px;height:34px;border-radius:50%;background:var(--mc);opacity:.55;transition:transform .2s,opacity .2s,box-shadow .2s}
+.mdot:hover i{opacity:.85;transform:scale(1.06)}.mdot.on i{opacity:1;transform:scale(1.14);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--mc)}.mdot.on{color:var(--ink);font-weight:600}
+.dfrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.fchip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;font:14px 'Figtree','IBM Plex Sans KR',sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.fchip:hover{border-color:var(--acc)}.fchip.on{background:color-mix(in srgb,var(--hl) 60%,var(--bg));border-color:transparent;color:var(--hlink,var(--ink))}
+.fadd{border:0;border-bottom:1px dashed var(--line);background:none;padding:6px 4px;font:14px 'Figtree',sans-serif;color:var(--ink);width:9.5em}.fadd:focus{outline:none;border-bottom-color:var(--acc)}
+.dtags{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mtag{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}.mtag i{width:12px;height:12px;border-radius:50%;background:var(--mc)}
+.ftag{font-size:13px;color:var(--mut);background:color-mix(in srgb,var(--line) 45%,transparent);border-radius:999px;padding:2px 9px}
+.dedit{font-size:14px;margin-top:4px}
+.diary .dentry:not(.now) textarea{min-height:56px}
+@media(max-width:480px){.mdot i{width:30px;height:30px}.dentry.now{padding:22px 18px}.dentry{padding:20px 18px}}
+.dmonth{margin:22px 0 6px;padding:16px 18px;border-radius:22px;background:color-mix(in srgb,var(--line) 22%,var(--bg));border:1px solid var(--line)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(24px,1fr));gap:6px 4px}
+.sd{border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:var(--mut)}.sd:disabled{cursor:default;opacity:.45}
+.sd i{width:16px;height:16px;border-radius:50%;background:transparent;border:1.5px solid var(--line);transition:transform .2s}.sd.has i{background:var(--mc);border-color:transparent}.sd.txt i{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.sd small{font-size:10px}.sd.td small{color:var(--ink);font-weight:700}.sd:not(:disabled):hover i{transform:scale(1.2)}
+.dlegend{margin:12px 0 0;display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
 .dentry .prompt{margin:0 0 10px;color:var(--mut);font:italic 400 18px/1.4 var(--serif)}
 .dentry textarea,.ldet textarea{width:100%;border:0;background:transparent;font:inherit;font-size:17px;line-height:1.65;resize:vertical;min-height:120px;outline:none;field-sizing:content;color:var(--ink)}
 .dpast{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin:18px 0}
@@ -1012,15 +1035,27 @@ function finSave(){save(fpath(S.fmonth))}
 const dpath=k=>`diary/${k}`;
 const PROMPTS=['What do you want to remember about today?','What felt good today, even a little?','What did you let go of today?','Where did you feel most like yourself?','What are you grateful for right now?','What would make tomorrow feel gentle?','What did your body need today?','Who did you feel close to today?'];
 const dayNum=s=>Math.floor(parse(s)/864e5);
+const MOODS=[[1,'Heavy','#8f9fbd'],[2,'Low','#b3c2d3'],[3,'Steady','#ddd3bb'],[4,'Good','#b8d69a'],[5,'Bright','#e3ea6f']];
+const FEELS=['calm','grateful','hopeful','content','joyful','proud','loved','tired','anxious','sad','frustrated','overwhelmed','lonely','restless'];
+const moodOf=v=>MOODS.find(m=>m[0]===v);
+const dHas=e=>e&&((e.t||'').trim()||e.mood||(e.feel||[]).length);
+function moodHTML(dd,e){e=e||{};const fe=e.feel||[],extra=fe.filter(f=>!FEELS.includes(f));
+ return `<div class="dmood"><p class="dq">How are you, right now?</p><div class="mrow" role="group" aria-label="Mood">${MOODS.map(([v,n,c])=>`<button type="button" class="mdot${e.mood===v?' on':''}" data-act="d-mood" data-dd="${dd}" data-v="${v}" aria-pressed="${e.mood===v}" style="--mc:${c}"><i></i><span>${n}</span></button>`).join('')}</div>
+<div class="dfrow" role="group" aria-label="Feelings">${[...FEELS,...extra].map(f=>`<button type="button" class="fchip${fe.includes(f)?' on':''}" data-act="d-feel" data-dd="${dd}" data-w="${esc(f)}" aria-pressed="${fe.includes(f)}">${esc(f)}</button>`).join('')}<input class="fadd" data-feeladd="${dd}" placeholder="+ your own word" aria-label="Add your own feeling"></div></div>`}
+function moodTags(e){const m=e&&moodOf(e.mood),fe=(e&&e.feel)||[];if(!m&&!fe.length)return'';return `<p class="dtags">${m?`<span class="mtag" style="--mc:${m[2]}"><i></i>${m[1]}</span>`:''}${fe.map(f=>`<span class="ftag">${esc(f)}</span>`).join('')}</p>`}
 function renderDiary(){
  S.dmonth=S.dmonth||today.slice(0,7);const k=S.dmonth,p=dpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your diary…</p>';load(p,{entries:{}}).then(()=>S.view==='diary'&&render());return}
- const doc=cache[p],[y,m]=k.split('-').map(Number),isNow=k===today.slice(0,7),en=doc.entries||{};
- $('#hero').innerHTML=`<div class="hero"><div><h1>Diary</h1><p class="sub">${MN[m-1]} ${y} · ${Object.keys(en).length} ${Object.keys(en).length===1?'entry':'entries'}</p></div><div class="hctl"><div class="mnav"><button class="nb" data-act="dprev" aria-label="Previous month">‹</button><button class="nb" data-act="dtoday">Today</button><button class="nb" data-act="dnext" aria-label="Next month">›</button></div></div></div>`;
- const card=(dd,now)=>{const date=`${k}-${dd}`,d=parse(date);return `<section class="dentry${now?' now':''}"><h3>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}, ${MN[d.getMonth()]} ${d.getDate()}</h3>${now?`<p class="prompt">${esc(PROMPTS[dayNum(date)%PROMPTS.length])}</p>`:''}<label class="sr" for="de-${dd}">Diary for ${esc(dayLabel(date))}</label><textarea id="de-${dd}" data-dd="${dd}" rows="4" placeholder="${now?'Write a few lines, or just one.':''}">${esc((en[dd]||{}).t||'')}</textarea></section>`};
- const tdd=today.slice(8),past=Object.keys(en).filter(dd=>!(isNow&&dd===tdd)).sort().reverse();
- $('#view').innerHTML=`<div class="wrap" style="max-width:820px;padding-bottom:60px">${isNow?card(tdd,true):''}
-<div class="dpast"><label class="fld"><span>Write for another day</span><input type="date" id="dpick" min="${k}-01" max="${k}-${pad(new Date(y,m,0).getDate())}"></label></div>
+ const doc=cache[p],[y,m]=k.split('-').map(Number),isNow=k===today.slice(0,7),en=doc.entries||{},n=Object.keys(en).filter(dd=>dHas(en[dd])).length;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Diary</h1><p class="sub">${MN[m-1]} ${y} · ${n} ${n===1?'entry':'entries'}</p></div><div class="hctl"><div class="mnav"><button class="nb" data-act="dprev" aria-label="Previous month">‹</button><button class="nb" data-act="dtoday">Today</button><button class="nb" data-act="dnext" aria-label="Next month">›</button></div></div></div>`;
+ const card=(dd,now)=>{const date=`${k}-${dd}`,d=parse(date),e=en[dd]||{},mc=moodOf(e.mood);return `<section class="dentry${now?' now':''}" id="dd-${dd}" style="${mc?`--mc:${mc[2]}`:''}"><div class="dhead"><h3>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]}, ${MN[d.getMonth()]} ${d.getDate()}</h3>${now?'':moodTags(e)}</div>${now?moodHTML(dd,e):''}${now?`<p class="prompt">${esc(PROMPTS[dayNum(date)%PROMPTS.length])}</p>`:''}<label class="sr" for="de-${dd}">Diary for ${esc(dayLabel(date))}</label><textarea id="de-${dd}" data-dd="${dd}" rows="4" placeholder="${now?'Write a few lines, or just one.':''}">${esc((e.t||'').trim()?e.t:'')}</textarea>${!now?`<button class="lnk dedit" data-act="d-feelopen" data-dd="${dd}">${S.dfeel===dd?'Done':'Mood and feelings'}</button>${S.dfeel===dd?moodHTML(dd,e):''}`:''}</section>`};
+ const last=new Date(y,m,0).getDate(),strip=Array.from({length:last},(_,i)=>{const dd=pad(i+1),e=en[dd],mc=e&&moodOf(e.mood),fut=`${k}-${dd}`>today;return `<button type="button" class="sd${mc?' has':''}${e&&dHas(e)&&!mc?' txt':''}${`${k}-${dd}`===today?' td':''}" ${fut?'disabled':''} data-act="d-jump" data-dd="${dd}" style="${mc?`--mc:${mc[2]}`:''}" title="${MN[m-1]} ${i+1}${mc?' · '+mc[1]:''}" aria-label="${MN[m-1]} ${i+1}${mc?', '+mc[1]:''}"><i></i><small>${i+1}</small></button>`}).join('');
+ const counts=MOODS.map(([v,nm,c])=>[nm,c,Object.values(en).filter(e=>e&&e.mood===v).length]).filter(x=>x[2]);
+ const tdd=today.slice(8),past=Object.keys(en).filter(dd=>!(isNow&&dd===tdd)&&en[dd]).sort().reverse();
+ $('#view').innerHTML=`<div class="wrap diary" style="max-width:820px;padding-bottom:60px">
+<section class="dmonth"><div class="strip">${strip}</div>${counts.length?`<p class="dlegend">${counts.map(([nm,c,n])=>`<span class="mtag" style="--mc:${c}"><i></i>${nm} ${n}</span>`).join('')}</p>`:`<p class="dlegend mut">Your moods this month will gather here, one soft dot a day.</p>`}</section>
+${isNow?card(tdd,true):''}
+<div class="dpast"><label class="fld"><span>Write for another day</span><input type="date" id="dpick" min="${k}-01" max="${k}-${pad(last)}"></label></div>
 ${past.map(dd=>card(dd,false)).join('')}${!isNow&&!past.length?'<p class="empty">No entries this month.</p>':''}</div>`;
 }
 /* ---------- list pages (projects, recipes, your own) ---------- */
@@ -1723,6 +1758,11 @@ document.addEventListener('click',e=>{
  case'chip-trip':S.trip=b.dataset.id;S.tmode='year';if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
  case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='year';render();break;
  case'wx-open':openWx();break;
+ case'd-mood':case'd-feel':{const doc=cache[dpath(S.dmonth)],dd=b.dataset.dd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()});
+  if(act==='d-mood'){const v=+b.dataset.v;x.mood=x.mood===v?0:v}else{const w=b.dataset.w,F=x.feel||(x.feel=[]),i=F.indexOf(w);if(i>=0)F.splice(i,1);else F.push(w)}
+  if(!dHas(x))delete doc.entries[dd];save(dpath(S.dmonth));const y=scrollY;render();scrollTo(0,y);break}
+ case'd-feelopen':S.dfeel=S.dfeel===b.dataset.dd?null:b.dataset.dd;{const y=scrollY;render();scrollTo(0,y)}break;
+ case'd-jump':{const dd=b.dataset.dd,doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]&&!(S.dmonth===today.slice(0,7)&&dd===today.slice(8))){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()};render()}const el=document.getElementById('dd-'+dd);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const ta=el.querySelector('textarea');ta&&ta.focus({preventScroll:true})}break}
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
  case'shop-filter':S.shwh=undefined;S.shfilt=b.dataset.k;render();break;
  case'shop-edit':{const id=b.closest('[data-sid]').dataset.sid;S.shEdit=S.shEdit===id?null:id;render();break}
@@ -1827,7 +1867,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('input',e=>{
- if(e.target.dataset&&e.target.dataset.dd&&S.view==='diary'){const doc=cache[dpath(S.dmonth)],dd=e.target.dataset.dd,v=e.target.value;doc.entries=doc.entries||{};if(v.trim())doc.entries[dd]={t:v,at:Date.now()};else delete doc.entries[dd];save(dpath(S.dmonth));return}
+ if(e.target.dataset&&e.target.dataset.dd&&S.view==='diary'){const doc=cache[dpath(S.dmonth)],dd=e.target.dataset.dd,v=e.target.value;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={});x.t=v;x.at=Date.now();if(!dHas(x))delete doc.entries[dd];save(dpath(S.dmonth));return}
  if(e.target.dataset&&e.target.dataset.lf){const c=curList();if(c&&c.it){c.it[e.target.dataset.lf]=e.target.value;save(lpath(c.key))}return}
  const el=e.target;
  if(el.dataset.f&&el.dataset.trip){const t=tripById(el.dataset.trip);if(!t)return;let v=el.value;if(el.dataset.f==='budget')v=v===''?null:Number(v);t[el.dataset.f]=v;save('planner/trips');refreshShare()}
@@ -1857,6 +1897,7 @@ document.addEventListener('change',e=>{
   render()}
 });
 document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim(),c=curList();if(!v||!c||!c.it)return;(c.it.tasks=c.it.tasks||[]).push({id:uid(),t:v,d:false});save(lpath(c.key));render();const n=$('#ltask');n&&n.focus();return}});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.feeladd||e.key!=='Enter')return;e.preventDefault();const w=t.value.trim().toLowerCase();if(!w)return;const doc=cache[dpath(S.dmonth)],dd=t.dataset.feeladd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()}),F=x.feel||(x.feel=[]);if(!F.includes(w))F.push(w);save(dpath(S.dmonth));const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`[data-feeladd="${dd}"]`);n&&n.focus({preventScroll:true})});
 document.addEventListener('change',e=>{if(e.target.id!=='dpick'||!e.target.value)return;const dd=e.target.value.slice(8),doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()}}render();const ta=document.getElementById('de-'+dd);if(ta){if(ta.value===' ')ta.value='';ta.focus();ta.scrollIntoView({block:'center'})}});
 document.addEventListener('keydown',e=>{if(e.target.id==='nt'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){e.preventDefault();keepNote()}});
 
