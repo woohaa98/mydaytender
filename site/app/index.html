@@ -388,6 +388,9 @@ textarea.editin{resize:vertical;min-height:80px}
 .fld input,.fld select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;width:100%}
 .fld input:focus,.fld select:focus{border-bottom-color:var(--acc);outline:none}
 .fld a{font-size:14px;color:var(--acc)}
+.ptog{border:1px solid var(--line);border-radius:18px;padding:6px 20px 18px;margin:30px 0 10px;background:var(--bg)}.ptog .sec{margin-top:14px}.ptog p{margin:6px 0 12px;line-height:1.5}
+.ptmem{list-style:none;padding:0;margin:0 0 12px}.ptmem li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.ptmem span{overflow-wrap:anywhere}
+.ptadd{display:flex;gap:10px;flex-wrap:wrap}.ptadd input{flex:1 1 220px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;color:var(--ink)}.ptadd input:focus{outline:none;border-bottom-color:var(--acc)}
 .dtrow{display:flex;gap:10px}.dtrow input[type=date]{flex:1.5 1 0;min-width:0}.dtrow input[type=time]{flex:1 1 0;min-width:0}
 h2.sec{font:400 26px/1.2 var(--serif);margin:34px 0 12px}
 .share{background:var(--sage);border-radius:14px;padding:22px;margin:34px 0}
@@ -604,7 +607,7 @@ async function load(p,def){
  cache[p]=v||JSON.parse(JSON.stringify(def));return cache[p];
 }
 const timers={},writing={},dirty={};
-function save(p){if(failed[p])return;clearTimeout(timers[p]);status('Saving…');timers[p]=setTimeout(()=>flush(p),500)}
+function save(p){if(p==='planner/trips'&&Object.keys(SH.rows).length)shSync();if(failed[p])return;clearTimeout(timers[p]);status('Saving…');timers[p]=setTimeout(()=>flush(p),500)}
 async function flush(p){
  delete timers[p];
  if(writing[p]){dirty[p]=true;return}
@@ -626,7 +629,50 @@ function toast(msg,action){
  $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000);
 }
 
-const trips=()=>cache['planner/trips'].list;
+const ownTrips=()=>cache['planner/trips'].list;
+const SH={rows:{},last:{},t:null};
+const sharedTrips=()=>Object.values(SH.rows).map(r=>r.data);
+const trips=()=>[...ownTrips(),...sharedTrips()];
+const shRowOf=id=>Object.values(SH.rows).find(r=>r.data&&r.data.id===id);
+const confirmDel=r=>{const b=document.querySelector('[data-act=trip-del]');if(b&&b.dataset.sure)return true;if(b){b.dataset.sure=1;b.textContent=`Delete for everyone (${r.members.length+1} people)?`}return false};
+const SHCOLS='id,owner,owner_email,members,data,updated_at';
+const myEmail=()=>((S.user&&S.user.email)||'').toLowerCase();
+async function loadShared(){if(!S.sb||S.localOnly||!S.user)return;
+ try{const{data,error}=await S.sb.from('shared').select(SHCOLS).eq('kind','trip');if(error)throw error;
+  const seen=new Set();
+  for(const r of data||[]){seen.add(r.id);const cur=SH.rows[r.id];
+   if(cur&&JSON.stringify(cur.data)!==SH.last[r.id]){cur.members=r.members;continue}
+   SH.rows[r.id]=r;SH.last[r.id]=JSON.stringify(r.data)}
+  for(const k of Object.keys(SH.rows))if(!seen.has(k))delete SH.rows[k];
+  SH.ok=true}catch(e){SH.ok=false;console.warn('MyDayTender shared trips',e)}}
+function shSync(){clearTimeout(SH.t);SH.t=setTimeout(shFlush,600)}
+async function shFlush(){for(const r of Object.values(SH.rows)){const j=JSON.stringify(r.data);if(j===SH.last[r.id])continue;
+ const{error}=await S.sb.from('shared').update({data:JSON.parse(j),updated_at:new Date().toISOString()}).eq('id',r.id);
+ if(error){console.error(error);status("Couldn't save the shared trip",1)}else{SH.last[r.id]=j;status('Saved')}}}
+async function shareTrip(t,em){
+ let r=shRowOf(t.id);
+ if(!r){const{data,error}=await S.sb.from('shared').insert({id:uid(),kind:'trip',members:[em],data:JSON.parse(JSON.stringify(t))}).select(SHCOLS).single();if(error)throw error;
+  const L=ownTrips(),i=L.findIndex(x=>x.id===t.id);if(i>=0)L.splice(i,1);save('planner/trips');SH.rows[data.id]=data;SH.last[data.id]=JSON.stringify(data.data);return}
+ if(r.members.includes(em))return;const m=[...r.members,em];const{error}=await S.sb.from('shared').update({members:m}).eq('id',r.id);if(error)throw error;r.members=m}
+async function unshareMember(r,em){const m=r.members.filter(x=>x!==em);
+ if(m.length){const{error}=await S.sb.from('shared').update({members:m}).eq('id',r.id);if(error)throw error;r.members=m;return}
+ await shFlush();ownTrips().push(JSON.parse(JSON.stringify(r.data)));save('planner/trips');await flush('planner/trips');
+ const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error)console.warn(error);delete SH.rows[r.id];delete SH.last[r.id]}
+function planTogetherHTML(t){
+ const head='<h2 class="sec">Plan together</h2>';
+ if(S.localOnly||!S.sb||!S.user)return `<section class="ptog">${head}<p class="mut">Sign in to plan this trip together with family.</p></section>`;
+ const r=shRowOf(t.id),me=myEmail();
+ if(r&&r.owner!==S.user.id){const others=[r.owner_email,...r.members.filter(m=>m!==me)].filter(Boolean);
+  return `<section class="ptog">${head}<p>Shared with you by <b>${esc(r.owner_email||'a family member')}</b>. You can both see and change this plan.</p>${others.length>1?`<p class="mut">Also planning: ${esc(others.slice(1).join(', '))}</p>`:''}</section>`}
+ const mem=r?r.members:[];
+ return `<section class="ptog">${head}<p class="mut">Add family or friends who use My DayTender. The trip shows up on their Travel page, and anyone on it can change the plan.</p>
+${mem.length?`<ul class="ptmem">${mem.map(m=>`<li><span>${esc(m)}</span><button class="lnk" data-act="sh-rm" data-em="${esc(m)}">Stop sharing</button></li>`).join('')}</ul>`:''}
+<form id="shtf" class="ptadd" autocomplete="off"><input id="shte" type="email" required placeholder="Their sign-in email" aria-label="Email to share with"><button class="btn pri">Share trip</button></form></section>`}
+document.addEventListener('submit',async e=>{if(e.target.id!=='shtf')return;e.preventDefault();const t=S.trip&&tripById(S.trip),inp=$('#shte'),em=inp.value.trim().toLowerCase();if(!t||!em)return;
+ if(em===myEmail()){toast('That is your own email');return}
+ const btn=e.target.querySelector('button');btn.disabled=true;
+ try{await shareTrip(t,em);render();toast(`Shared with ${em}. They'll see it next time they open Travel.`)}catch(err){console.error(err);btn.disabled=false;toast(/shared|relation|schema/i.test(err.message||'')?'Sharing needs a one-time setup step first':"Couldn't share right now. Try again in a moment.")}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.ready||S.localOnly)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;loadShared().then(()=>{if(S.view==='travel'||S.view==='month')render()})});
 const tripById=id=>trips().find(t=>t.id===id);
 
 function actsHTML(scope,it,rec){
@@ -726,7 +772,7 @@ function renderTravel(){
 <div class="hctl">${travSeg(S.tmode==='list'?'list':'year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
  if(S.tmode!=='list'){
   const now=today.slice(0,7);
-  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t)].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
+  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t),shRowOf(t.id)?'Shared':''].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
    return `<section class="yrow${mk===now?' now':''}${mk<now?' gone':''}"><div class="ym"><span class="dn">${name}</span></div><div class="ycards">${ts.map(card).join('')}<button class="add" data-act="ytrip" data-m="${mk}">+ <span>${ts.length?'Add':'Plan something'}</span></button></div><div class="yamt">${sum?money(sum):''}</div></section>`}).join('');
   S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
@@ -797,7 +843,7 @@ function renderTrip(t){
 ${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
-<div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">Delete trip</button></div>
+${planTogetherHTML(t)}<div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
 ${shareHTML('Email this trip to your partner')}</div>`;
  updateProgress();
 }
@@ -829,12 +875,12 @@ ${S.shEdit===x.id?`<div class="shedit"><label class="fld"><span>Item</span><inpu
  const sec=(k,title,empty)=>G[k].length||k==='now'?`<h2 class="sec" style="font-size:24px">${title}</h2>${G[k].length?`<ul class="shlist">${G[k].map(row).join('')}</ul>`:`<p class="empty">${empty}</p>`}`:'';
  $('#view').innerHTML=`<div class="wrap" style="max-width:860px;padding-bottom:60px">
 <form id="shf" class="ideaf" autocomplete="off"><label class="fld" style="flex:2 1 200px"><span>Item</span><input id="sht" required placeholder="Rain boots"></label><label class="fld" style="flex:1 1 100px"><span>For</span><input id="shfor" placeholder="Euan"></label><label class="fld" style="flex:1 1 90px"><span>About ($)</span><input id="shp" type="number" min="0" step="0.01" inputmode="decimal"></label>
-<label class="fld" style="flex:1 1 120px"><span>When</span><select id="shw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><button class="btn pri">Add</button></form>
+<label class="fld" style="flex:1 1 110px"><span>Where</span><select id="shwh">${[['','Either'],['online','Online'],['store','In store']].map(([k,n])=>`<option value="${k}"${(S.shwh??flt)===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="fld" style="flex:1 1 120px"><span>When</span><select id="shw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><button class="btn pri">Add</button></form>
 <div class="mchips" role="group" aria-label="Show only">${[['','All'],['online','Online'],['store','In store']].map(([k,n])=>`<button type="button" data-act="shop-filter" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
 ${sec('now','This month','Nothing to buy this month.')}${sec('later','Next month','')}${sec('someday','Someday','')}${sec('bought','Bought','')}
 <p class="mvt" style="margin-top:22px">Tap an item to add a price, who it's for, online or in store, or a day to buy it. A buy day shows on your Days page. When you tap Bought, you can log it in Finance in one step.</p></div>`}
 function shSetWhen(x,w){if(w==='now')x.month=today.slice(0,7);else if(w==='later')x.month=nextMonthKey();else x.month=null;if(x.date&&shGroup(x)!=='now'&&x.date.slice(0,7)!==x.month)x.date=''}
-document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();const t=$('#sht').value.trim();if(!t)return;const x={id:uid(),t,for:$('#shfor').value.trim(),price:$('#shp').value,where:'',date:'',bought:false,at:Date.now()};shSetWhen(x,$('#shw').value);cache[SHP].items.push(x);save(SHP);render();setTimeout(()=>{const i=$('#sht');i&&i.focus()},0)});
+document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();const t=$('#sht').value.trim();if(!t)return;const x={id:uid(),t,for:$('#shfor').value.trim(),price:$('#shp').value,where:$('#shwh').value,date:'',bought:false,at:Date.now()};S.shwh=x.where;shSetWhen(x,$('#shw').value);cache[SHP].items.push(x);save(SHP);render();setTimeout(()=>{const i=$('#sht');i&&i.focus()},0)});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.sh||S.view!=='shopping')return;const x=cache[SHP].items.find(q=>q.id===el.closest('[data-sid]').dataset.sid);if(!x)return;const f=el.dataset.sh,v=el.value.trim();
  if(f==='when')shSetWhen(x,v);else if(f==='date'){x.date=v;if(v)x.month=v.slice(0,7)}else x[f]=v;save(SHP);if(f!=='t'&&f!=='for')setTimeout(render,0)});
 function shBought(x){x.bought=!x.bought;if(!x.bought){x.boughtOn='';save(SHP);render();return}x.boughtOn=today;save(SHP);render();
@@ -1514,7 +1560,7 @@ function openYAdd(btn){
  inp.className='addin';inp.placeholder='Where or what? Enter to add';inp.setAttribute('aria-label',`New plan for ${MN[+mk.slice(5)-1]}`);
  btn.replaceWith(inp);inp.focus();
  let fin=false;const commit=again=>{if(fin)return;fin=true;const v=inp.value.trim();
-  if(v){trips().push(newTrip(v,mk));save('planner/trips')}render();
+  if(v){ownTrips().push(newTrip(v,mk));save('planner/trips')}render();
   if(v&&again){const nb=document.querySelector(`[data-act="ytrip"][data-m="${mk}"]`);nb&&openYAdd(nb)}};
  inp.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();commit(true)}else if(e.key==='Escape'){inp.value='';commit(false)}});
  inp.addEventListener('blur',()=>commit(false));
@@ -1597,7 +1643,7 @@ document.addEventListener('click',e=>{
  case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='year';render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
- case'shop-filter':S.shfilt=b.dataset.k;render();break;
+ case'shop-filter':S.shwh=undefined;S.shfilt=b.dataset.k;render();break;
  case'shop-edit':{const id=b.closest('[data-sid]').dataset.sid;S.shEdit=S.shEdit===id?null:id;render();break}
  case'shop-bought':{const x=cache[SHP].items.find(q=>q.id===b.closest('[data-sid]').dataset.sid);if(x)shBought(x);break}
  case'shop-del':{const L=cache[SHP].items,i=L.findIndex(q=>q.id===b.closest('[data-sid]').dataset.sid);if(i<0)break;const[x]=L.splice(i,1);save(SHP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(SHP);render()}});break}
@@ -1639,6 +1685,8 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'sh-rm':{const r=shRowOf(S.trip);if(!r)return;(async()=>{try{await unshareMember(r,b.dataset.em);render();toast(`Stopped sharing with ${b.dataset.em}`)}catch(err){console.error(err);toast("Couldn't change that right now")}})();break}
+ case'sh-leave':{const r=shRowOf(S.trip);if(!r)return;(async()=>{const{error}=await S.sb.rpc('leave_shared',{sid:r.id});if(error){toast("Couldn't remove it right now");return}delete SH.rows[r.id];S.trip=null;render();toast('Removed from your trips')})();break}
  case'tk-kind':tkKindApply(b.dataset.k);break;
  case'tk-ex':{e.stopPropagation&&e.stopPropagation();const K=TKKINDS.find(x=>x.id===b.dataset.k),x=K.ex[+b.dataset.i];tkKindApply(K.id);$('#tkn').value=x[0];if(x[1]){$('#tku').value=x[1];$('#tkp').value=x[2];$('#tkt').value=x[3]}$('#tkn').focus();break}
  case'l-did':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,true);else c.it.did=today;save(lpath(c.key));render();const f=$('#lfelt');f&&f.focus();})();break}
@@ -1665,8 +1713,9 @@ document.addEventListener('click',e=>{
   if(n&&!confirm(`Delete "${colShort(id)}"? Its ${n} item${n===1?'':'s'} in ${MN[+S.month.slice(5)-1]} will be hidden, not erased.`))return;
   const[gone]=cols.splice(i,1);save('planner/settings');render();toast(`Deleted ${colShort(gone.id)||'column'}`,{label:'Undo',fn:()=>{ensureCols().splice(i,0,gone);save('planner/settings');render()}});break}
  case'col-add':{const cols=ensureCols();if(cols.length>=6){toast('Six columns is the most that fit nicely.');return}const c={id:'c'+uid(),name:'New column',w:1};cols.push(c);save('planner/settings');render();const nb=document.querySelector(`.colh[data-col="${c.id}"]`);nb&&nb.click();break}
- case'trip-new':{const nt=newTrip('New trip',`${S.year}-${today.slice(5,7)}`);trips().push(nt);save('planner/trips');S.trip=nt.id;render();const h=$('.h1in');h&&(h.focus(),h.select());break}
- case'trip-del':{const list=trips(),i=list.findIndex(x=>x.id===S.trip);if(i<0)return;const[x]=list.splice(i,1);save('planner/trips');S.trip=null;render();
+ case'trip-new':{const nt=newTrip('New trip',`${S.year}-${today.slice(5,7)}`);ownTrips().push(nt);save('planner/trips');S.trip=nt.id;render();const h=$('.h1in');h&&(h.focus(),h.select());break}
+ case'trip-del':{const sr=shRowOf(S.trip);if(sr){(async()=>{if(sr.owner===S.user.id){if(!confirmDel(sr))return;const{error}=await S.sb.from('shared').delete().eq('id',sr.id);if(error){toast("Couldn't delete right now");return}}else{await S.sb.rpc('leave_shared',{sid:sr.id})}delete SH.rows[sr.id];S.trip=null;render();toast('Removed the trip')})();break}
+  const list=ownTrips(),i=list.findIndex(x=>x.id===S.trip);if(i<0)return;const[x]=list.splice(i,1);save('planner/trips');S.trip=null;render();
   toast(`Deleted ${x.name}`,{label:'Undo',fn:()=>{list.splice(i,0,x);save('planner/trips');S.trip=x.id;render()}});break}
  case'day-add':{const last=t.days[t.days.length-1];const date=last&&last.date?addDays(last.date,1):(t.start||today);t.days.push({id:uid(),date,place:last?last.place:'',am:[],pm:[]});save('planner/trips');render();break}
  case'days-fill':{for(let d=t.start;d<=t.end&&t.days.length<60;d=addDays(d,1))t.days.push({id:uid(),date:d,place:'',am:[],pm:[]});save('planner/trips');render();break}
@@ -1913,7 +1962,7 @@ async function start(session){
  const em=(session.user.email||'').toLowerCase();
  try{const{data,error}=await S.sb.from('access').select('status').eq('email',em).maybeSingle();
   if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
- await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);
+ await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),loadShared()]);
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
