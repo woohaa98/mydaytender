@@ -158,6 +158,19 @@ footer span{margin-right:auto}
 .hp{display:none}
 @media(max-width:600px){nav a.l{display:none}.hero .copy{padding-bottom:40px}.demo{padding:18px}.col{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}.col:last-child{border-bottom:0}.dc{min-height:44px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.spots{display:flex;flex-direction:column;gap:64px;margin-top:44px}
+.spot{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:center}
+.spot:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.spot:nth-child(even) figure{order:2}
+.spot figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(20,40,30,.45),0 0 0 1px rgba(20,40,30,.08)}
+.spot figure img{display:block;width:100%;height:auto}
+.spot .eb{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#2b4a3a);margin:0 0 10px;font-weight:600}
+.spot h3{font:400 34px/1.15 'Fraunces','Noto Serif KR',Georgia,serif;margin:0 0 14px}
+.spot div p:last-child{margin:0;font-size:18px;line-height:1.6;color:var(--mut,#5b665f)}
+.morehd{font:400 26px/1.2 'Fraunces','Noto Serif KR',Georgia,serif;margin:72px 0 18px}
+.more{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.more li{border:1px solid var(--line,#e3dccd);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5;color:var(--mut,#5b665f)}
+.more li b{display:block;color:var(--ink,#1d2a22);font-size:16px;margin-bottom:2px}
+@media(max-width:800px){.spot,.spot:nth-child(even){grid-template-columns:1fr;gap:20px}.spot:nth-child(even) figure{order:0}.spot h3{font-size:28px}.spots{gap:48px}}
 </style>
 </head>
 <body>
@@ -265,41 +278,28 @@ footer span{margin-right:auto}
 <section id="whole">
  <div class="wrap">
   <h2 class="disp" style="margin-bottom:10px">One notebook for your whole life</h2>
-  <p class="mut measure">Start with Days, Travel and Notes. Add the pages your life needs, like Someday, a Bucket list or Projects, put them in the order you like, and leave out the rest.</p>
-  <div class="cards">
-   <article class="card"><h3>Days</h3><p>Your days, opening at today, in columns you name, add, move and resize. Switch to Month to see your events by name across the whole month. Weekly routines repeat on their own, projects show up on the days you work on them, and the local forecast sits beside each day.</p>
-    <div class="well row"><span class="chip">Family &amp; friends</span><span class="chip">Study &amp; practice <span>2–3 hrs</span></span><span class="chip">Self-care</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Column</span></div>
-    <div class="well"><div class="nt" style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap"><span><b style="font-weight:600;margin-right:8px">Tue 2</b>Weekly consultation 8 am <small style="display:inline;color:var(--mut)">↻ weekly</small></span><span style="color:var(--mut);white-space:nowrap;font-size:14px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M7 14h10a4 4 0 0 0 .4-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 14z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg> 48°</span></div></div></article>
-   <article class="card"><h3>Travel</h3><p>Your next trip opens first, with a photo of where you're going, departure and return times, a budget and a plan for each day. Plan it together with family who use My DayTender, see the whole year by month, and keep a list of places and things to try, sorted by city.</p>
-    <div class="well"><div class="nt">Hawaii · in 7 days<small>Departs 9:05 am · shared with Leo</small></div><div class="yr"><b>Apr</b><span>Seoul · family · 10 days</span></div><div class="nt">Onion café, the bakery from the show<small>Someday · Seoul</small></div></div></article>
-   <article class="card"><h3>Notes</h3><p>Catch the little things to remember, and place any of them on the right day when it's time.</p>
-    <div class="well"><div class="nt">Gift idea for Mom: the blue scarf from Seochon<small>Pinned</small></div><div class="nt">Renew passports before spring<small style="color:var(--acc)">On Thu, Jan 8</small></div></div></article>
-   <article class="card"><h3>Diary</h3><p>A quick check-in: tap how you feel and a few words for it, then write a line or two with a gentle prompt. Your month gathers as soft color dots, never scores. Skip a day whenever you like.</p>
-    <div class="well"><div class="nt"><small style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:12px;height:12px;border-radius:50%;background:#b8d69a;display:inline-block"></span>Good · calm · grateful</small>A slow walk with the dog before the rain came in.</div></div></article>
-   <article class="card"><h3>Finance</h3><p>A monthly target, split however you like, with spending logged as it happens. Fixed amounts like a transfer to family are one tap: Paid. Clear, never alarming.</p>
-    <div class="well" style="gap:12px">
-     <div class="bar"><div class="t"><span>Groceries</span><span>$740 of $1,200</span></div><div class="tr"><i style="width:62%"></i></div></div>
-     <div class="bar"><div class="t"><span>Dining out</span><span>$430 of $500</span></div><div class="tr"><i style="width:86%"></i></div></div>
-     <div class="bar"><div class="t"><span>Kids &amp; activities</span><span>$50 past plan</span></div><div class="tr"><i style="width:100%;background:#8f8470"></i></div></div>
-    </div></article>
-   <article class="card"><h3>Trackers</h3><p>For the things you keep an eye on over time. Progress toward a goal, like study hours, reading or practice, with a plan that adjusts as you go. Plus something that starts and ends, refills before you run out, and renewals to keep or cancel.</p>
-    <div class="well">
-     <div class="bar"><div class="t"><span>Study hours</span><span>42 of 120</span></div><div class="tr"><i style="width:35%;background:var(--hl)"></i></div></div>
-     <div class="nt">Order a prescription refill<small>by Mon, Jan 4 · shows on your month</small></div>
-     <div class="nt">Cancel a streaming trial<small>by Jan 3 · renews Jan 10</small></div></div></article>
-   <article class="card"><h3>Shopping</h3><p>What you need to buy, sorted by this month, next month or someday. See what's left in your budget, and log it in Finance when you buy.</p>
-    <div class="well"><div class="nt">Rain boots<small>for Leo · ~$40 · this month</small></div><div class="nt">Winter jacket<small>for June · ~$80 · next month</small></div><div class="nt" style="display:flex;justify-content:space-between;align-items:center"><span class="hlt">Printer ink</span><small style="display:inline">Bought · logged</small></div></div></article>
-   <article class="card"><h3>Someday</h3><p>For to-dos with no date yet, like the garage or a piano piece. Drag them into the order you care about, then pick a day when one feels right. It shows up on your Days.</p>
-    <div class="well"><div class="nt">Garage blowout<small>Donate pile first</small></div><div class="nt">Kids' bedroom cleanup<small style="color:var(--acc)">On Sat, Jan 9</small></div></div></article>
-   <article class="card"><h3>Bucket list</h3><p>The dreams you want to keep in view, grouped by kind: places to go, things to learn, things to experience, people to meet. Add a photo for inspiration, and when you do one, mark it Did it and write down how it felt.</p>
-    <div class="well"><div class="nt">See the northern lights<small>Places to go</small></div><div class="nt"><span class="hlt">Hot air balloon ride</span><small>Did it · "We laughed the whole way down."</small></div></div></article>
-   <article class="card"><h3>Projects</h3><p>Bigger things with a goal and a timeline. Set a target date and the days you'll work on it, and it appears in the Days column you choose. Tap it to note you worked on it today.</p>
-    <div class="well"><div class="nt">Write a short book<small>Target Mar 31 · Mon and Thu · 22 sessions left</small></div></div></article>
-   <article class="card"><h3>Pages you choose</h3><p>Turn on only what you'll use, and drag the tabs into the order you like. Pick a color you love, add your photo and a line that grounds you. Make your own list pages too.</p>
-    <div class="well row"><span class="chip">Diary</span><span class="chip">Media <span>shows, movies, books</span></span><span class="chip">Projects</span><span class="chip">Recipes</span><span class="chip" style="border-style:dashed;color:var(--mut);font-weight:500">+ Books to read</span></div>
-    <div class="well row" aria-label="Color themes"><span class="sw" style="background:#2b4a3a"></span><span class="sw" style="background:#5b7864"></span><span class="sw" style="background:#7a4a38"></span><span class="sw" style="background:#2f4858"></span><span class="sw" style="background:#4d3755"></span><span class="sw" style="background:#14241b"></span></div></article>
+  <p class="mut measure">Start with Days, Travel and Notes. Add the pages your life needs, put them in the order you like, and leave out the rest.</p>
+  <div class="spots">
+   <article class="spot"><figure><img src="/img/month.jpg" alt="The Month view, with each day's events shown by name" loading="lazy" width="1400" height="875"></figure>
+    <div><p class="eb">Days</p><h3>Each day in one place, and your month at a glance</h3><p>Plan in columns you name, like family, work or errands, and highlight what you finish. Switch to Month to see your events by name across the whole month.</p></div></article>
+   <article class="spot"><figure><img src="/img/trip.jpg" alt="A Hawaii trip with a sunset photo, dates and departure times" loading="lazy" width="1400" height="875"></figure>
+    <div><p class="eb">Travel</p><h3>Trips that feel like trips</h3><p>Your next trip opens first, with a photo of where you're going, times, budget and a plan for each day. Share it with family and plan it together.</p></div></article>
+   <article class="spot"><figure><img src="/img/diary.jpg" alt="The Diary check-in with mood dots and feeling words" loading="lazy" width="1400" height="875"></figure>
+    <div><p class="eb">Diary</p><h3>A gentle check-in</h3><p>Tap how you feel, pick a few words, write a line if you like. Your month gathers as soft color dots, never scores.</p></div></article>
+   <article class="spot"><figure><img src="/img/bucket.jpg" alt="A bucket list with a northern lights photo" loading="lazy" width="1400" height="875"></figure>
+    <div><p class="eb">Bucket list</p><h3>Dreams you can see</h3><p>Keep places to go, things to learn and moments to experience in view, with a photo for inspiration. When you do one, mark it Did it and note how it felt.</p></div></article>
   </div>
-  <p class="small" style="margin-top:18px">Examples above are sample content.</p>
+  <h3 class="morehd">And more, when you need it</h3>
+  <ul class="more">
+   <li><b>Finance</b>A monthly budget, spending as it happens, one tap for what's paid.</li>
+   <li><b>Trackers</b>Study hours, reading or practice, with a plan that adjusts. Refills and renewals too.</li>
+   <li><b>Someday</b>To-dos with no date yet. Pick a day when one feels right.</li>
+   <li><b>Projects</b>A target date and the days you'll work on it, right on your Days.</li>
+   <li><b>Shopping</b>What to buy this month or later, connected to your budget.</li>
+   <li><b>Notes</b>Little things to remember, placed on a day when it's time.</li>
+   <li><b>Your own pages</b>Make a list for anything, choose your colors, add your photo.</li>
+  </ul>
+  <p class="small" style="margin-top:18px">Screens show sample content.</p>
  </div>
 </section>
 
