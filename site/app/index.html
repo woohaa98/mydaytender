@@ -97,6 +97,7 @@ dialog#thd{width:min(480px,94vw)}
 dialog#qad{width:min(520px,94vw)}
 body{padding-bottom:72px}
 .mnav{flex-wrap:wrap;row-gap:8px}
+.tnext{margin-bottom:14px}.tlab{margin:0 0 4px;font-size:14px;color:var(--bsoft);letter-spacing:.02em}
 .seg{display:inline-flex;border:1px solid rgba(244,240,230,.35);border-radius:999px;overflow:hidden;margin-left:6px}.seg button{border:0;background:none;color:var(--bsoft);font:inherit;font-size:14px;padding:0 14px;min-height:40px;cursor:pointer}.seg button[aria-pressed=true]{background:rgba(244,240,230,.16);color:var(--bink);font-weight:600}
 .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-top:24px}
 .gw{text-align:center;font-size:13px;color:var(--mut);padding-bottom:2px}
@@ -681,21 +682,31 @@ async function goMonth(k,scrollTo){
 }
 
 /* ---------- travel ---------- */
+function nextTrip(){const L=trips(),m=today.slice(0,7);
+ return L.filter(t=>t.start&&t.start<=today&&(t.end||t.start)>=today).sort((a,b)=>a.start.localeCompare(b.start))[0]
+  ||L.filter(t=>t.start&&t.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0]
+  ||L.filter(t=>!t.start&&tripMonth(t)&&tripMonth(t)>=m).sort((a,b)=>tripMonth(a).localeCompare(tripMonth(b)))[0]||null}
+const travSeg=a=>`<div class="seg tseg" role="group" aria-label="Travel view">${[['next','Next trip'],['year','By month'],['list','All trips'],['ideas','Ideas']].map(([k,n])=>`<button data-act="tmode" data-m="${k}" aria-pressed="${a===k}">${n}</button>`).join('')}</div>`;
+function renderIdeas(){const n=ideas().length;$('#hero').innerHTML=`<div class="hero"><div><h1>Travel ideas</h1><p class="sub">${n?`${n} place${n===1?'':'s'} and things to do someday`:'Places and things to do someday'}</p></div><div class="hctl">${travSeg('ideas')}</div></div>`;
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${ideasHTML()}</div>`}
 function renderTravel(){
+ if(!S.tmode)S.tmode='next';
+ if(S.tmode==='next'&&!S.trip){const n=nextTrip();if(n)S.trip=n.id;else S.tmode='year'}
+ if(S.tmode==='ideas'&&!S.trip)return renderIdeas();
  const t=S.trip&&tripById(S.trip);if(t)return renderTrip(t);S.trip=null;
  const list=trips().filter(t=>tripMonth(t).startsWith(String(S.year))).sort((a,b)=>(tripMonth(a)+(a.start||'')).localeCompare(tripMonth(b)+(b.start||'')));
  const total=list.reduce((s,t)=>s+(Number(t.budget)||0),0);
  const next=trips().filter(t=>t.start&&t.start>=today).sort((a,b)=>a.start.localeCompare(b.start))[0];
  const until=next?Math.round((parse(next.start)-parse(today))/864e5):0;
  $('#hero').innerHTML=`<div class="hero"><div><h1>${S.year} travel</h1><p class="sub">${list.length} trip${list.length===1?'':'s'} · ${money(total)} planned${next?` · ${esc(next.name)} ${until===0?'starts today':`in ${until} day${until===1?'':'s'}`}`:''}</p></div>
-<div class="hctl"><div class="seg" role="group" aria-label="Travel view"><button data-act="tmode" data-m="year" aria-pressed="${S.tmode!=='list'}">By month</button><button data-act="tmode" data-m="list" aria-pressed="${S.tmode==='list'}">All trips</button></div><div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
+<div class="hctl">${travSeg(S.tmode==='list'?'list':'year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
  if(S.tmode!=='list'){
   const now=today.slice(0,7);
   const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||t.times].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
    return `<section class="yrow${mk===now?' now':''}${mk<now?' gone':''}"><div class="ym"><span class="dn">${name}</span></div><div class="ycards">${ts.map(card).join('')}<button class="add" data-act="ytrip" data-m="${mk}">+ <span>${ts.length?'Add':'Plan something'}</span></button></div><div class="yamt">${sum?money(sum):''}</div></section>`}).join('');
   S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
-  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="ylist"><div class="yhead"><div>Month</div><div>Plans</div><div class="yamt">Budget</div></div>${yrows}</div><div class="ttot"><span>Total for ${S.year}</span><span class="amt">${money(total)}</span></div>${ideasHTML()}${list.length?shareHTML('Share the year plan'):''}</div>`;
+  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="ylist"><div class="yhead"><div>Month</div><div>Plans</div><div class="yamt">Budget</div></div>${yrows}</div><div class="ttot"><span>Total for ${S.year}</span><span class="amt">${money(total)}</span></div>${list.length?shareHTML('Share the year plan'):''}</div>`;
   return;
  }
  const rows=list.map(t=>{const mo=tripMonth(t);return `<button class="trow${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}">
@@ -706,7 +717,7 @@ function renderTravel(){
  S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px">
 ${list.length?`<div class="trips">${rows}</div><div class="ttot"><span>Total</span><span class="amt">${money(total)}</span></div>`:`<p class="empty">No trips for ${S.year} yet. Add one with “New trip”.</p>`}
-${ideasHTML()}${list.length?shareHTML('Share the year plan'):''}</div>`;
+${list.length?shareHTML('Share the year plan'):''}</div>`;
 }
 function yearText(list,total){
  const L=[`${S.year} travel plan`,''];
@@ -748,7 +759,8 @@ function refreshShare(){
 }
 function renderTrip(t){
  t.days=t.days||[];
- $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="trip-back">‹ All ${esc(tripMonth(t).slice(0,4)||S.year)} trips</button><br><input class="h1in" data-f="name" data-trip="${esc(t.id)}" value="${esc(t.name)}" aria-label="Destination"><p class="sub">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</p></div>${t.days.length?meter('t','on this trip'):''}</div>`;
+ const isNext=S.tmode==='next';
+ $('#hero').innerHTML=`<div class="hero"><div>${isNext?`<div class="tnext">${travSeg('next')}</div><p class="tlab">${t.start&&t.start<=today&&(t.end||t.start)>=today?'Happening now':t.start?`Your next trip · in ${dDiff(today,t.start)} day${dDiff(today,t.start)===1?'':'s'}`:'Your next trip'}</p>`:`<button class="back" data-act="trip-back">‹ All ${esc(tripMonth(t).slice(0,4)||S.year)} trips</button><br>`}<input class="h1in" data-f="name" data-trip="${esc(t.id)}" value="${esc(t.name)}" aria-label="Destination"><p class="sub">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</p></div>${t.days.length?meter('t','on this trip'):''}</div>`;
  const f=(k,label,type='text',ph='')=>`<label class="fld"><span>${label}</span><input type="${type}" data-f="${k}" data-trip="${esc(t.id)}" value="${esc(t[k]??'')}" placeholder="${esc(ph)}"></label>`;
  const link=/^https:\/\//.test(t.link||'')?`<a href="${esc(t.link)}" target="_blank" rel="noopener">Open link</a>`:'';
  const at=d=>`data-scope="t" data-trip="${esc(t.id)}" data-key="${esc(d.id)}"`;
@@ -1424,13 +1436,13 @@ function render(){
  const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
 }
-function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));render();
+function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){S.trip=null;S.tk=null;S.lsel={};render()}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){if(a.getAttribute('href')==='#travel')S.tmode='next';S.trip=null;S.tk=null;S.lsel={};render()}});
 [].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
 
 /* ---------- item actions ---------- */
@@ -1526,9 +1538,9 @@ document.addEventListener('click',e=>{
  case'mtoday':goMonth(today.slice(0,7),today);break;
  case'yprev':S.year--;render();break;
  case'ynext':S.year++;render();break;
- case'trip-open':S.trip=b.dataset.id;render();scrollTo(0,0);break;
- case'chip-trip':S.trip=b.dataset.id;if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
- case'trip-back':S.trip=null;render();break;
+ case'trip-open':S.trip=b.dataset.id;if(S.tmode==='next')S.tmode='year';render();scrollTo(0,0);break;
+ case'chip-trip':S.trip=b.dataset.id;S.tmode='year';if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
+ case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='year';render();break;
  case'wx-open':openWx();break;
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
  case'shop-filter':S.shfilt=b.dataset.k;render();break;
@@ -1576,7 +1588,7 @@ document.addEventListener('click',e=>{
  case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
  case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
  case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid;c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
- case'tmode':S.tmode=b.dataset.m;render();break;
+ case'tmode':S.tmode=b.dataset.m;S.trip=null;render();scrollTo(0,0);break;
  case'ytrip':openYAdd(b);break;
  case'col-edit':{const c=b.dataset.col,inp=document.createElement('input');inp.className='addin';inp.value=colFull(c);inp.setAttribute('aria-label','Column name');b.replaceWith(inp);inp.focus();inp.select();
   let fin=false;const done=ok=>{if(fin)return;fin=true;if(ok){const col=ensureCols().find(x=>x.id===c),v=inp.value.trim()||DEFCOLS[c]||col.name;if(col&&v!==col.name){col.name=v;save('planner/settings');toast('Column renamed')}}render()};
