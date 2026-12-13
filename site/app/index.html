@@ -1187,10 +1187,10 @@ function renderTrackers(){
 <label class="fld tkamt" style="flex:1 1 90px"><span>Unit</span><input id="tku" value="hrs"></label>
 <label class="fld tkamt" style="flex:1 1 110px"><span>Track by</span><select id="tkp"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></label>
 <label class="fld tkamt" style="flex:1 1 150px"><span>Starts</span><input id="tks" type="date" required value="${today}"></label>
-<label class="fld tkamt" style="flex:1 1 90px"><span>How many</span><input id="tkw" type="number" min="1" max="400" value="12" inputmode="numeric"></label>
-<label class="fld tkamt" style="flex:1 1 110px"><span>Planned each</span><input id="tkt" type="number" min="0" step="any" value="8" inputmode="decimal"></label>
-<label class="fld tkamt" style="flex:1 1 130px"><span>Total goal (optional)</span><input id="tkg" type="number" min="0" step="any" inputmode="decimal"></label>
-<button class="btn pri">Make tracker</button><p class="mvt tkamt" style="width:100%;margin:0">The plan adjusts as you log what you actually did. You can change any target and add more time afterward.</p></form></div>`;
+<label class="fld tkamt" style="flex:1 1 120px"><span id="tkwl">For how many weeks</span><input id="tkw" type="number" min="1" max="400" value="12" inputmode="numeric"></label>
+<label class="fld tkamt" style="flex:1 1 130px"><span id="tktl">Hrs each week</span><input id="tkt" type="number" min="0" step="any" value="8" inputmode="decimal"></label>
+<label class="fld tkamt" style="flex:1 1 150px"><span id="tkgl">Total goal, if you have one</span><input id="tkg" type="number" min="0" step="any" inputmode="decimal"></label>
+<button class="btn pri">Make tracker</button><p class="mvt tkamt tksum" id="tksum" style="width:100%;margin:0"></p></form></div>`;
  tkKindApply(S.tkk||'amount');
 }
 function renderTracker(t){
@@ -1226,7 +1226,16 @@ const TKKINDS=[
  {id:'dates',name:'Something that starts and ends',about:'Log when something begins and ends, and see when it tends to come around again.',ex:[['Cycle'],['Sick days'],['School breaks']]},
  {id:'refill',name:'Refills and restocks',about:'Note when you last got more, and get a nudge on your Days before you run out.',ex:[['Prescription refill'],['Contact lenses'],['Water filter'],['Pet food']]},
  {id:'renew',name:'Renewals and deadlines',about:'Annual fees, subscriptions and memberships, with a date to keep or cancel by.',ex:[['Cards and subscriptions'],['Memberships'],['Car registration'],['Passport']]}];
-function tkKindApply(k){const h=$('#tkk');if(!h)return;h.value=k;S.tkk=k;document.querySelectorAll('.tkkind').forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder=TKKINDS.find(x=>x.id===k).ex[0][0];document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'}
+function tkSumUpdate(){const P=$('#tkp'),u=($('#tku')||{}).value||'',w=+(($('#tkw')||{}).value||0),t=+(($('#tkt')||{}).value||0),g=+(($('#tkg')||{}).value||0),st=($('#tks')||{}).value;if(!P||!$('#tksum'))return;
+ const per=P.value,one={day:'day',week:'week',month:'month'}[per],U=u.trim()||'units',Uc=U.charAt(0).toUpperCase()+U.slice(1);
+ $('#tkwl').textContent=`For how many ${one}s`;$('#tktl').textContent=`${Uc} each ${one}`;
+ const tot=w*t,end=st&&w?(per==='day'?addDays(st,w-1):per==='week'?addDays(st,w*7-1):(()=>{const d=parse(st);d.setMonth(d.getMonth()+w);d.setDate(d.getDate()-1);return ymd(d)})()):'';
+ let line=w&&t?`Plan: ${tkFmt(t)} ${esc(U)} a ${one}, for ${w} ${one}${w===1?'':'s'}${end?`, through ${md(end)}`:''}. That adds up to <b>${tkFmt(tot)} ${esc(U)}</b>.`:`Fill in how much you plan each ${one} and for how long.`;
+ if(g&&w)line+=` With a total goal of ${tkFmt(g)}, the plan spreads it out to about ${tkFmt(Math.ceil(g/w))} a ${one} instead.`;
+ $('#tksum').innerHTML=line+' The plan adjusts as you log what you actually did.'}
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#tkf'))tkSumUpdate()});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#tkf'))tkSumUpdate()});
+function tkKindApply(k){const h=$('#tkk');if(!h)return;h.value=k;S.tkk=k;document.querySelectorAll('.tkkind').forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder=TKKINDS.find(x=>x.id===k).ex[0][0];document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount';tkSumUpdate()}
 document.addEventListener('submit',e=>{if(e.target.id!=='bkf')return;e.preventDefault();const t=$('#bkt').value.trim();if(!t)return;const sel=$('#bkc').value,p=lpath('bucket'),x={id:uid(),title:t,body:'',tasks:[],cat:sel||bcGuess(t),at:Date.now()};cache[p].items.push(x);save(p);S.bcat=sel;render();toast(`Added to ${bcName(x.cat)}`,{label:'Undo',fn:()=>{const L=cache[p].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(p);render()}});setTimeout(()=>{const i=$('#bkt');i&&i.focus()},0)});
 document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.lf==='due')setTimeout(render,0)});
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.tkkind');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tkKindApply(c.dataset.k)}});
@@ -1765,7 +1774,7 @@ document.addEventListener('click',e=>{
  case'sh-rm':{const r=shRowOf(S.trip);if(!r)return;(async()=>{try{await unshareMember(r,b.dataset.em);render();toast(`Stopped sharing with ${b.dataset.em}`)}catch(err){console.error(err);toast("Couldn't change that right now")}})();break}
  case'sh-leave':{const r=shRowOf(S.trip);if(!r)return;(async()=>{const{error}=await S.sb.rpc('leave_shared',{sid:r.id});if(error){toast("Couldn't remove it right now");return}delete SH.rows[r.id];S.trip=null;render();toast('Removed from your trips')})();break}
  case'tk-kind':tkKindApply(b.dataset.k);break;
- case'tk-ex':{e.stopPropagation&&e.stopPropagation();const K=TKKINDS.find(x=>x.id===b.dataset.k),x=K.ex[+b.dataset.i];tkKindApply(K.id);$('#tkn').value=x[0];if(x[1]){$('#tku').value=x[1];$('#tkp').value=x[2];$('#tkt').value=x[3]}$('#tkn').focus();break}
+ case'tk-ex':{e.stopPropagation&&e.stopPropagation();const K=TKKINDS.find(x=>x.id===b.dataset.k),x=K.ex[+b.dataset.i];tkKindApply(K.id);$('#tkn').value=x[0];if(x[1]){$('#tku').value=x[1];$('#tkp').value=x[2];$('#tkt').value=x[3]}tkSumUpdate();$('#tkn').focus();break}
  case'l-did':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,true);else c.it.did=today;save(lpath(c.key));render();const f=$('#lfelt');f&&f.focus();})();break}
  case'l-undid':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,false);else c.it.did='';save(lpath(c.key));render();})();break}
  case'sd-plan':{(async()=>{const c=curList();if(!c||!c.it)return;const d=$('#sdd').value,col=$('#sdc').value;if(!d){$('#sdd').focus();$('#sdd').showPicker&&$('#sdd').showPicker();return}S.sdd='';await sdPlan(c.it,d,col);save(lpath(c.key));render();toast(`Added to ${fmtLong(d)} · ${colShort(col)}`);})();break}
