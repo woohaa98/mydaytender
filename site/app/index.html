@@ -48,6 +48,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .brand a{color:inherit;text-decoration:none;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px}
 .brand .mark{width:36px;height:36px;flex:none;align-self:center}
 .brand .for{font:italic 400 19px/1 var(--serif);color:var(--bsoft);background:none;border:0;padding:4px 2px;cursor:pointer;border-bottom:1px dashed transparent}
+.av{width:34px;height:34px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;background:rgba(244,240,230,.14);border:1.5px solid rgba(244,240,230,.35);font:600 15px 'Figtree',sans-serif;color:var(--bink);margin-left:4px}
+.av.has{border-color:color-mix(in srgb,var(--hl) 70%,transparent)}.av img{width:100%;height:100%;object-fit:cover;display:block}.av:hover{border-color:var(--hl)}
+.setav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}.av.big{width:64px;height:64px;font-size:24px;cursor:default;background:var(--line);color:var(--ink);border-color:var(--line)}
 .brand .for:hover{border-bottom-color:rgba(244,240,230,.4)}
 .brand input{font:italic 400 19px/1 var(--serif);color:var(--bink);background:transparent;border:0;border-bottom:1px solid var(--hl);width:9em;padding:4px 2px;outline:none}
 .greet{margin:0 0 4px;font:italic 400 21px/1.2 var(--serif);color:var(--bsoft)}
@@ -552,6 +555,7 @@ dialog .fld{margin-bottom:12px}
  <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
 <dialog id="thd"><div><h3>Settings</h3>
+ <h4 class="seth">Your photo</h4><div class="setav" id="setav"></div>
  <h4 class="seth">Colors</h4><p class="mvt">Pick the one that feels like yours.</p>
  <ul class="thl" id="thl"></ul>
  <h4 class="seth">Your planner</h4>
@@ -1114,7 +1118,7 @@ function bucketCatHTML(it){const c=it.cat||bcGuess(it.title);return `<div class=
 const IMG={url:{},want:new Set(),t:null};
 function imgSrc(path){if(!path)return'';if(path.startsWith('data:'))return path;if(IMG.url[path])return IMG.url[path];IMG.want.add(path);clearTimeout(IMG.t);IMG.t=setTimeout(imgFetch,30);return''}
 async function imgFetch(){const want=[...IMG.want].filter(p=>!IMG.url[p]);IMG.want.clear();if(!want.length||!S.sb)return;
- try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}});if(got)render()}catch(e){console.warn('MyDayTender photos',e)}}
+ try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}});if(got){render();renderAvSet()}}catch(e){console.warn('MyDayTender photos',e)}}
 async function imgShrink(file,max){const bmp=await createImageBitmap(file).catch(()=>null);let w,h,src;
  if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{const u=URL.createObjectURL(file);src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});w=src.naturalWidth;h=src.naturalHeight}
  const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
@@ -1125,6 +1129,19 @@ async function imgPut(it,slot,file,key){const old=(it.img||{})[slot];
  const{error}=await S.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:true});if(error)throw error;
  IMG.url[path]=URL.createObjectURL(b);(it.img||(it.img={}))[slot]=path;if(old&&!old.startsWith('data:'))S.sb.storage.from('photos').remove([old]).catch(()=>{})}
 async function imgDel(it,slot){const old=(it.img||{})[slot];if(!old)return;delete it.img[slot];if(!old.startsWith('data:')&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{})}
+function avatarHTML(n){const st=cache['planner/settings']||{},src=st.avatar?imgSrc(st.avatar):'';
+ return `<label class="av${st.avatar?' has':''}" title="${st.avatar?'Change your photo':'Add your photo'}">${src?`<img src="${esc(src)}" alt="">`:st.avatar?'':`<span>${esc(((n||'').trim()[0]||'+').toUpperCase())}</span>`}<input type="file" accept="image/*" data-avatar="1" hidden aria-label="Your photo"></label>`}
+async function avatarShrink(file){const bmp=await createImageBitmap(file);const z=Math.min(bmp.width,bmp.height),c=document.createElement('canvas');c.width=c.height=320;
+ c.getContext('2d').drawImage(bmp,(bmp.width-z)/2,(bmp.height-z)/2,z,z,0,0,320,320);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+async function avatarPut(file){const st=cache['planner/settings'],old=st.avatar,b=await avatarShrink(file);
+ if(S.localOnly||!S.sb){st.avatar=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});return}
+ const path=`${S.user.id}/profile/avatar-${Date.now().toString(36)}.jpg`;const{error}=await S.sb.storage.from('photos').upload(path,b,{contentType:'image/jpeg',upsert:true});if(error)throw error;
+ IMG.url[path]=URL.createObjectURL(b);st.avatar=path;if(old&&!old.startsWith('data:'))S.sb.storage.from('photos').remove([old]).catch(()=>{})}
+document.addEventListener('change',async e=>{const inp=e.target;if(!inp.dataset||!inp.dataset.avatar)return;const f=inp.files&&inp.files[0];if(!f)return;status('Saving photo…');
+ try{await avatarPut(f);save('planner/settings');renderBrand();renderAvSet();status(S.localOnly?'Saved in this browser':'Saved')}catch(err){console.error(err);status("Couldn't save the photo",1);toast("Couldn't save the photo. Try another one.")}});
+function renderAvSet(){const el=$('#setav');if(!el)return;const st=cache['planner/settings']||{},src=st.avatar?imgSrc(st.avatar):'';
+ el.innerHTML=`<span class="av big${st.avatar?' has':''}">${src?`<img src="${esc(src)}" alt="">`:`<span>${esc(((st.name||'').trim()[0]||'+').toUpperCase())}</span>`}</span><label class="btn ghost">${st.avatar?'Change photo':'Add a photo'}<input type="file" accept="image/*" data-avatar="1" hidden></label>${st.avatar?'<button type="button" class="btn ghost" id="avdel">Remove</button>':''}`;
+ const d=$('#avdel');if(d)d.onclick=()=>{const old=st.avatar;delete st.avatar;save('planner/settings');if(old&&!old.startsWith('data:')&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});renderBrand();renderAvSet()}}
 function photoSlot(it,slot,label,hint){const src=imgSrc((it.img||{})[slot]),has=!!(it.img||{})[slot];
  return `<div class="phs"><span class="phl">${label}</span>${has?`<figure class="phf">${src?`<img src="${esc(src)}" alt="${esc(label)}">`:'<span class="phw">Loading…</span>'}<figcaption><label class="lnk">Change<input type="file" accept="image/*" data-photo="${slot}" hidden></label><button class="lnk" data-act="ph-del" data-slot="${slot}">Remove</button></figcaption></figure>`:`<label class="phadd"><input type="file" accept="image/*" data-photo="${slot}" hidden><span>+ Add a photo</span><small>${hint}</small></label>`}</div>`}
 function photosHTML(it){return `<section class="phs2">${photoSlot(it,'inspo','For inspiration','A place, a picture or anything that pulls you toward it')}</section>`}
@@ -1615,7 +1632,7 @@ const userName=()=>((cache['planner/settings']||{}).name||'').trim();
 function greeting(){const h=new Date().getHours(),n=userName();const g=h<5?'Good evening':h<12?'Good morning':h<17?'Good afternoon':'Good evening';return n?`${g}, ${n}.`:`${g}.`}
 function renderBrand(){
  const b=$('#brand');if(!b||!S.ready)return;const n=userName();
- b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>`;
+ b.innerHTML=`<a href="/app/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1f3a2e" stroke="rgba(244,240,230,.3)"/><path d="M11 45 L53 41 L53 51 L11 54 Z" fill="#dcf36a"/><path d="M32 45 V29" stroke="#f4f0e6" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M32 31 C32 21 40 15 49 15 C49 24 42 31 32 31 Z" fill="#f4f0e6"/><path d="M32 36 C31 27 24 22 15 23 C16 32 23 37 32 36 Z" fill="#f4f0e6" opacity=".82"/></svg>My DayTender</a><button type="button" class="for" id="nameBtn" title="Change your name">${n?`for ${esc(n)}`:'add your name'}</button>${S.ready?avatarHTML(n):''}`;
  $('#nameBtn').onclick=()=>{const i=document.createElement('input');i.value=n;i.placeholder='your name';i.setAttribute('aria-label','Your name');$('#nameBtn').replaceWith(i);i.focus();
   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].name=i.value.trim();save('planner/settings')}renderBrand();if(S.view==='month')render()};
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
@@ -2061,7 +2078,7 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();renderAdmin();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
 async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
