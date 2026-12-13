@@ -63,6 +63,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(min-width:701px){.bar{flex-wrap:nowrap}.brand{flex:none;flex-wrap:nowrap;white-space:nowrap}.tabs{margin-left:auto}
  .tabs{flex:0 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto;white-space:nowrap;padding:10px 10px}
  .tools{flex:none}.bar #status{min-width:4.5em;flex:none}}
+@media(min-width:701px){.bar.two{flex-wrap:wrap;row-gap:0}.bar.two .brand{margin-right:auto}.bar.two .tabs{order:3;flex:1 1 100%;margin-left:-10px;flex-wrap:wrap;overflow:visible}.bar.two .tabs+.tools{margin-left:0}}
 @media(min-width:701px) and (max-width:1180px){.brand{font-size:26px}.brand .for{font-size:18px}.tabs a{font-size:14px;padding:10px 8px}}
 @media(max-width:700px){
  .bar{gap:4px 10px;padding-top:12px}
@@ -1574,8 +1575,12 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
 function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
 const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
+function tabsFit(){const bar=document.querySelector('.bar'),t=$('#tabs');if(!bar||!t)return;if(innerWidth<=700){bar.classList.remove('two');return}
+ bar.classList.remove('two');if(t.scrollWidth>t.clientWidth+1)bar.classList.add('two');if(typeof miniCheck==='function')miniCheck()}
+addEventListener('resize',()=>{clearTimeout(S.fitT);S.fitT=setTimeout(tabsFit,80)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tabsFit());
 function renderTabs(){
- const t=$('#tabs');if(!t)return;const v=S.view;
+ const t=$('#tabs');if(!t)return;const v=S.view;setTimeout(tabsFit,0);
  t.innerHTML=getMenu().map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${esc(pageInfo(k).name)}</a>`).join('');$('#tools').innerHTML=(S.ready?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
  const ad=$('#tabadd');if(ad)ad.onclick=openPages;const cur=t.querySelector('[aria-current]');if(cur&&t.scrollWidth>t.clientWidth){const l=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;t.scrollLeft=Math.max(0,l)}const st=$('#tabset');if(st)st.onclick=openSettings;
 }
@@ -1591,6 +1596,7 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
 <div class="glegend"><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span class="mvt">Tap a day to open it.</span></div></div>`}
 function renderMini(){const m=$('#mtabs');if(!m||!S.ready)return;const mm=$('#mmon');if(S.view==='month'&&S.month){const[y,mo]=S.month.split('-').map(Number);mm.textContent=new Date(y,mo-1,1).toLocaleString('en-US',{month:'long'})+(y!==+today.slice(0,4)?' '+y:'');mm.hidden=false}else mm.hidden=true;m.innerHTML=$('#tabs').innerHTML;const g=$('#tabset');if(g)$('#mset').innerHTML=g.innerHTML;
  const cur=m.querySelector('[aria-current]');if(cur&&m.scrollWidth>m.clientWidth)m.scrollLeft=Math.max(0,cur.offsetLeft-m.clientWidth/2+cur.offsetWidth/2)}
+document.addEventListener('wheel',e=>{const m=e.target.closest&&e.target.closest('#mtabs');if(!m||m.scrollWidth<=m.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();m.scrollLeft+=e.deltaY},{passive:false});
 function miniCheck(){const mn=$('#mini');if(!mn||!S.ready){if(mn)mn.hidden=true;return}const t=$('#tabs').getBoundingClientRect();mn.hidden=t.bottom>0;document.documentElement.style.setProperty('--minih',mn.hidden?'0px':mn.offsetHeight+'px')}
 window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
 document.addEventListener('click',e=>{const a=e.target.closest('#mtabs a');if(!a)return;const h=a.getAttribute('href');if(h==='#month'&&location.hash==='#month'){toToday();return}
