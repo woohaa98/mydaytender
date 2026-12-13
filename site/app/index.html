@@ -714,7 +714,7 @@ ${mem.length?`<ul class="ptmem">${mem.map(m=>`<li><span>${esc(m)}</span><button 
 document.addEventListener('submit',async e=>{if(e.target.id!=='shtf')return;e.preventDefault();const t=S.trip&&tripById(S.trip),inp=$('#shte'),em=inp.value.trim().toLowerCase();if(!t||!em)return;
  if(em===myEmail()){toast('That is your own email');return}
  const btn=e.target.querySelector('button');btn.disabled=true;
- try{await shareTrip(t,em);render();toast(`Shared with ${em}. They'll see it next time they open Travel.`)}catch(err){console.error(err);btn.disabled=false;toast(/shared|relation|schema/i.test(err.message||'')?'Sharing needs a one-time setup step first':"Couldn't share right now. Try again in a moment.")}});
+ try{await shareTrip(t,em);render();toast(`Shared with ${em}. They'll see it next time they open Travel.`)}catch(err){console.error(err);btn.disabled=false;toast(`Sharing didn't go through. The reason given: ${(err&&(err.message||err.code))||'unknown'}`)}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||!S.ready||S.localOnly)return;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;loadShared().then(()=>{if(S.view==='travel'||S.view==='month')render()})});
 const tripById=id=>trips().find(t=>t.id===id);
 

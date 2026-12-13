@@ -12,6 +12,7 @@ create table if not exists public.shared (
 );
 
 alter table public.shared enable row level security;
+grant select, insert, update, delete on public.shared to authenticated;
 
 drop policy if exists "owner or member reads" on public.shared;
 create policy "owner or member reads" on public.shared for select to authenticated
