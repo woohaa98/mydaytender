@@ -200,7 +200,8 @@ body{padding-bottom:72px}
 .sdbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.sdbtns .fld{margin:0;flex:1 1 150px}.sdplan.on{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .day.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:color-mix(in srgb,var(--hl) 45%,transparent)}100%{background:transparent}}
 .sdet textarea{width:100%;box-sizing:border-box;font:17px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);margin:22px 0 16px;resize:vertical;min-height:84px}
-.ptl{border:1px solid var(--line);border-radius:16px;padding:4px 18px 8px;margin:4px 0 22px;background:var(--bg)}.ptl h2{margin-top:14px}.ptlrow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start}.ptlrow>.fld{flex:1 1 200px}.ptl .mchips{margin:6px 0 0}.wdpick button{min-width:46px}.ptl .mvt{margin:12px 0 8px}
+.ptl{border:1px solid var(--line);border-radius:16px;padding:4px 18px 8px;margin:4px 0 22px;background:var(--bg)}.ptl h2{margin-top:14px}.ptlrow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start}.ptlrow>.fld{flex:1 1 200px}.ptl .mchips{margin:6px 0 0}.wdpick button{min-width:46px}.ptl .mvt{margin:12px 0 8px}.ptlcol{max-width:320px;margin-top:14px}
+.it.prj .prjgo{opacity:.55}.it.prj .prjgo:hover{opacity:1}.it.prj .pjt{font-size:12px;color:var(--mut);margin-left:8px;letter-spacing:.02em}
 .bkf{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 6px}.bkh{margin-top:22px}.bkg{padding:12px 0 8px}.bkg .lcard,.lgdone .lcard{min-height:0}.bkcat{margin:18px 0 20px}.bkcat .mchips{margin-top:6px}
 .phs2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:4px 0 22px}
 .phl{display:block;font-size:13px;color:var(--mut);margin-bottom:6px}
@@ -614,6 +615,7 @@ const mpath=k=>`months/${k}`;
 const shiftMonth=(k,dx)=>{const[y,m]=k.split('-').map(Number);const d=new Date(y,m-1+dx,1);return `${d.getFullYear()}-${pad(d.getMonth()+1)}`};
 const dayLabel=s=>{if(!s)return'';const d=parse(s);return `${WD[d.getDay()]} ${d.getMonth()+1}/${d.getDate()}`};
 const I={
+ prj:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>',
  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
  move:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -733,8 +735,8 @@ function recFor(date,col,day){
   .map(r=>({id:r.id,t:r.t,d:rs[r.id]==='d',r:rs[r.id]==='r'}));
 }
 function dayObj(date){const doc=cache[mpath(date.slice(0,7))],dd=date.slice(8);return doc.days[dd]||(doc.days[dd]={})}
-function cellHTML(attrs,col,items,label,recs){
- return `<div class="cell" data-l="${esc(label)}"><ul class="items" ${attrs} data-col="${col}">${(recs||[]).map(it=>itemHTML(it,'m',true)).join('')}${(items||[]).map(it=>itemHTML(it,attrs.includes('"t"')?'t':'m')).join('')}</ul><button class="add" data-act="add" aria-label="Add to ${esc(label)}">+ <span>${esc(label)}</span></button></div>`;
+function cellHTML(attrs,col,items,label,recs,extra){
+ return `<div class="cell" data-l="${esc(label)}"><ul class="items" ${attrs} data-col="${col}">${(recs||[]).map(it=>itemHTML(it,'m',true)).join('')}${extra||''}${(items||[]).map(it=>itemHTML(it,attrs.includes('"t"')?'t':'m')).join('')}</ul><button class="add" data-act="add" aria-label="Add to ${esc(label)}">+ <span>${esc(label)}</span></button></div>`;
 }
 function stamp(at){if(!at)return'';const d=new Date(at);return `${MS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`}
 function rangeText(t){
@@ -773,9 +775,9 @@ function renderMonth(){
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
-  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date)+prjChips(date);
+  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
   const at=`data-scope="m" data-key="${date}"`;
-  rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
+  rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]),prjItems(date,c.id))).join('')}</section>`;
  }
  $('#view').innerHTML=`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
  updateProgress();
@@ -1141,7 +1143,15 @@ function timelineHTML(it){const fd=it.fdays||[],pre=fd.length===7?'daily':fd.len
  return `<section class="ptl"><h2>Timeline</h2><div class="ptlrow"><label class="fld"><span>Target date</span><input type="date" data-lf="due" value="${esc(it.due||'')}"></label>
 <div class="fld"><span>Work on it</span><div class="mchips" role="group" aria-label="How often">${[['none','Not set'],['daily','Every day'],['weekdays','Weekdays'],['pick','Pick days']].map(([k,n])=>`<button type="button" data-act="prj-pre" data-v="${k}" aria-pressed="${pre===k}">${n}</button>`).join('')}</div>
 ${pre==='pick'||S.prjPick?`<div class="mchips wdpick" role="group" aria-label="Days of the week">${[1,2,3,4,5,6,0].map(w=>`<button type="button" data-act="prj-day" data-d="${w}" aria-pressed="${fd.includes(w)}">${WDS[w]}</button>`).join('')}</div>`:''}</div></div>
-<p class="mvt">${esc(sum)}</p></section>`}
+<label class="fld ptlcol"><span>Show on Days in</span><select data-lf="col">${getCols().map(c=>`<option value="${esc(c.id)}"${prjColOf(it)===c.id?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label>
+<p class="mvt">${esc(sum)}${(it.worked||[]).length?` Worked on it ${it.worked.length} time${it.worked.length===1?'':'s'} so far.`:''}</p></section>`}
+function prjDefCol(){const cs=getCols();return (cs.find(c=>c.id==='wk')||cs.find(c=>/work|to ?do/i.test(c.name))||cs[0]).id}
+function prjColOf(x){const cs=getCols();return x.col&&cs.some(c=>c.id===x.col)?x.col:prjDefCol()}
+function prjItems(date,col){const C=cache[lpath('projects')];if(!C||!getMenu().includes('projects'))return'';let out='';
+ C.items.forEach(x=>{if(x.did||prjColOf(x)!==col)return;const due=x.due===date,on=(x.fdays||[]).includes(parse(date).getDay())&&(!x.due||date<=x.due)&&date>=(x.from||ymd(new Date(x.at||Date.now())));
+  if(!due&&!on)return;const w=(x.worked||[]).includes(date);
+  out+=`<li class="it prj${w?' done':''}" data-pid="${esc(x.id)}"><div class="row"><button class="txt" data-act="prj-did" data-id="${esc(x.id)}" data-date="${date}" aria-pressed="${w}" title="Tap to highlight as done"><span class="hl">${due?'Target day: ':''}${esc(x.title||'Project')}</span><small class="pjt">project</small></button><button class="more prjgo" data-act="prj-open" data-id="${esc(x.id)}" aria-label="Open this project" title="Open this project">${I.prj||'↗'}</button></div></li>`});
+ return out}
 function prjChips(date){const C=cache[lpath('projects')];if(!C||date<today)return'';if(!getMenu().includes('projects'))return'';let out='';
  C.items.forEach(x=>{if(x.did)return;const nm=esc(x.title||'Project');
   if(x.due===date)out+=`<button type="button" class="chip chipb" data-act="prj-open" data-id="${esc(x.id)}">Target: ${nm}</button>`;
@@ -1636,7 +1646,7 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
  for(let i=0;i<first;i++)cells+='<div class="gc gx" aria-hidden="true"></div>';
  for(let d=1;d<=n;d++){const dd=pad(d),date=`${k}-${dd}`,day=doc.days[dd]||{};let done=0,plan=0;const names=[];
   cols.forEach(c=>{(day[c.id]||[]).forEach(it=>{it.d?done++:plan++;names.push(it.t)});recFor(date,c.id,day).forEach(it=>{if(it.r)return;it.d?done++:plan++;names.push(it.t)})});
-  const trip=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start)),extra=((tkCalChips(date)+shopChips(date)+prjChips(date)).match(/<button/g)||[]).length;plan+=extra;
+  const trip=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start)),extra=((tkCalChips(date)+shopChips(date)).match(/<button/g)||[]).length+(cols.map(c=>prjItems(date,c.id)).join('').match(/<li/g)||[]).length;plan+=extra;
   const tot=done+plan,max=4,bars=[];for(let i=0;i<Math.min(done,max);i++)bars.push('<i class="bd"></i>');for(let i=0;i<Math.min(plan,max-bars.length);i++)bars.push('<i class="bp"></i>');
   const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
   cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb">${bars.join('')}</span>${tot>max?`<span class="gm">+${tot-max}</span>`:''}</button>`}
@@ -1812,6 +1822,7 @@ document.addEventListener('click',e=>{
  case'l-back':S.lsel[S.view]=null;render();break;
  case'ph-del':{const c=curList();if(!c||!c.it)return;imgDel(c.it,b.dataset.slot);save(lpath(c.key));render();break}
  case'bk-cat':{const c=curList();if(!c||!c.it)return;c.it.cat=b.dataset.k;save(lpath(c.key));render();break}
+ case'prj-did':{const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===b.dataset.id);if(!x)return;const W=x.worked||(x.worked=[]),d=b.dataset.date,i=W.indexOf(d);if(i>=0)W.splice(i,1);else W.push(d);save(lpath('projects'));const li=b.closest('li');li.classList.toggle('done',i<0);b.setAttribute('aria-pressed',i<0);updateProgress();break}
  case'prj-open':S.lsel.projects=b.dataset.id;if(getMenu().includes('projects'))location.hash='#projects';else{S.view='projects';render()}scrollTo(0,0);break;
  case'prj-pre':{const c=curList();if(!c||!c.it)return;const v=b.dataset.v;S.prjPick=v==='pick';c.it.fdays=v==='daily'?[0,1,2,3,4,5,6]:v==='weekdays'?[1,2,3,4,5]:v==='none'?[]:(c.it.fdays||[]);save(lpath(c.key));render();break}
  case'prj-day':{const c=curList();if(!c||!c.it)return;const d=+b.dataset.d,A=c.it.fdays||(c.it.fdays=[]),i=A.indexOf(d);if(i>=0)A.splice(i,1);else A.push(d);S.prjPick=true;save(lpath(c.key));render();break}
