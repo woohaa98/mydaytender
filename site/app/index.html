@@ -442,7 +442,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .fld input,.fld select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;width:100%}
 .fld input:focus,.fld select:focus{border-bottom-color:var(--acc);outline:none}
 .fld a{font-size:14px;color:var(--acc)}
-.ptog{border:1px solid var(--line);border-radius:18px;padding:6px 20px 18px;margin:18px 0 22px;background:var(--bg)}.ptog .sec{margin-top:14px}.ptog p{margin:6px 0 12px;line-height:1.5}
+.ptog{border:1px solid var(--line);border-radius:18px;padding:0 20px;margin:18px 0 22px;background:var(--bg)}.ptog summary{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;cursor:pointer;list-style:none}.ptog summary::-webkit-details-marker{display:none}.ptog summary .sec{margin:0;font:500 22px/1.2 var(--serif)}.ptog summary .sec::after{content:'  ›';color:var(--mut);display:inline-block;transition:transform .2s}.ptog[open] summary .sec::after{transform:rotate(90deg)}.ptst{font-size:14px;color:var(--mut)}.ptb{padding-bottom:18px}.ptog p{margin:6px 0 12px;line-height:1.5}
 .ptmem{list-style:none;padding:0;margin:0 0 12px}.ptmem li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}.ptmem span{overflow-wrap:anywhere}
 .ptadd{display:flex;gap:10px;flex-wrap:wrap}.ptadd input{flex:0 1 380px;min-width:200px;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;color:var(--ink)}.ptadd input:focus{outline:none;border-bottom-color:var(--acc)}
 .dtrow{display:flex;gap:10px}.dtrow input[type=date]{flex:1.5 1 0;min-width:0}.dtrow input[type=time]{flex:1 1 0;min-width:0}
@@ -718,15 +718,16 @@ async function unshareMember(r,em){const m=r.members.filter(x=>x!==em);
  await shFlush();ownTrips().push(JSON.parse(JSON.stringify(r.data)));save('planner/trips');await flush('planner/trips');
  const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error)console.warn(error);delete SH.rows[r.id];delete SH.last[r.id]}
 function planTogetherHTML(t){
- const head='<h2 class="sec">Plan together</h2>';
- if(S.localOnly||!S.sb||!S.user)return `<section class="ptog">${head}<p class="mut">Sign in to plan this trip together with family.</p></section>`;
+ const box=(status,body)=>`<details class="ptog"${S.ptogOpen?' open':''}><summary><span class="sec">Plan together</span><span class="ptst">${status}</span></summary><div class="ptb">${body}</div></details>`;
+ if(S.localOnly||!S.sb||!S.user)return box('Sign in to share','<p class="mut">Sign in to plan this trip together with family.</p>');
  const r=shRowOf(t.id),me=myEmail();
  if(r&&r.owner!==S.user.id){const others=[r.owner_email,...r.members.filter(m=>m!==me)].filter(Boolean);
-  return `<section class="ptog">${head}<p>Shared with you by <b>${esc(r.owner_email||'a family member')}</b>. You can both see and change this plan.</p>${others.length>1?`<p class="mut">Also planning: ${esc(others.slice(1).join(', '))}</p>`:''}</section>`}
+  return box(`Shared by ${esc(r.owner_email||'family')}`,`<p>Shared with you by <b>${esc(r.owner_email||'a family member')}</b>. You can both see and change this plan.</p>${others.length>1?`<p class="mut">Also planning: ${esc(others.slice(1).join(', '))}</p>`:''}`)}
  const mem=r?r.members:[];
- return `<section class="ptog">${head}<p class="mut">Add family or friends who use My DayTender. The trip shows up on their Travel page, and anyone on it can change the plan.</p>
+ return box(mem.length?`Shared with ${mem.length===1?esc(mem[0].split('@')[0]):mem.length+' people'}`:'Not shared',`<p class="mut">Add family or friends who use My DayTender. The trip shows up on their Travel page, and anyone on it can change the plan.</p>
 ${mem.length?`<ul class="ptmem">${mem.map(m=>`<li><span>${esc(m)}</span><button class="lnk" data-act="sh-rm" data-em="${esc(m)}">Stop sharing</button></li>`).join('')}</ul>`:''}
-<form id="shtf" class="ptadd" autocomplete="off"><input id="shte" type="email" required placeholder="Their sign-in email" aria-label="Email to share with"><button class="btn pri">Share trip</button></form></section>`}
+<form id="shtf" class="ptadd" autocomplete="off"><input id="shte" type="email" required placeholder="Their sign-in email" aria-label="Email to share with"><button class="btn pri">Share trip</button></form>`)}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('ptog'))S.ptogOpen=e.target.open},true);
 document.addEventListener('submit',async e=>{if(e.target.id!=='shtf')return;e.preventDefault();const t=S.trip&&tripById(S.trip),inp=$('#shte'),em=inp.value.trim().toLowerCase();if(!t||!em)return;
  if(em===myEmail()){toast('That is your own email');return}
  const btn=e.target.querySelector('button');btn.disabled=true;
