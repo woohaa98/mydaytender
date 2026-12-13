@@ -175,6 +175,7 @@ body{padding-bottom:72px}
 .sdbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.sdbtns .fld{margin:0;flex:1 1 150px}.sdplan.on{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .day.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:color-mix(in srgb,var(--hl) 45%,transparent)}100%{background:transparent}}
 .sdet textarea{width:100%;box-sizing:border-box;font:17px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);margin:22px 0 16px;resize:vertical;min-height:84px}
+.ptl{border:1px solid var(--line);border-radius:16px;padding:4px 18px 8px;margin:4px 0 22px;background:var(--bg)}.ptl h2{margin-top:14px}.ptlrow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-start}.ptlrow>.fld{flex:1 1 200px}.ptl .mchips{margin:6px 0 0}.wdpick button{min-width:46px}.ptl .mvt{margin:12px 0 8px}
 .sdhint{color:var(--mut);max-width:560px;margin:22px 0 0;line-height:1.55}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
@@ -730,6 +731,7 @@ function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
  if(!cache[TKP]&&!S.tkLoad){S.tkLoad=true;load(TKP,{items:[]}).then(()=>S.view==='month'&&render())}
+ if(!cache[lpath('projects')]&&!S.pjLoad&&getMenu().includes('projects')){S.pjLoad=true;load(lpath('projects'),{items:[]}).then(()=>S.view==='month'&&render())}
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
@@ -738,7 +740,7 @@ function renderMonth(){
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
-  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
+  const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date)+prjChips(date);
   const at=`data-scope="m" data-key="${date}"`;
   rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
  }
@@ -1023,7 +1025,7 @@ function renderList(key){
   $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="l-back">‹ All ${esc(info.name)}</button><br><input class="h1in" data-lf="title" value="${esc(it.title)}" placeholder="Name this ${esc(L.one)}" aria-label="Title"></div></div>`;
   const done=(it.tasks||[]).filter(t=>t.d).length;
   if(L.someday){$('#view').innerHTML=`<div class="wrap ldet sdet"><label class="sr" for="lbody">${esc(L.body)}</label><textarea id="lbody" data-lf="body" rows="3" placeholder="A note or description, if it helps…">${esc(it.body||'')}</textarea>${sdPlanHTML(it)}${markHTML(it,L)}<div class="tacts" style="margin-top:30px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
-  $('#view').innerHTML=`<div class="wrap ldet">${L.mark?markHTML(it,L):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
+  $('#view').innerHTML=`<div class="wrap ldet">${L.timeline?timelineHTML(it):''}${L.mark?markHTML(it,L):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 <h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
 <ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
 <input class="addin" id="ltask" placeholder="Add to ${esc(L.check.toLowerCase())}, then Enter" aria-label="Add to ${esc(L.check)}" style="margin-top:6px">
@@ -1031,7 +1033,7 @@ function renderList(key){
   return;
  }
  $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${L.mark?`${items.filter(x=>!x.did).length} to go · ${items.filter(x=>x.did).length} done`:`${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}`}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
- const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;return `<button class="lcard${x.did?' did':''}" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b><span class="hl">${esc(x.title||'Untitled')}</span></b>${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:''}<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>${n&&L.check?`<span>${L.mark?`${nd} of ${n}`:n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`};
+ const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;return `<button class="lcard${x.did?' did':''}" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b><span class="hl">${esc(x.title||'Untitled')}</span></b>${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.timeline&&(x.due||(x.fdays||[]).length)?`<span class="lplan">${esc(prjLine(x))}</span>`:L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:''}<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>${n&&L.check?`<span>${L.mark?`${nd} of ${n}`:n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`};
  const open=L.mark?items.filter(x=>!x.did):items,fin=L.mark?items.filter(x=>x.did):[];
  $('#view').innerHTML=`<div class="wrap">${L.someday&&!items.length?`<p class="sdhint">Things you want to get to at some point, like clearing out the garage or learning a piano piece. Drag to put them in the order you care about, then pick a day when one feels right.</p>`:''}<div class="lgrid">${open.map(card).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div>${fin.length?`<h2 class="ldone">${esc(L.mark)} <small>${fin.length}</small></h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;
 }
@@ -1046,6 +1048,22 @@ async function sdUnplan(it){const pl=it.plan;if(!pl)return;const pp=mpath(pl.dat
 async function sdPlan(it,date,col){if(it.plan)await sdUnplan(it);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),x={id:uid(),t:it.title||'Someday to-do',d:!!it.did,sd:it.id};A.push(x);save(pp);it.plan={date,col,iid:x.id}}
 async function sdSetDone(it,on){it.did=on?(it.plan?it.plan.date:today):'';const pl=it.plan;if(pl){const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],x=dy&&Array.isArray(dy[pl.col])&&dy[pl.col].find(y=>y.id===pl.iid);if(x){x.d=on;save(pp)}}}
 async function sdFromDays(mi,date){const p=lpath('someday');if(!cache[p])await load(p,{items:[]});const it=cache[p].items.find(x=>x.id===mi.sd);if(!it)return;it.did=mi.d?date:'';save(p)}
+const WDS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function prjDaysText(fd){fd=[...(fd||[])].sort();if(!fd.length)return'';if(fd.length===7)return'every day';if(fd.join()==='1,2,3,4,5')return'weekdays';const w=[...fd].sort((a,b)=>((a+6)%7)-((b+6)%7)).map(d=>WDS[d]);return w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0]}
+function prjLine(x){const a=[];if(x.due)a.push(`Target ${fmtLong(x.due)}`);const d=prjDaysText(x.fdays);if(d)a.push(`Work on it ${d==='every day'||d==='weekdays'?d:'on '+d}`);return a.join(' · ')}
+function prjSessions(x){const fd=x.fdays||[];if(!fd.length||!x.due||x.due<today)return 0;let n=0;for(let d=today;d<=x.due;d=addDays(d,1))if(fd.includes(parse(d).getDay()))n++;return n}
+function timelineHTML(it){const fd=it.fdays||[],pre=fd.length===7?'daily':fd.length===5&&[...fd].sort().join()==='1,2,3,4,5'?'weekdays':fd.length?'pick':'none';
+ const n=prjSessions(it),d=prjDaysText(fd);
+ const sum=it.did?'':fd.length&&it.due?`On your Days ${d==='every day'||d==='weekdays'?d:'every '+d} until ${fmtLong(it.due)}${n?` · ${n} session${n===1?'':'s'} left`:''}.`:fd.length?`On your Days ${d==='every day'||d==='weekdays'?d:'every '+d}. Add a target date if there is one.`:it.due?`The target date shows on your Days. Pick days to work on it, if you like.`:'Add a target date, how often to work on it, or both. They show up on your Days.';
+ return `<section class="ptl"><h2>Timeline</h2><div class="ptlrow"><label class="fld"><span>Target date</span><input type="date" data-lf="due" value="${esc(it.due||'')}"></label>
+<div class="fld"><span>Work on it</span><div class="mchips" role="group" aria-label="How often">${[['none','Not set'],['daily','Every day'],['weekdays','Weekdays'],['pick','Pick days']].map(([k,n])=>`<button type="button" data-act="prj-pre" data-v="${k}" aria-pressed="${pre===k}">${n}</button>`).join('')}</div>
+${pre==='pick'||S.prjPick?`<div class="mchips wdpick" role="group" aria-label="Days of the week">${[1,2,3,4,5,6,0].map(w=>`<button type="button" data-act="prj-day" data-d="${w}" aria-pressed="${fd.includes(w)}">${WDS[w]}</button>`).join('')}</div>`:''}</div></div>
+<p class="mvt">${esc(sum)}</p></section>`}
+function prjChips(date){const C=cache[lpath('projects')];if(!C||date<today)return'';if(!getMenu().includes('projects'))return'';let out='';
+ C.items.forEach(x=>{if(x.did)return;const nm=esc(x.title||'Project');
+  if(x.due===date)out+=`<button type="button" class="chip chipb" data-act="prj-open" data-id="${esc(x.id)}">Target: ${nm}</button>`;
+  else if((x.fdays||[]).includes(parse(date).getDay())&&(!x.due||date<=x.due))out+=`<button type="button" class="chip chipb" data-act="prj-open" data-id="${esc(x.id)}">Work on: ${nm}</button>`});
+ return out}
 const curList=()=>{const key=S.view,doc=cache[lpath(key)];return doc&&{key,doc,it:doc.items.find(x=>x.id===S.lsel[key])}};
 /* ---------- media ---------- */
 const MKINDS=['Show','Movie','Book','Podcast','Other'];
@@ -1165,6 +1183,7 @@ const TKKINDS=[
  {id:'refill',name:'Refills and restocks',about:'Note when you last got more, and get a nudge on your Days before you run out.',ex:[['Prescription refill'],['Contact lenses'],['Water filter'],['Pet food']]},
  {id:'renew',name:'Renewals and deadlines',about:'Annual fees, subscriptions and memberships, with a date to keep or cancel by.',ex:[['Cards and subscriptions'],['Memberships'],['Car registration'],['Passport']]}];
 function tkKindApply(k){const h=$('#tkk');if(!h)return;h.value=k;S.tkk=k;document.querySelectorAll('.tkkind').forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder=TKKINDS.find(x=>x.id===k).ex[0][0];document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'}
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.lf==='due')setTimeout(render,0)});
 document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.tkkind');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tkKindApply(c.dataset.k)}});
 document.addEventListener('change',e=>{if(e.target.id!=='tkk')return;const k=e.target.value;document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder={amount:'Internship hours',dates:'Cycle',refill:'Prescriptions',renew:'Cards and subscriptions'}[k];
  document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'});
@@ -1503,7 +1522,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
  someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
- projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished'}},
+ projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished',timeline:true}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
 function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
@@ -1517,7 +1536,7 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
  for(let i=0;i<first;i++)cells+='<div class="gc gx" aria-hidden="true"></div>';
  for(let d=1;d<=n;d++){const dd=pad(d),date=`${k}-${dd}`,day=doc.days[dd]||{};let done=0,plan=0;const names=[];
   cols.forEach(c=>{(day[c.id]||[]).forEach(it=>{it.d?done++:plan++;names.push(it.t)});recFor(date,c.id,day).forEach(it=>{if(it.r)return;it.d?done++:plan++;names.push(it.t)})});
-  const trip=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start)),extra=((tkCalChips(date)+shopChips(date)).match(/<button/g)||[]).length;plan+=extra;
+  const trip=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start)),extra=((tkCalChips(date)+shopChips(date)+prjChips(date)).match(/<button/g)||[]).length;plan+=extra;
   const tot=done+plan,max=4,bars=[];for(let i=0;i<Math.min(done,max);i++)bars.push('<i class="bd"></i>');for(let i=0;i<Math.min(plan,max-bars.length);i++)bars.push('<i class="bp"></i>');
   const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
   cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb">${bars.join('')}</span>${tot>max?`<span class="gm">+${tot-max}</span>`:''}</button>`}
@@ -1657,7 +1676,7 @@ document.addEventListener('click',e=>{
  case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
  case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
- case'l-open':S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
+ case'l-open':S.prjPick=false;S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
  case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
   if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
  case'tk-back':S.tk=null;render();scrollTo(0,0);break;
@@ -1685,6 +1704,9 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'prj-open':S.lsel.projects=b.dataset.id;if(getMenu().includes('projects'))location.hash='#projects';else{S.view='projects';render()}scrollTo(0,0);break;
+ case'prj-pre':{const c=curList();if(!c||!c.it)return;const v=b.dataset.v;S.prjPick=v==='pick';c.it.fdays=v==='daily'?[0,1,2,3,4,5,6]:v==='weekdays'?[1,2,3,4,5]:v==='none'?[]:(c.it.fdays||[]);save(lpath(c.key));render();break}
+ case'prj-day':{const c=curList();if(!c||!c.it)return;const d=+b.dataset.d,A=c.it.fdays||(c.it.fdays=[]),i=A.indexOf(d);if(i>=0)A.splice(i,1);else A.push(d);S.prjPick=true;save(lpath(c.key));render();break}
  case'sh-rm':{const r=shRowOf(S.trip);if(!r)return;(async()=>{try{await unshareMember(r,b.dataset.em);render();toast(`Stopped sharing with ${b.dataset.em}`)}catch(err){console.error(err);toast("Couldn't change that right now")}})();break}
  case'sh-leave':{const r=shRowOf(S.trip);if(!r)return;(async()=>{const{error}=await S.sb.rpc('leave_shared',{sid:r.id});if(error){toast("Couldn't remove it right now");return}delete SH.rows[r.id];S.trip=null;render();toast('Removed from your trips')})();break}
  case'tk-kind':tkKindApply(b.dataset.k);break;
