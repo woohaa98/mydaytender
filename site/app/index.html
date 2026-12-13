@@ -1563,7 +1563,7 @@ function renderPages(){
  const order=[...menu,...all.filter(k=>!menu.includes(k))];
  $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
 }
-function setMenu(m){const s=cache['planner/settings'];s.menu=m;save('planner/settings');renderPages();renderTabs()}
+function setMenu(m){const s=cache['planner/settings'];s.menu=[...new Set(m)];save('planner/settings');renderPages();renderTabs()}
 function openPages(){renderPages();$('#pgn').value='';$('#pgd').showModal()}
 $('#pgx').addEventListener('click',()=>{$('#pgd').close();if(!getMenu().includes(S.view)){location.hash='#month'}else render()});
 $('#pgl').addEventListener('change',e=>{const k=e.target.dataset.pg;if(!k)return;const m=getMenu().slice();if(e.target.checked){if(!m.includes(k))m.push(k)}else{const i=m.indexOf(k);if(i>0)m.splice(i,1)}setMenu(m)});
@@ -1622,7 +1622,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
 function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
-const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return base.filter(k=>pageInfo(k))};
+const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','travel','notes'];return [...new Set(base)].filter(k=>pageInfo(k))};
 function tabsFit(){const bar=document.querySelector('.bar'),t=$('#tabs');if(!bar||!t)return;if(innerWidth<=700){bar.classList.remove('two');return}
  bar.classList.remove('two');if(t.scrollWidth>t.clientWidth+1)bar.classList.add('two');if(typeof miniCheck==='function')miniCheck()}
 addEventListener('resize',()=>{clearTimeout(S.fitT);S.fitT=setTimeout(tabsFit,80)});
@@ -2095,6 +2095,7 @@ async function start(session){
  try{const{data,error}=await S.sb.from('access').select('status').eq('email',em).maybeSingle();
   if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),loadShared()]);
+ {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
