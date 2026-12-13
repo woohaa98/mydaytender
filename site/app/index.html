@@ -379,6 +379,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .fld input,.fld select{border:0;border-bottom:1px solid var(--line);background:none;padding:8px 0;min-height:42px;font-size:16px;width:100%}
 .fld input:focus,.fld select:focus{border-bottom-color:var(--acc);outline:none}
 .fld a{font-size:14px;color:var(--acc)}
+.dtrow{display:flex;gap:10px}.dtrow input[type=date]{flex:1.5 1 0;min-width:0}.dtrow input[type=time]{flex:1 1 0;min-width:0}
 h2.sec{font:400 26px/1.2 var(--serif);margin:34px 0 12px}
 .share{background:var(--sage);border-radius:14px;padding:22px;margin:34px 0}
 .share h3{font:400 22px var(--serif);margin:0 0 12px}
@@ -558,6 +559,8 @@ const colVar=cols=>cols.map(c=>`minmax(0,${(+c.w||1).toFixed(3)}fr)`).join(' ');
 const colFull=c=>{const x=getCols().find(k=>k.id===c);return x?x.name:(DEFCOLS[c]||'Column')};
 const colShort=c=>colFull(c).replace(/\s*\(.*\)\s*$/,'')||colFull(c);
 const colHead=c=>{const f=colFull(c),m=f.match(/^(.*?)\s*\((.*)\)\s*$/);return m?`${esc(m[1])} <small>${esc(m[2])}</small>`:esc(f)};
+const tm12=v=>{if(!v)return'';let[h,m]=v.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
+const tripTimes=t=>[t.startTime&&`Departs ${tm12(t.startTime)}`,t.endTime&&`Returns ${tm12(t.endTime)}`,t.times].filter(Boolean).join(' · ');
 const newTrip=(name,month)=>({id:uid(),name,who:'',month,start:'',end:'',times:'',budget:null,budgetNote:'',link:'',days:[]});
 const money=n=>'$'+Number(n||0).toLocaleString('en-US');
 const today=ymd(new Date());
@@ -714,7 +717,7 @@ function renderTravel(){
 <div class="hctl">${travSeg(S.tmode==='list'?'list':'year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
  if(S.tmode!=='list'){
   const now=today.slice(0,7);
-  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||t.times].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
+  const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t)].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
    return `<section class="yrow${mk===now?' now':''}${mk<now?' gone':''}"><div class="ym"><span class="dn">${name}</span></div><div class="ycards">${ts.map(card).join('')}<button class="add" data-act="ytrip" data-m="${mk}">+ <span>${ts.length?'Add':'Plan something'}</span></button></div><div class="yamt">${sum?money(sum):''}</div></section>`}).join('');
   S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
@@ -724,7 +727,7 @@ function renderTravel(){
  const rows=list.map(t=>{const mo=tripMonth(t);return `<button class="trow${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}">
 <span class="mo">${mo?MS[+mo.slice(5)-1]:''}</span>
 <span><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc(t.who)}</span></span>
-<span class="when">${esc(rangeText(t))}<span class="tm">${esc(t.times||'')}</span></span>
+<span class="when">${esc(rangeText(t))}<span class="tm">${esc(tripTimes(t))}</span></span>
 <span class="amt">${t.budget!=null&&t.budget!==''?money(t.budget):''}<span class="who">${esc(t.budgetNote||'')}</span></span></button>`}).join('');
  S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
  $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px">
@@ -734,14 +737,14 @@ ${list.length?shareHTML('Share the year plan'):''}</div>`;
 function yearText(list,total){
  const L=[`${S.year} travel plan`,''];
  for(const t of list){const mo=tripMonth(t);L.push(`${mo?MN[+mo.slice(5)-1]:''}: ${t.name}${t.who?` (${t.who})`:''}`);
-  const r=rangeText(t);if(r||t.times)L.push(`  ${[r,t.times].filter(Boolean).join(' · ')}`);
+  const r=rangeText(t),tt=tripTimes(t);if(r||tt)L.push(`  ${[r,tt].filter(Boolean).join(' · ')}`);
   if(t.budget!=null&&t.budget!=='')L.push(`  Budget ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`)}
  L.push('',`Total budget: ${money(total)}`);return L.join('\n');
 }
 function tripText(t){
  const L=[t.name||'Trip'];
  if(t.who)L.push(`Who: ${t.who}`);
- const r=rangeText(t);if(r||t.times)L.push(`When: ${[r,t.times].filter(Boolean).join(' · ')}`);
+ const r=rangeText(t),tt=tripTimes(t);if(r||tt)L.push(`When: ${[r,tt].filter(Boolean).join(' · ')}`);
  if(t.budget!=null&&t.budget!=='')L.push(`Budget: ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`);
  if(t.link)L.push(`Link: ${t.link}`);
  if(t.saved&&t.saved.length){L.push('','Saved for this trip');t.saved.forEach(x=>L.push(`  ${x.t}`))}
@@ -772,15 +775,16 @@ function refreshShare(){
 function renderTrip(t){
  t.days=t.days||[];
  const isNext=S.tmode==='next';
- $('#hero').innerHTML=`<div class="hero"><div>${isNext?`<div class="tnext">${travSeg('next')}</div><p class="tlab">${t.start&&t.start<=today&&(t.end||t.start)>=today?'Happening now':t.start?`Your next trip · in ${dDiff(today,t.start)} day${dDiff(today,t.start)===1?'':'s'}`:'Your next trip'}</p>`:`<button class="back" data-act="trip-back">‹ All ${esc(tripMonth(t).slice(0,4)||S.year)} trips</button><br>`}<input class="h1in" data-f="name" data-trip="${esc(t.id)}" value="${esc(t.name)}" aria-label="Destination"><p class="sub">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</p></div>${t.days.length?meter('t','on this trip'):''}</div>`;
+ $('#hero').innerHTML=`<div class="hero"><div>${isNext?`<div class="tnext">${travSeg('next')}</div><p class="tlab">${t.start&&t.start<=today&&(t.end||t.start)>=today?'Happening now':t.start?`Your next trip · in ${dDiff(today,t.start)} day${dDiff(today,t.start)===1?'':'s'}`:'Your next trip'}</p>`:`<button class="back" data-act="trip-back">‹ All ${esc(tripMonth(t).slice(0,4)||S.year)} trips</button><br>`}<input class="h1in" data-f="name" data-trip="${esc(t.id)}" value="${esc(t.name)}" aria-label="Destination"><p class="sub">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}${tripTimes(t)?`<br>${esc(tripTimes(t))}`:''}</p></div>${t.days.length?meter('t','on this trip'):''}</div>`;
  const f=(k,label,type='text',ph='')=>`<label class="fld"><span>${label}</span><input type="${type}" data-f="${k}" data-trip="${esc(t.id)}" value="${esc(t[k]??'')}" placeholder="${esc(ph)}"></label>`;
+ const dtf=(dk,tk,label)=>`<div class="fld"><span>${label}</span><div class="dtrow"><input type="date" data-f="${dk}" data-trip="${esc(t.id)}" value="${esc(t[dk]||'')}" aria-label="${label} date"><input type="time" data-f="${tk}" data-trip="${esc(t.id)}" value="${esc(t[tk]||'')}" aria-label="${label} time"></div></div>`;
  const link=/^https:\/\//.test(t.link||'')?`<a href="${esc(t.link)}" target="_blank" rel="noopener">Open link</a>`:'';
  const at=d=>`data-scope="t" data-trip="${esc(t.id)}" data-key="${esc(d.id)}"`;
  const days=t.days.map(d=>{const dow=d.date?parse(d.date).getDay():-1;return `<section class="day${dow===0||dow===6?' we':''}${d.date===today?' today':''}"><div class="dl"><input type="date" data-dayf="date" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.date)}" aria-label="Date"><span class="dw">${dow>=0?WD[dow]:''}</span><button class="add" data-act="day-del" data-day="${esc(d.id)}" style="align-self:flex-start;padding-left:0">Remove day</button></div>
 <div class="cell place" data-l="Place"><input data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.place)}" placeholder="Where" aria-label="Place"></div>${cellHTML(at(d),'am',d.am,'Daytime')}${cellHTML(at(d),'pm',d.pm,'Evening')}</section>`}).join('');
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${f('start','Starts','date')}${f('end','Ends','date')}${f('times','Flight times or notes','text','Depart 9 am')}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
+<div class="fields">${f('who','Who’s going','text','Family')}${f('month','Month','month')}${dtf('start','startTime','Departs')}${dtf('end','endTime','Returns')}${t.times?f('times','Earlier time note','text',''):''}${f('budget','Budget ($)','number','0')}${f('budgetNote','Budget breakdown','text','Flight + lodging')}<div class="fld">${f('link','Booking link','url','https://').replace(/^<label class="fld">|<\/label>$/g,'')}${link}</div></div>
 ${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin"><div class="lhead"><div>Date</div><div>Place</div><div>Daytime <small>9am–4pm</small></div><div>Evening <small>after 5pm</small></div></div>${days}</div>`:`<p class="empty">No days planned yet.</p>`}
