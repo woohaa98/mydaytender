@@ -174,6 +174,7 @@ body{padding-bottom:72px}
 .sdplan{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:4px 0 18px;background:var(--bg)}.sdplan p{margin:0 0 10px}.sdplan .sdq{font-weight:600}
 .sdbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.sdbtns .fld{margin:0;flex:1 1 150px}.sdplan.on{background:color-mix(in srgb,var(--acc) 7%,var(--bg))}
 .day.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:color-mix(in srgb,var(--hl) 45%,transparent)}100%{background:transparent}}
+.sdet textarea{width:100%;box-sizing:border-box;font:17px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg);color:var(--ink);margin:22px 0 16px;resize:vertical;min-height:84px}
 .sdhint{color:var(--mut);max-width:560px;margin:22px 0 0;line-height:1.55}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
@@ -220,6 +221,14 @@ body.carding{cursor:grabbing}
 .tkbar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:4px 0 2px}.tkbar i{display:block;height:100%;background:var(--hl)}
 .tkcard small{color:var(--mut);font-size:13px}
 .tknew{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.tkask{width:100%;margin:0 0 2px;color:var(--mut);font-size:15px}
+.tkkinds{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:10px}
+.tkkind{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);cursor:pointer;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.tkkind b{font:600 19px/1.25 var(--serif)}.tkkind>span{font-size:14px;line-height:1.45;color:var(--mut)}
+.tkkind.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent)}.tkkind.on b{color:var(--acc)}
+.tkkind:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tkex{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tkchip{border:1px solid var(--line);background:none;border-radius:999px;padding:5px 11px;font:13px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--ink);cursor:pointer}.tkchip:hover{border-color:var(--acc)}
+
 .tkfields{display:flex;gap:12px;margin:14px 0 18px;flex-wrap:wrap}
 .tkset{margin:22px 0 0;border:1px solid var(--line);border-radius:14px;padding:0 16px;background:var(--bg)}
 .tkset summary{cursor:pointer;padding:12px 0;color:var(--mut);font-size:15px;list-style:none}.tkset summary::-webkit-details-marker{display:none}
@@ -967,7 +976,8 @@ function renderList(key){
  if(it){
   $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="l-back">‹ All ${esc(info.name)}</button><br><input class="h1in" data-lf="title" value="${esc(it.title)}" placeholder="Name this ${esc(L.one)}" aria-label="Title"></div></div>`;
   const done=(it.tasks||[]).filter(t=>t.d).length;
-  $('#view').innerHTML=`<div class="wrap ldet">${L.someday?sdPlanHTML(it):''}${L.mark?markHTML(it,L):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
+  if(L.someday){$('#view').innerHTML=`<div class="wrap ldet sdet"><label class="sr" for="lbody">${esc(L.body)}</label><textarea id="lbody" data-lf="body" rows="3" placeholder="A note or description, if it helps…">${esc(it.body||'')}</textarea>${sdPlanHTML(it)}${markHTML(it,L)}<div class="tacts" style="margin-top:30px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
+  $('#view').innerHTML=`<div class="wrap ldet">${L.mark?markHTML(it,L):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 <h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
 <ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
 <input class="addin" id="ltask" placeholder="Add to ${esc(L.check.toLowerCase())}, then Enter" aria-label="Add to ${esc(L.check)}" style="margin-top:6px">
@@ -975,7 +985,7 @@ function renderList(key){
   return;
  }
  $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${L.mark?`${items.filter(x=>!x.did).length} to go · ${items.filter(x=>x.did).length} done`:`${items.length} ${items.length===1?esc(L.one):esc(L.one)+'s'}`}</p></div><div class="hctl"><button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
- const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;return `<button class="lcard${x.did?' did':''}" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b><span class="hl">${esc(x.title||'Untitled')}</span></b>${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:''}<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>${n?`<span>${L.someday||L.mark?`${nd} of ${n}`:n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`};
+ const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;return `<button class="lcard${x.did?' did':''}" data-act="l-open" data-id="${esc(x.id)}"><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span><b><span class="hl">${esc(x.title||'Untitled')}</span></b>${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:''}<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>${n&&L.check?`<span>${L.mark?`${nd} of ${n}`:n} ${esc(L.check.toLowerCase())}</span>`:''}</button>`};
  const open=L.mark?items.filter(x=>!x.did):items,fin=L.mark?items.filter(x=>x.did):[];
  $('#view').innerHTML=`<div class="wrap">${L.someday&&!items.length?`<p class="sdhint">Things you want to get to at some point, like clearing out the garage or learning a piano piece. Drag to put them in the order you care about, then pick a day when one feels right.</p>`:''}<div class="lgrid">${open.map(card).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div>${fin.length?`<h2 class="ldone">${esc(L.mark)} <small>${fin.length}</small></h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;
 }
@@ -1059,11 +1069,12 @@ function renderTrackers(){
  if(!cache[TKP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(TKP,{items:[]}).then(()=>S.view==='trackers'&&render());return}
  const list=cache[TKP].items,t=S.tk&&list.find(x=>x.id===S.tk);
  if(t)return renderTracker(t);S.tk=null;
- $('#hero').innerHTML=`<div class="hero"><div><h1>Trackers</h1><p class="sub">${list.length?`${list.length} ${list.length===1?'tracker':'trackers'}`:'Hours or counts toward a goal'}</p></div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Trackers</h1><p class="sub">${list.length?`${list.length} ${list.length===1?'tracker':'trackers'}`:'Goals you count toward, things that start and end, refills and renewals'}</p></div></div>`;
  const card=t=>{if(tkKind(t)!=='amount')return kindCard(t);const m=tkSum(t),pc=m.goal?Math.min(100,m.done/m.goal*100):0;return `<button class="lcard tkcard" data-act="tk-open" data-id="${esc(t.id)}"><b>${esc(t.name||'Untitled')}</b><span class="tkbig"><span class="hl">${tkFmt(m.done)}</span> of ${tkFmt(m.goal)} ${esc(t.unit||'')}</span><span class="tkbar"><i style="width:${pc}%"></i></span>${m.started&&m.need>0&&m.ahead.length?`<small>About ${tkF1(m.avg)} ${esc(t.unit||'')} ${TKPER[tkP(t)].per} from here</small>`:m.need<=0&&m.started?'<small>Goal reached</small>':''}</button>`};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${list.length?`<div class="lgrid">${list.map(card).join('')}</div>`:''}
-<form id="tkf" class="tknew" autocomplete="off"><h2 class="sec" style="font-size:24px;width:100%;margin:${list.length?'36px':'0'} 0 4px">New tracker</h2>
-<label class="fld" style="flex:1 1 100%"><span>What to track</span><select id="tkk"><option value="amount">Amounts toward a goal (like internship hours)</option><option value="dates">Start and end dates (like a cycle)</option><option value="refill">Refills (like prescriptions)</option><option value="renew">Renewals (like annual fees and subscriptions)</option></select></label>
+<form id="tkf" class="tknew" autocomplete="off"><h2 class="sec" style="font-size:24px;width:100%;margin:${list.length?'36px':'26px'} 0 4px">New tracker</h2>
+<p class="tkask">What would you like to keep track of? Pick a kind, then tap an example or name your own.</p>
+<input type="hidden" id="tkk" value="${esc(S.tkk||'amount')}"><div class="tkkinds" role="radiogroup" aria-label="Kind of tracker">${TKKINDS.map(k=>`<div class="tkkind${(S.tkk||'amount')===k.id?' on':''}" role="radio" tabindex="0" aria-checked="${(S.tkk||'amount')===k.id}" data-act="tk-kind" data-k="${k.id}"><b>${k.name}</b><span>${k.about}</span><div class="tkex">${k.ex.map((x,i)=>`<button type="button" class="tkchip" data-act="tk-ex" data-k="${k.id}" data-i="${i}">${esc(x[0])}</button>`).join('')}</div></div>`).join('')}</div>
 <label class="fld" style="flex:2 1 220px"><span>Name</span><input id="tkn" required placeholder="Internship hours"></label>
 <label class="fld tkamt" style="flex:1 1 90px"><span>Unit</span><input id="tku" value="hrs"></label>
 <label class="fld tkamt" style="flex:1 1 110px"><span>Track by</span><select id="tkp"><option value="day">Day</option><option value="week" selected>Week</option><option value="month">Month</option></select></label>
@@ -1071,7 +1082,8 @@ function renderTrackers(){
 <label class="fld tkamt" style="flex:1 1 90px"><span>How many</span><input id="tkw" type="number" min="1" max="400" value="12" inputmode="numeric"></label>
 <label class="fld tkamt" style="flex:1 1 110px"><span>Planned each</span><input id="tkt" type="number" min="0" step="any" value="8" inputmode="decimal"></label>
 <label class="fld tkamt" style="flex:1 1 130px"><span>Total goal (optional)</span><input id="tkg" type="number" min="0" step="any" inputmode="decimal"></label>
-<button class="btn pri">Make tracker</button><p class="mvt tkamt" style="width:100%;margin:0">You can change any week's target, add weeks and name sections like Winter or Spring afterward.</p></form></div>`;
+<button class="btn pri">Make tracker</button><p class="mvt tkamt" style="width:100%;margin:0">The plan adjusts as you log what you actually did. You can change any target and add more time afterward.</p></form></div>`;
+ tkKindApply(S.tkk||'amount');
 }
 function renderTracker(t){
  if(tkKind(t)==='dates')return renderDates(t);if(tkKind(t)==='refill')return renderRefill(t);if(tkKind(t)==='renew')return renderRenew(t);
@@ -1101,6 +1113,13 @@ function renderTracker(t){
 <div class="tacts"><button class="btn" data-act="tk-radd">+ Add a ${TKPER[tkP(t)].one.toLowerCase()}</button><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`;
  const c=$('.tkcur');if(c&&!S.tkScrolled){S.tkScrolled=true;requestAnimationFrame(()=>c.scrollIntoView({block:'center'}))}
 }
+const TKKINDS=[
+ {id:'amount',name:'Progress toward a goal',about:'Anything you count, like hours, pages or sessions. Set a target and a plan, log what you did, and the plan adjusts.',ex:[['Study hours','hrs','week',10],['Reading','pages','day',20],['Piano practice','min','day',30],['Internship hours','hrs','week',8],['Workouts','sessions','week',3]]},
+ {id:'dates',name:'Something that starts and ends',about:'Log when something begins and ends, and see when it tends to come around again.',ex:[['Cycle'],['Sick days'],['School breaks']]},
+ {id:'refill',name:'Refills and restocks',about:'Note when you last got more, and get a nudge on your Days before you run out.',ex:[['Prescription refill'],['Contact lenses'],['Water filter'],['Pet food']]},
+ {id:'renew',name:'Renewals and deadlines',about:'Annual fees, subscriptions and memberships, with a date to keep or cancel by.',ex:[['Cards and subscriptions'],['Memberships'],['Car registration'],['Passport']]}];
+function tkKindApply(k){const h=$('#tkk');if(!h)return;h.value=k;S.tkk=k;document.querySelectorAll('.tkkind').forEach(x=>{const on=x.dataset.k===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)});document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder=TKKINDS.find(x=>x.id===k).ex[0][0];document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'}
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.tkkind');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tkKindApply(c.dataset.k)}});
 document.addEventListener('change',e=>{if(e.target.id!=='tkk')return;const k=e.target.value;document.querySelectorAll('#tkf .tkamt').forEach(x=>x.hidden=k!=='amount');$('#tkn').placeholder={amount:'Internship hours',dates:'Cycle',refill:'Prescriptions',renew:'Cards and subscriptions'}[k];
  document.querySelectorAll('#tkf .tkamt input').forEach(x=>x.required=false);$('#tks').required=k==='amount'});
 document.addEventListener('submit',e=>{if(e.target.id!=='tkf')return;e.preventDefault();
@@ -1437,7 +1456,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
- someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Notes',check:'Steps',mark:'Done',someday:true}},
+ someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished'}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
@@ -1620,6 +1639,8 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'tk-kind':tkKindApply(b.dataset.k);break;
+ case'tk-ex':{e.stopPropagation&&e.stopPropagation();const K=TKKINDS.find(x=>x.id===b.dataset.k),x=K.ex[+b.dataset.i];tkKindApply(K.id);$('#tkn').value=x[0];if(x[1]){$('#tku').value=x[1];$('#tkp').value=x[2];$('#tkt').value=x[3]}$('#tkn').focus();break}
  case'l-did':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,true);else c.it.did=today;save(lpath(c.key));render();const f=$('#lfelt');f&&f.focus();})();break}
  case'l-undid':{(async()=>{const c=curList();if(!c||!c.it)return;if(pageInfo(c.key).list.someday)await sdSetDone(c.it,false);else c.it.did='';save(lpath(c.key));render();})();break}
  case'sd-plan':{(async()=>{const c=curList();if(!c||!c.it)return;const d=$('#sdd').value,col=$('#sdc').value;if(!d){$('#sdd').focus();$('#sdd').showPicker&&$('#sdd').showPicker();return}S.sdd='';await sdPlan(c.it,d,col);save(lpath(c.key));render();toast(`Added to ${fmtLong(d)} · ${colShort(col)}`);})();break}
