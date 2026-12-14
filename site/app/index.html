@@ -825,10 +825,10 @@ dialog .fld{margin-bottom:12px}
 /* first open */
 html.wzon body{overflow:hidden}
 #welcome{position:fixed;inset:0;z-index:200;overflow:auto;background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--hl) 22%,transparent),transparent 70%),var(--bg);display:flex;justify-content:center;align-items:flex-start;padding:6vh 18px 40px}
-.wzcard{width:min(620px,100%);display:flex;flex-direction:column;gap:22px;animation:wzin .5s ease both}
+.wzcard{width:min(620px,100%);display:flex;flex-direction:column;gap:22px}.wzcard.anim{animation:wzin .5s ease both}
 @keyframes wzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .wzdots{display:flex;gap:6px;justify-content:center}.wzdots i{width:26px;height:4px;border-radius:99px;background:var(--line)}.wzdots i.on{background:var(--acc)}.wzdots i.past{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
-.wzbody{animation:wzin .45s ease both}
+
 .wzmark{width:64px;height:64px;border-radius:18px;display:block;margin:4px 0 18px;box-shadow:0 14px 28px -18px rgba(20,40,30,.5)}
 #welcome h1{font:400 44px/1.08 var(--serif);margin:0 0 12px;color:var(--ink)}#welcome h1 i{font-style:italic}
 #welcome h2{font:500 32px/1.15 var(--serif);margin:0 0 10px;color:var(--ink)}
@@ -862,7 +862,7 @@ html.wzon body{overflow:hidden}
 .dhint p{margin:0;flex:1;font-size:15px;line-height:1.6;color:var(--ink)}.dhint b{font-weight:600}
 .dplus{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:13px;color:var(--mut)}
 @media(max-width:600px){#welcome{padding:4vh 16px 30px}#welcome h1{font-size:36px}#welcome h2{font-size:27px}.wzpages{grid-template-columns:1fr}.wzpg{min-height:0}.wzdl{width:78px}}
-@media(prefers-reduced-motion:reduce){.wzcard,.wzbody{animation:none}.wzit .hl,.wzlit{transition:none}}
+@media(prefers-reduced-motion:reduce){.wzcard.anim{animation:none}.wzit .hl,.wzlit{transition:none}}
 /* Words: warm paper feel */
 .wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
 html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
@@ -2293,8 +2293,8 @@ ${WPICK.map(k=>`<button type="button" class="wzpg${z.pages.includes(k)?' on':''}
 <p class="wzlit${any?' show':''}">Not crossed out. <span class="hl">Lit up.</span></p>`}
  const back=z.step?`<button type="button" class="btn ghost" data-wz="back">Back</button>`:'<span></span>';
  const next=z.step<3?`<button type="button" class="btn pri" data-wz="next">Continue</button>`:`<button type="button" class="btn pri" data-wz="done">Open my days</button>`;
- w.innerHTML=`<div class="wzcard">${dots}<div class="wzbody">${body}</div><div class="wznav">${back}${next}</div></div>`;
- const f=w.querySelector('input');if(f&&z.step!==3)setTimeout(()=>f.focus(),60)}
+ const anim=z._last!==z.step;z._last=z.step;w.innerHTML=`<div class="wzcard${anim?' anim':''}">${dots}<div class="wzbody">${body}</div><div class="wznav">${back}${next}</div></div>`;
+ const f=w.querySelector('input');if(anim&&f&&z.step!==3)setTimeout(()=>f.focus(),60)}
 function wzGrab(){const z=S.wz;if(z.step===0){z.name=($('#wzname')||{}).value?.trim()||'';z.motto=($('#wzmotto')||{}).value?.trim()||''}if(z.step===2)document.querySelectorAll('[data-wzcol]').forEach(i=>z.cols[+i.dataset.wzcol]=i.value.trim())}
 function wzFinish(){wzGrab();const z=S.wz,st=cache['planner/settings'];if(z.name)st.name=z.name;if(z.motto)st.motto=z.motto;
  st.menu=['month',...WPICK.filter(k=>z.pages.includes(k))];const names=z.cols.filter(Boolean);const ids=['ev','wk','er'];st.columns=(names.length?names:['Events & meetings']).map((n,i)=>({id:ids[i]||uid(),name:n,w:1}));
@@ -2303,7 +2303,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(!
  if(a==='next'){wzGrab();z.step++;wzRender();return}if(a==='back'){wzGrab();z.step--;wzRender();return}if(a==='done'){wzFinish();return}
  if(a==='page'){const k=b.dataset.k,i=z.pages.indexOf(k);if(i>=0)z.pages.splice(i,1);else z.pages.push(k);wzRender();return}
  if(a==='chip'){wzGrab();const v=b.dataset.v;if(z.cols.includes(v))return;let i=z.cols.findIndex(c=>!c);if(i<0)i=S.wzLast??2;z.cols[i]=v;wzRender();return}
- if(a==='lit'){z.lit[b.dataset.i]=!z.lit[b.dataset.i];wzRender();return}});
+ if(a==='lit'){const on=!z.lit[b.dataset.i];z.lit[b.dataset.i]=on;b.classList.toggle('lit',on);b.setAttribute('aria-pressed',on);const l=$('#welcome .wzlit');if(l)l.classList.toggle('show',Object.values(z.lit).some(Boolean));return}});
 document.addEventListener('focusin',e=>{const i=e.target.dataset&&e.target.dataset.wzcol;if(i!=null)S.wzLast=+i});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.wz&&e.target.closest&&e.target.closest('#welcome')&&e.target.tagName==='INPUT'){e.preventDefault();const n=$('#welcome [data-wz=next]');n&&n.click()}});
 function daysHint(doc){const st=cache['planner/settings']||{};if(st.hintDays)return '';const has=Object.values(doc.days||{}).some(d=>Object.values(d||{}).some(a=>Array.isArray(a)&&a.length));if(has)return '';
