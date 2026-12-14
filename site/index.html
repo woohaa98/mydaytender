@@ -200,8 +200,8 @@ footer span{margin-right:auto}
     <p class="note">A small, free trial for now. Leave your email, and you'll get a sign-in link once you're approved.</p>
    </div>
    <figure class="tour">
-    <video id="tourv" src="/intro-short.mp4" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A 30 second look at My DayTender"></video>
-    <figcaption><span id="tourc">A 30 second look at My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button> <button type="button" id="tourfull">Watch the full tour (75 sec)</button></figcaption>
+    <video id="tourv" src="/intro.mp4" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A 90 second tour of My DayTender, with narration"></video>
+    <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button></figcaption>
    </figure>
   </div>
  </div>
@@ -421,8 +421,8 @@ footer span{margin-right:auto}
  {const v=document.getElementById('tourv'),fb=document.getElementById('tourfull');
   if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
   const sb=document.getElementById('toursnd');
-  if(sb)sb.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on)});
-  if(fb)fb.addEventListener('click',()=>{v.src='/intro.mp4';v.loop=false;v.muted=false;v.controls=true;v.play().catch(()=>{});fb.hidden=true;if(sb)sb.hidden=true;document.getElementById('tourc').textContent='The full tour, with narration.'})}
+  if(sb)sb.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on);if(on)v.controls=true});
+}
  for (const b of document.querySelectorAll('.col button')) b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
  const pattern = [2,3,1,0,3,2,0,3,2,2,1,3,0,0,2,3,2,3,2,1,0,1,2,0,1,0,0,2,1,1], now = 18;
  const cal = document.getElementById('cal');if(cal){
