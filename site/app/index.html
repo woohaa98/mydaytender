@@ -822,6 +822,29 @@ dialog .fld{margin-bottom:12px}
 .kmacts{display:flex;gap:16px}
 @media(min-width:761px){.kboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.kboard .kcard{padding:12px 10px 12px 12px;gap:10px}.kboard .kic{width:34px;height:34px}.kboard .ktitle{font-size:18px}}
 @media(max-width:760px){.kboard{grid-template-columns:1fr}.kin{font-size:20px}.kcard{padding:12px 10px 10px 12px}.kstrip{margin:12px 0}}
+/* Month: intention, how it felt, looking back */
+.mtop{padding-top:20px}
+.mtopc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px}.mtopc.one{grid-template-columns:1fr}
+.mint,.mfelt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:var(--csh);display:flex;flex-direction:column;gap:8px;min-width:0}
+.mint input{border:0;border-bottom:1px solid transparent;background:none;font:italic 400 24px/1.3 var(--serif);color:var(--ink);padding:2px 0;width:100%}
+.mint input:hover{border-bottom-color:var(--line)}.mint input:focus{outline:none;border-bottom-color:var(--acc)}.mint input::placeholder{color:color-mix(in srgb,var(--mut) 75%,transparent)}
+.mfh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mflg{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.mflg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.mrib{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;height:30px}
+.mrib i{border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent)}.mrib i.fut{background:none;border:1px dashed var(--line)}
+.mfe{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.gmood{position:absolute;top:10px;right:10px;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.gc.g1{background:color-mix(in srgb,var(--hl) 9%,var(--bg))}.gc.g2{background:color-mix(in srgb,var(--hl) 20%,var(--bg))}
+.gc.gt.g1,.gc.gt.g2{background:color-mix(in srgb,var(--hl) 22%,var(--bg))}
+.gc .gtrip{right:26px}
+.gglow{display:inline-block;width:14px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--hl) 35%,var(--bg));border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
+.lback{margin-bottom:14px;border-radius:22px;padding:20px 22px;background:linear-gradient(135deg,color-mix(in srgb,var(--hl) 16%,var(--card)),var(--card) 60%);border:1px solid var(--line);box-shadow:var(--csh)}
+.lback h2{font:500 26px var(--serif);margin:0 0 6px}
+.lbint{margin:0 0 12px;font-size:16px;color:var(--mut)}.lbint b{color:var(--ink);font-family:var(--serif);font-style:italic;font-weight:500}
+.lbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
+.lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
+@media(max-width:760px){.mtopc{grid-template-columns:1fr}.mint input{font-size:20px}.mrib{height:24px;gap:2px}.gmood{top:6px;right:6px;width:8px;height:8px}.lback{padding:16px}.lback h2{font-size:22px}}
 /* first open */
 html.wzon body{overflow:hidden}
 #welcome{position:fixed;inset:0;z-index:200;overflow:auto;background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--hl) 22%,transparent),transparent 70%),var(--bg);display:flex;justify-content:center;align-items:flex-start;padding:6vh 18px 40px}
@@ -1140,7 +1163,7 @@ function renderMonth(){
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
- if(S.mview==='grid'){$('#view').innerHTML=ks+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
+ if(S.mview==='grid'){$('#view').innerHTML=ks+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
@@ -2143,9 +2166,10 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
   for(let i=0;i<Math.min(rd,3);i++)rbars.push('<i class="bd"></i>');for(let i=0;i<Math.min(rest-rd,3-rbars.length);i++)rbars.push('<i class="bp"></i>');
   const shownR=rbars.length,more=rest-shownR;
   const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
-  cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
+  const dm=mMood(k,dd),glow=done>=3?' g2':done?' g1':'';
+  cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}${glow}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${dm?`<span class="gmood" style="background:${dm[2]}" title="Felt ${esc(dm[1].toLowerCase())}"></span>`:''}${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
  return `<div class="wrap" style="padding-bottom:60px"><div class="grid7"><div class="gw">S</div><div class="gw">M</div><div class="gw">T</div><div class="gw">W</div><div class="gw">T</div><div class="gw">F</div><div class="gw">S</div>${cells}</div>
-<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span class="mvt">Tap a day to open it.</span></div></div>`}
+<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span><i class="gglow"></i>A warmer glow, more lit up</span><span class="mvt">Tap a day to open it.</span></div></div>`}
 document.addEventListener('input',e=>{if(e.target.id!=='mottof')return;cache['planner/settings'].motto=e.target.value.trim();save('planner/settings');renderBrand();tabsFit()});
 document.addEventListener('change',e=>{if(e.target.id!=='gmcol')return;const st=cache['planner/settings'];st.mcol=e.target.value;save('planner/settings');render()});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mmv'))return;S.mview='grid';const st=cache['planner/settings'];if(st){st.mview='grid';save('planner/settings')}render();scrollTo(0,0)});
@@ -2266,6 +2290,33 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
  const it=kind==='get'?{id:uid(),kind,t,sub:f.sub.value,freq:+f.fq.value,last:f.sub.value==='often'?gLast():'',note:f.note.value.trim(),steps:[],plan:null,done:false,at:Date.now()}:{id:uid(),kind,t,by,w:ww,note:f.note.value.trim(),every,done:false,at:Date.now()};C.items.push(it);save(KP());if(kind==='get'&&it.sub==='once'&&f.odv.value==='date'&&f.od.value){const od=f.od.value,oc=f.oc.value;kPlan(it,od,oc).then(()=>{save(KP());render()})}render();
  toast(`Keeping “${t}” in mind`,{label:'Undo',fn:()=>{const i=C.items.indexOf(it);if(i>=0)C.items.splice(i,1);save(KP());render()}});const n=$('.keep .kin');n&&n.focus()});
 
+
+/* ---------- Month: intention, how it felt, looking back ---------- */
+function mDiary(k){const p=dpath(k);if(!cache[p]&&!S['dl'+k]){S['dl'+k]=1;load(p,{entries:{}}).then(()=>S.view==='month'&&render())}return cache[p]}
+function mMood(k,dd){const D=cache[dpath(k)],x=D&&D.entries&&D.entries[dd];if(!x||!x.mood)return null;return MOODS.find(m=>m[0]===x.mood)||null}
+function monthTop(k,doc,y,m,n){mDiary(k);const D=cache[dpath(k)],ents=(D&&D.entries)||{},past=k<today.slice(0,7),cur=k===today.slice(0,7);
+ const cap=cur?+today.slice(8):n,moods=[];for(let d=1;d<=cap;d++){const e=ents[pad(d)];moods.push(e&&e.mood?MOODS.find(x=>x[0]===e.mood):null)}
+ const any=moods.some(Boolean);
+ const ribbon=`<div class="mfelt"><div class="mfh"><span class="klab">How the month felt</span>${any?`<span class="mflg">${MOODS.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</span>`:''}</div>
+${any?`<div class="mrib" role="img" aria-label="Moods from your diary, day by day">${moods.map((x,i)=>`<i title="${MN[m-1]} ${i+1}${x?`: ${x[1]}`:''}"${x?` style="background:${x[2]}"`:''}></i>`).join('')}${Array.from({length:n-cap},()=>'<i class="fut"></i>').join('')}</div>`:`<p class="mfe">When you pick a mood in your Diary, each day shows here as a soft color, so you can see the rhythm of your month.</p>`}</div>`;
+ const intent=`<div class="mint"><span class="klab">${past?'This month I wanted to feel':'This month, I’d like to feel'}</span><input id="mintent" data-k="${k}" value="${esc(doc.intent||'')}" placeholder="${past?'No intention was set':'Rested, present, a little braver…'}" aria-label="Intention for this month"${past&&!doc.intent?' readonly':''}></div>`;
+ const back=(past||(cur&&+today.slice(8)>=25))?lookBack(k,doc,y,m,n,ents):'';
+ return `<div class="wrap mtop">${back}<div class="mtopc${back?' one':''}">${back?'':intent}${ribbon}</div></div>`}
+function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
+ const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit)];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);const picks=[...new Set(pick)];
+ const ts=trips().filter(t=>t.start&&t.start.slice(0,7)<=k&&(t.end||t.start).slice(0,7)>=k).map(t=>t.name);
+ const B=cache[lpath('bucket')];if(!B&&!S.lbB){S.lbB=1;load(lpath('bucket'),{items:[]}).then(()=>S.view==='month'&&render())}const did=((B&&B.items)||[]).filter(x=>x.did&&x.did.slice(0,7)===k).map(x=>x.title);
+ const KP_=cache[KP()],kept=((KP_&&KP_.items)||[]).filter(x=>x.done&&(x.doneAt||'').slice(0,7)===k&&x.kind!=='remind').map(x=>x.t);
+ const dl=Object.entries(ents).filter(([,e])=>e.t&&e.t.trim()).sort((a,b)=>((b[1].mood||0)>=4?1000:0)+b[1].t.length-(((a[1].mood||0)>=4?1000:0)+a[1].t.length))[0];
+ const line=dl?dl[1].t.trim().split(/(?<=[.!?])\s+/)[0].slice(0,160):'';
+ const rows=[picks.length?`<div class="lbr"><span class="klab">A few things you lit up</span><p>${picks.map(t=>`<span class="hl">${esc(t)}</span>`).join(' ')}</p></div>`:'',
+  ts.length?`<div class="lbr"><span class="klab">Where you went</span><p>${ts.map(esc).join(', ')}</p></div>`:'',
+  did.length?`<div class="lbr"><span class="klab">From your bucket list</span><p>${did.map(esc).join(', ')}</p></div>`:'',
+  kept.length?`<div class="lbr"><span class="klab">Taken care of</span><p>${kept.slice(0,4).map(esc).join(', ')}</p></div>`:'',
+  line?`<div class="lbr lbq"><span class="klab">You wrote, on ${MS[m-1]} ${+dl[0]}</span><p>“${esc(line)}”</p></div>`:''].filter(Boolean);
+ if(!rows.length&&!doc.intent)return '';
+ return `<section class="lback"><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent)}</b>.</p>`:''}<div class="lbg">${rows.join('')}</div></section>`}
+document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p=mpath(e.target.dataset.k);if(!cache[p])return;cache[p].intent=e.target.value.trim();save(p);toast(cache[p].intent?'Intention kept for this month':'Intention cleared')});
 /* ---------- first open: a gentle welcome ---------- */
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
  const doc=cache[mpath(S.month)],has=(doc&&Object.values(doc.days||{}).some(d=>Object.values(d||{}).some(a=>Array.isArray(a)&&a.length)))||((cache['planner/trips']||{}).list||[]).length||((cache['planner/notes']||{}).list||[]).length;
