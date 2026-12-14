@@ -714,6 +714,35 @@ dialog .fld{margin-bottom:12px}
  .ledger .day>.cell:nth-child(3n+2)::before{color:#a2742a}.ledger .day>.cell:nth-child(3n+4)::before{color:#56659a}
 }
 
+/* groceries */
+.gform{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 14px 10px 18px;box-shadow:var(--csh);margin:22px 0 16px}
+.gform input{flex:1 1 240px;border:0;background:none;font:500 20px/1.3 var(--serif);color:var(--ink);padding:8px 2px;min-width:0}.gform input:focus{outline:none}
+.ghint{flex:1 1 100%;margin:0;font-size:13px;color:var(--mut)}
+.gh{font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);margin:6px 0 8px;font-family:'Figtree',sans-serif}
+.gchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.gchip{border:1px dashed color-mix(in srgb,var(--acc) 40%,var(--line));background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}.gchip:hover{background:var(--tint);border-style:solid}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
+.gcard{border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--csh);overflow:hidden}
+.gcard h3{margin:0;padding:12px 16px 10px;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);font-family:'Figtree',sans-serif;background:var(--tint);border-bottom:1px solid var(--line)}
+.gcard h3 small{font-weight:600;color:var(--mut);letter-spacing:0;margin-left:4px}
+.gs-produce h3{background:color-mix(in srgb,#8fbf6a 14%,var(--bg));color:#4f7a33}
+.gs-dairy h3,.gs-bakery h3{background:color-mix(in srgb,#e9c46a 16%,var(--bg));color:#a2742a}
+.gs-meat h3{background:color-mix(in srgb,#c98b7a 15%,var(--bg));color:#9a5a48}
+.gs-frozen h3,.gs-drinks h3{background:color-mix(in srgb,#6f7fb0 13%,var(--bg));color:#56659a}
+.gcard ul{list-style:none;margin:0;padding:6px 6px 8px}
+.grow{display:flex;align-items:center;gap:2px;border-radius:12px;padding:0 2px}
+.grow:hover{background:color-mix(in srgb,var(--acc) 4%,transparent)}
+.gtap{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);text-align:left;padding:8px 6px;cursor:pointer;min-width:0}
+.gbox{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line));display:grid;place-items:center;font-size:13px;color:var(--hlink)}
+.grow.got .gbox{background:var(--hl);border-color:var(--hl)}
+.grow.got .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px}
+.gstar{border:0;background:none;font-size:16px;color:var(--mut);cursor:pointer;padding:6px;opacity:.55}.gstar.on{color:#c79a2a;opacity:1}.grow:hover .gstar{opacity:1}
+.gsec{flex:none;width:30px;height:30px;border:0;border-radius:99px;color:transparent;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2366695e' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M7 7h13M7 12h13M7 17h13'/%3E%3Ccircle cx='3.5' cy='7' r='.9'/%3E%3Ccircle cx='3.5' cy='12' r='.9'/%3E%3Ccircle cx='3.5' cy='17' r='.9'/%3E%3C/svg%3E") center/15px no-repeat;cursor:pointer;opacity:.45;-webkit-appearance:none;appearance:none;padding:0;font-size:14px}
+.gsec option{color:var(--ink)}
+.grow:hover .gsec,.gsec:focus{opacity:1;background-color:var(--tint)}
+.grow .ic{opacity:.5}
+@media(hover:none){.gstar,.gsec{opacity:.8}}
+@media(max-width:760px){.ggrid{grid-template-columns:1fr}}
 /* Words: warm paper feel */
 .wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
 html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
@@ -1113,12 +1142,13 @@ function shopChips(date){const D=cache[SHP];if(!D)return'';return D.items.filter
 function shopCat(f){if(!f||!f.cats)return null;return f.cats.find(c=>/shop/i.test(c.name))||f.cats.find(c=>/cloth|kid|personal|misc/i.test(c.name))||null}
 function renderShop(){
  if(!cache[SHP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(SHP,{items:[]}).then(()=>S.view==='shopping'&&render());return}
+ if(S.shmode==='groc')return renderGroc();
  const fk=fpath(today.slice(0,7));if(!cache[fk]&&!S.shF){S.shF=true;load(fk,fdef()).then(()=>S.view==='shopping'&&render())}
  const L=cache[SHP].items,flt=S.shfilt||'',vis=L.filter(x=>!flt||x.where===flt);
  const G={now:[],later:[],someday:[],bought:[]};vis.forEach(x=>G[shGroup(x)].push(x));G.bought.sort((a,b)=>(b.boughtOn||'').localeCompare(a.boughtOn||''));
  const planned=L.filter(x=>shGroup(x)==='now').reduce((k,x)=>k+tkNum(x.price),0);
  const f=cache[fk],sc=shopCat(f);let budget='';if(f&&f.started&&sc){const st=finStats(f),left=(+sc.target||0)-(st.by[sc.id]||0);budget=` · ${fmt(Math.max(0,left))} left in ${esc(sc.name)}`}
- $('#hero').innerHTML=`<div class="hero"><div><h1>Shopping</h1><p class="sub">${G.now.length} to buy this month${planned?` · about ${fmt(planned)} planned`:''}${budget}</p></div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Shopping</h1><p class="sub">${G.now.length} to buy this month${planned?` · about ${fmt(planned)} planned`:''}${budget}</p></div><div class="hctl">${shSeg()}</div></div>`;
  const meta=x=>[x.for?`for ${esc(x.for)}`:'',x.price?`~${fmt(x.price)}`:'',x.where==='online'?'Online':x.where==='store'?'In store':'',x.date&&!x.bought?`buy on ${WD[parse(x.date).getDay()]} ${md(x.date)}`:'',x.bought&&x.boughtOn?`bought ${md(x.boughtOn)}`:''].filter(Boolean).join(' · ');
  const row=x=>`<li class="shrow${x.bought?' done':''}${S.shEdit===x.id?' open':''}" data-sid="${esc(x.id)}">
 <div class="shmain"><button type="button" class="fpaid${x.bought?' on':''}" data-act="shop-bought" aria-pressed="${!!x.bought}">${x.bought?'Bought':'Bought?'}</button>
@@ -1136,6 +1166,40 @@ ${S.shEdit===x.id?`<div class="shedit"><label class="fld"><span>Item</span><inpu
 <div class="mchips" role="group" aria-label="Show only">${[['','All'],['online','Online'],['store','In store']].map(([k,n])=>`<button type="button" data-act="shop-filter" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
 ${sec('now','This month','Nothing to buy this month.')}${sec('later','Next month','')}${sec('someday','Someday','')}${sec('bought','Bought','')}
 <p class="mvt" style="margin-top:22px">Tap an item to add a price, who it's for, online or in store, or a day to buy it. A buy day shows on your Days page. When you tap Bought, you can log it in Finance in one step.</p></div>`}
+
+/* ---------- groceries (a tab in Shopping) ---------- */
+const GSECS=[['produce','Fruit & vegetables'],['dairy','Dairy & eggs'],['meat','Meat & fish'],['bakery','Bread & bakery'],['pantry','Pantry'],['frozen','Frozen'],['drinks','Drinks'],['snacks','Snacks'],['home','Household'],['other','Other']];
+const GKEY={produce:/\b(apples?|bananas?|berr(y|ies)|strawberr|blueberr|grapes?|oranges?|lemons?|limes?|avocados?|tomato(es)?|potato(es)?|onions?|garlic|ginger|lettuce|spinach|kale|cabbage|carrots?|celery|cucumbers?|peppers?|broccoli|mushrooms?|zucchini|herbs?|cilantro|basil|scallions?|green onions?|fruit|veg|vegetables?|salad|pears?|peach(es)?|mango(es)?|melon|watermelon|kiwi|corn|squash|radish|sweet potato(es)?|tofu|bean sprouts?)\b|사과|배추|양파|마늘|파|감자|고구마|당근|오이|두부|콩나물|상추|버섯|바나나|딸기|과일|채소|야채|무\b/i,
+dairy:/\b(milk|eggs?|cheese|butter|yogh?urt|cream|half and half|sour cream|cottage)\b|우유|계란|달걀|치즈|버터|요거트/i,
+meat:/\b(chicken|beef|pork|steak|bacon|sausages?|ham|turkey|lamb|ground|salmon|fish|shrimp|tuna|cod|seafood|anchov(y|ies)|mussels|squid)\b|고기|소고기|돼지|닭|삼겹살|생선|새우|연어|멸치|오징어/i,
+bakery:/\b(bread|bagels?|buns?|tortillas?|croissants?|muffins?|rolls?|baguette|pita)\b|빵|식빵/i,
+frozen:/\b(frozen|ice cream|dumplings?|popsicles?)\b|냉동|만두|아이스크림/i,
+drinks:/\b(coffee|tea|juice|soda|water|sparkling|kombucha|wine|beer|oat milk|almond milk|soy milk)\b|커피|차\b|주스|물\b|음료|맥주|와인/i,
+snacks:/\b(chips|crackers|cookies|chocolate|candy|granola|nuts|almonds|popcorn|pretzels|snacks?|bars?)\b|과자|간식|초콜릿/i,
+home:/\b(paper towels?|toilet paper|tissues?|detergent|soap|dish|sponges?|trash bags?|foil|plastic wrap|zip ?locs?|shampoo|toothpaste|diapers|wipes|batteries|light bulbs?)\b|휴지|세제|비누|샴푸|치약|물티슈/i,
+pantry:/\b(rice|pasta|noodles?|flour|sugar|salt|oil|olive oil|vinegar|soy sauce|sauce|ketchup|mayo|mustard|honey|jam|peanut butter|cereal|oats|oatmeal|beans|lentils|canned|soup|broth|stock|spices?|pepper flakes|gochujang|doenjang|kimchi|seaweed|nori|ramen|sesame|baking|yeast|vanilla)\b|쌀|라면|국수|간장|고추장|된장|김치|김\b|참기름|설탕|소금|밀가루|식용유/i};
+function gGuess(t){for(const k of ['home','frozen','drinks','dairy','meat','bakery','snacks','pantry','produce'])if(GKEY[k].test(t))return k;return 'other'}
+const gName=k=>(GSECS.find(x=>x[0]===k)||GSECS[GSECS.length-1])[1];
+function shSeg(){const g=S.shmode==='groc';return `<span class="seg" role="group" aria-label="Shopping lists"><button type="button" data-act="sh-mode" data-v="buy" aria-pressed="${!g}">Things to buy</button><button type="button" data-act="sh-mode" data-v="groc" aria-pressed="${g}">Groceries</button></span>`}
+function gList(){const D=cache[SHP];return D.groc||(D.groc=[])}
+function gUsual(){const D=cache[SHP];return D.gusual||(D.gusual=[])}
+function gAdd(raw){const L=gList();let n=0;raw.split(/[,\n、，]+/).map(x=>x.trim()).filter(Boolean).forEach(t=>{const low=t.toLowerCase(),ex=L.find(x=>x.t.toLowerCase()===low);if(ex){ex.got=false;return}const u=gUsual().find(x=>x.t.toLowerCase()===low);L.push({id:uid(),t,sec:u?u.sec:gGuess(t),got:false,at:Date.now()});n++});save(SHP);return n}
+function renderGroc(){
+ const L=gList(),U=gUsual(),left=L.filter(x=>!x.got).length,got=L.filter(x=>x.got).length;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Shopping</h1><p class="sub">${L.length?`${left} grocer${left===1?'y':'ies'} to get${got?` · ${got} in the cart`:''}`:'Your grocery list, by store section'}</p></div><div class="hctl">${shSeg()}</div></div>`;
+ const onList=new Set(L.filter(x=>!x.got).map(x=>x.t.toLowerCase()));
+ const usual=U.filter(x=>!onList.has(x.t.toLowerCase()));
+ const isU=x=>U.some(u=>u.t.toLowerCase()===x.t.toLowerCase());
+ const row=x=>`<li class="grow${x.got?' got':''}" data-gid="${esc(x.id)}"><button type="button" class="gtap" data-act="g-got" aria-pressed="${!!x.got}"><span class="gbox" aria-hidden="true">${x.got?'✓':''}</span><span class="hl">${esc(x.t)}</span></button><button type="button" class="gstar${isU(x)?' on':''}" data-act="g-usual" aria-pressed="${isU(x)}" title="${isU(x)?'One of your usuals':'Keep as a usual'}" aria-label="${isU(x)?'Remove from usuals':'Keep as a usual'}">${isU(x)?'★':'☆'}</button><select class="gsec" data-g="sec" title="Move to another section" aria-label="Section for ${esc(x.t)}">${GSECS.map(([k,n])=>`<option value="${k}"${x.sec===k?' selected':''}>${n}</option>`).join('')}</select><button class="ic" data-act="g-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></li>`;
+ const groups=GSECS.map(([k,n])=>[k,n,L.filter(x=>x.sec===k).sort((a,b)=>(a.got?1:0)-(b.got?1:0))]).filter(g=>g[2].length);
+ $('#view').innerHTML=`<div class="wrap groc" style="max-width:860px;padding-bottom:60px">
+<form id="gf" class="gform" autocomplete="off"><label class="sr" for="gt">Add groceries</label><input id="gt" placeholder="Milk, eggs, spinach, rice…" autocomplete="off"><button class="btn pri">Add</button><p class="ghint">Add a few at once with commas. Each one finds its section on its own.</p></form>
+${usual.length?`<section class="gusual"><h2 class="gh">Your usuals</h2><div class="gchips">${usual.map(u=>`<button type="button" class="gchip" data-act="g-from" data-t="${esc(u.t)}">+ ${esc(u.t)}</button>`).join('')}</div></section>`:''}
+${groups.length?`<div class="ggrid">${groups.map(([k,n,g])=>`<section class="gcard gs-${k}"><h3>${esc(n)} <small>${g.filter(x=>!x.got).length||''}</small></h3><ul>${g.map(row).join('')}</ul></section>`).join('')}</div>`:`<p class="empty">Nothing on the list yet. Type what you need above, or tap one of your usuals.</p>`}
+${got?`<div class="tacts"><button class="btn" data-act="g-clear">Clear the ${got} in the cart</button></div>`:''}
+<p class="mvt" style="margin-top:18px">Tap an item when it's in the cart. Tap ☆ to keep something as a usual, so it's one tap away next time.</p></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='gf')return;e.preventDefault();const i=$('#gt'),v=i.value.trim();if(!v)return;const n=gAdd(v);render();const j=$('#gt');if(j)j.focus();if(!n)toast('Already on your list')});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.g!=='sec')return;const x=gList().find(q=>q.id===el.closest('[data-gid]').dataset.gid);if(!x)return;x.sec=el.value;const u=gUsual().find(q=>q.t.toLowerCase()===x.t.toLowerCase());if(u)u.sec=el.value;save(SHP);render()});
 function shSetWhen(x,w){if(w==='now')x.month=today.slice(0,7);else if(w==='later')x.month=nextMonthKey();else x.month=null;if(x.date&&shGroup(x)!=='now'&&x.date.slice(0,7)!==x.month)x.date=''}
 document.addEventListener('submit',e=>{if(e.target.id!=='shf')return;e.preventDefault();const t=$('#sht').value.trim();if(!t)return;const x={id:uid(),t,for:$('#shfor').value.trim(),price:$('#shp').value,where:$('#shwh').value,date:'',bought:false,at:Date.now()};S.shwh=x.where;shSetWhen(x,$('#shw').value);cache[SHP].items.push(x);save(SHP);render();setTimeout(()=>{const i=$('#sht');i&&i.focus()},0)});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset.sh||S.view!=='shopping')return;const x=cache[SHP].items.find(q=>q.id===el.closest('[data-sid]').dataset.sid);if(!x)return;const f=el.dataset.sh,v=el.value.trim();
@@ -2121,6 +2185,12 @@ document.addEventListener('click',e=>{
  case'd-feelopen':S.dfeel=S.dfeel===b.dataset.dd?null:b.dataset.dd;{const y=scrollY;render();scrollTo(0,y)}break;
  case'd-jump':{const dd=b.dataset.dd,doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]&&!(S.dmonth===today.slice(0,7)&&dd===today.slice(8))){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()};render()}const el=document.getElementById('dd-'+dd);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const ta=el.querySelector('textarea');ta&&ta.focus({preventScroll:true})}break}
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'sh-mode':S.shmode=b.dataset.v;render();break;
+ case'g-got':{const x=gList().find(q=>q.id===b.closest('[data-gid]').dataset.gid);if(x){x.got=!x.got;save(SHP);render()}break}
+ case'g-del':{const L=gList(),i=L.findIndex(q=>q.id===b.closest('[data-gid]').dataset.gid);if(i>=0){const[x]=L.splice(i,1);save(SHP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(SHP);render()}})}break}
+ case'g-usual':{const x=gList().find(q=>q.id===b.closest('[data-gid]').dataset.gid);if(!x)break;const U=gUsual(),i=U.findIndex(u=>u.t.toLowerCase()===x.t.toLowerCase());if(i>=0)U.splice(i,1);else U.push({t:x.t,sec:x.sec});save(SHP);render();break}
+ case'g-from':gAdd(b.dataset.t);render();break;
+ case'g-clear':{const D=cache[SHP],old=D.groc.slice();D.groc=D.groc.filter(x=>!x.got);save(SHP);render();toast('Cleared',{label:'Undo',fn:()=>{D.groc=old;save(SHP);render()}});break}
  case'shop-filter':S.shwh=undefined;S.shfilt=b.dataset.k;render();break;
  case'shop-edit':{const id=b.closest('[data-sid]').dataset.sid;S.shEdit=S.shEdit===id?null:id;render();break}
  case'shop-bought':{const x=cache[SHP].items.find(q=>q.id===b.closest('[data-sid]').dataset.sid);if(x)shBought(x);break}
