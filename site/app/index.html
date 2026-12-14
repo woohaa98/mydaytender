@@ -845,6 +845,14 @@ dialog .fld{margin-bottom:12px}
 .lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
 @media(max-width:760px){.mtopc{grid-template-columns:1fr}.mint input{font-size:20px}.mrib{height:24px;gap:2px}.gmood{top:6px;right:6px;width:8px;height:8px}.lback{padding:16px}.lback h2{font-size:22px}}
+.mint,.mfelt,.lback{position:relative}
+.mhide{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
+.mint:hover .mhide,.mfelt:hover .mhide,.lback:hover .mhide,.mhide:focus{opacity:.7}.mhide:hover{opacity:1;background:var(--tint)}.mhide svg{width:14px;height:14px}
+@media(hover:none){.mhide{opacity:.5}}
+.mfelt .mfh{padding-right:26px}
+.mvopts{display:flex;flex-direction:column;gap:8px;margin:6px 0 4px}
+.mvopt{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.mvopt input{margin-top:4px;accent-color:var(--acc);width:18px;height:18px}.mvopt b{display:block;font-weight:600;font-size:15px}.mvopt small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 /* first open */
 html.wzon body{overflow:hidden}
 #welcome{position:fixed;inset:0;z-index:200;overflow:auto;background:radial-gradient(90% 60% at 50% -10%,color-mix(in srgb,var(--hl) 22%,transparent),transparent 70%),var(--bg);display:flex;justify-content:center;align-items:flex-start;padding:6vh 18px 40px}
@@ -944,6 +952,8 @@ html[data-view=words] body{background:#fbf4ea}
  <h4 class="seth">Your planner</h4>
  <p class="mvt">New here, or showing someone around? <a href="/" target="_blank" rel="noopener">Visit mydaytender.com</a> for what each page does and how to get started.</p>
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Day columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <h4 class="seth">Month view</h4><p class="mvt">Optional touches for the Month view. Turn off anything you’d rather not see.</p>
+ <div class="mvopts" id="mvopts"></div>
  <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
  <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
  <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
@@ -2166,10 +2176,10 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
   for(let i=0;i<Math.min(rd,3);i++)rbars.push('<i class="bd"></i>');for(let i=0;i<Math.min(rest-rd,3-rbars.length);i++)rbars.push('<i class="bp"></i>');
   const shownR=rbars.length,more=rest-shownR;
   const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
-  const dm=mMood(k,dd),glow=done>=3?' g2':done?' g1':'';
+  const dm=mvOn('felt')?mMood(k,dd):null,glow=!mvOn('glow')?'':done>=3?' g2':done?' g1':'';
   cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}${glow}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${dm?`<span class="gmood" style="background:${dm[2]}" title="Felt ${esc(dm[1].toLowerCase())}"></span>`:''}${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
  return `<div class="wrap" style="padding-bottom:60px"><div class="grid7"><div class="gw">S</div><div class="gw">M</div><div class="gw">T</div><div class="gw">W</div><div class="gw">T</div><div class="gw">F</div><div class="gw">S</div>${cells}</div>
-<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span><i class="gglow"></i>A warmer glow, more lit up</span><span class="mvt">Tap a day to open it.</span></div></div>`}
+<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span>${mvOn('glow')?'<span><i class="gglow"></i>A warmer glow, more lit up</span>':''}<span class="mvt">Tap a day to open it.</span></div></div>`}
 document.addEventListener('input',e=>{if(e.target.id!=='mottof')return;cache['planner/settings'].motto=e.target.value.trim();save('planner/settings');renderBrand();tabsFit()});
 document.addEventListener('change',e=>{if(e.target.id!=='gmcol')return;const st=cache['planner/settings'];st.mcol=e.target.value;save('planner/settings');render()});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mmv'))return;S.mview='grid';const st=cache['planner/settings'];if(st){st.mview='grid';save('planner/settings')}render();scrollTo(0,0)});
@@ -2294,14 +2304,21 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
 /* ---------- Month: intention, how it felt, looking back ---------- */
 function mDiary(k){const p=dpath(k);if(!cache[p]&&!S['dl'+k]){S['dl'+k]=1;load(p,{entries:{}}).then(()=>S.view==='month'&&render())}return cache[p]}
 function mMood(k,dd){const D=cache[dpath(k)],x=D&&D.entries&&D.entries[dd];if(!x||!x.mood)return null;return MOODS.find(m=>m[0]===x.mood)||null}
+
+const MVOPTS=[['int','A month intention','One line for how you’d like the month to feel'],['felt','How the month felt','Diary moods as soft colors across the month'],['glow','A warmer glow on lit-up days','Days where you lit things up glow a little'],['back','Looking back','A small look back when you open a past month']];
+const mvOn=k=>!((cache['planner/settings']||{}).mhide||{})[k];
+function mvOptsRender(){const el=$('#mvopts');if(!el)return;el.innerHTML=MVOPTS.map(([k,n,d])=>`<label class="mvopt"><input type="checkbox" data-mvopt="${k}"${mvOn(k)?' checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')}
+function mvSet(k,on){const st=cache['planner/settings'];const h=st.mhide||(st.mhide={});if(on)delete h[k];else h[k]=1;save('planner/settings');if(S.view==='month')render();mvOptsRender()}
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.mvopt;if(!k)return;mvSet(k,e.target.checked)});
 function monthTop(k,doc,y,m,n){mDiary(k);const D=cache[dpath(k)],ents=(D&&D.entries)||{},past=k<today.slice(0,7),cur=k===today.slice(0,7);
  const cap=cur?+today.slice(8):n,moods=[];for(let d=1;d<=cap;d++){const e=ents[pad(d)];moods.push(e&&e.mood?MOODS.find(x=>x[0]===e.mood):null)}
  const any=moods.some(Boolean);
- const ribbon=`<div class="mfelt"><div class="mfh"><span class="klab">How the month felt</span>${any?`<span class="mflg">${MOODS.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</span>`:''}</div>
+ const ribbon=`<div class="mfelt"><button type="button" class="mhide" data-act="mv-hide" data-k="felt" aria-label="Hide this" title="Hide this">${I.del}</button><div class="mfh"><span class="klab">How the month felt</span>${any?`<span class="mflg">${MOODS.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('')}</span>`:''}</div>
 ${any?`<div class="mrib" role="img" aria-label="Moods from your diary, day by day">${moods.map((x,i)=>`<i title="${MN[m-1]} ${i+1}${x?`: ${x[1]}`:''}"${x?` style="background:${x[2]}"`:''}></i>`).join('')}${Array.from({length:n-cap},()=>'<i class="fut"></i>').join('')}</div>`:`<p class="mfe">When you pick a mood in your Diary, each day shows here as a soft color, so you can see the rhythm of your month.</p>`}</div>`;
- const intent=`<div class="mint"><span class="klab">${past?'This month I wanted to feel':'This month, I’d like to feel'}</span><input id="mintent" data-k="${k}" value="${esc(doc.intent||'')}" placeholder="${past?'No intention was set':'Rested, present, a little braver…'}" aria-label="Intention for this month"${past&&!doc.intent?' readonly':''}></div>`;
- const back=(past||(cur&&+today.slice(8)>=25))?lookBack(k,doc,y,m,n,ents):'';
- return `<div class="wrap mtop">${back}<div class="mtopc${back?' one':''}">${back?'':intent}${ribbon}</div></div>`}
+ const intent=`<div class="mint"><button type="button" class="mhide" data-act="mv-hide" data-k="int" aria-label="Hide this" title="Hide this">${I.del}</button><span class="klab">${past?'This month I wanted to feel':'This month, I’d like to feel'}</span><input id="mintent" data-k="${k}" value="${esc(doc.intent||'')}" placeholder="${past?'No intention was set':'Rested, present, a little braver…'}" aria-label="Intention for this month"${past&&!doc.intent?' readonly':''}></div>`;
+ const back=mvOn('back')&&(past||(cur&&+today.slice(8)>=25))?lookBack(k,doc,y,m,n,ents):'';
+ const showI=mvOn('int')&&!back,showF=mvOn('felt');if(!back&&!showI&&!showF)return '';
+ return `<div class="wrap mtop">${back}${showI||showF?`<div class="mtopc${showI&&showF?'':' one'}">${showI?intent:''}${showF?ribbon:''}</div>`:''}</div>`}
 function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
  const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit)];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);const picks=[...new Set(pick)];
  const ts=trips().filter(t=>t.start&&t.start.slice(0,7)<=k&&(t.end||t.start).slice(0,7)>=k).map(t=>t.name);
@@ -2315,7 +2332,7 @@ function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n
   kept.length?`<div class="lbr"><span class="klab">Taken care of</span><p>${kept.slice(0,4).map(esc).join(', ')}</p></div>`:'',
   line?`<div class="lbr lbq"><span class="klab">You wrote, on ${MS[m-1]} ${+dl[0]}</span><p>“${esc(line)}”</p></div>`:''].filter(Boolean);
  if(!rows.length&&!doc.intent)return '';
- return `<section class="lback"><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent)}</b>.</p>`:''}<div class="lbg">${rows.join('')}</div></section>`}
+ return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent)}</b>.</p>`:''}<div class="lbg">${rows.join('')}</div></section>`}
 document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p=mpath(e.target.dataset.k);if(!cache[p])return;cache[p].intent=e.target.value.trim();save(p);toast(cache[p].intent?'Intention kept for this month':'Intention cleared')});
 /* ---------- first open: a gentle welcome ---------- */
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
@@ -2531,6 +2548,7 @@ document.addEventListener('click',e=>{
  case'k-cancel':S.kedit=null;render();break;
  case'k-goto':if(getMenu().includes('keep'))location.hash='#keep';else{S.view='keep';render()}scrollTo(0,0);break;
  case'k-sd':if(b.dataset.id)S.lsel.someday=b.dataset.id;else S.lsel.someday=null;if(getMenu().includes('someday'))location.hash='#someday';else{S.view='someday';render()}scrollTo(0,0);break;
+ case'mv-hide':{const k=b.dataset.k,n=(MVOPTS.find(x=>x[0]===k)||[])[1];mvSet(k,false);toast(`${n} is hidden. You can turn it back on in Settings.`,{label:'Undo',fn:()=>mvSet(k,true)});break}
  case'hint-x':{const st=cache['planner/settings'];st.hintDays=1;save('planner/settings');render();break}
  case'sh-mode':S.shmode=b.dataset.v;render();break;
  case'g-got':{const x=gList().find(q=>q.id===b.closest('[data-gid]').dataset.gid);if(x){x.got=!x.got;save(SHP);render()}break}
@@ -2837,7 +2855,7 @@ let starting=false;
 const THEMES=[['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='forest';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
 async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
