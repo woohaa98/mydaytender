@@ -223,6 +223,18 @@ body{padding-bottom:72px}
 .phf{margin:0}.phf img{width:100%;max-height:340px;object-fit:cover;border-radius:16px;display:block}.phw{display:flex;align-items:center;justify-content:center;height:160px;border-radius:16px;background:var(--line);color:var(--mut)}
 .phf figcaption{display:flex;gap:14px}
 .lcard .lcimg{display:block;margin:-18px -18px 10px;height:150px;border-radius:15px 15px 0 0;overflow:hidden;background:var(--line);-webkit-line-clamp:unset}.lcard .lcimg img{width:100%;height:100%;object-fit:cover;display:block}
+.words .wfil{margin:22px 0 6px}
+.wcard{position:relative;margin:22px auto 0;max-width:760px;border-radius:28px;padding:clamp(30px,6vw,64px) clamp(24px,6vw,64px) 26px;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--wt) 38%,var(--bg)) 0%,var(--bg) 70%);border:1px solid color-mix(in srgb,var(--wt) 45%,var(--line));box-shadow:0 30px 60px -40px rgba(20,40,30,.35);text-align:center;animation:wfade .5s ease}
+@keyframes wfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.wtext{font:400 clamp(24px,3.6vw,34px)/1.45 var(--serif);color:var(--ink);letter-spacing:.005em;white-space:normal}.wtext.long{font-size:clamp(19px,2.4vw,22px);line-height:1.7;text-align:left}
+.wby{margin:22px 0 0;font:italic 400 18px var(--serif);color:var(--mut)}
+.wcats{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:16px 0 0}.wcats span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.wnav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:30px}.wnav .nb{color:var(--ink);border-color:var(--line);background:var(--bg)}.wfav.on{color:#b5524a}
+.wpos{margin:12px 0 0;font-size:13px;color:var(--mut)}@media(max-width:480px){.wnav{gap:6px}.wnav .nb{padding:0 11px;min-width:0}}
+.wgrid{columns:3 260px;column-gap:16px;margin-top:22px}.wmini{break-inside:avoid;display:block;width:100%;text-align:left;margin:0 0 16px;border:1px solid color-mix(in srgb,var(--wt) 45%,var(--line));border-radius:18px;padding:18px 18px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--wt) 22%,var(--bg)),var(--bg) 70%);cursor:pointer;position:relative;color:var(--ink)}
+.wmini .wmt{display:block;font:400 18px/1.5 var(--serif);white-space:pre-line}.wmini small{display:block;margin-top:10px;color:var(--mut);font-style:italic}.wmini i{position:absolute;top:10px;right:14px;font-style:normal;color:#b5524a}
+.wempty{max-width:620px;margin:40px auto;text-align:center}.wq{font:italic 400 26px/1.45 var(--serif);margin:0 0 18px}
+.wform{max-width:700px;margin:24px 0}.wform textarea{width:100%;box-sizing:border-box;font:400 20px/1.6 var(--serif);border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);color:var(--ink);resize:vertical}.wform input#wby{width:100%}.wkc{margin-top:6px}.wfb{display:flex;gap:12px;align-items:center;margin-top:18px}
 .sdhint{color:var(--mut);max-width:560px;margin:22px 0 0;line-height:1.55}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:26px 0 60px}
 .lcard{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg);cursor:pointer;min-height:120px;color:var(--ink)}
@@ -1742,6 +1754,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
  bucket:{name:'Bucket list',about:'Places to go, things to learn and experience, people to meet',list:{one:'dream',body:'Notes',check:'',mark:'Did it',felt:true,cats:true}},
+ words:{name:'Words',about:'Quotes, poems and lines that hold you, sorted by feeling'},
  someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished',timeline:true}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
@@ -1756,6 +1769,7 @@ const PICONS={
  trackers:PIC('<path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/>'),
  shopping:PIC('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
  bucket:PIC('<path d="M3 19l6-9 4 5.5 2.5-3L21 19z"/><path d="M17 4l.7 1.6 1.8.2-1.3 1.2.4 1.8-1.6-.9-1.6.9.4-1.8-1.3-1.2 1.8-.2z"/>'),
+ words:PIC('<path d="M7 7.5c-2 0-3 1.4-3 3.2 0 1.7 1.2 2.8 2.7 2.8.2 2-1 3.6-2.4 4.5M15 7.5c-2 0-3 1.4-3 3.2 0 1.7 1.2 2.8 2.7 2.8.2 2-1 3.6-2.4 4.5"/><path d="M18 5.5l.5 1.2 1.3.1-1 .9.3 1.3-1.1-.7-1.1.7.3-1.3-1-.9 1.3-.1z"/>'),
  someday:PIC('<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4.5-3.5 7-8 7z"/><path d="M12 15.5c0-3-2.3-5.5-7-5.5 0 3.5 2.8 5.5 7 5.5z"/>'),
  projects:PIC('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
  recipes:PIC('<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/>'),
@@ -1800,10 +1814,42 @@ function render(){
  renderBrand();
  const v=S.view;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
  heroIcon();
 }
+/* ---------- Words: quotes and poems that hold you ---------- */
+const WKINDS=[['courage','Courage','#d9a066'],['grace','Grace','#c7a6c9'],['gratitude','Gratitude','#e3c76a'],['calm','Calm','#9fc3c7'],['hope','Hope','#b8d69a'],['love','Love','#e0a9a0'],['strength','Strength','#a7b59a'],['rest','Rest','#a9b4cf'],['joy','Joy','#f0d36a']];
+const WP=()=>lpath('words');
+const wTint=w=>{const k=(w.cats||[])[0],f=WKINDS.find(x=>x[0]===k);return f?f[2]:'#cfc6b4'};
+const wName=k=>{const f=WKINDS.find(x=>x[0]===k);return f?f[1]:k.charAt(0).toUpperCase()+k.slice(1)};
+function wList(){const C=cache[WP()],f=S.wf||'';let L=(C.items||[]);if(f==='fav')L=L.filter(w=>w.fav);else if(f)L=L.filter(w=>(w.cats||[]).includes(f));return L}
+function wFormHTML(w){const cats=(w&&w.cats)||(S.wf&&S.wf!=='fav'?[S.wf]:[]),extra=[...new Set((cache[WP()].items||[]).flatMap(x=>x.cats||[]))].filter(k=>!WKINDS.some(x=>x[0]===k));
+ return `<form id="wform" class="wform"><label class="fld"><span>Words</span><textarea id="wtext" rows="5" required placeholder="A line, a quote or a whole poem…">${esc((w&&w.text)||'')}</textarea></label>
+<label class="fld"><span>By, or where it's from (optional)</span><input id="wby" value="${esc((w&&w.by)||'')}" placeholder="Mary Oliver, my grandmother, a book, me" autocomplete="off"></label>
+<div class="fld"><span>What it holds for you</span><div class="mchips wkc" role="group" aria-label="Feelings">${[...WKINDS.map(x=>x[0]),...extra].map(k=>`<button type="button" data-act="w-cat" data-k="${esc(k)}" aria-pressed="${cats.includes(k)}">${esc(wName(k))}</button>`).join('')}<input class="fadd" id="wnewcat" placeholder="+ your own word" aria-label="Add your own feeling"></div></div>
+<input type="hidden" id="wcats" value="${esc(cats.join(','))}"><div class="wfb"><button class="btn pri">${w?'Save':'Keep these words'}</button><button type="button" class="btn ghost" data-act="w-cancel">Cancel</button>${w?`<button type="button" class="lnk" data-act="w-del" style="margin-left:auto">Delete</button>`:''}</div></form>`}
+function renderWords(){const p=WP();
+ if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your words…</p>';load(p,{items:[]}).then(()=>S.view==='words'&&render());return}
+ const all=cache[p].items||[],L=wList(),mode=S.wmode||'read';
+ if(S.wi==null||S.wi>=L.length)S.wi=0;const w=L[S.wi];
+ const used=[...new Set(all.flatMap(x=>x.cats||[]))],kinds=[...WKINDS.map(x=>x[0]).filter(k=>used.includes(k)),...used.filter(k=>!WKINDS.some(x=>x[0]===k))];
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Words</h1><p class="sub">${all.length?`${all.length} piece${all.length===1?'':'s'} that hold you`:'Quotes, poems and lines that hold you'}</p></div><div class="hctl"><div class="seg" role="group" aria-label="View"><button data-act="w-mode" data-m="read" aria-pressed="${mode==='read'}">Read</button><button data-act="w-mode" data-m="all" aria-pressed="${mode==='all'}">Collection</button></div><button class="nb" data-act="w-new">+ Add words</button></div></div>`;
+ const chips=all.length?`<div class="mchips wfil" role="group" aria-label="Show">${[['','All'],['fav','♥ Favorites'],...kinds.map(k=>[k,wName(k)])].map(([k,n])=>`<button type="button" data-act="w-f" data-k="${esc(k)}" aria-pressed="${(S.wf||'')===k}">${esc(n)}</button>`).join('')}</div>`:'';
+ let body='';
+ if(S.wedit!=null){const ew=S.wedit==='new'?null:all.find(x=>x.id===S.wedit);body=wFormHTML(ew)}
+ else if(!all.length)body=`<div class="wempty"><p class="wq">“Keep the words that steady you close, and come back to them often.”</p><p class="mut">Add a quote, a poem, a line from a friend, or something you wrote yourself. Sort them by what they hold for you, like courage, grace or gratitude, and open this page whenever you need them.</p><button class="btn pri" data-act="w-new">+ Add your first words</button></div>`;
+ else if(mode==='read'){body=w?`<article class="wcard" style="--wt:${wTint(w)}" id="wcard"><div class="wtext${w.text.length>260?' long':''}">${esc(w.text).replace(/\n/g,'<br>')}</div>${w.by?`<p class="wby">${esc(w.by)}</p>`:''}${(w.cats||[]).length?`<p class="wcats">${w.cats.map(k=>`<span>${esc(wName(k))}</span>`).join('')}</p>`:''}
+<div class="wnav"><button class="nb" data-act="w-prev" aria-label="Previous">‹</button><button class="nb wfav${w.fav?' on':''}" data-act="w-fav" aria-pressed="${!!w.fav}" aria-label="Favorite">${w.fav?'♥':'♡'}</button><button class="nb" data-act="w-shuf">Another</button><button class="nb" data-act="w-edit" aria-label="Edit">Edit</button><button class="nb" data-act="w-next" aria-label="Next">›</button></div><p class="wpos">${S.wi+1} of ${L.length}</p></article>`:`<p class="empty">Nothing here yet for this feeling.</p>`}
+ else body=`<div class="wgrid">${L.map((x,i)=>`<button class="wmini" style="--wt:${wTint(x)}" data-act="w-open" data-i="${i}"><span class="wmt">${esc(x.text.length>220?x.text.slice(0,220)+'…':x.text)}</span>${x.by?`<small>${esc(x.by)}</small>`:''}${x.fav?'<i>♥</i>':''}</button>`).join('')}</div>`;
+ $('#view').innerHTML=`<div class="wrap words" style="padding-bottom:70px">${S.wedit==null?chips:''}${body}</div>`;
+ const c=$('#wcard');if(c){let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){wStep(dx<0?1:-1)}},{passive:true})}}
+function wStep(n){const L=wList();if(!L.length)return;S.wi=(S.wi+n+L.length)%L.length;render()}
+document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const t=$('#wtext').value.trim();if(!t)return;const C=cache[WP()],cats=$('#wcats').value.split(',').filter(Boolean),by=$('#wby').value.trim();
+ if(S.wedit==='new'){C.items.unshift({id:uid(),text:t,by,cats,fav:false,at:Date.now()});S.wf='';S.wi=0;S.wmode='read'}else{const w=C.items.find(x=>x.id===S.wedit);if(w)Object.assign(w,{text:t,by,cats})}
+ S.wedit=null;save(WP());render();toast('Kept')});
+document.addEventListener('keydown',e=>{if(e.target.id==='wnewcat'&&e.key==='Enter'){e.preventDefault();const k=e.target.value.trim().toLowerCase();if(!k)return;const h=$('#wcats'),A=h.value.split(',').filter(Boolean);if(!A.includes(k))A.push(k);h.value=A.join(',');const b=document.createElement('button');b.type='button';b.dataset.act='w-cat';b.dataset.k=k;b.setAttribute('aria-pressed','true');b.textContent=wName(k);e.target.before(b);e.target.value=''}
+ if(S.view==='words'&&S.wedit==null&&(S.wmode||'read')==='read'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')wStep(1);if(e.key==='ArrowLeft')wStep(-1)}});
 function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.querySelector('#hero h1');if(h){if(!h.querySelector('.hpi'))h.insertAdjacentHTML('afterbegin',`<span class="hpi">${ic}</span>`);return}
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
 function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
@@ -1962,6 +2008,17 @@ document.addEventListener('click',e=>{
  case'tk-rdel':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.rows.findIndex(x=>x.id===b.closest('tr').dataset.rid);if(i<0)break;const[x]=t.rows.splice(i,1);save(TKP);render();toast('Removed one',{label:'Undo',fn:()=>{t.rows.splice(i,0,x);save(TKP);render()}});break}
  case'tk-del':{const L=cache[TKP].items,i=L.findIndex(x=>x.id===S.tk);if(i<0)break;const[x]=L.splice(i,1);save(TKP);S.tk=null;render();toast(`Deleted ${x.name||'tracker'}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(TKP);S.tk=x.id;render()}});break}
  case'l-back':S.lsel[S.view]=null;render();break;
+ case'w-mode':S.wmode=b.dataset.m;S.wedit=null;render();break;
+ case'w-new':S.wedit='new';render();scrollTo(0,0);setTimeout(()=>{const t=$('#wtext');t&&t.focus()},50);break;
+ case'w-edit':{const w=wList()[S.wi];if(w){S.wedit=w.id;render();scrollTo(0,0)}break}
+ case'w-cancel':S.wedit=null;render();break;
+ case'w-del':{const C=cache[WP()],i=C.items.findIndex(x=>x.id===S.wedit);if(i>=0){const [w]=C.items.splice(i,1);S.wedit=null;save(WP());render();toast('Deleted',{label:'Undo',fn:()=>{C.items.splice(i,0,w);save(WP());render()}})}break}
+ case'w-cat':{const h=$('#wcats'),A=h.value.split(',').filter(Boolean),k=b.dataset.k,i=A.indexOf(k);if(i>=0)A.splice(i,1);else A.push(k);h.value=A.join(',');b.setAttribute('aria-pressed',i<0);break}
+ case'w-f':S.wf=b.dataset.k;S.wi=0;render();break;
+ case'w-prev':wStep(-1);break;case'w-next':wStep(1);break;
+ case'w-shuf':{const L=wList();if(L.length>1){let j;do{j=Math.floor(Math.random()*L.length)}while(j===S.wi);S.wi=j;render()}break}
+ case'w-fav':{const w=wList()[S.wi];if(w){w.fav=!w.fav;save(WP());render()}break}
+ case'w-open':S.wi=+b.dataset.i;S.wmode='read';render();scrollTo(0,0);break;
  case'cov-find':{const t=S.trip&&tripById(S.trip);if(!t)return;b.disabled=true;const was=b.textContent;b.textContent='Looking…';(async()=>{try{const ok=await coverFind(t);if(ok){save('planner/trips');render()}else{b.disabled=false;b.textContent=was;toast(`No photo found for ${tripQ(t)}. Try renaming the trip to the place, or upload your own.`)}}catch(err){console.error(err);b.disabled=false;b.textContent=was;toast("Couldn't reach the photo search right now.")}})();break}
  case'cov-del':{const t=S.trip&&tripById(S.trip);if(!t)return;if(t.cover&&!/^https:|^data:/.test(t.cover)&&S.sb)S.sb.storage.from('photos').remove([t.cover]).catch(()=>{});delete t.cover;delete t.coverBy;save('planner/trips');render();break}
  case'ph-del':{const c=curList();if(!c||!c.it)return;imgDel(c.it,b.dataset.slot);save(lpath(c.key));render();break}
