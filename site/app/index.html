@@ -593,6 +593,31 @@ dialog .fld{margin-bottom:12px}
  .itin .tday .cell:has(li)::before{content:none}
  .itin .tday .tam::before{content:'☀︎  Daytime'!important;display:flex!important}.itin .tday .tpm::before{content:'☾  Evening'!important;display:flex!important}
 }
+
+/* Words: warm paper feel */
+.wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
+html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
+html[data-view=words] .hpi{color:#ffe3b8}
+html[data-view=words] body{background:#fbf4ea}
+.words .mchips button{background:rgba(255,252,246,.75);border-color:#ead9c4;color:#4a3d33}
+.words .mchips button[aria-pressed="true"]{background:#5b4636;border-color:#5b4636;color:#fff8ee}
+.wdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wt);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.wcard{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--wt) 30%,#fffaf2) 0%,#fffaf2 62%)!important;border:1px solid #efdfca!important;border-radius:32px!important;box-shadow:0 40px 70px -40px rgba(120,80,40,.35),0 2px 0 rgba(255,255,255,.7) inset!important;padding-top:clamp(56px,8vw,84px)!important}
+.wmark{position:absolute;top:6px;left:50%;transform:translateX(-50%);font:400 120px/1 var(--serif);color:var(--wt);opacity:.9;pointer-events:none}
+.wcard .wtext{color:#2f2721}
+.wcard .wtext:not(.long){font-style:italic}
+.worn{display:block;width:46px;height:2px;margin:26px auto 0;border-radius:2px;background:var(--wt)}
+.wby{color:#7a6656!important;margin-top:14px!important}
+.wcats span{background:rgba(255,250,242,.8)!important;border-color:#ead9c4!important;color:#8a7462!important}
+.wnav .nb{background:#fffaf2!important;border-color:#ead9c4!important;color:#4a3d33!important}.wnav .nb:hover{border-color:var(--wt)!important}
+.wfav.on{color:#c0574d!important;border-color:#e9b9b1!important}
+.wmini{background:linear-gradient(165deg,color-mix(in srgb,var(--wt) 24%,#fffaf2),#fffaf2 72%)!important;border:1px solid #efdfca!important;border-radius:22px!important;box-shadow:0 18px 34px -28px rgba(120,80,40,.4);padding:16px 20px 16px!important;transition:transform .2s,box-shadow .2s}
+.wmini:hover{transform:translateY(-2px);box-shadow:0 22px 40px -26px rgba(120,80,40,.45)}
+.wmk{display:block;font:400 46px/.8 var(--serif);color:var(--wt);margin:4px 0 2px}
+.wmini .wmt{color:#2f2721}.wmini small{color:#7a6656!important}
+.wkeep{border-color:#8a6a4f!important;color:#6b4f3a!important}.wkeep:hover{background:rgba(138,106,79,.08)!important}.wkeep.kept{border-color:#ead9c4!important;color:#a8927e!important}
+.wempty .wq{color:#4a3d33}.wdintro{color:#7a6656!important}
+.wform textarea{background:#fffaf2!important;border-color:#ead9c4!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -1770,7 +1795,7 @@ const PICONS={
  trackers:PIC('<path d="M4 20V10M10 20V5M16 20v-7M21 20H3"/>'),
  shopping:PIC('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),
  bucket:PIC('<path d="M3 19l6-9 4 5.5 2.5-3L21 19z"/><path d="M17 4l.7 1.6 1.8.2-1.3 1.2.4 1.8-1.6-.9-1.6.9.4-1.8-1.3-1.2 1.8-.2z"/>'),
- words:PIC('<path d="M7 7.5c-2 0-3 1.4-3 3.2 0 1.7 1.2 2.8 2.7 2.8.2 2-1 3.6-2.4 4.5M15 7.5c-2 0-3 1.4-3 3.2 0 1.7 1.2 2.8 2.7 2.8.2 2-1 3.6-2.4 4.5"/><path d="M18 5.5l.5 1.2 1.3.1-1 .9.3 1.3-1.1-.7-1.1.7.3-1.3-1-.9 1.3-.1z"/>'),
+ words:PIC('<path d="M20 4c-6 0-11 4.5-12.5 11.5L7 20"/><path d="M20 4c0 6-3.5 11-10.5 12.5"/><path d="M8.5 13H14M10.5 9.5H17"/>'),
  someday:PIC('<path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4.5-3.5 7-8 7z"/><path d="M12 15.5c0-3-2.3-5.5-7-5.5 0 3.5 2.8 5.5 7 5.5z"/>'),
  projects:PIC('<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'),
  recipes:PIC('<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0z"/><path d="M9 7c0-1.5 1-2 1-3.5M13 7c0-1.5 1-2 1-3.5"/>'),
@@ -1813,7 +1838,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('#mtabs a');if(!a
  if(h!=='#month')setTimeout(()=>scrollTo(0,0),0)});
 function render(){
  renderBrand();
- const v=S.view;renderTabs();renderMini();requestAnimationFrame(miniCheck);
+ const v=S.view;document.documentElement.dataset.view=v;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
  const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
@@ -1838,17 +1863,17 @@ function renderWords(){const p=WP();
  if(S.wi==null||S.wi>=L.length)S.wi=0;const w=L[S.wi];
  const used=[...new Set(all.flatMap(x=>x.cats||[]))],kinds=[...WKINDS.map(x=>x[0]).filter(k=>used.includes(k)),...used.filter(k=>!WKINDS.some(x=>x[0]===k))];
  $('#hero').innerHTML=`<div class="hero"><div><h1>Words</h1><p class="sub">${all.length?`${all.length} piece${all.length===1?'':'s'} that hold you`:'Quotes, poems and lines that hold you'}</p></div><div class="hctl"><div class="seg" role="group" aria-label="View"><button data-act="w-mode" data-m="read" aria-pressed="${mode==='read'}">Read</button><button data-act="w-mode" data-m="all" aria-pressed="${mode==='all'}">Collection</button><button data-act="w-mode" data-m="disc" aria-pressed="${mode==='disc'}">Discover</button></div><button class="nb" data-act="w-new">+ Add words</button></div></div>`;
- const chips=all.length?`<div class="mchips wfil" role="group" aria-label="Show">${[['','All'],['fav','♥ Favorites'],...kinds.map(k=>[k,wName(k)])].map(([k,n])=>`<button type="button" data-act="w-f" data-k="${esc(k)}" aria-pressed="${(S.wf||'')===k}">${esc(n)}</button>`).join('')}</div>`:'';
+ const chips=all.length?`<div class="mchips wfil" role="group" aria-label="Show">${[['','All'],['fav','♥ Favorites'],...kinds.map(k=>[k,wName(k)])].map(([k,n])=>`<button type="button" data-act="w-f" data-k="${esc(k)}" aria-pressed="${(S.wf||'')===k}">${k&&k!=='fav'?`<i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>`:''}${esc(n)}</button>`).join('')}</div>`:'';
  let body='';
  if(S.wedit==null&&mode==='disc'){const df=S.wdf||'',D=df?WLIB.filter(x=>x.cats.includes(df)):WLIB;
-  body=`<p class="mut wdintro">A small library of lines from poets, writers and old texts that anyone may share freely. Tap Keep to add one to your own words.</p><div class="mchips wfil" role="group" aria-label="Feeling">${[['','All'],...WKINDS.filter(k=>WLIB.some(x=>x.cats.includes(k[0]))).map(k=>[k[0],k[1]])].map(([k,n])=>`<button type="button" data-act="wd-f" data-k="${k}" aria-pressed="${df===k}">${n}</button>`).join('')}</div><div class="wgrid">${D.map(x=>{const i=WLIB.indexOf(x),kept=wKept(x.t);return `<div class="wmini wdc" style="--wt:${wTint({cats:x.cats})}"><span class="wmt">${esc(x.t)}</span><small>${esc(x.by)}${x.src&&x.src!==x.by?`, <span>${esc(x.src)}</span>`:''}</small><button type="button" class="wkeep${kept?' kept':''}" data-act="wd-keep" data-i="${i}"${kept?' disabled':''}>${kept?'✓ Kept':'+ Keep'}</button></div>`}).join('')}</div><p class="small mut" style="margin-top:18px">All lines are in the public domain. Translations are noted.</p>`;
-  $('#view').innerHTML=`<div class="wrap words" style="padding-bottom:70px">${body}</div>`;return}
+  body=`<p class="mut wdintro">A small library of lines from poets, writers and old texts that anyone may share freely. Tap Keep to add one to your own words.</p><div class="mchips wfil" role="group" aria-label="Feeling">${[['','All'],...WKINDS.filter(k=>WLIB.some(x=>x.cats.includes(k[0]))).map(k=>[k[0],k[1]])].map(([k,n])=>`<button type="button" data-act="wd-f" data-k="${k}" aria-pressed="${df===k}">${k?`<i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>`:''}${n}</button>`).join('')}</div><div class="wgrid">${D.map(x=>{const i=WLIB.indexOf(x),kept=wKept(x.t);return `<div class="wmini wdc" style="--wt:${wTint({cats:x.cats})}"><span class="wmk" aria-hidden="true">“</span><span class="wmt">${esc(x.t)}</span><small>${esc(x.by)}${x.src&&x.src!==x.by?`, <span>${esc(x.src)}</span>`:''}</small><button type="button" class="wkeep${kept?' kept':''}" data-act="wd-keep" data-i="${i}"${kept?' disabled':''}>${kept?'✓ Kept':'+ Keep'}</button></div>`}).join('')}</div><p class="small mut" style="margin-top:18px">All lines are in the public domain. Translations are noted.</p>`;
+  $('#view').innerHTML=`<div class="wordsbg"><div class="wrap words" style="padding-bottom:70px">${body}</div></div>`;return}
  if(S.wedit!=null){const ew=S.wedit==='new'?null:all.find(x=>x.id===S.wedit);body=wFormHTML(ew)}
  else if(!all.length)body=`<div class="wempty"><p class="wq">“Keep the words that steady you close, and come back to them often.”</p><p class="mut">Add a quote, a poem, a line from a friend, or something you wrote yourself. Sort them by what they hold for you, like courage, grace or gratitude, and open this page whenever you need them.</p><div class="wfb" style="justify-content:center"><button class="btn pri" data-act="w-new">+ Add your first words</button><button class="btn ghost" data-act="w-mode" data-m="disc">Browse Discover</button></div></div>`;
- else if(mode==='read'){body=w?`<article class="wcard" style="--wt:${wTint(w)}" id="wcard"><div class="wtext${w.text.length>260?' long':''}">${esc(w.text).replace(/\n/g,'<br>')}</div>${w.by?`<p class="wby">${esc(w.by)}</p>`:''}${(w.cats||[]).length?`<p class="wcats">${w.cats.map(k=>`<span>${esc(wName(k))}</span>`).join('')}</p>`:''}
+ else if(mode==='read'){body=w?`<article class="wcard" style="--wt:${wTint(w)}" id="wcard"><span class="wmark" aria-hidden="true">“</span><div class="wtext${w.text.length>260?' long':''}">${esc(w.text).replace(/\n/g,'<br>')}</div><span class="worn" aria-hidden="true"></span>${w.by?`<p class="wby">${esc(w.by)}</p>`:''}${(w.cats||[]).length?`<p class="wcats">${w.cats.map(k=>`<span>${esc(wName(k))}</span>`).join('')}</p>`:''}
 <div class="wnav"><button class="nb" data-act="w-prev" aria-label="Previous">‹</button><button class="nb wfav${w.fav?' on':''}" data-act="w-fav" aria-pressed="${!!w.fav}" aria-label="Favorite">${w.fav?'♥':'♡'}</button><button class="nb" data-act="w-shuf">Another</button><button class="nb" data-act="w-edit" aria-label="Edit">Edit</button><button class="nb" data-act="w-next" aria-label="Next">›</button></div><p class="wpos">${S.wi+1} of ${L.length}</p></article>`:`<p class="empty">Nothing here yet for this feeling.</p>`}
- else body=`<div class="wgrid">${L.map((x,i)=>`<button class="wmini" style="--wt:${wTint(x)}" data-act="w-open" data-i="${i}"><span class="wmt">${esc(x.text.length>220?x.text.slice(0,220)+'…':x.text)}</span>${x.by?`<small>${esc(x.by)}</small>`:''}${x.fav?'<i>♥</i>':''}</button>`).join('')}</div>`;
- $('#view').innerHTML=`<div class="wrap words" style="padding-bottom:70px">${S.wedit==null?chips:''}${body}</div>`;
+ else body=`<div class="wgrid">${L.map((x,i)=>`<button class="wmini" style="--wt:${wTint(x)}" data-act="w-open" data-i="${i}"><span class="wmk" aria-hidden="true">“</span><span class="wmt">${esc(x.text.length>220?x.text.slice(0,220)+'…':x.text)}</span>${x.by?`<small>${esc(x.by)}</small>`:''}${x.fav?'<i>♥</i>':''}</button>`).join('')}</div>`;
+ $('#view').innerHTML=`<div class="wordsbg"><div class="wrap words" style="padding-bottom:70px">${S.wedit==null?chips:''}${body}</div></div>`;
  const c=$('#wcard');if(c){let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){wStep(dx<0?1:-1)}},{passive:true})}}
 function wStep(n){const L=wList();if(!L.length)return;S.wi=(S.wi+n+L.length)%L.length;render()}
 document.addEventListener('submit',e=>{if(e.target.id!=='wform')return;e.preventDefault();const t=$('#wtext').value.trim();if(!t)return;const C=cache[WP()],cats=$('#wcats').value.split(',').filter(Boolean),by=$('#wby').value.trim();
