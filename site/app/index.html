@@ -685,6 +685,35 @@ dialog .fld{margin-bottom:12px}
  #view :is(.ideaf,.bkf,.mform,#shf,.xform,.tknew,.cap,.ftot,.dpast){padding:14px;border-radius:18px}
 }
 
+/* Days as day cards, same feel as the trip day by day */
+.ledger{padding-bottom:40px}
+.ledger .lhead{border-bottom:0;padding:6px 0 8px;background:var(--bg)}
+.ledger .lhead .ch{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.ledger .lhead .ch:nth-child(3n+2){color:#a2742a}.ledger .lhead .ch:nth-child(3n+4){color:#56659a}
+.ledger .day{margin:0 0 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 12px 26px -24px rgba(20,40,30,.4)}
+.ledger .day.we{background:var(--card)}
+.ledger .day .dl{background:color-mix(in srgb,var(--acc) 6%,var(--bg));border-right:1px solid var(--line);padding:12px 12px}
+.ledger .day.we .dl{background:color-mix(in srgb,var(--acc) 11%,var(--bg))}
+.ledger .day .dn{font-size:34px}
+.ledger .day .dw{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mut)}
+.ledger .day>.cell{border-left:0;padding:10px 12px}
+.ledger .day>.cell+.cell{border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.ledger .day>.cell:nth-child(3n+2){background:color-mix(in srgb,#e9c46a 9%,var(--card))}
+.ledger .day>.cell:nth-child(3n+3){background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.ledger .day>.cell:nth-child(3n+4){background:color-mix(in srgb,#6f7fb0 9%,var(--card))}
+.ledger .day.today{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent),0 16px 30px -22px rgba(20,40,30,.45)}
+.ledger .day.today .dl{background:color-mix(in srgb,var(--hl) 30%,var(--bg))}
+.ledger .day.today .dw::after{content:' · Today';color:var(--acc)}
+@media(max-width:760px){
+ .ledger .day{flex-wrap:wrap;padding:0;margin:0 0 14px;border-radius:18px}
+ .ledger .day .dl{flex:1 1 100%;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px;align-items:center}
+ .ledger .day .dn{font-size:28px}
+ .ledger .day>.cell,.ledger .day>.cell+.cell{flex:1 1 100%;border:0;margin:6px 10px 0;border-radius:14px;padding:8px 10px}
+ .ledger .day>.cell:last-child{margin-bottom:10px}
+ .ledger .day>.cell::before{font-size:11.5px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+ .ledger .day>.cell:nth-child(3n+2)::before{color:#a2742a}.ledger .day>.cell:nth-child(3n+4)::before{color:#56659a}
+}
+
 /* Words: warm paper feel */
 .wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
 html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
