@@ -743,6 +743,65 @@ dialog .fld{margin-bottom:12px}
 .grow .ic{opacity:.5}
 @media(hover:none){.gstar,.gsec{opacity:.8}}
 @media(max-width:760px){.ggrid{grid-template-columns:1fr}}
+/* Keep in mind */
+.kform{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px 14px;box-shadow:var(--csh);margin:22px 0 22px;display:flex;flex-direction:column;gap:12px}
+.ktabs{display:flex;gap:8px;flex-wrap:wrap}
+.ktabs button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;border-radius:999px;padding:7px 14px 7px 10px;font:inherit;font-size:14.5px;font-weight:600;color:var(--mut);cursor:pointer}
+.ktabs button svg{width:18px;height:18px}
+.ktabs button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#f4f0e6}
+.kin{border:0;border-bottom:1px solid var(--line);background:none;font:500 23px/1.3 var(--serif);color:var(--ink);padding:6px 2px 8px;width:100%;box-sizing:border-box}
+.kin:focus{outline:none;border-color:var(--acc)}
+.kwrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.klab{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);min-width:64px}
+.kchips{display:flex;flex-wrap:wrap;gap:6px}
+.kchips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+.kchips button[aria-pressed=true]{background:color-mix(in srgb,var(--hl) 60%,var(--bg));border-color:color-mix(in srgb,var(--acc) 35%,var(--hl));font-weight:600}
+.kdate{border:1px solid var(--line);border-radius:12px;background:var(--tint);padding:6px 10px;font:inherit}
+.knotein{flex:1 1 260px;border:0;border-radius:12px;background:var(--tint);padding:9px 12px;font:inherit;font-size:15px;color:var(--ink);min-width:0}
+.krep{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+.kfb{display:flex;gap:10px}
+.kboard{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.keep>.kboard:first-child{margin-top:22px}
+.kcol{border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--card) 60%,transparent);padding:0 12px 12px;overflow:hidden}
+.khead{display:flex;align-items:center;gap:8px;margin:0 -12px 12px;padding:13px 18px;font:700 12px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.khead svg{width:18px;height:18px}.khead small{margin-left:auto;font-weight:600;letter-spacing:0;color:var(--mut);font-size:13px}
+.kc-wait .khead{background:color-mix(in srgb,#6f7fb0 12%,var(--bg));color:#56659a}
+.kc-remind .khead{background:color-mix(in srgb,#e9c46a 16%,var(--bg));color:#a2742a}
+.kcard{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 12px 12px 14px;box-shadow:0 10px 22px -20px rgba(20,40,30,.45);margin-bottom:10px}
+.kcard:last-child{margin-bottom:0}
+.kic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center}.kic svg{width:20px;height:20px}
+.k-wait .kic{background:color-mix(in srgb,#6f7fb0 13%,var(--bg));color:#56659a}
+.k-remind .kic{background:color-mix(in srgb,#e9c46a 18%,var(--bg));color:#a2742a}
+.kmain{flex:1;min-width:0}
+.ktitle{border:0;background:none;padding:0;text-align:left;cursor:text;font:500 19px/1.3 var(--serif);color:var(--ink)}
+.kwhen{margin:3px 0 0;font-size:13.5px;color:var(--mut)}
+.knote{margin:6px 0 0;font-size:14.5px;color:var(--ink);opacity:.85}
+.knudge{margin:8px 0 0;font-size:13.5px;color:#8a5a1c;background:color-mix(in srgb,#e9c46a 16%,var(--bg));border-radius:10px;padding:6px 10px;display:inline-block}
+.kcard.late{border-color:color-mix(in srgb,#e9c46a 55%,var(--line))}
+.kacts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.kdone{border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:none;border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--acc);cursor:pointer;white-space:nowrap}
+.kdone:hover{background:var(--tint)}
+.kcard.done{background:color-mix(in srgb,var(--hl) 18%,var(--card))}
+.kcard.done .ktitle .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 4px}
+.kcard.done .kdone{background:var(--hl);border-color:var(--hl);color:var(--hlink)}
+.kcard .ic{opacity:.45}.kcard:hover .ic{opacity:1}
+.kediting{display:block;padding:0;border:0;box-shadow:none;background:none}.kediting .kform{margin:0}
+.kempty{margin:4px 6px 6px;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.ksd{margin-top:28px}
+.ksdl{display:flex;flex-wrap:wrap;gap:10px}
+.ksdc{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:10px 14px;font:500 16px var(--serif);color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 8px 18px -18px rgba(20,40,30,.4)}
+.ksdc small{font:12.5px 'Figtree',sans-serif;color:var(--mut)}.ksdc.add{border-style:dashed;background:none;color:var(--mut);font:14px 'Figtree',sans-serif;justify-content:center}
+.kdonel{margin-top:26px;border:1px solid var(--line);border-radius:20px;padding:4px 14px;background:color-mix(in srgb,var(--card) 50%,transparent)}
+.kdonel summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--mut)}.kdonel summary small{font-weight:400}.kdonel[open]{padding-bottom:12px}
+/* the line on Days */
+.ledger .kstrip{margin:6px 0 12px;scroll-margin-top:calc(72px + 50px)}@media(max-width:700px){.ledger .kstrip{scroll-margin-top:72px}}
+.kstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 10px 22px -20px rgba(20,40,30,.45)}
+.kslab{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:700 12px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);cursor:pointer;padding:4px 6px}.kslab svg{width:17px;height:17px}
+.kschip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px 5px 8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;max-width:100%}
+.kschip svg{width:16px;height:16px;flex:none}.kschip small{color:var(--mut);font-size:12.5px}
+.kschip.k-wait svg{color:#56659a}.kschip.k-remind svg{color:#a2742a}
+.kschip.late{background:color-mix(in srgb,#e9c46a 14%,var(--bg));border-color:color-mix(in srgb,#e9c46a 45%,var(--line))}
+.kschip.more{color:var(--mut);padding-left:12px}
+@media(max-width:760px){.kboard{grid-template-columns:1fr}.kin{font-size:20px}.kcard{padding:12px 10px 10px 12px}.kstrip{margin:12px 0}}
 /* Words: warm paper feel */
 .wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
 html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
@@ -1018,13 +1077,15 @@ function renderMonth(){
  prjMaterialize(k,doc);
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>${mottoOf()?`<p class="gmotto">“${esc(mottoOf())}”</p>`:''}`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
- if(S.mview==='grid'){$('#view').innerHTML=gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
+ if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
+ const ks=k===today.slice(0,7)?keepStrip():'';
+ if(S.mview==='grid'){$('#view').innerHTML=ks+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
   const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
   const at=`data-scope="m" data-key="${date}"`;
-  rows+=`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
+  rows+=(date===today&&ks?ks:'')+`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
  }
  $('#view').innerHTML=`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
  updateProgress();
@@ -1824,7 +1885,10 @@ const QSOME=/\b(some ?day|at some point|eventually|one of these days|when i (?:h
 function qSomeText(t){return t.replace(/\b(?:to|on|in)\s+(?:the\s+|my\s+)?some ?day(?: list)?\b/ig,' ').replace(QSOME,' ').replace(/^\s*(?:i (?:want|need|would like|'d like) to|i should)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.]+|[\s,.]+$/g,'').replace(/^./,c=>c.toUpperCase())}
 const qSaid=raw=>{for(const[re,d]of QSAY)if(re.test(raw))return d;return null};
 const qUnsay=raw=>{let t=raw;QSAY.forEach(([re])=>t=t.replace(re,' '));return t.replace(/^\s*(?:please\s+)?(?:add|put|save)\s+/i,'').replace(/\s{2,}/g,' ').trim()};
-function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
+const QKEEP=/^\s*(?:please\s+)?(?:remind me(?: to)?|don'?t (?:let me )?forget(?: to)?|remember to)\b|\b(?:waiting (?:for|on)|expecting (?:a|the|my))\b|잊지\s*말|기다리(?:는|고)/i;
+const qKeepKind=raw=>/\b(?:waiting (?:for|on)|expecting)\b|기다리/i.test(raw)?'wait':'remind';
+function qKeepText(t){return t.replace(/^\s*(?:please\s+)?(?:remind me(?: to)?|don'?t (?:let me )?forget(?: to)?|remember to|i'?m\s+)?/i,'').replace(/\b(?:waiting (?:for|on)|expecting)\s+/i,'').replace(/\b(this week|next week|this month)\b/gi,' ').replace(/\s{2,}/g,' ').replace(/^[\s,.]+|[\s,.]+$/g,'').replace(/^(?:the|my|a|an)\s+(?=\S)/i,'').replace(/^./,c=>c.toUpperCase())}
+function qDestGuess(p,raw){const said=qSaid(raw);if(said)return said;if(QKEEP.test(raw))return'keep';const st=cache['planner/settings']||{},learn=st.qad||{},toks=qTok(raw);
  for(const w of toks)if(learn[w]){const d=learn[w];if(d==='finance'&&!p.amt)continue;if(d==='notes'||d==='someday'||d==='bucket'||d==='media'||d==='month'||d==='finance'||d==='travel'||d==='shop'||qTripsList().some(t=>'trip:'+t.id===d))return d}
  if(!QSPEND.test(raw)&&(QSHOP.test(raw)||(p.amt&&/\b(about|around|roughly|maybe|~)\s*\$|\$\s?\d[\d,.]*\s*(?:or so|ish)\b|\bnext month\b/i.test(raw))))return'shop';
  if(p.amt&&!p.dl&&(QSPEND.test(raw)||!p.has||p.dd<=today))return'finance';
@@ -1844,8 +1908,8 @@ function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dE
  clearInterval(Q.poll);Q.poll=setInterval(()=>{if(!$('#qad').open){clearInterval(Q.poll);return}if($('#qai').value!==Q.raw)qaPreview()},350)}
 function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
  if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
- if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:Q.dest==='someday'?qSomeText(qParse.clean(raw)):Q.dest==='bucket'?qSomeText(qParse.clean(raw).replace(/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?bucket ?list\b/ig,' ').replace(/버킷\s*리스트\s*(에|으로|로)?/g,' ')):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping'],['someday','Someday'],['bucket','Bucket list']];
+ if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:Q.dest==='keep'?qKeepText(qParse.clean(raw)):Q.dest==='someday'?qSomeText(qParse.clean(raw)):Q.dest==='bucket'?qSomeText(qParse.clean(raw).replace(/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?bucket ?list\b/ig,' ').replace(/버킷\s*리스트\s*(에|으로|로)?/g,' ')):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
+ const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping'],['keep','Keep in mind'],['someday','Someday'],['bucket','Bucket list']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
  $('#qashop').hidden=Q.dest!=='shop';if(Q.dest==='shop'&&!Q.shEdited){const sp=qShop(raw,p);$('#qasfor').value=sp.for;$('#qasp').value=sp.price;$('#qasw').value=sp.when;$('#qasd').value=sp.date}
  $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
@@ -1882,6 +1946,8 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
   toast(`Saved to Shopping${added}`,{label:'Undo',fn:()=>{const L=cache[SHP].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(SHP);render()}});return}
  if(Q.dest==='bucket'){$('#qad').close();const bp=lpath('bucket');if(!cache[bp])await load(bp,{items:[]});const x={id:uid(),title:text,body:'',tasks:[],cat:bcGuess(text),at:Date.now()};cache[bp].items.push(x);save(bp);let added='';if(!getMenu().includes('bucket')){setMenu([...getMenu(),'bucket']);added=' (added it to your menu)'}if(S.view==='bucket')render();
   toast(`Saved to Bucket list · ${bcName(x.cat)}${added}`,{label:'Undo',fn:()=>{const L=cache[bp].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(bp);render()}});return}
+ if(Q.dest==='keep'){$('#qad').close();const kp=KP();if(!cache[kp])await load(kp,{items:[]});const rw=$('#qai').value||'',w=/\bnext week\b/i.test(rw)?'next':/\bthis month\b/i.test(rw)?'month':/\bthis week\b/i.test(rw)?'week':'';const by=w?kByFor(w):(Q.p&&Q.p.has&&Q.p.dd)||'';const it={id:uid(),kind:qKeepKind(rw),t:text,by,w,note:'',every:/\bevery week\b|매주/i.test(rw)?'week':'',done:false,at:Date.now()};if(it.every&&!it.by)it.by=kWeekEnd(today);cache[kp].items.push(it);save(kp);let added='';if(!getMenu().includes('keep')){setMenu([...getMenu(),'keep']);added=' (added it to your menu)'}if(S.view==='keep'||S.view==='month')render();
+  toast(`Keeping “${text}” in mind${added}`,{label:'Undo',fn:()=>{const L=cache[kp].items,i=L.indexOf(it);if(i>=0)L.splice(i,1);save(kp);render()}});return}
  if(Q.dest==='someday'){$('#qad').close();const sp=lpath('someday');if(!cache[sp])await load(sp,{items:[]});const x={id:uid(),title:text,body:'',tasks:[],at:Date.now()};cache[sp].items.push(x);save(sp);let added='';if(!getMenu().includes('someday')){setMenu([...getMenu(),'someday']);added=' (added Someday to your menu)'}if(S.view==='someday')render();
   toast(`Saved to Someday${added}`,{label:'Undo',fn:()=>{const L=cache[sp].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(sp);render()}});return}
  if(Q.dest==='travel'){$('#qad').close();const L=ideas(),it={id:uid(),t:text,where:$('#qaw').value.trim(),d:false,at:Date.now()};L.push(it);save('planner/trips');if(S.view==='travel')render();
@@ -1958,6 +2024,7 @@ function renderBrand(){
   let done=false;const fin=ok=>{if(done)return;done=true;if(ok){cache['planner/settings'].motto=i.value.trim();save('planner/settings')}renderBrand();tabsFit()};
   i.addEventListener('keydown',e=>{if(e.isComposing)return;if(e.key==='Enter')fin(true);if(e.key==='Escape')fin(false)});i.addEventListener('blur',()=>fin(true))};
 }
+function keepMigrate(){const st=cache['planner/settings'];if(!st||st.keepMig)return;st.keepMig=1;if(Array.isArray(st.menu)&&st.menu.includes('someday')&&!st.menu.includes('keep'))st.menu=st.menu.map(k=>k==='someday'?'keep':k);save('planner/settings')}
 const mottoOf=()=>((cache['planner/settings']||{}).motto||'').trim();
 /* ---------- pages menu ---------- */
 const PAGES={month:{name:'Days',about:'Your days, with everything in one place'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{name:'Notes',about:'Little things to remember'},
@@ -1967,6 +2034,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
  bucket:{name:'Bucket list',about:'Places to go, things to learn and experience, people to meet',list:{one:'dream',body:'Notes',check:'',mark:'Did it',felt:true,cats:true}},
  words:{name:'Words',about:'Quotes, poems and lines that hold you, sorted by feeling'},
+ keep:{name:'Keep in mind',about:'Things you’re waiting for and little reminders, so nothing slips'},
  someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished',timeline:true}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
@@ -1974,6 +2042,7 @@ const PIC=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strok
 const FICON={who:PIC('<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/>'),go:PIC('<path d="M3 20h18"/><path d="M4.5 13.5l3 2.2 12-5.2a1.8 1.8 0 0 0-1.4-3.3l-4 1.6-5-3.3-1.8.8 3.2 3.9-3.6 1.5-2-1.2-1.4.6z"/>'),back:PIC('<path d="M3 20h18"/><path d="M5 9.5l2.2 1 1.2 3.4 11.2 3.2a1.6 1.6 0 0 0 .8-3.1l-4-1.2-2.4-5.6-1.9-.5.6 4.9-3.6-1-1-2.2z"/>'),month:PIC('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),money:PIC('<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/>'),link:PIC('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),note:PIC('<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6"/>')};
 const MKIC={Show:PIC('<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 21h6M12 17v4"/>'),Movie:PIC('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 5l1.5 4.5M13 5l1.5 4.5"/>'),Book:PIC('<path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/>'),Podcast:PIC('<rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),Other:PIC('<path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/>')};
 const PICONS={
+ keep:PIC('<path d="M12 3.5a6 6 0 0 1 6 6c0 4.5-6 11-6 11s-6-6.5-6-11a6 6 0 0 1 6-6z"/><circle cx="12" cy="9.5" r="2.2"/>'),
  month:PIC('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/>'),
  travel:PIC('<path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/>'),
  notes:PIC('<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M9 11h6M9 14.5h6M9 18h4"/>'),
@@ -2028,10 +2097,71 @@ function render(){
  renderBrand();
  const v=S.view;document.documentElement.dataset.view=v;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords,keep:renderKeep}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
  heroIcon();
 }
+
+/* ---------- Keep in mind: waiting for, and little reminders ---------- */
+const KP=()=>lpath('keep');
+const KKIND={wait:{n:'Waiting for',one:'Waiting for',done:'Arrived',ph:'A check, a package, a reply…',ic:PIC('<path d="M4 7.5h16v11H4z"/><path d="M4 7.5l8 6 8-6"/>')},
+ remind:{n:'Remind me',one:'Reminder',done:'Done',ph:'Call Dad, renew the parking pass…',ic:PIC('<path d="M12 4.5v3M12 20.5a1.6 1.6 0 0 0 1.6-1.6h-3.2a1.6 1.6 0 0 0 1.6 1.6z"/><path d="M6.5 17h11c-1.2-1.4-1.6-2.8-1.6-5.2a3.9 3.9 0 0 0-7.8 0c0 2.4-.4 3.8-1.6 5.2z"/>')}};
+const kWeekEnd=d=>{const x=parse(d),dw=x.getDay();return addDays(d,dw===0?0:7-dw)};
+const kMonthEnd=d=>{const x=parse(d);return ymd(new Date(x.getFullYear(),x.getMonth()+1,0))};
+function kByFor(w){return w==='week'?kWeekEnd(today):w==='next'?addDays(kWeekEnd(today),7):w==='month'?kMonthEnd(today):''}
+function kWhenText(x){if(!x.by)return x.kind==='wait'?'No date yet':'Anytime';
+ const we=kWeekEnd(today),days=Math.round((parse(x.by)-parse(today))/864e5);
+ if(x.by<today)return x.kind==='wait'?`Expected by ${MS[parse(x.by).getMonth()]} ${parse(x.by).getDate()}`:`Was for ${MS[parse(x.by).getMonth()]} ${parse(x.by).getDate()}`;
+ if(x.by===today)return 'Today';
+ if(x.w==='week'||(!x.w&&x.by<=we))return x.kind==='wait'?(x.w==='week'?'Expected this week':`Expected by ${WD[parse(x.by).getDay()]}, ${MS[parse(x.by).getMonth()]} ${parse(x.by).getDate()}`):(x.w==='week'?'This week':`By ${WD[parse(x.by).getDay()]}, ${MS[parse(x.by).getMonth()]} ${parse(x.by).getDate()}`);
+ if(x.w==='next')return x.kind==='wait'?'Expected next week':'Next week';
+ if(x.w==='month')return x.kind==='wait'?'Expected this month':'This month';
+ return `${x.kind==='wait'?'Expected by':'By'} ${MS[parse(x.by).getMonth()]} ${parse(x.by).getDate()}${days>200?`, ${parse(x.by).getFullYear()}`:''}`}
+function kRoll(){const C=cache[KP()];if(!C)return;let ch=false;(C.items||[]).forEach(x=>{if(x.every==='week'&&x.by&&x.by<today){while(x.by<today)x.by=addDays(x.by,7);x.done=false;x.doneAt='';ch=true}});if(ch)save(KP())}
+const kLate=x=>!x.done&&x.by&&x.by<today;
+const kSoon=x=>!x.done&&(!x.by?false:x.by<=kWeekEnd(today));
+function kCard(x){const K=KKIND[x.kind]||KKIND.remind,late=kLate(x);
+ const nudge=late?(x.kind==='wait'?'Still waiting? Maybe worth a check-in.':'Still on your mind? Do it when you can, or pick a new time.'):'';
+ if(S.kedit===x.id)return `<article class="kcard k-${x.kind} kediting" data-kid="${esc(x.id)}">${kFormHTML(x)}</article>`;
+ return `<article class="kcard k-${x.kind}${x.done?' done':''}${late?' late':''}" data-kid="${esc(x.id)}">
+<span class="kic" aria-hidden="true">${K.ic}</span>
+<div class="kmain"><button type="button" class="ktitle" data-act="k-edit" title="Edit"><span class="hl">${esc(x.t)}</span></button>
+<p class="kwhen">${x.done?`${K.done} ${x.doneAt?`${MS[parse(x.doneAt).getMonth()]} ${parse(x.doneAt).getDate()}`:''}${x.every==='week'?' · back next week':''}`:esc(kWhenText(x))}${!x.done&&x.every==='week'?' · every week':''}</p>
+${x.note?`<p class="knote">${esc(x.note)}</p>`:''}${nudge?`<p class="knudge">${nudge}</p>`:''}</div>
+<div class="kacts"><button type="button" class="kdone" data-act="k-done" aria-pressed="${!!x.done}">${x.done?'✓ '+K.done:K.done+'?'}</button><button class="ic" data-act="k-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></div></article>`}
+function kFormHTML(x){const kind=x?x.kind:(S.kkind||'wait'),w=x?(x.w||(x.by?'date':'none')):(S.kw||'week');
+ const chips=[['week','This week'],['next','Next week'],['month','This month'],['date','Pick a date'],['none','No date']];
+ return `<form class="kform${x?' kf-edit':''}" data-kf="${x?esc(x.id):''}" autocomplete="off">
+${x?'':`<div class="ktabs" role="group" aria-label="Kind">${Object.entries(KKIND).map(([k,K])=>`<button type="button" data-act="k-kind" data-v="${k}" aria-pressed="${kind===k}"><span aria-hidden="true">${K.ic}</span>${K.n}</button>`).join('')}</div>`}
+<input class="kin" name="t" required value="${esc(x?x.t:'')}" placeholder="${esc(KKIND[kind].ph)}" aria-label="What to keep in mind">
+<div class="kwrow"><span class="klab">${kind==='wait'?'Expect it':'When'}</span><div class="kchips" role="group" aria-label="When">${chips.map(([k,n])=>`<button type="button" data-act="k-w" data-v="${k}" aria-pressed="${w===k}">${n}</button>`).join('')}</div>
+<input type="date" name="d" class="kdate"${w==='date'?'':' hidden'} value="${esc(x&&x.by&&w==='date'?x.by:'')}" aria-label="Date"></div>
+<div class="kwrow"><input class="knotein" name="note" value="${esc(x?x.note||'':'')}" placeholder="A note, if it helps (claim number, who to call…)" aria-label="Note">
+${kind==='remind'?`<label class="krep"><input type="checkbox" name="every"${x&&x.every==='week'?' checked':''}> Every week</label>`:''}</div>
+<div class="kfb"><button class="btn pri">${x?'Save':'Keep it in mind'}</button>${x?'<button type="button" class="btn ghost" data-act="k-cancel">Cancel</button>':''}</div></form>`}
+function renderKeep(){const p=KP();
+ if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(p,{items:[]}).then(()=>S.view==='keep'&&render());return}
+ const sp=lpath('someday');if(!cache[sp]&&!S.sdLoad){S.sdLoad=true;load(sp,{items:[]}).then(()=>S.view==='keep'&&render())}
+ kRoll();const all=cache[p].items||[],open=all.filter(x=>!x.done||x.every==='week'&&x.done&&x.by>=today),done=all.filter(x=>x.done&&!(x.every==='week'&&x.by>=today)).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
+ const ord=(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.by||'9999').localeCompare(b.by||'9999')||(a.at||0)-(b.at||0);
+ const W=open.filter(x=>x.kind==='wait').sort(ord),R=open.filter(x=>x.kind!=='wait').sort(ord);
+ const wn=W.filter(x=>!x.done).length,rn=R.filter(x=>!x.done).length;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Keep in mind</h1><p class="sub">${wn||rn?[wn?`Waiting for ${wn} thing${wn===1?'':'s'}`:'',rn?`${rn} reminder${rn===1?'':'s'}`:''].filter(Boolean).join(' · '):'Things you’re waiting for, and little reminders'}</p></div></div>`;
+ const col=(k,L)=>{const K=KKIND[k];return `<section class="kcol kc-${k}"><h2 class="khead"><span aria-hidden="true">${K.ic}</span>${K.n}<small>${L.filter(x=>!x.done).length||''}</small></h2>${L.length?L.map(kCard).join(''):`<p class="kempty">${k==='wait'?'Nothing on the way right now. When you’re expecting a check, a package or a reply, add it here so you’ll notice if it doesn’t come.':'No reminders yet. Little things like “call Dad this week” live here, and show up at the top of Days.'}</p>`}</section>`};
+ const SD=(cache[sp]&&cache[sp].items||[]).filter(x=>!x.did);
+ $('#view').innerHTML=`<div class="wrap keep">${S.kedit?'':kFormHTML(null)}
+<div class="kboard">${col('wait',W)}${col('remind',R)}</div>
+${SD.length?`<section class="ksd"><h2 class="gh">Someday to-dos</h2><div class="ksdl">${SD.map(x=>`<button type="button" class="ksdc" data-act="k-sd" data-id="${esc(x.id)}"><span class="hl">${esc(x.title||'Untitled')}</span>${x.plan?`<small>On ${esc(fmtLong(x.plan.date))}</small>`:''}</button>`).join('')}<button type="button" class="ksdc add" data-act="k-sd" data-id="">Open Someday</button></div></section>`:''}
+${done.length?`<details class="kdonel"><summary>Taken care of <small>${done.length}</small></summary>${done.slice(0,30).map(kCard).join('')}</details>`:''}</div>`}
+function keepStrip(){const C=cache[KP()];if(!C)return '';kRoll();const L=(C.items||[]).filter(x=>!x.done&&(kLate(x)||kSoon(x))).sort((a,b)=>(a.by||'').localeCompare(b.by||''));if(!L.length)return '';
+ const show=L.slice(0,4);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').toLowerCase())}</small></button>`).join('')}${L.length>4?`<button type="button" class="kschip more" data-act="k-goto">+${L.length-4} more</button>`:''}</div>`}
+document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('kform'))return;e.preventDefault();
+ const C=cache[KP()],t=f.t.value.trim();if(!t)return;const id=f.dataset.kf,x=id?C.items.find(q=>q.id===id):null;
+ const w=(f.querySelector('[data-act=k-w][aria-pressed=true]')||{}).dataset?.v||'none';let by=w==='date'?(f.d.value||''):kByFor(w);const ww=w==='date'||w==='none'?'':w;
+ const every=f.every&&f.every.checked?'week':'';if(every&&!by)by=kWeekEnd(today);
+ if(x){Object.assign(x,{t,by,w:ww,note:f.note.value.trim(),every});S.kedit=null;save(KP());render();return}
+ const kind=S.kkind||'wait',it={id:uid(),kind,t,by,w:ww,note:f.note.value.trim(),every,done:false,at:Date.now()};C.items.push(it);save(KP());render();
+ toast(`Keeping “${t}” in mind`,{label:'Undo',fn:()=>{const i=C.items.indexOf(it);if(i>=0)C.items.splice(i,1);save(KP());render()}});const n=$('.keep .kin');n&&n.focus()});
 /* ---------- Words: quotes and poems that hold you ---------- */
 const WKINDS=[['courage','Courage','#d9a066'],['grace','Grace','#c7a6c9'],['gratitude','Gratitude','#e3c76a'],['calm','Calm','#9fc3c7'],['hope','Hope','#b8d69a'],['love','Love','#e0a9a0'],['strength','Strength','#a7b59a'],['rest','Rest','#a9b4cf'],['joy','Joy','#f0d36a']];
 const WP=()=>lpath('words');
@@ -2073,7 +2203,7 @@ function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.queryS
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
 function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
-function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
+function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
 addEventListener('hashchange',route);
@@ -2185,6 +2315,14 @@ document.addEventListener('click',e=>{
  case'd-feelopen':S.dfeel=S.dfeel===b.dataset.dd?null:b.dataset.dd;{const y=scrollY;render();scrollTo(0,y)}break;
  case'd-jump':{const dd=b.dataset.dd,doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]&&!(S.dmonth===today.slice(0,7)&&dd===today.slice(8))){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()};render()}const el=document.getElementById('dd-'+dd);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const ta=el.querySelector('textarea');ta&&ta.focus({preventScroll:true})}break}
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'k-kind':S.kkind=b.dataset.v;{const f=b.closest('form');const v=f.t.value,n=f.note.value,w=(f.querySelector('[data-act=k-w][aria-pressed=true]')||{}).dataset?.v;render();const g=$('.keep .kform');if(g){g.t.value=v;g.note.value=n;if(w){g.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===w));g.d.hidden=w!=='date'}g.t.focus()}}break;
+ case'k-w':{const f=b.closest('form');f.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.d.hidden=b.dataset.v!=='date';if(!f.dataset.kf)S.kw=b.dataset.v;if(b.dataset.v==='date')f.d.focus();break}
+ case'k-done':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x)break;x.done=!x.done;x.doneAt=x.done?today:'';save(KP());render();break}
+ case'k-del':{const L=cache[KP()].items,i=L.findIndex(q=>q.id===b.closest('[data-kid]').dataset.kid);if(i<0)break;const[x]=L.splice(i,1);save(KP());render();toast(`Removed “${x.t}”`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(KP());render()}});break}
+ case'k-edit':S.kedit=b.closest('[data-kid]').dataset.kid;render();{const i=$('.kf-edit .kin');i&&i.focus()}break;
+ case'k-cancel':S.kedit=null;render();break;
+ case'k-goto':if(getMenu().includes('keep'))location.hash='#keep';else{S.view='keep';render()}scrollTo(0,0);break;
+ case'k-sd':if(b.dataset.id)S.lsel.someday=b.dataset.id;else S.lsel.someday=null;if(getMenu().includes('someday'))location.hash='#someday';else{S.view='someday';render()}scrollTo(0,0);break;
  case'sh-mode':S.shmode=b.dataset.v;render();break;
  case'g-got':{const x=gList().find(q=>q.id===b.closest('[data-gid]').dataset.gid);if(x){x.got=!x.got;save(SHP);render()}break}
  case'g-del':{const L=gList(),i=L.findIndex(q=>q.id===b.closest('[data-gid]').dataset.gid);if(i>=0){const[x]=L.splice(i,1);save(SHP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(SHP);render()}})}break}
@@ -2538,6 +2676,7 @@ async function start(session){
   if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),loadShared()]);
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
+ keepMigrate();
  applyTheme(cache['planner/settings'].theme||'forest');$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
@@ -2583,7 +2722,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);status('Saving in this browser only',1);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
