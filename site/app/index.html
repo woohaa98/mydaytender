@@ -801,6 +801,19 @@ dialog .fld{margin-bottom:12px}
 .kschip.k-wait svg{color:#56659a}.kschip.k-remind svg{color:#a2742a}
 .kschip.late{background:color-mix(in srgb,#e9c46a 14%,var(--bg));border-color:color-mix(in srgb,#e9c46a 45%,var(--line))}
 .kschip.more{color:var(--mut);padding-left:12px}
+.kc-get .khead{background:color-mix(in srgb,var(--acc) 11%,var(--bg));color:var(--acc)}
+.k-get .kic{background:color-mix(in srgb,var(--acc) 11%,var(--bg));color:var(--acc)}
+.kcard.ripe{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.kripe{margin:8px 0 0;font-size:13.5px;color:var(--acc);background:var(--tint);border-radius:10px;padding:6px 10px;display:inline-block}
+.kcard.open{flex-wrap:wrap}.kmore{flex:1 1 100%;margin-top:4px;display:flex;flex-direction:column;gap:10px}
+.ksteps{list-style:none;margin:0;padding:0}
+.ksteps li{display:flex;align-items:center}.ksteps li button:first-child{flex:1;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;padding:6px 2px;cursor:pointer}
+.ksteps li.done .gbox{background:var(--hl);border-color:var(--hl)}.ksteps li.done .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:0 3px}
+.kstepin{border:1.5px dashed var(--line);border-radius:12px;background:none;padding:8px 12px;font:inherit;font-size:14.5px;color:var(--ink)}
+.kplan{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--tint);border-radius:14px;padding:10px 12px;font-size:14px}
+.kplan.on{background:color-mix(in srgb,var(--hl) 22%,var(--bg))}
+.kmacts{display:flex;gap:16px}
+@media(min-width:761px){.kboard{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.kboard .kcard{padding:12px 10px 12px 12px;gap:10px}.kboard .kic{width:34px;height:34px}.kboard .ktitle{font-size:18px}}
 @media(max-width:760px){.kboard{grid-template-columns:1fr}.kin{font-size:20px}.kcard{padding:12px 10px 10px 12px}.kstrip{margin:12px 0}}
 /* Words: warm paper feel */
 .wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
@@ -1445,7 +1458,7 @@ function sdPlanHTML(it){const cols=getCols(),st=cache['planner/settings']||{},pc
 async function sdUnplan(it){const pl=it.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)];if(dy&&Array.isArray(dy[pl.col])){const i=dy[pl.col].findIndex(x=>x.id===pl.iid);if(i>=0){dy[pl.col].splice(i,1);save(pp)}}it.plan=null}
 async function sdPlan(it,date,col){if(it.plan)await sdUnplan(it);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),x={id:uid(),t:it.title||'Someday to-do',d:!!it.did,sd:it.id};A.push(x);save(pp);it.plan={date,col,iid:x.id}}
 async function sdSetDone(it,on){it.did=on?(it.plan?it.plan.date:today):'';const pl=it.plan;if(pl){const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],x=dy&&Array.isArray(dy[pl.col])&&dy[pl.col].find(y=>y.id===pl.iid);if(x){x.d=on;save(pp)}}}
-async function sdFromDays(mi,date){const p=lpath('someday');if(!cache[p])await load(p,{items:[]});const it=cache[p].items.find(x=>x.id===mi.sd);if(!it)return;it.did=mi.d?date:'';save(p)}
+async function sdFromDays(mi,date){{if(!cache[KP()])await load(KP(),{items:[]});const k=cache[KP()].items.find(x=>x.id===mi.sd);if(k){k.done=!!mi.d;k.doneAt=mi.d?date:'';save(KP());if(S.view==='keep')render();return}}const p=lpath('someday');if(!cache[p])await load(p,{items:[]});const it=cache[p].items.find(x=>x.id===mi.sd);if(!it)return;it.did=mi.d?date:'';save(p)}
 const BCATS=[['go','Places to go'],['learn','Things to learn'],['do','Things to experience'],['meet','People to meet'],['make','Things to make or create'],['give','Ways to give back'],['other','Something else']];
 const bcName=k=>(BCATS.find(x=>x[0]===k)||BCATS[BCATS.length-1])[1];
 function bcGuess(t){t=(t||'').toLowerCase();
@@ -1909,7 +1922,7 @@ function qaOpen(){Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dE
 function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
  if(!Q.destPicked&&!said)Q.dest=qDestGuess(p,raw);if(Q.dest&&Q.dest.startsWith('trip:'))Q.dest='travel';
  if(!Q.tEdited){const c=Q.dest==='month'?p.text:Q.dest==='finance'?qFinText(p.text):Q.dest==='shop'?qShop(raw,p).t:Q.dest==='keep'?qKeepText(qParse.clean(raw)):Q.dest==='someday'?qSomeText(qParse.clean(raw)):Q.dest==='bucket'?qSomeText(qParse.clean(raw).replace(/\b(?:to|on|in|onto)\s+(?:the\s+|my\s+)?bucket ?list\b/ig,' ').replace(/버킷\s*리스트\s*(에|으로|로)?/g,' ')):qParse.clean(raw);$('#qat').value=Q.dest==='media'?qMedText(c):c}if(!Q.dEdited)$('#qadd').value=p.dd;
- const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping'],['keep','Keep in mind'],['someday','Someday'],['bucket','Bucket list']];
+ const dests=[['month','Days'],['finance','Finance'],['notes','Notes'],['media','Media'],['travel','Travel ideas'],['shop','Shopping'],['keep','Keep in mind'],['someday','To get to'],['bucket','Bucket list']];
  $('#qadest').innerHTML=dests.map(([k,n])=>`<button type="button" class="qacol${k===Q.dest?' on':''}" data-qdest="${esc(k)}" aria-pressed="${k===Q.dest}">${esc(n)}</button>`).join('');
  $('#qashop').hidden=Q.dest!=='shop';if(Q.dest==='shop'&&!Q.shEdited){const sp=qShop(raw,p);$('#qasfor').value=sp.for;$('#qasp').value=sp.price;$('#qasw').value=sp.when;$('#qasd').value=sp.date}
  $('#qamonth').hidden=Q.dest!=='month';$('#qaidw').hidden=Q.dest!=='travel';if(Q.dest==='travel'&&!Q.wEdited)$('#qaw').value=ideaWhere(raw);$('#qamk').hidden=Q.dest!=='media';$('#qafin').hidden=Q.dest!=='finance';
@@ -1948,7 +1961,8 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
   toast(`Saved to Bucket list · ${bcName(x.cat)}${added}`,{label:'Undo',fn:()=>{const L=cache[bp].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(bp);render()}});return}
  if(Q.dest==='keep'){$('#qad').close();const kp=KP();if(!cache[kp])await load(kp,{items:[]});const rw=$('#qai').value||'',w=/\bnext week\b/i.test(rw)?'next':/\bthis month\b/i.test(rw)?'month':/\bthis week\b/i.test(rw)?'week':'';const by=w?kByFor(w):(Q.p&&Q.p.has&&Q.p.dd)||'';const it={id:uid(),kind:qKeepKind(rw),t:text,by,w,note:'',every:/\bevery week\b|매주/i.test(rw)?'week':'',done:false,at:Date.now()};if(it.every&&!it.by)it.by=kWeekEnd(today);cache[kp].items.push(it);save(kp);let added='';if(!getMenu().includes('keep')){setMenu([...getMenu(),'keep']);added=' (added it to your menu)'}if(S.view==='keep'||S.view==='month')render();
   toast(`Keeping “${text}” in mind${added}`,{label:'Undo',fn:()=>{const L=cache[kp].items,i=L.indexOf(it);if(i>=0)L.splice(i,1);save(kp);render()}});return}
- if(Q.dest==='someday'){$('#qad').close();const sp=lpath('someday');if(!cache[sp])await load(sp,{items:[]});const x={id:uid(),title:text,body:'',tasks:[],at:Date.now()};cache[sp].items.push(x);save(sp);let added='';if(!getMenu().includes('someday')){setMenu([...getMenu(),'someday']);added=' (added Someday to your menu)'}if(S.view==='someday')render();
+ if(Q.dest==='someday'){$('#qad').close();const kp=KP();if(!cache[kp])await load(kp,{items:[]});await kMigrateSomeday();const it={id:uid(),kind:'get',sub:'once',t:text,note:'',steps:[],plan:null,done:false,at:Date.now()};cache[kp].items.push(it);save(kp);let ad='';if(!getMenu().includes('keep')){setMenu([...getMenu(),'keep']);ad=' (added Keep in mind to your menu)'}if(S.view==='keep')render();toast(`Added to To get to${ad}`,{label:'Undo',fn:()=>{const L=cache[kp].items,i=L.indexOf(it);if(i>=0)L.splice(i,1);save(kp);render()}});return}
+ if(false){const sp=lpath('someday');if(!cache[sp])await load(sp,{items:[]});const x={id:uid(),title:text,body:'',tasks:[],at:Date.now()};cache[sp].items.push(x);save(sp);let added='';if(!getMenu().includes('someday')){setMenu([...getMenu(),'someday']);added=' (added Someday to your menu)'}if(S.view==='someday')render();
   toast(`Saved to Someday${added}`,{label:'Undo',fn:()=>{const L=cache[sp].items,i=L.indexOf(x);if(i>=0)L.splice(i,1);save(sp);render()}});return}
  if(Q.dest==='travel'){$('#qad').close();const L=ideas(),it={id:uid(),t:text,where:$('#qaw').value.trim(),d:false,at:Date.now()};L.push(it);save('planner/trips');if(S.view==='travel')render();
   toast(`Saved to Travel ideas${it.where?` · ${it.where}`:''}`,{label:'Undo',fn:()=>{const i=L.indexOf(it);if(i>=0)L.splice(i,1);save('planner/trips');if(S.view==='travel')render()}});return}
@@ -1970,7 +1984,7 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
   r.onresult=ev=>{$('#qai').value=[...ev.results].map(x=>x[0].transcript).join('');qaPreview()};r.onend=()=>{r=null;b.classList.remove('on');if($('#qamsg').textContent==='Listening…')$('#qamsg').textContent=''};r.onerror=ev=>{r=null;b.classList.remove('on');$('#qamsg').textContent=ev&&/not-allowed|service/.test(ev.error)?'This browser blocked the microphone. Allow it in the address bar, or use your keyboard\'s microphone.':'Voice didn\'t catch that. Try again, or type it.'};try{r.start();$('#qamsg').textContent='Listening…'}catch(_){r=null;b.classList.remove('on')}})})();
 /* ---------- pages dialog ---------- */
 function renderPages(){
- const menu=getMenu(),all=[...Object.keys(PAGES),...customPages().map(c=>'p-'+c.id)];
+ const menu=getMenu(),all=[...Object.keys(PAGES).filter(k=>!PAGES[k].hidden),...customPages().map(c=>'p-'+c.id)];
  const order=[...menu,...all.filter(k=>!menu.includes(k))];
  $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span class="pgi">${picon(k)}</span><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
 }
@@ -2035,7 +2049,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  bucket:{name:'Bucket list',about:'Places to go, things to learn and experience, people to meet',list:{one:'dream',body:'Notes',check:'',mark:'Did it',felt:true,cats:true}},
  words:{name:'Words',about:'Quotes, poems and lines that hold you, sorted by feeling'},
  keep:{name:'Keep in mind',about:'Things you’re waiting for and little reminders, so nothing slips'},
- someday:{name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
+ someday:{hidden:true,name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Finished',timeline:true}},
  recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const PIC=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -2106,6 +2120,11 @@ function render(){
 const KP=()=>lpath('keep');
 const KKIND={wait:{n:'Waiting for',one:'Waiting for',done:'Arrived',ph:'A check, a package, a reply…',ic:PIC('<path d="M4 7.5h16v11H4z"/><path d="M4 7.5l8 6 8-6"/>')},
  remind:{n:'Remind me',one:'Reminder',done:'Done',ph:'Call Dad, renew the parking pass…',ic:PIC('<path d="M12 4.5v3M12 20.5a1.6 1.6 0 0 0 1.6-1.6h-3.2a1.6 1.6 0 0 0 1.6 1.6z"/><path d="M6.5 17h11c-1.2-1.4-1.6-2.8-1.6-5.2a3.9 3.9 0 0 0-7.8 0c0 2.4-.4 3.8-1.6 5.2z"/>')}};
+KKIND.get={n:'To get to',one:'To get to',done:'Did it',ph:'Laundry, tidy the kids’ room, clear out the garage…',ic:PIC('<path d="M4 11.2 12 4.5l8 6.7"/><path d="M6 9.8V19.5h12V9.8"/><path d="M10 19.5v-5h4v5"/>')};
+const KFREQ=[[3,'Every few days'],[7,'Weekly'],[14,'Every 2 weeks'],[30,'Monthly']];
+const kSince=x=>x.last?Math.round((parse(today)-parse(x.last))/864e5):null;
+const kRipe=x=>x.kind==='get'&&x.sub==='often'&&(x.last?kSince(x)>=(x.freq||7):true);
+const kAgo=n=>n===0?'today':n===1?'yesterday':n<14?`${n} days ago`:n<60?`${Math.round(n/7)} weeks ago`:`${Math.round(n/30)} months ago`;
 const kWeekEnd=d=>{const x=parse(d),dw=x.getDay();return addDays(d,dw===0?0:7-dw)};
 const kMonthEnd=d=>{const x=parse(d);return ymd(new Date(x.getFullYear(),x.getMonth()+1,0))};
 function kByFor(w){return w==='week'?kWeekEnd(today):w==='next'?addDays(kWeekEnd(today),7):w==='month'?kMonthEnd(today):''}
@@ -2120,7 +2139,7 @@ function kWhenText(x){if(!x.by)return x.kind==='wait'?'No date yet':'Anytime';
 function kRoll(){const C=cache[KP()];if(!C)return;let ch=false;(C.items||[]).forEach(x=>{if(x.every==='week'&&x.by&&x.by<today){while(x.by<today)x.by=addDays(x.by,7);x.done=false;x.doneAt='';ch=true}});if(ch)save(KP())}
 const kLate=x=>!x.done&&x.by&&x.by<today;
 const kSoon=x=>!x.done&&(!x.by?false:x.by<=kWeekEnd(today));
-function kCard(x){const K=KKIND[x.kind]||KKIND.remind,late=kLate(x);
+function kCard(x){if(x.kind==='get')return kGetCard(x);const K=KKIND[x.kind]||KKIND.remind,late=kLate(x);
  const nudge=late?(x.kind==='wait'?'Still waiting? Maybe worth a check-in.':'Still on your mind? Do it when you can, or pick a new time.'):'';
  if(S.kedit===x.id)return `<article class="kcard k-${x.kind} kediting" data-kid="${esc(x.id)}">${kFormHTML(x)}</article>`;
  return `<article class="kcard k-${x.kind}${x.done?' done':''}${late?' late':''}" data-kid="${esc(x.id)}">
@@ -2129,38 +2148,65 @@ function kCard(x){const K=KKIND[x.kind]||KKIND.remind,late=kLate(x);
 <p class="kwhen">${x.done?`${K.done} ${x.doneAt?`${MS[parse(x.doneAt).getMonth()]} ${parse(x.doneAt).getDate()}`:''}${x.every==='week'?' · back next week':''}`:esc(kWhenText(x))}${!x.done&&x.every==='week'?' · every week':''}</p>
 ${x.note?`<p class="knote">${esc(x.note)}</p>`:''}${nudge?`<p class="knudge">${nudge}</p>`:''}</div>
 <div class="kacts"><button type="button" class="kdone" data-act="k-done" aria-pressed="${!!x.done}">${x.done?'✓ '+K.done:K.done+'?'}</button><button class="ic" data-act="k-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></div></article>`}
-function kFormHTML(x){const kind=x?x.kind:(S.kkind||'wait'),w=x?(x.w||(x.by?'date':'none')):(S.kw||'week');
+
+function kGetCard(x){const K=KKIND.get,often=x.sub==='often',n=kSince(x),ripe=kRipe(x),fq=(KFREQ.find(f=>f[0]===(x.freq||7))||[7,'Weekly'])[1];
+ if(S.kedit===x.id)return `<article class="kcard k-get kediting" data-kid="${esc(x.id)}">${kFormHTML(x)}</article>`;
+ const doneNow=often?x.last===today:x.done,st=x.steps||[],sd=st.filter(t=>t.d).length,open=S.kopen===x.id;
+ const meta=often?`${fq} · ${x.last?`last done ${kAgo(n)}`:'not done yet'}`:x.done?`Did it ${x.doneAt?`${MS[parse(x.doneAt).getMonth()]} ${parse(x.doneAt).getDate()}`:''}`:[x.plan?`On ${fmtLong(x.plan.date)}`:'One time',st.length?`${sd} of ${st.length} steps`:''].filter(Boolean).join(' · ');
+ const cols=getCols(),stg=cache['planner/settings']||{},pc=x.plan&&x.plan.col||stg.qaLast||cols[0].id;
+ const more=open&&!often?`<div class="kmore">
+${st.length?`<ul class="ksteps">${st.map(t=>`<li class="${t.d?'done':''}"><button type="button" data-act="k-step" data-sid="${esc(t.id)}" aria-pressed="${!!t.d}"><span class="gbox" aria-hidden="true">${t.d?'✓':''}</span><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="k-stepdel" data-sid="${esc(t.id)}" aria-label="Remove step">${I.del}</button></li>`).join('')}</ul>`:''}
+<input class="kstepin" data-kstep="${esc(x.id)}" placeholder="+ Add a step, then press Enter" aria-label="Add a step">
+${x.done?'':x.plan?`<div class="kplan on"><span>On <b>${esc(fmtLong(x.plan.date))}</b> · ${esc(colShort(x.plan.col))}</span><button class="lnk" data-act="k-plango">See it in Days</button><button class="lnk" data-act="k-unplan">Take it off Days</button></div>`:`<div class="kplan"><span class="klab">Ready?</span><input type="date" class="kdate" data-kpd="${esc(x.id)}" min="${today}" aria-label="Pick a day"><select class="kdate" data-kpc="${esc(x.id)}" aria-label="Column">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===pc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select><button class="btn ghost" data-act="k-plan">Put on Days</button></div>`}
+<div class="kmacts"><button class="lnk" data-act="k-edit">Edit</button><button class="lnk" data-act="k-open">Fold up</button></div></div>`:'';
+ return `<article class="kcard k-get${doneNow?' done':''}${ripe&&!doneNow?' ripe':''}${open?' open':''}" data-kid="${esc(x.id)}">
+<span class="kic" aria-hidden="true">${often?PIC('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5.5V11h-5.5"/>'):K.ic}</span>
+<div class="kmain"><button type="button" class="ktitle" data-act="${often?'k-edit':'k-open'}" title="${often?'Edit':'Open'}"><span class="hl">${esc(x.t)}</span></button>
+<p class="kwhen">${esc(meta)}</p>${x.note?`<p class="knote">${esc(x.note)}</p>`:''}${ripe&&!doneNow&&x.last?'<p class="kripe">A good time for it, whenever you can.</p>':''}</div>
+<div class="kacts"><button type="button" class="kdone" data-act="k-did" aria-pressed="${!!doneNow}">${doneNow?'✓ Did it':'Did it?'}</button><button class="ic" data-act="k-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></div>${more}</article>`}
+async function kPlan(x,date,col){if(x.plan)await kUnplan(x);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),m={id:uid(),t:x.t,d:!!x.done,sd:x.id};A.push(m);save(pp);x.plan={date,col,iid:m.id}}
+async function kUnplan(x){const pl=x.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)];if(dy&&Array.isArray(dy[pl.col])){const i=dy[pl.col].findIndex(q=>q.id===pl.iid);if(i>=0){dy[pl.col].splice(i,1);save(pp)}}x.plan=null}
+async function kSyncDays(x){const pl=x.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],m=dy&&Array.isArray(dy[pl.col])&&dy[pl.col].find(q=>q.id===pl.iid);if(m){m.d=!!x.done;save(pp)}}
+async function kMigrateSomeday(){const st=cache['planner/settings'];if(!st||st.sdMig)return;const sp=lpath('someday');if(!cache[sp])await load(sp,{items:[]});if(!cache[KP()])await load(KP(),{items:[]});const K=cache[KP()].items;
+ (cache[sp].items||[]).forEach(x=>{if(K.some(q=>q.id===x.id))return;K.push({id:x.id,kind:'get',sub:'once',t:x.title||'Untitled',note:x.body||'',steps:(x.tasks||[]).map(t=>({id:t.id||uid(),t:t.t,d:!!t.d})),plan:x.plan||null,done:!!x.did,doneAt:x.did||'',at:x.at||Date.now()})});
+ st.sdMig=1;if(Array.isArray(st.menu))st.menu=st.menu.filter(k=>k!=='someday');save(KP());save('planner/settings')}
+function kFormHTML(x){const kind=x?x.kind:(S.kkind||'wait'),w=x?(x.w||(x.by?'date':'none')):(S.kw||'week'),sub=x?(x.sub||'once'):(S.ksub||'often'),fq=x?(x.freq||7):(S.kfq||7);
  const chips=[['week','This week'],['next','Next week'],['month','This month'],['date','Pick a date'],['none','No date']];
  return `<form class="kform${x?' kf-edit':''}" data-kf="${x?esc(x.id):''}" autocomplete="off">
 ${x?'':`<div class="ktabs" role="group" aria-label="Kind">${Object.entries(KKIND).map(([k,K])=>`<button type="button" data-act="k-kind" data-v="${k}" aria-pressed="${kind===k}"><span aria-hidden="true">${K.ic}</span>${K.n}</button>`).join('')}</div>`}
 <input class="kin" name="t" required value="${esc(x?x.t:'')}" placeholder="${esc(KKIND[kind].ph)}" aria-label="What to keep in mind">
-<div class="kwrow"><span class="klab">${kind==='wait'?'Expect it':'When'}</span><div class="kchips" role="group" aria-label="When">${chips.map(([k,n])=>`<button type="button" data-act="k-w" data-v="${k}" aria-pressed="${w===k}">${n}</button>`).join('')}</div>
-<input type="date" name="d" class="kdate"${w==='date'?'':' hidden'} value="${esc(x&&x.by&&w==='date'?x.by:'')}" aria-label="Date"></div>
-<div class="kwrow"><input class="knotein" name="note" value="${esc(x?x.note||'':'')}" placeholder="A note, if it helps (claim number, who to call…)" aria-label="Note">
+${kind==='get'?`<div class="kwrow"><span class="klab">Kind</span><div class="kchips" role="group" aria-label="Kind of to-do">${[['often','Every so often'],['once','One time']].map(([k,n])=>`<button type="button" data-act="k-sub" data-v="${k}" aria-pressed="${sub===k}">${n}</button>`).join('')}</div></div>
+<div class="kwrow kfreq"${sub==='often'?'':' hidden'}><span class="klab">How often</span><div class="kchips" role="group" aria-label="How often">${KFREQ.map(([d,n])=>`<button type="button" data-act="k-fq" data-v="${d}" aria-pressed="${fq===d}">${n}</button>`).join('')}</div></div>
+<input type="hidden" name="sub" value="${sub}"><input type="hidden" name="fq" value="${fq}"><input type="hidden" name="d">`:`<div class="kwrow"><span class="klab">${kind==='wait'?'Expect it':'When'}</span><div class="kchips" role="group" aria-label="When">${chips.map(([k,n])=>`<button type="button" data-act="k-w" data-v="${k}" aria-pressed="${w===k}">${n}</button>`).join('')}</div>
+<input type="date" name="d" class="kdate"${w==='date'?'':' hidden'} value="${esc(x&&x.by&&w==='date'?x.by:'')}" aria-label="Date"></div>`}
+<div class="kwrow"><input class="knotein" name="note" value="${esc(x?x.note||'':'')}" placeholder="${kind==='wait'?'A note, if it helps (claim number, who to call…)':kind==='get'?'A note, if it helps':'A note, if it helps (a number, what to say…)'}" aria-label="Note">
 ${kind==='remind'?`<label class="krep"><input type="checkbox" name="every"${x&&x.every==='week'?' checked':''}> Every week</label>`:''}</div>
 <div class="kfb"><button class="btn pri">${x?'Save':'Keep it in mind'}</button>${x?'<button type="button" class="btn ghost" data-act="k-cancel">Cancel</button>':''}</div></form>`}
-function renderKeep(){const p=KP();
- if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(p,{items:[]}).then(()=>S.view==='keep'&&render());return}
- const sp=lpath('someday');if(!cache[sp]&&!S.sdLoad){S.sdLoad=true;load(sp,{items:[]}).then(()=>S.view==='keep'&&render())}
- kRoll();const all=cache[p].items||[],open=all.filter(x=>!x.done||x.every==='week'&&x.done&&x.by>=today),done=all.filter(x=>x.done&&!(x.every==='week'&&x.by>=today)).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
+function renderKeep(){const p=KP(),st=cache['planner/settings']||{};
+ if(!cache[p]||!st.sdMig){$('#view').innerHTML='<p class="loading">Opening…</p>';(async()=>{if(!cache[p])await load(p,{items:[]});await kMigrateSomeday();S.view==='keep'&&render()})();return}
+ kRoll();const all=cache[p].items||[],open=all.filter(x=>x.kind!=='get'&&(!x.done||x.every==='week'&&x.done&&x.by>=today)),done=all.filter(x=>x.done&&!(x.every==='week'&&x.by>=today)&&!(x.kind==='get'&&x.doneAt>=today)).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
  const ord=(a,b)=>(a.done?1:0)-(b.done?1:0)||(a.by||'9999').localeCompare(b.by||'9999')||(a.at||0)-(b.at||0);
- const W=open.filter(x=>x.kind==='wait').sort(ord),R=open.filter(x=>x.kind!=='wait').sort(ord);
- const wn=W.filter(x=>!x.done).length,rn=R.filter(x=>!x.done).length;
- $('#hero').innerHTML=`<div class="hero"><div><h1>Keep in mind</h1><p class="sub">${wn||rn?[wn?`Waiting for ${wn} thing${wn===1?'':'s'}`:'',rn?`${rn} reminder${rn===1?'':'s'}`:''].filter(Boolean).join(' · '):'Things you’re waiting for, and little reminders'}</p></div></div>`;
- const col=(k,L)=>{const K=KKIND[k];return `<section class="kcol kc-${k}"><h2 class="khead"><span aria-hidden="true">${K.ic}</span>${K.n}<small>${L.filter(x=>!x.done).length||''}</small></h2>${L.length?L.map(kCard).join(''):`<p class="kempty">${k==='wait'?'Nothing on the way right now. When you’re expecting a check, a package or a reply, add it here so you’ll notice if it doesn’t come.':'No reminders yet. Little things like “call Dad this week” live here, and show up at the top of Days.'}</p>`}</section>`};
- const SD=(cache[sp]&&cache[sp].items||[]).filter(x=>!x.did);
+ const W=open.filter(x=>x.kind==='wait').sort(ord),R=open.filter(x=>x.kind==='remind').sort(ord);
+ const gr=x=>x.sub==='often'?(x.last===today?-1:x.last?kSince(x)/(x.freq||7):1.5):x.done?-2:x.plan?0.4:0.5;
+ const G=all.filter(x=>x.kind==='get'&&!(x.sub!=='often'&&x.done&&x.doneAt&&x.doneAt<today)).sort((a,b)=>gr(b)-gr(a)||(a.at||0)-(b.at||0));
+ const wn=W.filter(x=>!x.done).length,rn=R.filter(x=>!x.done).length,gn=G.filter(x=>x.sub==='often'?kRipe(x)&&x.last!==today:!x.done).length;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Keep in mind</h1><p class="sub">${wn||rn||gn?[wn?`Waiting for ${wn} thing${wn===1?'':'s'}`:'',rn?`${rn} reminder${rn===1?'':'s'}`:'',gn?`${gn} to get to`:''].filter(Boolean).join(' · '):'Things you’re waiting for, reminders, and things to get to'}</p></div></div>`;
+ const col=(k,L)=>{const K=KKIND[k];return `<section class="kcol kc-${k}"><h2 class="khead"><span aria-hidden="true">${K.ic}</span>${K.n}<small>${(k==='get'?L.filter(x=>x.sub==='often'?kRipe(x)&&x.last!==today:!x.done):L.filter(x=>!x.done)).length||''}</small></h2>${L.length?L.map(kCard).join(''):`<p class="kempty">${k==='wait'?'Nothing on the way right now. When you’re expecting a check, a package or a reply, add it here so you’ll notice if it doesn’t come.':k==='get'?'Chores you keep putting off, and projects for someday. Nothing here yet.':'No reminders yet. Little things like “call Dad this week” live here, and show up above today on Days.'}</p>`}</section>`};
+
  $('#view').innerHTML=`<div class="wrap keep">${S.kedit?'':kFormHTML(null)}
-<div class="kboard">${col('wait',W)}${col('remind',R)}</div>
-${SD.length?`<section class="ksd"><h2 class="gh">Someday to-dos</h2><div class="ksdl">${SD.map(x=>`<button type="button" class="ksdc" data-act="k-sd" data-id="${esc(x.id)}"><span class="hl">${esc(x.title||'Untitled')}</span>${x.plan?`<small>On ${esc(fmtLong(x.plan.date))}</small>`:''}</button>`).join('')}<button type="button" class="ksdc add" data-act="k-sd" data-id="">Open Someday</button></div></section>`:''}
+<div class="kboard">${col('wait',W)}${col('remind',R)}${col('get',G)}</div>
+
 ${done.length?`<details class="kdonel"><summary>Taken care of <small>${done.length}</small></summary>${done.slice(0,30).map(kCard).join('')}</details>`:''}</div>`}
-function keepStrip(){const C=cache[KP()];if(!C)return '';kRoll();const L=(C.items||[]).filter(x=>!x.done&&(kLate(x)||kSoon(x))).sort((a,b)=>(a.by||'').localeCompare(b.by||''));if(!L.length)return '';
- const show=L.slice(0,4);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').toLowerCase())}</small></button>`).join('')}${L.length>4?`<button type="button" class="kschip more" data-act="k-goto">+${L.length-4} more</button>`:''}</div>`}
+function keepStrip(){const C=cache[KP()];if(!C)return '';kRoll();const L=(C.items||[]).filter(x=>x.kind!=='get'&&!x.done&&(kLate(x)||kSoon(x))).sort((a,b)=>(a.by||'').localeCompare(b.by||''));L.push(...(C.items||[]).filter(x=>kRipe(x)&&x.last!==today).sort((a,b)=>(b.last?kSince(b)/(b.freq||7):1)-(a.last?kSince(a)/(a.freq||7):1)).slice(0,2));if(!L.length)return '';
+ const show=L.slice(0,5);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(x.kind==='get'?(x.last?`last done ${kAgo(kSince(x))}`:'whenever you can'):kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').toLowerCase())}</small></button>`).join('')}${L.length>5?`<button type="button" class="kschip more" data-act="k-goto">+${L.length-5} more</button>`:''}</div>`}
+document.addEventListener('keydown',e=>{const el=e.target;if(e.key!=='Enter'||!el.dataset||!el.dataset.kstep)return;e.preventDefault();const v=el.value.trim();if(!v)return;const x=cache[KP()].items.find(q=>q.id===el.dataset.kstep);if(!x)return;(x.steps||(x.steps=[])).push({id:uid(),t:v,d:false});save(KP());render();const n=$(`[data-kstep="${x.id}"]`);n&&n.focus()});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('kform'))return;e.preventDefault();
  const C=cache[KP()],t=f.t.value.trim();if(!t)return;const id=f.dataset.kf,x=id?C.items.find(q=>q.id===id):null;
  const w=(f.querySelector('[data-act=k-w][aria-pressed=true]')||{}).dataset?.v||'none';let by=w==='date'?(f.d.value||''):kByFor(w);const ww=w==='date'||w==='none'?'':w;
  const every=f.every&&f.every.checked?'week':'';if(every&&!by)by=kWeekEnd(today);
+ if(x&&x.kind==='get'){Object.assign(x,{t,note:f.note.value.trim(),sub:f.sub.value,freq:+f.fq.value});if(x.plan){const pp=mpath(x.plan.date.slice(0,7)),dy=cache[pp]&&cache[pp].days[x.plan.date.slice(8)],m=dy&&dy[x.plan.col]&&dy[x.plan.col].find(q=>q.id===x.plan.iid);if(m){m.t=t;save(pp)}}S.kedit=null;save(KP());render();return}
  if(x){Object.assign(x,{t,by,w:ww,note:f.note.value.trim(),every});S.kedit=null;save(KP());render();return}
- const kind=S.kkind||'wait',it={id:uid(),kind,t,by,w:ww,note:f.note.value.trim(),every,done:false,at:Date.now()};C.items.push(it);save(KP());render();
+ const kind=S.kkind||'wait',it=kind==='get'?{id:uid(),kind,t,sub:f.sub.value,freq:+f.fq.value,last:'',note:f.note.value.trim(),steps:[],plan:null,done:false,at:Date.now()}:{id:uid(),kind,t,by,w:ww,note:f.note.value.trim(),every,done:false,at:Date.now()};C.items.push(it);save(KP());render();
  toast(`Keeping “${t}” in mind`,{label:'Undo',fn:()=>{const i=C.items.indexOf(it);if(i>=0)C.items.splice(i,1);save(KP());render()}});const n=$('.keep .kin');n&&n.focus()});
 /* ---------- Words: quotes and poems that hold you ---------- */
 const WKINDS=[['courage','Courage','#d9a066'],['grace','Grace','#c7a6c9'],['gratitude','Gratitude','#e3c76a'],['calm','Calm','#9fc3c7'],['hope','Hope','#b8d69a'],['love','Love','#e0a9a0'],['strength','Strength','#a7b59a'],['rest','Rest','#a9b4cf'],['joy','Joy','#f0d36a']];
@@ -2317,8 +2363,17 @@ document.addEventListener('click',e=>{
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
  case'k-kind':S.kkind=b.dataset.v;{const f=b.closest('form');const v=f.t.value,n=f.note.value,w=(f.querySelector('[data-act=k-w][aria-pressed=true]')||{}).dataset?.v;render();const g=$('.keep .kform');if(g){g.t.value=v;g.note.value=n;if(w){g.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===w));g.d.hidden=w!=='date'}g.t.focus()}}break;
  case'k-w':{const f=b.closest('form');f.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.d.hidden=b.dataset.v!=='date';if(!f.dataset.kf)S.kw=b.dataset.v;if(b.dataset.v==='date')f.d.focus();break}
+ case'k-sub':{const f=b.closest('form');f.querySelectorAll('[data-act=k-sub]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.sub.value=b.dataset.v;f.querySelector('.kfreq').hidden=b.dataset.v!=='often';if(!f.dataset.kf)S.ksub=b.dataset.v;break}
+ case'k-fq':{const f=b.closest('form');f.querySelectorAll('[data-act=k-fq]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.fq.value=b.dataset.v;if(!f.dataset.kf)S.kfq=+b.dataset.v;break}
+ case'k-did':{(async()=>{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x)return;if(x.sub==='often'){if(x.last===today){x.last=x.prevLast||'';x.prevLast=''}else{x.prevLast=x.last||'';x.last=today}}else{x.done=!x.done;x.doneAt=x.done?today:'';await kSyncDays(x)}save(KP());render()})();break}
+ case'k-open':{const id=b.closest('[data-kid]').dataset.kid;S.kopen=S.kopen===id?null:id;render();break}
+ case'k-step':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid),t=x&&(x.steps||[]).find(q=>q.id===b.dataset.sid);if(t){t.d=!t.d;save(KP());render()}break}
+ case'k-stepdel':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(x){x.steps=(x.steps||[]).filter(q=>q.id!==b.dataset.sid);save(KP());render()}break}
+ case'k-plan':{(async()=>{const id=b.closest('[data-kid]').dataset.kid,x=cache[KP()].items.find(q=>q.id===id),d=$(`[data-kpd="${id}"]`).value,c=$(`[data-kpc="${id}"]`).value;if(!d){const i=$(`[data-kpd="${id}"]`);i.focus();i.showPicker&&i.showPicker();return}await kPlan(x,d,c);save(KP());render();toast(`Added to ${fmtLong(d)} · ${colShort(c)}`)})();break}
+ case'k-unplan':{(async()=>{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);await kUnplan(x);save(KP());render();toast('Taken off Days. It stays here.')})();break}
+ case'k-plango':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x||!x.plan)break;const d=x.plan.date;S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60);break}
  case'k-done':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x)break;x.done=!x.done;x.doneAt=x.done?today:'';save(KP());render();break}
- case'k-del':{const L=cache[KP()].items,i=L.findIndex(q=>q.id===b.closest('[data-kid]').dataset.kid);if(i<0)break;const[x]=L.splice(i,1);save(KP());render();toast(`Removed “${x.t}”`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(KP());render()}});break}
+ case'k-del':{const L=cache[KP()].items,i=L.findIndex(q=>q.id===b.closest('[data-kid]').dataset.kid);if(i<0)break;const[x]=L.splice(i,1);if(x.plan)kUnplan(x);save(KP());render();toast(`Removed “${x.t}”`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(KP());render()}});break}
  case'k-edit':S.kedit=b.closest('[data-kid]').dataset.kid;render();{const i=$('.kf-edit .kin');i&&i.focus()}break;
  case'k-cancel':S.kedit=null;render();break;
  case'k-goto':if(getMenu().includes('keep'))location.hash='#keep';else{S.view='keep';render()}scrollTo(0,0);break;
