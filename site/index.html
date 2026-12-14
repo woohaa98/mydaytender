@@ -66,7 +66,7 @@ h1{font-size:clamp(30px,3.5vw,46px);line-height:1.08;margin-bottom:18px}
 .top .join input::placeholder{color:#a9c2b2}
 .top .join button{background:var(--hl);color:var(--hlink)}
 .note{margin-top:14px;font-size:14px;color:#a9c2b2}
-.tour{flex:1 1 520px;margin:0;align-self:center;padding-bottom:48px}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#1f3a2e;box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(244,240,230,.12)}.tour figcaption{font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.tour figcaption span{opacity:.8}#tourfull{background:none;border:0;color:#dcf36a;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
+.tour{flex:1 1 520px;margin:0;align-self:center;padding-bottom:48px}.tour video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:#1f3a2e;box-shadow:0 30px 60px -24px rgba(0,0,0,.45),0 0 0 1px rgba(244,240,230,.12)}.tour figcaption{font-size:14px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.tour figcaption span{opacity:.8}#toursnd{display:inline-flex;align-items:center;gap:6px;background:rgba(244,240,230,.12);border:1px solid rgba(244,240,230,.3);color:#f4f0e6;font:inherit;font-size:13.5px;border-radius:999px;padding:5px 14px;cursor:pointer}#toursnd::before{content:'♪';color:#dcf36a}#toursnd[aria-pressed=true]{background:#dcf36a;color:#1f3a2e;border-color:#dcf36a}#toursnd[aria-pressed=true]::before{color:#1f3a2e}#tourfull{background:none;border:0;color:#dcf36a;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px 0}
 .demo{flex:1 1 470px;background:#fff;color:var(--ink);border-radius:20px 20px 0 0;padding:24px 24px 26px;box-shadow:0 -10px 50px rgba(0,0,0,.25)}
 .demo .date{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
 .demo .date b{font:400 34px/1 'Fraunces','Noto Serif KR',Georgia,serif}
@@ -201,7 +201,7 @@ footer span{margin-right:auto}
    </div>
    <figure class="tour">
     <video id="tourv" src="/intro-short.mp4" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A 30 second look at My DayTender"></video>
-    <figcaption><span id="tourc">A 30 second look at My DayTender.</span> <button type="button" id="tourfull">Watch the full tour with setup tips (70 sec)</button></figcaption>
+    <figcaption><span id="tourc">A 30 second look at My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button> <button type="button" id="tourfull">Watch the full tour (75 sec)</button></figcaption>
    </figure>
   </div>
  </div>
@@ -420,7 +420,9 @@ footer span{margin-right:auto}
 {
  {const v=document.getElementById('tourv'),fb=document.getElementById('tourfull');
   if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
-  if(fb)fb.addEventListener('click',()=>{v.src='/intro.mp4';v.loop=false;v.muted=false;v.controls=true;v.play().catch(()=>{});fb.hidden=true;document.getElementById('tourc').textContent='The full tour: what it does, and how to make it yours.'})}
+  const sb=document.getElementById('toursnd');
+  if(sb)sb.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on)});
+  if(fb)fb.addEventListener('click',()=>{v.src='/intro.mp4';v.loop=false;v.muted=false;v.controls=true;v.play().catch(()=>{});fb.hidden=true;if(sb)sb.hidden=true;document.getElementById('tourc').textContent='The full tour, with narration.'})}
  for (const b of document.querySelectorAll('.col button')) b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
  const pattern = [2,3,1,0,3,2,0,3,2,2,1,3,0,0,2,3,2,3,2,1,0,1,2,0,1,0,0,2,1,1], now = 18;
  const cal = document.getElementById('cal');if(cal){
