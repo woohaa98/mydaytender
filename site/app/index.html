@@ -255,6 +255,8 @@ body.carding{cursor:grabbing}
 .ltasks{list-style:none;margin:0;padding:0}
 .ltasks li{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
 .ltasks .txt{min-height:40px}
+.ltaskin{resize:none;overflow:hidden;font:inherit;line-height:1.5;display:block}
+.ltadd{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.ltadd .mut{font-size:13px}
 #status{font-size:13px;color:var(--bsoft);min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
 .hero{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;padding-top:22px;padding-bottom:24px}
@@ -1517,7 +1519,7 @@ function renderList(key){
   $('#view').innerHTML=`<div class="wrap ldet">${L.cats?bucketCatHTML(it):''}${L.cats?photosHTML(it):''}${L.timeline?timelineHTML(it):''}${L.mark?markHTML(it,L):''}${L.cats?mePhotoHTML(it):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 ${L.check?`<h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
 <ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
-<input class="addin" id="ltask" placeholder="Add to ${esc(L.check.toLowerCase())}, then Enter" aria-label="Add to ${esc(L.check)}" style="margin-top:6px">`:''}
+<textarea class="addin ltaskin" id="ltask" rows="1" placeholder="Add to ${esc(L.check.toLowerCase())}. Type or paste a list, one per line" aria-label="Add to ${esc(L.check)}" style="margin-top:6px"></textarea><div class="ltadd" hidden><button class="btn" data-act="lt-addall">Add</button><span class="mut">Enter adds. Shift and Enter starts a new line.</span></div>`:''}
 <div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;
   return;
  }
@@ -2633,7 +2635,7 @@ document.addEventListener('click',e=>{
  case'sd-off':{(async()=>{const c=curList();if(!c||!c.it)return;await sdUnplan(c.it);save(lpath(c.key));render();toast('Back on your Someday list');})();break}
  case'sd-go':{const c=curList();if(!c||!c.it||!c.it.plan)return;const d=c.it.plan.date;S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60);break}
  case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
- case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
+ case'lt-addall':ltAddAll();break;case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
  case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid;c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
  case'tmode':S.tmode=b.dataset.m;S.trip=null;render();scrollTo(0,0);break;
  case'ytrip':openYAdd(b);break;
@@ -2707,7 +2709,11 @@ document.addEventListener('change',e=>{
   if(el.dataset.f==='month'&&t.month&&t.start&&t.start.slice(0,7)!==t.month){const o={start:t.start,end:t.end};t.start='';t.end='';save('planner/trips');toast('Cleared the old dates so they match the new month',{label:'Undo',fn:()=>{Object.assign(t,o);save('planner/trips');render()}})}
   render()}
 });
-document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim(),c=curList();if(!v||!c||!c.it)return;(c.it.tasks=c.it.tasks||[]).push({id:uid(),t:v,d:false});save(lpath(c.key));render();const n=$('#ltask');n&&n.focus();return}});
+function ltParse(v){return String(v||'').split(/\r?\n/).map(s=>{s=s.trim();let d=false;const m=s.match(/^(?:[-*+•·◦▪–]\s*|\d+[.)]\s*)?\[( |x|X|✓)\]\s*/);if(m){d=m[1]!==' ';s=s.slice(m[0].length)}else s=s.replace(/^(?:[-*+•·◦▪–☐]|\d+[.)])\s+/,'');if(/^[✓✔☑]/.test(s)){d=true;s=s.replace(/^[✓✔☑]\s*/,'')}return{t:s.trim(),d}}).filter(x=>x.t)}
+function ltAddAll(){const n=$('#ltask'),c=curList();if(!n||!c||!c.it)return;const rows=ltParse(n.value);if(!rows.length)return;(c.it.tasks=c.it.tasks||[]).push(...rows.map(r=>({id:uid(),t:r.t,d:r.d})));save(lpath(c.key));render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#ltask');m&&m.focus()}
+function ltSize(n){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,360)+'px';const w=n.nextElementSibling;if(w&&w.classList.contains('ltadd')){const k=ltParse(n.value).length;w.hidden=!k;const b=w.querySelector('button');if(b)b.textContent=k>1?`Add ${k}`:'Add'}}
+document.addEventListener('input',e=>{if(e.target.id==='ltask')ltSize(e.target)});
+document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ltAddAll();return}});
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.dataset||!t.dataset.dd||t.tagName!=='TEXTAREA'||S.view!=='diary'||S.dfeel!==t.dataset.dd)return;const dd=t.dataset.dd,x=((cache[dpath(S.dmonth)]||{}).entries||{})[dd];if(!x||!(x.mood||(x.feel||[]).length))return;S.dfeel=null;const box=t.closest('.dentry').querySelector('.dmood');if(box){const w=document.createElement('div');w.innerHTML=t.closest('.dentry.now')?moodBlock(dd,x):`<button class="lnk dedit" data-act="d-feelopen" data-dd="${dd}">Change mood and feelings</button>`;box.replaceWith(w.firstElementChild)}});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.feeladd||e.key!=='Enter')return;e.preventDefault();const w=t.value.trim().toLowerCase();if(!w)return;const doc=cache[dpath(S.dmonth)],dd=t.dataset.feeladd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()}),F=x.feel||(x.feel=[]);if(!F.includes(w))F.push(w);S.dfeel=dd;save(dpath(S.dmonth));const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`[data-feeladd="${dd}"]`);n&&n.focus({preventScroll:true})});
 document.addEventListener('change',e=>{if(e.target.id!=='dpick'||!e.target.value)return;const dd=e.target.value.slice(8),doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()}}render();const ta=document.getElementById('de-'+dd);if(ta){if(ta.value===' ')ta.value='';ta.focus();ta.scrollIntoView({block:'center'})}});
