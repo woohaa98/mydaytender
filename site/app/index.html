@@ -448,6 +448,17 @@ textarea.editin{resize:vertical;min-height:80px}
 .tcard .tb{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 .tcard.past .hl{background-size:100% 100%;color:var(--hlink)}
 .yamt{text-align:right;padding:16px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ayear{margin:0 0 34px}.ayh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 14px}.ayh h2{margin:0;font:400 34px/1.1 Fraunces,'Noto Serif KR',serif;letter-spacing:-.01em}.ayh span{color:var(--mut);font-size:15px}
+.alist{display:grid;gap:12px}
+.atrip{display:grid;grid-template-columns:64px auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px 20px 14px 14px;box-shadow:var(--csh);cursor:pointer;transition:transform .15s}
+.atrip:hover{transform:translateY(-1px)}.atrip.past{opacity:.62}
+.adate{display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-radius:14px;height:64px}.adate .am{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}.adate .ad{font:400 28px/1 Fraunces,serif;margin-top:2px}
+.adate .aic svg{width:22px;height:22px;color:var(--acc)}.athumb{width:56px;height:56px;border-radius:14px;object-fit:cover}
+.atrip:not(:has(.athumb)){grid-template-columns:64px minmax(0,1fr) auto}
+.amain{display:flex;flex-direction:column;gap:3px;min-width:0}.amain .dest{font:400 22px/1.2 Fraunces,'Noto Serif KR',serif}.amain .who{color:var(--mut);font-size:15px}.amain .tm{color:var(--mut);font-size:13px}
+.abud{font-weight:600;font-variant-numeric:tabular-nums}
+.aearly{margin-top:10px}.aearly>summary{cursor:pointer;color:var(--acc);font-weight:600;padding:10px 4px;list-style:none}.aearly>summary span{color:var(--mut);font-weight:400;margin-left:6px}.aearly[open]>summary{margin-bottom:14px}
+@media(max-width:600px){.atrip{grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:12px 14px 12px 12px}.atrip .athumb{display:none}.adate{height:56px}.amain .dest{font-size:20px}}
 .ttot{display:grid;grid-template-columns:1fr auto;padding:16px 8px;font-weight:600;border-bottom:2px solid var(--ink)}
 .tacts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
 .btn{min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
@@ -1010,7 +1021,7 @@ const colFull=c=>{const x=getCols().find(k=>k.id===c);return x?x.name:(DEFCOLS[c
 const colShort=c=>colFull(c).replace(/\s*\(.*\)\s*$/,'')||colFull(c);
 const colHead=c=>{const f=colFull(c),m=f.match(/^(.*?)\s*\((.*)\)\s*$/);return m?`${esc(m[1])} <small>${esc(m[2])}</small>`:esc(f)};
 const tm12=v=>{if(!v)return'';let[h,m]=v.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
-const tripTimes=t=>[t.startTime&&`Departs ${tm12(t.startTime)}`,t.endTime&&`Returns ${tm12(t.endTime)}`,t.times].filter(Boolean).join(' · ');
+const tripTimes=t=>[t.startTime&&`Departs ${tm12(t.startTime)}`,t.endTime&&`Returns ${tm12(t.endTime)}`,!t.startTime&&!t.endTime&&t.times].filter(Boolean).join(' · ');
 const newTrip=(name,month)=>({id:uid(),name,who:'',month,start:'',end:'',times:'',budget:null,budgetNote:'',link:'',days:[]});
 const money=n=>'$'+Number(n||0).toLocaleString('en-US');
 const today=ymd(new Date());
@@ -1212,9 +1223,10 @@ function renderTravel(){
  const total=list.reduce((s,t)=>s+(Number(t.budget)||0),0);
  const next=trips().filter(t=>t.start&&t.start>=today).sort((a,b)=>a.start.localeCompare(b.start))[0];
  const until=next?Math.round((parse(next.start)-parse(today))/864e5):0;
+ if(S.tmode==='list')return renderAllTrips(next,until);
  $('#hero').innerHTML=`<div class="hero"><div><h1>${S.year} travel</h1><p class="sub">${list.length} trip${list.length===1?'':'s'} · ${money(total)} planned${next?` · ${esc(next.name)} ${until===0?'starts today':`in ${until} day${until===1?'':'s'}`}`:''}</p></div>
-<div class="hctl">${travSeg(S.tmode==='list'?'list':'year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
- if(S.tmode!=='list'){
+<div class="hctl">${travSeg('year')}<div class="mnav"><button class="nb" data-act="yprev" aria-label="Previous year">‹</button><button class="nb" data-act="ynext" aria-label="Next year">›</button></div><button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
+ {
   const now=today.slice(0,7);
   const card=t=>`<button class="tcard${t.end&&t.end<today?' past':''}${t.cover?' hasimg':''}" data-act="trip-open" data-id="${esc(t.id)}">${t.cover?`<span class="tcimg">${coverSrc(t)?`<img src="${esc(coverSrc(t))}" alt="" loading="lazy">`:''}</span>`:''}<span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc([t.who,rangeText(t)||tripTimes(t),shRowOf(t.id)?'Shared':''].filter(Boolean).join(' · '))}</span>${t.budget!=null&&t.budget!==''?`<span class="tb">${money(t.budget)}</span>`:''}</button>`;
   const yrows=MS.map((name,i)=>{const mk=`${S.year}-${pad(i+1)}`,ts=list.filter(t=>tripMonth(t)===mk),sum=ts.reduce((s,t)=>s+(Number(t.budget)||0),0);
@@ -1223,15 +1235,31 @@ function renderTravel(){
   $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px"><div class="ylist"><div class="yhead"><div>Month</div><div>Plans</div><div class="yamt">Budget</div></div>${yrows}</div><div class="ttot"><span>Total for ${S.year}</span><span class="amt">${money(total)}</span></div>${list.length?shareHTML('Share the year plan'):''}</div>`;
   return;
  }
- const rows=list.map(t=>{const mo=tripMonth(t);return `<button class="trow${t.end&&t.end<today?' past':''}" data-act="trip-open" data-id="${esc(t.id)}">
-<span class="mo">${mo?MS[+mo.slice(5)-1]:''}</span>
-<span class="tnm">${t.cover&&coverSrc(t)?`<img class="tthumb" src="${esc(coverSrc(t))}" alt="" loading="lazy">`:''}<span><span class="dest"><span class="hl">${esc(t.name)}</span></span><span class="who">${esc(t.who)}</span></span></span>
-<span class="when">${esc(rangeText(t))}<span class="tm">${esc(tripTimes(t))}</span></span>
-<span class="amt">${t.budget!=null&&t.budget!==''?money(t.budget):''}<span class="who">${esc(t.budgetNote||'')}</span></span></button>`}).join('');
- S.share={subject:`Our ${S.year} travel plan`,body:yearText(list,total)};
- $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px">
-${list.length?`<div class="trips">${rows}</div><div class="ttot"><span>Total</span><span class="amt">${money(total)}</span></div>`:`<p class="empty">No trips for ${S.year} yet. Add one with “New trip”.</p>`}
-${list.length?shareHTML('Share the year plan'):''}</div>`;
+}
+function renderAllTrips(next,until){
+ const all=trips().slice().sort((a,b)=>((tripMonth(a)||'9999')+(a.start||'')).localeCompare((tripMonth(b)||'9999')+(b.start||'')));
+ const cy=today.slice(0,4),isPast=t=>t.end?t.end<today:(t.start?t.start<today:(tripMonth(t)?tripMonth(t)<today.slice(0,7):false));
+ const ahead=all.filter(t=>!isPast(t)),upTotal=ahead.reduce((x,t)=>x+(Number(t.budget)||0),0);
+ const sumOf=ts=>ts.reduce((x,t)=>x+(Number(t.budget)||0),0);
+ const card=t=>{const mo=tripMonth(t),d=t.start?+t.start.slice(8):null,th=t.cover&&coverSrc(t);
+  return `<button class="atrip${isPast(t)?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="adate">${mo?`<span class="am">${MS[+mo.slice(5)-1]}</span>${d?`<span class="ad">${d}</span>`:''}`:`<span class="aic" aria-label="Dates to decide">${I.cal}</span>`}</span>${th?`<img class="athumb" src="${esc(th)}" alt="" loading="lazy">`:''}<span class="amain"><span class="dest"><span class="hl">${esc(t.name||'Trip')}</span></span><span class="who">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</span>${tripTimes(t)?`<span class="tm">${esc(tripTimes(t))}</span>`:''}</span>${t.budget!=null&&t.budget!==''?`<span class="abud">${money(t.budget)}</span>`:''}</button>`};
+ const yearSec=(y,ts,label)=>`<section class="ayear"><div class="ayh"><h2>${esc(label||y)}</h2><span>${ts.length} trip${ts.length===1?'':'s'}${sumOf(ts)?` · ${money(sumOf(ts))}`:''}</span></div><div class="alist">${ts.map(card).join('')}</div></section>`;
+ const byYear={};all.forEach(t=>{const y=(tripMonth(t)||'').slice(0,4)||'none';(byYear[y]=byYear[y]||[]).push(t)});
+ const yrs=Object.keys(byYear).filter(y=>y!=='none').sort();
+ const now=yrs.filter(y=>y>=cy),earlier=yrs.filter(y=>y<cy).reverse();
+ $('#hero').innerHTML=`<div class="hero"><div><h1>All trips</h1><p class="sub">${ahead.length?`${ahead.length} coming up · ${money(upTotal)} planned`:'Nothing planned yet'}${next?` · ${esc(next.name)} ${until===0?'starts today':`in ${until} day${until===1?'':'s'}`}`:''}</p></div>
+<div class="hctl">${travSeg('list')}<button class="nb" data-act="trip-new">+ New trip</button></div></div>`;
+ const body=all.length?`${now.map(y=>yearSec(y,byYear[y],y===cy?`${y}`:null)).join('')}${byYear.none?yearSec('',byYear.none,'Dates to decide'):''}${earlier.length?`<details class="aearly"><summary>Earlier trips <span>${earlier.reduce((n,y)=>n+byYear[y].length,0)}</span></summary>${earlier.map(y=>yearSec(y,byYear[y])).join('')}</details>`:''}`:`<p class="empty">No trips yet. Add one with “New trip”.</p>`;
+ S.share={subject:'Our travel plans',body:allText(ahead,upTotal)};
+ $('#view').innerHTML=`<div class="wrap" style="padding-top:26px;padding-bottom:60px">${body}${ahead.length?shareHTML('Share all upcoming trips'):''}</div>`;
+}
+function allText(list,total){
+ const L=['Our travel plans'];let y='';
+ for(const t of list){const mo=tripMonth(t),yy=mo?mo.slice(0,4):'Dates to decide';if(yy!==y){y=yy;L.push('',yy)}
+  L.push(`${mo?MN[+mo.slice(5)-1]:''}${mo?': ':''}${t.name}${t.who?` (${t.who})`:''}`);
+  const r=rangeText(t),tt=tripTimes(t);if(r||tt)L.push(`  ${[r,tt].filter(Boolean).join(' · ')}`);
+  if(t.budget!=null&&t.budget!=='')L.push(`  Budget ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`)}
+ L.push('',`Total budget: ${money(total)}`);return L.join('\n');
 }
 function yearText(list,total){
  const L=[`${S.year} travel plan`,''];
