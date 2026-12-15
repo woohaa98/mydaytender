@@ -255,7 +255,10 @@ body.carding{cursor:grabbing}
 .ltasks{list-style:none;margin:0;padding:0}
 .ltasks li{display:flex;align-items:flex-start;gap:4px;border-bottom:1px solid var(--line)}
 .ltasks .txt{min-height:40px}
-.ltaskin{resize:none;overflow:hidden;font:inherit;line-height:1.5;display:block}
+.ldet textarea.ltaskin{resize:none;overflow:hidden;font:16px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;display:block;min-height:0;field-sizing:content}
+.ltasks li.open{flex-wrap:wrap}.ltmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.ltmain .txt{width:100%}.ltwhen{margin:-6px 0 8px}
+.ltwhen{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:13px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--acc);cursor:pointer}.ltwhen svg{width:14px;height:14px}
+.ltplan{flex-basis:100%;margin:6px 0 4px}.ltplan .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}.ltplan .chip.on{background:var(--hl);border-color:transparent}
 .ltadd{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.ltadd .mut{font-size:13px}
 #status{font-size:13px;color:var(--bsoft);min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
@@ -1518,7 +1521,7 @@ function renderList(key){
   if(L.someday){$('#view').innerHTML=`<div class="wrap ldet sdet"><label class="sr" for="lbody">${esc(L.body)}</label><textarea id="lbody" data-lf="body" rows="3" placeholder="A note or description, if it helps…">${esc(it.body||'')}</textarea>${sdPlanHTML(it)}${markHTML(it,L)}<div class="tacts" style="margin-top:30px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
   $('#view').innerHTML=`<div class="wrap ldet">${L.cats?bucketCatHTML(it):''}${L.cats?photosHTML(it):''}${L.timeline?timelineHTML(it):''}${L.mark?markHTML(it,L):''}${L.cats?mePhotoHTML(it):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 ${L.check?`<h2>${esc(L.check)}${(it.tasks||[]).length?` <small class="mut" style="font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut)">${done} of ${(it.tasks||[]).length} done</small>`:''}</h2>
-<ul class="ltasks">${(it.tasks||[]).map(t=>`<li class="it${t.d?' done':''}" data-tid="${esc(t.id)}"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button><button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>
+<ul class="ltasks">${(it.tasks||[]).map(t=>ltRowHTML(t)).join('')}</ul>
 <textarea class="addin ltaskin" id="ltask" rows="1" placeholder="Add to ${esc(L.check.toLowerCase())}. Type or paste a list, one per line" aria-label="Add to ${esc(L.check)}" style="margin-top:6px"></textarea><div class="ltadd" hidden><button class="btn" data-act="lt-addall">Add</button><span class="mut">Enter adds. Shift and Enter starts a new line.</span></div>`:''}
 <div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;
   return;
@@ -2492,7 +2495,7 @@ document.addEventListener('click',e=>{
    save(mpath(date.slice(0,7)));updateProgress();break}
   const{arr,path}=listFor(ul),it=arr.find(x=>x.id===li.dataset.id);if(!it)return;
   if(it.r){it.r=false;save(path);render();break}
-  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
+  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pt)ltFromDays(it);if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
  case'more':{const open=!li.classList.contains('open');document.querySelectorAll('li.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more').setAttribute('aria-expanded','false')});if(open){li.classList.add('open');b.setAttribute('aria-expanded','true');li.querySelector('.acts button')?.focus()}break}
  case'up':case'down':{const{arr,path}=listFor(ul),id=li.dataset.id,i=arr.findIndex(x=>x.id===id),j=act==='up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save(path);render();
   const nl=document.querySelector(`li.it[data-id="${id}"]`);if(nl){nl.classList.add('open');const bb=nl.querySelector(`[data-act="${act}"]`);bb&&bb.focus()}break}
@@ -2635,8 +2638,14 @@ document.addEventListener('click',e=>{
  case'sd-off':{(async()=>{const c=curList();if(!c||!c.it)return;await sdUnplan(c.it);save(lpath(c.key));render();toast('Back on your Someday list');})();break}
  case'sd-go':{const c=curList();if(!c||!c.it||!c.it.plan)return;const d=c.it.plan.date;S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60);break}
  case'l-del':{const c=curList();if(!c||!c.it)return;const i=c.doc.items.indexOf(c.it);c.doc.items.splice(i,1);save(lpath(c.key));S.lsel[c.key]=null;render();toast(`Deleted ${c.it.title||'it'}`,{label:'Undo',fn:()=>{c.doc.items.splice(i,0,c.it);save(lpath(c.key));render()}});break}
- case'lt-addall':ltAddAll();break;case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;save(lpath(c.key));render();break}
- case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid;c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
+ case'lt-addall':ltAddAll();break;case'lt-open':{const tid=b.closest('li').dataset.tid;S.ltOpen=S.ltOpen===tid?null:tid;render();const d=$('[data-ltd]');d&&d.focus({preventScroll:true});break}
+ case'lt-quick':{const d=$('[data-ltd]');if(d)d.value=b.dataset.d;document.querySelectorAll('.ltplan .chip').forEach(x=>x.classList.toggle('on',x===b));break}
+ case'lt-plan':{(async()=>{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid),di=$('[data-ltd]'),d=di.value,col=$('[data-ltc]').value;if(!d){di.focus();di.showPicker&&di.showPicker();return}await ltPlan(c,t,d,col);S.ltOpen=null;save(lpath(c.key));render();toast(`Added to ${fmtLong(d)} · ${colShort(col)}`)})();break}
+ case'lt-off':{(async()=>{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid);await ltUnplan(t);S.ltOpen=null;save(lpath(c.key));render();toast('Taken off Days')})();break}
+ case'lt-move':{(async()=>{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid);await ltUnplan(t);save(lpath(c.key));render()})();break}
+ case'lt-go':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid);if(t&&t.plan){S.ltOpen=null;goDay(t.plan.date)}break}
+ case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;if(t.d&&S.ltOpen===t.id&&!t.plan)S.ltOpen=null;save(lpath(c.key));render();if(t.plan)ltDayItem(t,(A,i)=>{if(i>=0)A[i].d=t.d});break}
+ case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid,t=c.it.tasks.find(x=>x.id===tid);if(t&&t.plan)ltUnplan(t);c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
  case'tmode':S.tmode=b.dataset.m;S.trip=null;render();scrollTo(0,0);break;
  case'ytrip':openYAdd(b);break;
  case'col-edit':{const c=b.dataset.col,inp=document.createElement('input');inp.className='addin';inp.value=colFull(c);inp.setAttribute('aria-label','Column name');b.replaceWith(inp);inp.focus();inp.select();
@@ -2709,6 +2718,17 @@ document.addEventListener('change',e=>{
   if(el.dataset.f==='month'&&t.month&&t.start&&t.start.slice(0,7)!==t.month){const o={start:t.start,end:t.end};t.start='';t.end='';save('planner/trips');toast('Cleared the old dates so they match the new month',{label:'Undo',fn:()=>{Object.assign(t,o);save('planner/trips');render()}})}
   render()}
 });
+function ltRowHTML(t){const open=S.ltOpen===t.id,pl=t.plan;
+ const chip=pl?`<button class="ltwhen" data-act="lt-open">${I.cal}<span>${esc(fmtLong(pl.date))} · ${esc(colShort(pl.col))}</span></button>`:'';
+ let row='';if(open){if(pl){row=`<div class="kplan on ltplan"><span>On <b>${esc(fmtLong(pl.date))}</b> · ${esc(colShort(pl.col))}</span><button class="lnk" data-act="lt-go">See it in Days</button><button class="lnk" data-act="lt-move">Move to another day</button><button class="lnk" data-act="lt-off">Take it off Days</button></div>`}
+  else{const cols=getCols(),st=cache['planner/settings']||{},pc=st.qaLast||cols[0].id,tm=addDays(today,1);
+  row=`<div class="kplan ltplan"><button class="chip" data-act="lt-quick" data-d="${today}">Today</button><button class="chip" data-act="lt-quick" data-d="${tm}">Tomorrow</button><input type="date" class="kdate" data-ltd min="${today}" aria-label="Pick a day"><select class="kdate" data-ltc aria-label="Column">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===pc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select><button class="btn ghost" data-act="lt-plan">Put on Days</button><button class="lnk" data-act="lt-open">Not now</button></div>`}}
+ return `<li class="it${t.d?' done':''}${open?' open':''}" data-tid="${esc(t.id)}"><div class="ltmain"><button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${esc(t.t)}</span></button>${chip}</div>${t.d||pl?'':`<button class="ic" data-act="lt-open" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button>${row}</li>`}
+async function ltDayItem(t,fn){const pl=t.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],A=dy&&Array.isArray(dy[pl.col])?dy[pl.col]:null,i=A?A.findIndex(q=>q.id===pl.iid):-1;fn(A,i);save(pp)}
+async function ltPlan(c,t,date,col){if(t.plan)await ltUnplan(t);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),m={id:uid(),t:t.t,d:!!t.d,pt:t.id,pp:c.it.id};A.push(m);save(pp);t.plan={date,col,iid:m.id};const st=cache['planner/settings'];if(st&&st.qaLast!==col){st.qaLast=col;save('planner/settings')}}
+async function ltUnplan(t){await ltDayItem(t,(A,i)=>{if(i>=0)A.splice(i,1)});t.plan=null}
+async function ltFromDays(mi){const p=lpath('projects');if(!cache[p])await load(p,{items:[]});const x=cache[p].items.find(y=>y.id===mi.pp),t=x&&(x.tasks||[]).find(y=>y.id===mi.pt);if(!t)return;t.d=!!mi.d;save(p)}
+function goDay(d){S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60)}
 function ltParse(v){return String(v||'').split(/\r?\n/).map(s=>{s=s.trim();let d=false;const m=s.match(/^(?:[-*+•·◦▪–]\s*|\d+[.)]\s*)?\[( |x|X|✓)\]\s*/);if(m){d=m[1]!==' ';s=s.slice(m[0].length)}else s=s.replace(/^(?:[-*+•·◦▪–☐]|\d+[.)])\s+/,'');if(/^[✓✔☑]/.test(s)){d=true;s=s.replace(/^[✓✔☑]\s*/,'')}return{t:s.trim(),d}}).filter(x=>x.t)}
 function ltAddAll(){const n=$('#ltask'),c=curList();if(!n||!c||!c.it)return;const rows=ltParse(n.value);if(!rows.length)return;(c.it.tasks=c.it.tasks||[]).push(...rows.map(r=>({id:uid(),t:r.t,d:r.d})));save(lpath(c.key));render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#ltask');m&&m.focus()}
 function ltSize(n){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,360)+'px';const w=n.nextElementSibling;if(w&&w.classList.contains('ltadd')){const k=ltParse(n.value).length;w.hidden=!k;const b=w.querySelector('button');if(b)b.textContent=k>1?`Add ${k}`:'Add'}}
