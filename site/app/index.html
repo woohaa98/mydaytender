@@ -636,6 +636,22 @@ dialog .fld{margin-bottom:12px}
 .fdet{display:inline-flex;align-items:center;gap:6px;margin-top:8px;align-self:flex-start;border:1px dashed color-mix(in srgb,var(--acc) 40%,transparent);background:none;border-radius:999px;padding:5px 12px;font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--acc);cursor:pointer;max-width:100%}
 .fdet span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}.fdet{min-width:0}.fact .ftime{max-width:100%;min-width:0}.f-go .fbody,.f-back .fbody{overflow:hidden;align-self:stretch}.fdet i{font-style:normal;opacity:.7}.fdet.has{border-style:solid;background:color-mix(in srgb,var(--acc) 6%,var(--card));color:var(--ink)}.fdet.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
 
+
+.tideas{margin:34px 0 8px}.tih{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.tih .sec{margin-bottom:6px}.tic{color:var(--mut);font-size:14.5px}
+.tiempty{color:var(--mut);margin:0 0 14px;max-width:62ch}
+.tiadd{border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--csh);padding:12px 14px;margin:8px 0 18px}
+.tikinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.tkc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 13px;font:14px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--mut);cursor:pointer}.tkc svg{width:16px;height:16px}.tkc.on{background:var(--hl);border-color:transparent;color:#15200d}
+.tiin{display:flex;gap:10px;align-items:flex-end}.tiin textarea{flex:1;min-width:0;resize:none;overflow:hidden;border:0;border-bottom:1px solid var(--line);background:none;font:16px/1.5 'Figtree','IBM Plex Sans KR',sans-serif;padding:8px 2px;outline:none;color:var(--ink);field-sizing:content;min-height:0}
+.tigrp{margin:0 0 18px}.tigrp h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:600 13px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}.tigrp h3 svg{width:16px;height:16px}.tigrp h3 small{color:var(--mut);font-weight:400;letter-spacing:0}
+.tilist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+.tidea{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--csh);padding:6px 6px 6px 12px}
+.tidea.star{border-color:color-mix(in srgb,#c89a2e 45%,var(--line))}.tidea.done{background:color-mix(in srgb,var(--hl) 16%,var(--card))}
+.tik{flex:none;width:30px;height:40px;display:grid;place-items:center;color:var(--acc)}.tik svg{width:18px;height:18px}
+.timain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.timain .txt{width:100%;min-height:40px;text-align:left}
+.tiwhen{border:0;background:none;padding:0 0 6px;font:13px 'Figtree',sans-serif;color:var(--acc);cursor:pointer;text-align:left}
+.tidea .tistar{font-size:19px;color:var(--mut)}.tidea .tistar[aria-pressed=true]{color:#b8901f}
+.tipick{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px 0 4px 34px;padding:10px 12px;border-radius:14px;background:var(--bg)}.tipick select{min-width:0;max-width:100%}.tipick span{color:var(--mut);font-size:14.5px}
+@media(max-width:600px){.tilist{grid-template-columns:1fr}.tipick{margin-left:0}}
 .fpbox{border:1px dashed color-mix(in srgb,var(--acc) 35%,transparent);border-radius:16px;padding:14px 16px;margin:0 0 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:color-mix(in srgb,var(--acc) 4%,var(--card))}
 .fpbox p{margin:0;flex:1 1 260px;color:var(--mut);font-size:15px}.fpbox p b{color:var(--ink);font-weight:600}
 .fpbox.on{display:block;border-style:solid;border-color:var(--line)}.fpbox textarea{width:100%;min-height:130px;font:15px/1.5 'Figtree','IBM Plex Sans KR',sans-serif}
@@ -1396,7 +1412,7 @@ function tripText(t){
  if(t.budget!=null&&t.budget!=='')L.push(`Budget: ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`);
  if((t.costs||[]).length){L.push('Budget breakdown');t.costs.forEach(c=>L.push(`  ${c.t}${c.amt!=null?`: ${money(c.amt)}`:''}${c.paid?' (paid)':''}`))}
  if(t.link)L.push(`Link: ${t.link}`);
- if(t.saved&&t.saved.length){L.push('','Saved for this trip');t.saved.forEach(x=>L.push(`  ${x.t}`))}
+ if(t.saved&&t.saved.length){L.push('','Ideas for this trip');t.saved.forEach(x=>L.push(`  ${x.star?'★ ':''}${x.t}`))}
  if(t.days&&t.days.length){L.push('','Itinerary');
   for(const d of t.days){L.push('',`${dayLabel(d.date)}${d.place?` · ${d.place}`:''}`);
    if(d.am&&d.am.length)L.push(`  Day: ${d.am.map(x=>x.t).join('; ')}`);
@@ -1421,6 +1437,19 @@ function refreshShare(){
  a.href=mailHref();const pre=$('#shareBody');if(pre)pre.textContent=S.share.body;
  const to=cache['planner/settings'].partner||'';$('#mailhint').textContent=`Starts a new message in your mail app${to?` to ${to}`:''}. If nothing opens, copy the text and paste it into an email.`;
 }
+const TIK={do:{n:'Things to do',one:'To do',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>'},see:{n:'Places to see',one:'Place',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'},eat:{n:'Food',one:'Food',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>'}};
+function tiPlan(t,x){const p=x.plan;if(!p)return null;const i=t.days.findIndex(d=>d.id===p.day);if(i<0)return null;const d=t.days[i];if(!(d[p.slot]||[]).some(y=>y.id===p.iid))return null;return {i,d,slot:p.slot}}
+function tideasHTML(t){const id=esc(t.id),L=t.saved||[],kk=S.tiKind||'do',open=S.tiOpen;
+ const row=x=>{const k=TIK[x.k]?x.k:'do',pl=tiPlan(t,x),ed=S.tiEdit===x.id;
+  let pick='';if(open===x.id){if(!t.days.length)pick=`<div class="tipick"><span>Add days to your plan first, then put this on one.</span>${t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:`<button class="btn" data-act="day-add">+ Add a day</button>`}</div>`;
+   else pick=`<div class="tipick"><select id="tiday" aria-label="Which day">${t.days.map((d,i)=>`<option value="${esc(d.id)}"${pl&&pl.d.id===d.id?' selected':''}>Day ${i+1}${d.date?` · ${fmtLong(d.date)}`:''}${d.place?` · ${esc(d.place)}`:''}</option>`).join('')}</select><select id="tislot" aria-label="Daytime or evening"><option value="am">Daytime</option><option value="pm"${pl&&pl.slot==='pm'?' selected':''}>Evening</option></select><button class="btn pri" data-act="ti-plan">${pl?'Move':'Put on this day'}</button>${pl?`<button class="lnk" data-act="ti-unplan">Take it off the plan</button>`:''}<button class="lnk" data-act="ti-pick">Not now</button></div>`}
+  return `<li class="tidea${x.d?' done':''}${x.star?' star':''}" data-sid="${esc(x.id)}"><span class="tik" title="${TIK[k].one}" aria-hidden="true">${TIK[k].ic}</span><div class="timain">${ed?`<input class="ltedit" data-tie="${esc(x.id)}" value="${esc(x.t)}" aria-label="Idea">`:`<button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button>`}${pl?`<button class="tiwhen" data-act="ti-pick">Day ${pl.i+1}${pl.d.date?` · ${fmtLong(pl.d.date)}`:''} · ${pl.slot==='pm'?'Evening':'Daytime'}</button>`:''}</div><button class="ic tistar" data-act="ti-star" aria-pressed="${!!x.star}" aria-label="${x.star?'Not a must':'Must do'}" title="${x.star?'Not a must':'Must do'}">${x.star?'★':'☆'}</button>${pl||x.d?'':`<button class="ic" data-act="ti-pick" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="ti-edit" aria-label="Rename" title="Rename">${I.edit}</button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button>${pick}</li>`};
+ const groups=Object.keys(TIK).map(k=>{const g=L.filter(x=>(TIK[x.k]?x.k:'do')===k).sort((a,b)=>(b.star?1:0)-(a.star?1:0));return g.length?`<div class="tigrp"><h3><span aria-hidden="true">${TIK[k].ic}</span>${TIK[k].n}<small>${g.length}</small></h3><ul class="tilist">${g.map(row).join('')}</ul></div>`:''}).join('');
+ const planned=L.filter(x=>tiPlan(t,x)).length,stars=L.filter(x=>x.star).length;
+ return `<section class="tideas"><div class="tih"><h2 class="sec">Ideas for this trip</h2>${L.length?`<span class="tic">${L.length} idea${L.length===1?'':'s'}${stars?` · ${stars} must do`:''}${planned?` · ${planned} on the plan`:''}</span>`:''}</div>
+${L.length?'':`<p class="tiempty">Jot down places, food and things to do as they come to you. Star the ones you don't want to miss, then put them on a day when you're ready.</p>`}
+<form class="tiadd" data-trip="${id}" autocomplete="off"><div class="tikinds" role="group" aria-label="Kind">${Object.entries(TIK).map(([k,v])=>`<button type="button" class="tkc${kk===k?' on':''}" data-act="ti-kind" data-k="${k}" aria-pressed="${kk===k}"><span aria-hidden="true">${v.ic}</span>${v.one}</button>`).join('')}</div><div class="tiin"><textarea id="tinew" rows="1" placeholder="${kk==='see'?'Akaka Falls, the night market…':kk==='eat'?'Shave ice at Original Big Island…':'Snorkel at Kahaluu Bay…'} Paste a list, one per line" aria-label="New idea"></textarea><button class="btn">Add</button></div></form>
+${groups}</section>`}
 function renderTrip(t){
  t.days=t.days||[];
  const isNext=S.tmode==='next';
@@ -1437,7 +1466,7 @@ function renderTrip(t){
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 ${coverHTML(t)}<div class="facts">${fact('who','Who’s going',`<input data-f="who" data-trip="${esc(t.id)}" value="${esc(t.who||'')}" placeholder="Family" aria-label="Who’s going">`)}${fact('go','Leaving',dtIn('start','startTime','Leaving')+tdetBtn(t,'go'))}${fact('back','Coming home',dtIn('end','endTime','Coming home')+tdetBtn(t,'back'))}${t.start?'':fact('month','Roughly when',`<input type="month" data-f="month" data-trip="${esc(t.id)}" value="${esc(t.month||'')}" aria-label="Month">`)}${fact('money','Budget',`<span class="fmoney">$<input type="number" data-f="budget" data-trip="${esc(t.id)}" value="${esc(t.budget??'')}" placeholder="0" aria-label="Budget in dollars"></span><input class="fsmall" data-f="budgetNote" data-trip="${esc(t.id)}" value="${esc(t.budgetNote||'')}" placeholder="What it covers, like flight + lodging" aria-label="What the budget covers">${tdetBtn(t,'money')}`)}${tdetPanel(t)}${fact('link','Booking link',linkBody)}${t.times?fact('note','Earlier time note',`<input class="fsmall" data-f="times" data-trip="${esc(t.id)}" value="${esc(t.times)}" aria-label="Earlier time note">`):''}</div>
-${(t.saved||[]).length?`<h2 class="sec">Saved for this trip</h2><ul class="items tsaved">${t.saved.map(x=>`<li class="it${x.d?' done':''}" data-sid="${esc(x.id)}"><button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${esc(x.t)}</span></button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button></li>`).join('')}</ul>`:''}
+${tideasHTML(t)}
 <h2 class="sec">Day by day</h2>
 ${t.days.length?`<div class="itin">${days}</div>`:`<p class="empty">No days planned yet.</p>`}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
@@ -2646,7 +2675,7 @@ document.addEventListener('click',e=>{
    save(mpath(date.slice(0,7)));updateProgress();break}
   const{arr,path}=listFor(ul),it=arr.find(x=>x.id===li.dataset.id);if(!it)return;
   if(it.r){it.r=false;save(path);render();break}
-  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pt)ltFromDays(it);if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
+  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pt)ltFromDays(it);if(it.ti&&ul.dataset.scope==='t'){const tt=tripById(ul.dataset.trip),x=tt&&(tt.saved||[]).find(y=>y.id===it.ti);if(x){x.d=it.d;save('planner/trips')}}if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
  case'more':{const open=!li.classList.contains('open');document.querySelectorAll('li.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more').setAttribute('aria-expanded','false')});if(open){li.classList.add('open');b.setAttribute('aria-expanded','true');li.querySelector('.acts button')?.focus()}break}
  case'up':case'down':{const{arr,path}=listFor(ul),id=li.dataset.id,i=arr.findIndex(x=>x.id===id),j=act==='up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save(path);render();
   const nl=document.querySelector(`li.it[data-id="${id}"]`);if(nl){nl.classList.add('open');const bb=nl.querySelector(`[data-act="${act}"]`);bb&&bb.focus()}break}
@@ -2720,8 +2749,16 @@ document.addEventListener('click',e=>{
  case'idea-filter':S.ifilter=b.dataset.w;render();break;
  case'idea-toggle':case'idea-del':{const L=ideas(),i=L.findIndex(x=>x.id===b.closest('li').dataset.iid);if(i<0)break;
   if(act==='idea-toggle'){L[i].d=!L[i].d;save('planner/trips');render()}else{const[x]=L.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{L.splice(i,0,x);save('planner/trips');render()}})}break}
+ case'ti-kind':S.tiKind=b.dataset.k;{const v=$('#tinew')&&$('#tinew').value;render();const n=$('#tinew');if(n){n.value=v||'';n.focus({preventScroll:true})}}break;
+ case'ti-star':{const t=tripById(S.trip),x=t&&(t.saved||[]).find(y=>y.id===b.closest('li').dataset.sid);if(!x)return;x.star=!x.star;save('planner/trips');render();break}
+ case'ti-pick':{const id=b.closest('li').dataset.sid;S.tiOpen=S.tiOpen===id?null:id;render();break}
+ case'ti-edit':{const id=b.closest('li').dataset.sid;S.tiEdit=id;render();const n=document.querySelector(`[data-tie="${id}"]`);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}break}
+ case'ti-plan':{const t=tripById(S.trip),x=t&&(t.saved||[]).find(y=>y.id===b.closest('li').dataset.sid);if(!x)return;const day=t.days.find(d=>d.id===$('#tiday').value),slot=$('#tislot').value;if(!day)return;
+  const pl=tiPlan(t,x);if(pl){const A=pl.d[pl.slot];const i=A.findIndex(y=>y.id===x.plan.iid);if(i>=0)A.splice(i,1)}
+  const m={id:uid(),t:x.t,d:!!x.d,ti:x.id};(day[slot]=day[slot]||[]).push(m);x.plan={day:day.id,slot,iid:m.id};S.tiOpen=null;save('planner/trips');render();toast(`On Day ${t.days.indexOf(day)+1} · ${slot==='pm'?'Evening':'Daytime'}`);break}
+ case'ti-unplan':{const t=tripById(S.trip),x=t&&(t.saved||[]).find(y=>y.id===b.closest('li').dataset.sid);if(!x)return;const pl=tiPlan(t,x);if(pl){const A=pl.d[pl.slot],i=A.findIndex(y=>y.id===x.plan.iid);if(i>=0)A.splice(i,1)}x.plan=null;S.tiOpen=null;save('planner/trips');render();break}
  case'ts-toggle':case'ts-del':{const t=trips().find(x=>x.id===S.trip),i=t&&(t.saved||[]).findIndex(x=>x.id===b.closest('li').dataset.sid);if(!t||i<0)break;
-  if(act==='ts-toggle'){t.saved[i].d=!t.saved[i].d;save('planner/trips');render()}else{const[x]=t.saved.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{t.saved.splice(i,0,x);save('planner/trips');render()}})}break}
+  if(act==='ts-toggle'){const x=t.saved[i];x.d=!x.d;const pl=tiPlan(t,x);if(pl){const m=pl.d[pl.slot].find(y=>y.id===x.plan.iid);if(m)m.d=x.d}save('planner/trips');render()}else{const[x]=t.saved.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{t.saved.splice(i,0,x);save('planner/trips');render()}})}break}
  case'm-toggle':{const it=cache[lpath('media')].items.find(x=>x.id===b.closest('li').dataset.mid);if(!it)return;it.d=!it.d;if(it.d)it.doneAt=Date.now();save(lpath('media'));render();break}
  case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
  case'm-filter':S.mfilter=b.dataset.k;render();break;
@@ -2853,6 +2890,13 @@ document.addEventListener('click',e=>{
  case'copy':{const txt=S.share.body;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Plan copied. Paste it into an email.'),()=>{const d=$('.share details');d.open=true;const r=document.createRange();r.selectNodeContents($('#shareBody'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected. Press Ctrl or ⌘ + C to copy.')});break}
  }
 });
+document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tiadd'))return;e.preventDefault();tiAdd(f.dataset.trip)});
+function tiAdd(tid){const t=tripById(tid),n=$('#tinew');if(!t||!n)return;const rows=ltParse(n.value);if(!rows.length){n.focus();return}const L=t.saved||(t.saved=[]);rows.forEach(r=>L.push({id:uid(),t:r.t,d:r.d,k:S.tiKind||'do'}));save('planner/trips');render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#tinew');m&&m.focus({preventScroll:true})}
+document.addEventListener('keydown',e=>{const n=e.target;if(n.id==='tinew'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const f=n.closest('form');f&&tiAdd(f.dataset.trip);return}
+ if(n.dataset&&n.dataset.tie){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();n.dataset.done=1;tiRename(n.dataset.tie,n.value)}else if(e.key==='Escape'){n.dataset.done=1;S.tiEdit=null;render()}}});
+document.addEventListener('focusout',e=>{const n=e.target;if(n.dataset&&n.dataset.tie&&!n.dataset.done){n.dataset.done=1;tiRename(n.dataset.tie,n.value)}});
+document.addEventListener('input',e=>{if(e.target.id==='tinew'){const n=e.target;n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,300)+'px'}});
+function tiRename(id,v){const t=tripById(S.trip);S.tiEdit=null;const x=t&&(t.saved||[]).find(y=>y.id===id);v=String(v||'').trim();if(x&&v&&v!==x.t){x.t=v;const pl=tiPlan(t,x);if(pl){const m=pl.d[pl.slot].find(y=>y.id===x.plan.iid);if(m)m.t=v}save('planner/trips')}render()}
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('costadd'))return;e.preventDefault();const t=tripById(f.dataset.trip);if(!t)return;const n=$('#cnew'),a=$('#cnamt'),v=n.value.trim();if(!v&&!a.value){n.focus();return}(t.costs=t.costs||[]).push({id:uid(),t:v||'Other',amt:a.value===''?null:Number(a.value),paid:false});save('planner/trips');render();const m=$('#cnew');m&&m.focus()});
 document.addEventListener('input',e=>{
  if(e.target.dataset&&(e.target.dataset.fl||e.target.dataset.cost)&&e.target.dataset.trip){const el=e.target,t=tripById(el.dataset.trip);if(!t)return;
