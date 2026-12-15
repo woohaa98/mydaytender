@@ -172,40 +172,100 @@ footer span{margin-right:auto}
 .more li{border:1px solid var(--line,#e3dccd);border-radius:14px;padding:16px 18px;font-size:15px;line-height:1.5;color:var(--mut,#5b665f)}
 .more li b{display:block;color:var(--ink,#1d2a22);font-size:16px;margin-bottom:2px}
 @media(max-width:800px){.spot,.spot:nth-child(even){grid-template-columns:1fr;gap:20px}.spot:nth-child(even) figure{order:0}.spot h3{font-size:28px}.spots{gap:48px}}
+
+/* light hero */
+.lt{background:radial-gradient(55% 70% at 92% 8%,rgba(214,248,92,.28),transparent 62%),radial-gradient(60% 60% at 0% 100%,rgba(45,106,76,.08),transparent 60%),#f7f3ea;color:var(--ink)}
+.lt .brand{color:var(--moss)}.lt nav a.l{color:#3f4d45}.lt nav a.l:hover{color:var(--moss)}
+.lt .pill{background:var(--moss);color:#f7f3ea}.lt .pill:hover{background:#163024;color:#fff}
+.lt .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:14px}
+.lt .hero .copy{padding-bottom:0}
+.lt .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:500;color:var(--moss);background:#fff;border:1px solid rgba(31,58,46,.12);border-radius:999px;padding:7px 15px;margin-bottom:18px;box-shadow:0 4px 14px rgba(31,58,46,.06)}.lt .eyebrow i{width:8px;height:8px;border-radius:50%;background:#9cc23a}
+.lt h1{font-size:clamp(42px,4.7vw,68px);line-height:1.02;letter-spacing:-.012em;white-space:normal;margin-bottom:18px;color:var(--moss);font-variation-settings:"SOFT" 50,"opsz" 144}
+.lt .author{color:var(--acc);font-size:clamp(19px,1.7vw,23px);margin:0 0 16px}
+.lt .lede{color:#4a5a50;font-size:18px;max-width:44ch;margin-bottom:26px}
+.lt .join input{border:1px solid rgba(31,58,46,.2);background:#fff;color:var(--ink)}.lt .join input::placeholder{color:#8a958d}
+.lt .join button{background:var(--moss);color:#f7f3ea}.lt .join button:hover{background:#163024}
+.lt .jmsg{color:var(--acc)}
+.sub2{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.watch{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--moss);text-decoration:none;width:max-content}.watch span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hl);font-size:10px;padding-left:2px}
+.lt .note{margin:0;color:#6b766f;font-size:14px}
+.sweep{padding:0 .08em;margin:0 -.04em;border-radius:6px;background-repeat:no-repeat;background-size:0% 100%;background-image:linear-gradient(102deg,transparent 0 4px,var(--hl) 6px calc(100% - 6px),transparent calc(100% - 4px));-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:sweep 1s .6s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes sweep{to{background-size:100% 100%}}
+.sweep.mk{background-position:0 88%;background-size:0% 40%;animation-name:sweepmk;border-radius:3px}@keyframes sweepmk{to{background-size:100% 40%}}
+.shot{position:relative;aspect-ratio:620/470}
+.shot .lap{position:absolute;left:12%;top:0;width:88%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 70px -18px rgba(31,58,46,.35),0 0 0 1px rgba(31,58,46,.1)}
+.shot .bar{height:26px;background:#ece6d8;display:flex;align-items:center;gap:6px;padding:0 12px}.shot .bar i{width:9px;height:9px;border-radius:50%;background:#d6cdbb}.shot .bar span{margin-left:12px;background:#f8f5ee;border-radius:6px;padding:2px 12px;font-size:11px;color:#6b7a70}
+.shot img{display:block;width:100%;height:auto}
+.shot .ph{position:absolute;left:0;top:24%;width:31%;padding:2.2%;border-radius:12% / 6%;background:#16241c;box-shadow:0 30px 60px -10px rgba(20,35,27,.45)}.shot .ph img{border-radius:10% / 5%}
+.lit{position:absolute;right:-2%;bottom:4%;background:#fff;border-radius:18px;padding:14px 18px 12px;box-shadow:0 18px 40px -10px rgba(31,58,46,.3),0 0 0 1px rgba(31,58,46,.08);display:flex;flex-direction:column;gap:4px;min-width:210px}
+.lit .lk{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+.lit .li{font-size:16px;padding:3px 0}
+.sweep.loop{animation:loop 6s 1.4s infinite}.sweep.l2{animation-delay:2.2s}
+@keyframes loop{0%{background-size:0% 100%}12%,80%{background-size:100% 100%}92%,100%{background-size:0% 100%}}
+.promise{list-style:none;margin:40px 0 0;padding:20px 8px;display:grid;grid-template-columns:repeat(4,1fr);background:#fffdf8;border:1px solid rgba(31,58,46,.08);border-radius:24px;box-shadow:0 10px 30px -18px rgba(31,58,46,.25);position:relative;top:36px}
+.promise li{padding:4px 24px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;border-left:1px solid rgba(31,58,46,.1)}.promise li:first-child{border-left:0}
+.promise svg{grid-row:span 2;width:30px;height:30px;fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.promise b{font-weight:600;font-size:16.5px;color:var(--moss)}.promise span{font-size:14.5px;line-height:1.45;color:#5a675f}
+.tourwrap{padding:120px 0 30px;text-align:center}.tourwrap h2{font-size:clamp(30px,3.2vw,42px);margin-bottom:24px;color:var(--moss)}
+.tourwrap .tour{max-width:880px;margin:0 auto;padding:0}.tourwrap .tour figcaption{justify-content:center;color:var(--mut)}
+.tourwrap #toursnd{background:#fff;border-color:rgba(31,58,46,.2);color:var(--moss)}
+@media(prefers-reduced-motion:reduce){.sweep{animation:none;background-size:100% 100%}.sweep.mk{background-size:100% 40%}.sweep.loop{animation:none;background-size:100% 100%}}
+@media(max-width:980px){.lt .hero{grid-template-columns:1fr;gap:40px}.promise{grid-template-columns:1fr 1fr;row-gap:18px}.promise li:nth-child(3){border-left:0}}
+@media(max-width:640px){.lt nav a.l:not(.si){display:none}.lt nav{gap:10px 18px;padding:16px 0}.lt .brand{font-size:24px}.lt .brand .mark{width:34px;height:34px}.lt .pill{min-height:40px;padding:0 14px;font-size:14px}
+ .lt .hero{padding-top:6px;gap:30px}.lt h1{font-size:44px}.lt .eyebrow{font-size:13px}.lt .lede{font-size:17px}
+ .lit{right:0;bottom:-6%;min-width:0;padding:10px 14px 9px}.lit .li{font-size:14px}.lit .lk{font-size:10px}
+ .promise{grid-template-columns:1fr;padding:8px 4px;top:24px;margin-top:48px}.promise li{border-left:0;border-top:1px solid rgba(31,58,46,.08);padding:14px 16px}.promise li:first-child{border-top:0}}
 </style>
 </head>
 <body>
-<header class="top">
+<header class="top lt">
  <div class="wrap">
   <nav aria-label="Main">
    <a class="brand disp" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M35.64 20.29 L34.71 19.88 L33.75 19.53 L32.76 19.24 L31.75 19.01 L30.73 18.84 L29.70 18.73 L28.65 18.69 L27.60 18.72 L26.56 18.81 L25.51 18.97 L24.48 19.19 L23.46 19.48 L22.45 19.83 L21.47 20.25 L20.51 20.73 L19.58 21.27 L18.68 21.87 L17.82 22.53 L17.00 23.24 L16.23 24.01 L15.50 24.82 L14.83 25.69 L14.21 26.59 L13.64 27.54 L13.14 28.52 L12.70 29.53 L12.32 30.57 L12.01 31.64 L11.76 32.73 L11.59 33.83 L11.49 34.94 L11.45 36.06 L11.49 37.18 L11.60 38.30 L11.78 39.41 L12.03 40.51 L12.35 41.59 L12.74 42.65 L13.20 43.69 L13.72 44.69 L14.31 45.66 L14.95 46.60 L15.66 47.48 L16.42 48.33 L17.23 49.12 L18.10 49.86 L19.01 50.55 L19.96 51.17 L20.95 51.74 L21.97 52.23 L23.03 52.66 L24.11 53.02 L25.21 53.31 L26.32 53.53 L27.45 53.68 L28.58 53.76 L29.71 53.77 L30.84 53.70 L31.97 53.57 L33.08 53.37 L34.18 53.09 L35.25 52.75 L36.31 52.35 L37.33 51.88 L38.32 51.34 L39.28 50.75 L40.19 50.10 L41.07 49.39 L41.89 48.64 L42.67 47.83 L43.39 46.98 L44.06 46.08 L44.67 45.15 L45.22 44.18 L45.71 43.18 L46.14 42.15 L46.50 41.10 L46.79 40.03 L47.02 38.94 L47.18 37.84 L47.27 36.74 L47.29 35.64 L47.24 34.54 L47.12 33.44 L46.94 32.36 L46.69 31.29 L46.37 30.24 L45.99 29.21 L45.54 28.21 L45.04 27.24 L41.51 29.12 L41.86 29.88 L42.16 30.67 L42.41 31.47 L42.62 32.28 L42.77 33.11 L42.87 33.94 L42.92 34.77 L42.91 35.60 L42.86 36.43 L42.75 37.26 L42.60 38.07 L42.39 38.87 L42.14 39.66 L41.83 40.43 L41.49 41.17 L41.09 41.90 L40.66 42.59 L40.18 43.26 L39.66 43.89 L39.11 44.49 L38.52 45.06 L37.89 45.58 L37.24 46.07 L36.56 46.51 L35.86 46.91 L35.13 47.27 L34.38 47.58 L33.62 47.84 L32.84 48.06 L32.05 48.23 L31.25 48.34 L30.45 48.41 L29.65 48.43 L28.85 48.40 L28.05 48.32 L27.26 48.20 L26.48 48.02 L25.71 47.80 L24.96 47.53 L24.23 47.22 L23.51 46.87 L22.82 46.48 L22.15 46.05 L21.50 45.57 L20.89 45.06 L20.30 44.52 L19.75 43.94 L19.24 43.33 L18.76 42.68 L18.32 42.01 L17.92 41.32 L17.56 40.59 L17.25 39.85 L16.98 39.09 L16.75 38.31 L16.58 37.52 L16.45 36.72 L16.36 35.91 L16.33 35.09 L16.35 34.27 L16.41 33.45 L16.53 32.64 L16.69 31.83 L16.90 31.03 L17.17 30.24 L17.48 29.46 L17.84 28.70 L18.24 27.97 L18.69 27.26 L19.19 26.57 L19.72 25.91 L20.30 25.28 L20.92 24.69 L21.58 24.14 L22.27 23.62 L22.99 23.15 L23.75 22.72 L24.53 22.33 L25.34 21.99 L26.17 21.70 L27.03 21.47 L27.89 21.28 L28.78 21.15 L29.67 21.07 L30.57 21.05 L31.47 21.08 L32.37 21.17 L33.27 21.32 L34.16 21.52 L35.04 21.78Z" fill="#f6f1e4"/><circle cx="35.34" cy="21.04" r="0.80" fill="#f6f1e4"/><circle cx="43.27" cy="28.18" r="2.00" fill="#f6f1e4"/><path d="M41.37 28.78 C40.07 21.68 44.87 15.28 49.47 12.68 C51.67 18.88 47.87 24.78 45.27 29.08Z" fill="#d6f85c"/></svg>My DayTender</a>
    <a class="l" href="#oneview">How it helps</a>
-   <a class="l" href="#whole">Whole life</a>
+   <a class="l" href="#tour">Tour</a>
    <a class="l" href="#story">Why I built it</a>
-   <a class="l" href="/app/">Sign in</a>
-   <a class="pill" href="#contact">Get in touch</a>
+   <a class="l si" href="/app/">Sign in</a>
+   <a class="pill" href="#join">Try it free</a>
   </nav>
   <div class="hero">
    <div class="copy">
-    <p class="eyebrow">A personal life planner</p>
-    <h1 class="disp">Tend your days, gently.</h1>
+    <p class="eyebrow"><i></i>A life companion, not a productivity app</p>
+    <h1 class="disp">Your life is <span class="sweep mk">more than</span> a to-do list.</h1>
     <p class="author">In a world of apps that plan for you, you stay the author of your life.</p>
-    <p class="lede">One calm place for everything you're keeping track of. Your to-dos, plans, trips, budget, refills and little things to remember come together in your day, so there's less to hold in your head.</p>
+    <p class="lede">My DayTender gathers your days, plans, trips, money and the little things you carry into one calm place. Less to hold in your head, more room to feel grounded in your own life.</p>
     <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-     <button type="submit">Ask to join</button>
+     <button type="submit">Try it free</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
-    <p class="note">A small, free trial for now. Leave your email, and you'll get a sign-in link once you're approved.</p>
+    <div class="sub2"><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the 90 second tour</a><span class="note">Free during early access. You'll get a sign-in link by email once you're in.</span></div>
    </div>
-   <figure class="tour">
-    <video id="tourv" src="/intro.mp4" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="A 90 second tour of My DayTender, with narration"></video>
-    <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button></figcaption>
-   </figure>
+   <div class="shot" aria-label="My DayTender on a laptop and a phone">
+    <div class="lap"><div class="bar"><i></i><i></i><i></i><span>mydaytender.com</span></div><img src="/img/hero-desk.jpg" width="1600" height="1000" alt="The month view, with finished things highlighted and how the month felt"></div>
+    <div class="ph"><img src="/img/hero-phone.jpg" width="600" height="1169" alt="My DayTender on a phone, with a Keep in mind list"></div>
+    <div class="lit" aria-hidden="true"><span class="lk">Not crossed out. Lit up.</span><span class="li"><span class="sweep loop">Call the dentist</span></span><span class="li"><span class="sweep loop l2">Walk with the dog</span></span></div>
+   </div>
   </div>
+  <ul class="promise">
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><b>No guilt, ever</b><span>No red warnings, streaks or scores. Finished things light up.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Your whole life</b><span>Days, trips, money, projects and the little things to remember.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg><b>You stay the author</b><span>Nothing plans for you. Every page is yours to shape.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg><b>Calmer, not busier</b><span>Made by a counselor in training to lighten what you carry.</span></li>
+  </ul>
  </div>
 </header>
+
+<section class="tourwrap" id="tour">
+ <div class="wrap">
+  <h2 class="disp">See it in 90 seconds</h2>
+  <figure class="tour">
+   <video id="tourv" src="/intro.mp4" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A 90 second tour of My DayTender, with narration"></video>
+   <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button></figcaption>
+  </figure>
+ </div>
+</section>
 
 <main>
 <section style="padding-top:96px">
@@ -359,7 +419,7 @@ footer span{margin-right:auto}
   <form class="join" data-signup>
      <label class="sr" for="e2">Email address</label>
      <input id="e2" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-     <button type="submit">Ask to join</button>
+     <button type="submit">Try it free</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
  </div>
