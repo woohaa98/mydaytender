@@ -814,7 +814,7 @@ dialog .fld{margin-bottom:12px}
 .kdonel{margin-top:26px;border:1px solid var(--line);border-radius:20px;padding:4px 14px;background:color-mix(in srgb,var(--card) 50%,transparent)}
 .kdonel summary{cursor:pointer;padding:10px 0;font-weight:600;color:var(--mut)}.kdonel summary small{font-weight:400}.kdonel[open]{padding-bottom:12px}
 /* the line on Days */
-.ledger .kstrip,.ledger .dhint{scroll-margin-top:calc(72px + 50px)}.ledger .kstrip{margin:6px 0 12px}@media(max-width:700px){.ledger .kstrip,.ledger .dhint{scroll-margin-top:72px}}
+.ledger .kstrip,.ledger .dhint{scroll-margin-top:calc(72px + 50px)}.ledger .kstrip{margin:6px 0 12px}.kswrap .kstrip{margin:20px 0 0}@media(max-width:700px){.ledger .kstrip,.ledger .dhint{scroll-margin-top:72px}}
 .kstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 10px 22px -20px rgba(20,40,30,.45)}
 .kslab{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:700 12px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);cursor:pointer;padding:4px 6px}.kslab svg{width:17px;height:17px}
 .kschip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 12px 5px 8px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;max-width:100%}
@@ -1189,7 +1189,7 @@ function renderMonth(){
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
- if(S.mview==='grid'){$('#view').innerHTML=ks+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
+ if(S.mview==='grid'){$('#view').innerHTML=(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
