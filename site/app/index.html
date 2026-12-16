@@ -259,6 +259,7 @@ body.carding{cursor:grabbing}
 .ltasks li.open{flex-wrap:wrap}.ltmain{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.ltmain .txt{width:100%}.ltedit+.ltwhen{margin-top:8px}.ltedit{width:100%;box-sizing:border-box;border:0;border-bottom:1.5px solid var(--acc);background:transparent;font:17px/1.4 'Figtree','IBM Plex Sans KR',sans-serif;padding:9px 2px;outline:none;color:var(--ink)}.ltwhen{margin:-6px 0 8px}
 .ltwhen{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;font:13px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--acc);cursor:pointer}.ltwhen svg{width:14px;height:14px}
 .ltplan{flex-basis:100%;margin:6px 0 4px}.ltplan .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}.ltplan .chip.on{background:var(--hl);border-color:transparent}
+.ltgrip{border:0;background:none;padding:0;align-self:center;margin-left:-4px}.ltasks li:hover .ltgrip,.ltasks li:focus-within .ltgrip{opacity:.7}.ltasks li.lifting{box-shadow:0 14px 30px -10px rgba(31,58,46,.35);transform:scale(1.01);position:relative;z-index:2}
 .ltadd{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}.ltadd .mut{font-size:13px}
 #status{font-size:13px;color:var(--bsoft);min-width:7em;text-align:right}
 #status.warn{color:#ffd27a}
@@ -1235,7 +1236,7 @@ let tt;
 function toast(msg,action){
  $('#tmsg').textContent=msg;const b=$('#tbtn');
  if(action){b.hidden=false;b.textContent=action.label;b.onclick=()=>{action.fn();$('#toast').classList.remove('on')}}else b.hidden=true;
- $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),6000);
+ $('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),action?9000:6000);
 }
 
 const ownTrips=()=>cache['planner/trips'].list;
@@ -1862,6 +1863,7 @@ function renderAvSet(){const el=$('#setav');if(!el)return;const st=cache['planne
  const d=$('#avdel');if(d)d.onclick=()=>{const old=st.avatar;delete st.avatar;save('planner/settings');if(old&&!old.startsWith('data:')&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});renderBrand();renderAvSet()}}
 const coverSrc=t=>!t.cover?'':/^https:/.test(t.cover)?t.cover:imgSrc(t.cover);
 const tripQ=t=>(t.name||'').replace(/\b(trip|vacation|visit|holiday|getaway|family|summer|winter|spring|fall|\d{4})\b/ig,' ').replace(/\s{2,}/g,' ').trim();
+const laterRm=(path,still)=>{if(!path||/^https:|^data:/.test(path))return;setTimeout(()=>{if(still()&&S.sb)S.sb.storage.from('photos').remove([path]).catch(()=>{})},12000)};
 const dpQ=d=>(d.place||'').trim();
 function dpicHTML(t,d){const id=esc(d.id);
  if(d.pic){const src=d.pic.startsWith('https:')?d.pic:imgSrc(d.pic);return `<button type="button" class="dpic" data-act="dp-view" data-day="${id}" aria-label="See the photo for ${esc(d.place||'this day')}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:'<span class="phw">Loading…</span>'}</button>`}
@@ -2842,7 +2844,7 @@ document.addEventListener('click',e=>{
  case'k-did':{(async()=>{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x)return;if(x.sub==='often'){if(x.last===today){x.last=x.prevLast||'';x.prevLast=''}else{x.prevLast=x.last||'';x.last=today}}else{x.done=!x.done;x.doneAt=x.done?today:'';await kSyncDays(x)}save(KP());render()})();break}
  case'k-open':{const id=b.closest('[data-kid]').dataset.kid;S.kopen=S.kopen===id?null:id;render();break}
  case'k-step':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid),t=x&&(x.steps||[]).find(q=>q.id===b.dataset.sid);if(t){t.d=!t.d;save(KP());render()}break}
- case'k-stepdel':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(x){x.steps=(x.steps||[]).filter(q=>q.id!==b.dataset.sid);save(KP());render()}break}
+ case'k-stepdel':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(x){const L=x.steps||(x.steps=[]),i=L.findIndex(q=>q.id===b.dataset.sid);if(i<0)break;const[st]=L.splice(i,1);save(KP());render();toast('Removed the step',{label:'Undo',fn:()=>{L.splice(i,0,st);save(KP());render()}})}break}
  case'k-plan':{(async()=>{const id=b.closest('[data-kid]').dataset.kid,x=cache[KP()].items.find(q=>q.id===id),d=$(`[data-kpd="${id}"]`).value,c=$(`[data-kpc="${id}"]`).value;if(!d){const i=$(`[data-kpd="${id}"]`);i.focus();i.showPicker&&i.showPicker();return}await kPlan(x,d,c);save(KP());render();toast(`Added to ${fmtLong(d)} · ${colShort(c)}`)})();break}
  case'k-unplan':{(async()=>{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);await kUnplan(x);save(KP());render();toast('Taken off Days. It stays here.')})();break}
  case'k-plango':{const x=cache[KP()].items.find(q=>q.id===b.closest('[data-kid]').dataset.kid);if(!x||!x.plan)break;const d=x.plan.date;S.month=d.slice(0,7);S.mview='list';location.hash='#month';let n=0;const go=()=>{const el=document.getElementById('d-'+d);if(el&&S.month===d.slice(0,7)){el.scrollIntoView({block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}else if(n++<30){if(S.view==='month'&&S.month!==d.slice(0,7)){S.month=d.slice(0,7);render()}setTimeout(go,100)}};setTimeout(go,60);break}
@@ -2877,7 +2879,7 @@ document.addEventListener('click',e=>{
  case'dp-open':{const id=b.dataset.day;S.dpOpen=S.dpOpen===id?null:id;render();break}
  case'dp-close':{const o=document.getElementById('dplight');if(o)o.remove();break}
  case'dp-view':{const t=tripById(S.trip),d=t&&t.days.find(x=>x.id===b.dataset.day);if(d&&d.pic)dpLight(t,d);break}
- case'dp-del':{const t=tripById(S.trip),d=t&&t.days.find(x=>x.id===b.dataset.day);if(!d)return;dpDrop(d);const o=document.getElementById('dplight');if(o)o.remove();save('planner/trips');render();break}
+ case'dp-del':{const t=tripById(S.trip),d=t&&t.days.find(x=>x.id===b.dataset.day);if(!d)return;const op=d.pic,ob=d.picBy;delete d.pic;delete d.picBy;laterRm(op,()=>d.pic!==op);toast('Removed the photo',{label:'Undo',fn:()=>{d.pic=op;if(ob)d.picBy=ob;save('planner/trips');render()}});const o=document.getElementById('dplight');if(o)o.remove();save('planner/trips');render();break}
  case'dp-find':{const t=tripById(S.trip),d=t&&t.days.find(x=>x.id===b.dataset.day);if(!d)return;b.disabled=true;b.textContent='Looking…';
   (async()=>{try{const ok=await dpFind(t,d);if(ok){S.dpOpen=null;save('planner/trips');render();const o=document.getElementById('dplight');if(o)dpLight(t,d)}else{b.disabled=false;b.textContent='Nothing found';toast(`I couldn't find a photo of ${d.place}. You can upload your own.`)}}catch(err){console.error(err);b.disabled=false;b.textContent='Try again';toast("Couldn't reach the photo search right now.")}})();break}
  case'ti-show':{S.tiShow=S.tiShow||{};S.tiShow[S.trip]=!S.tiShow[S.trip];render();if(S.tiShow[S.trip]){const n=$('#tinew');n&&n.focus({preventScroll:true})}break}
@@ -2937,8 +2939,8 @@ document.addEventListener('click',e=>{
  case'w-fav':{const w=wList()[S.wi];if(w){w.fav=!w.fav;save(WP());render()}break}
  case'w-open':S.wi=+b.dataset.i;S.wmode='read';render();scrollTo(0,0);break;
  case'cov-find':{const t=S.trip&&tripById(S.trip);if(!t)return;b.disabled=true;const was=b.textContent;b.textContent='Looking…';(async()=>{try{const ok=await coverFind(t);if(ok){save('planner/trips');render()}else{b.disabled=false;b.textContent=was;toast(`No photo found for ${tripQ(t)}. Try renaming the trip to the place, or upload your own.`)}}catch(err){console.error(err);b.disabled=false;b.textContent=was;toast("Couldn't reach the photo search right now.")}})();break}
- case'cov-del':{const t=S.trip&&tripById(S.trip);if(!t)return;if(t.cover&&!/^https:|^data:/.test(t.cover)&&S.sb)S.sb.storage.from('photos').remove([t.cover]).catch(()=>{});delete t.cover;delete t.coverBy;save('planner/trips');render();break}
- case'ph-del':{const c=curList();if(!c||!c.it)return;imgDel(c.it,b.dataset.slot);save(lpath(c.key));render();break}
+ case'cov-del':{const t=S.trip&&tripById(S.trip);if(!t)return;const oc=t.cover,ob=t.coverBy;delete t.cover;delete t.coverBy;laterRm(oc,()=>t.cover!==oc);save('planner/trips');render();toast('Removed the cover photo',{label:'Undo',fn:()=>{t.cover=oc;if(ob)t.coverBy=ob;save('planner/trips');render()}});break}
+ case'ph-del':{const c=curList();if(!c||!c.it)return;const it=c.it,sl=b.dataset.slot,old=(it.img||{})[sl];if(!old)return;delete it.img[sl];laterRm(old,()=>(it.img||{})[sl]!==old);save(lpath(c.key));render();toast('Removed the photo',{label:'Undo',fn:()=>{(it.img||(it.img={}))[sl]=old;save(lpath(c.key));render()}});break}
  case'bk-cat':{const c=curList();if(!c||!c.it)return;c.it.cat=b.dataset.k;save(lpath(c.key));render();break}
  case'prj-did':{const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===b.dataset.id);if(!x)return;const W=x.worked||(x.worked=[]),d=b.dataset.date,i=W.indexOf(d);if(i>=0)W.splice(i,1);else W.push(d);save(lpath('projects'));const li=b.closest('li');li.classList.toggle('done',i<0);b.setAttribute('aria-pressed',i<0);updateProgress();break}
  case'prj-open':S.lsel.projects=b.dataset.id;if(getMenu().includes('projects'))location.hash='#projects';else{S.view='projects';render()}scrollTo(0,0);break;
@@ -2966,7 +2968,8 @@ document.addEventListener('click',e=>{
  case'lt-move':{(async()=>{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid);await ltUnplan(t);save(lpath(c.key));render()})();break}
  case'lt-go':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===b.closest('li').dataset.tid);if(t&&t.plan){S.ltOpen=null;goDay(t.plan.date)}break}
  case'lt-toggle':{const c=curList();if(!c||!c.it)return;const t=c.it.tasks.find(x=>x.id===li.dataset.tid);t.d=!t.d;if(t.d&&S.ltOpen===t.id&&!t.plan)S.ltOpen=null;save(lpath(c.key));render();if(t.plan)ltDayItem(t,(A,i)=>{if(i>=0)A[i].d=t.d});break}
- case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid,t=c.it.tasks.find(x=>x.id===tid);if(t&&t.plan)ltUnplan(t);c.it.tasks=c.it.tasks.filter(x=>x.id!==tid);save(lpath(c.key));render();break}
+ case'lt-del':{const c=curList();if(!c||!c.it)return;const tid=b.closest('li').dataset.tid,i=c.it.tasks.findIndex(x=>x.id===tid);if(i<0)return;const t=c.it.tasks[i],pl=t.plan?{...t.plan}:null;if(pl)ltUnplan(t);c.it.tasks.splice(i,1);save(lpath(c.key));render();
+  toast(`Removed “${t.t.length>40?t.t.slice(0,38)+'…':t.t}”`,{label:'Undo',fn:async()=>{c.it.tasks.splice(Math.min(i,c.it.tasks.length),0,t);if(pl)await ltPlan(c,t,pl.date,pl.col);save(lpath(c.key));render()}});break}
  case'tmode':S.tmode=b.dataset.m;S.trip=null;render();scrollTo(0,0);break;
  case'ytrip':openYAdd(b);break;
  case'col-edit':{const c=b.dataset.col,inp=document.createElement('input');inp.className='addin';inp.value=colFull(c);inp.setAttribute('aria-label','Column name');b.replaceWith(inp);inp.focus();inp.select();
@@ -3072,7 +3075,7 @@ function ltRowHTML(t){const open=S.ltOpen===t.id,pl=t.plan;
  let row='';if(open){if(pl){row=`<div class="kplan on ltplan"><span>On <b>${esc(fmtLong(pl.date))}</b> · ${esc(colShort(pl.col))}</span><button class="lnk" data-act="lt-go">See it in Days</button><button class="lnk" data-act="lt-move">Move to another day</button><button class="lnk" data-act="lt-off">Take it off Days</button></div>`}
   else{const cols=getCols(),st=cache['planner/settings']||{},pc=st.qaLast||cols[0].id,tm=addDays(today,1);
   row=`<div class="kplan ltplan"><button class="chip" data-act="lt-quick" data-d="${today}">Today</button><button class="chip" data-act="lt-quick" data-d="${tm}">Tomorrow</button><input type="date" class="kdate" data-ltd min="${today}" aria-label="Pick a day"><select class="kdate" data-ltc aria-label="Column">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===pc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select><button class="btn ghost" data-act="lt-plan">Put on Days</button><button class="lnk" data-act="lt-open">Not now</button></div>`}}
- return `<li class="it${t.d?' done':''}${open?' open':''}" data-tid="${esc(t.id)}"><div class="ltmain">${S.ltEdit===t.id?`<input class="ltedit" data-lte="${esc(t.id)}" value="${esc(t.t)}" aria-label="Task name">`:`<button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${ltxt(t.t)}</span></button>${llinks(t.t)}`}${chip}</div><button class="ic" data-act="lt-edit" aria-label="Rename" title="Rename">${I.edit}</button>${t.d||pl?'':`<button class="ic" data-act="lt-open" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button>${row}</li>`}
+ return `<li class="it${t.d?' done':''}${open?' open':''}" data-tid="${esc(t.id)}"><button type="button" class="grip ltgrip" aria-label="Move ${esc(t.t.slice(0,40))}. Drag, or use the up and down arrow keys" title="Drag to move">${I.grip}</button><div class="ltmain">${S.ltEdit===t.id?`<input class="ltedit" data-lte="${esc(t.id)}" value="${esc(t.t)}" aria-label="Task name">`:`<button class="txt" data-act="lt-toggle" aria-pressed="${!!t.d}"><span class="hl">${ltxt(t.t)}</span></button>${llinks(t.t)}`}${chip}</div><button class="ic" data-act="lt-edit" aria-label="Rename" title="Rename">${I.edit}</button>${t.d||pl?'':`<button class="ic" data-act="lt-open" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="lt-del" aria-label="Remove">${I.del}</button>${row}</li>`}
 async function ltDayItem(t,fn){const pl=t.plan;if(!pl)return;const pp=mpath(pl.date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const dy=cache[pp].days[pl.date.slice(8)],A=dy&&Array.isArray(dy[pl.col])?dy[pl.col]:null,i=A?A.findIndex(q=>q.id===pl.iid):-1;fn(A,i);save(pp)}
 async function ltPlan(c,t,date,col){if(t.plan)await ltUnplan(t);const pp=mpath(date.slice(0,7));if(!cache[pp])await load(pp,{days:{}});const doc=cache[pp],dy=doc.days[date.slice(8)]||(doc.days[date.slice(8)]={}),A=dy[col]||(dy[col]=[]),m={id:uid(),t:t.t,d:!!t.d,pt:t.id,pp:c.it.id};A.push(m);save(pp);t.plan={date,col,iid:m.id};const st=cache['planner/settings'];if(st&&st.qaLast!==col){st.qaLast=col;save('planner/settings')}}
 async function ltUnplan(t){await ltDayItem(t,(A,i)=>{if(i>=0)A.splice(i,1)});t.plan=null}
@@ -3081,6 +3084,21 @@ function goDay(d){S.month=d.slice(0,7);S.mview='list';location.hash='#month';let
 async function ltRename(tid,v,keep){const c=curList();S.ltEdit=null;if(!c||!c.it){render();return}const t=(c.it.tasks||[]).find(x=>x.id===tid);v=String(v||'').trim();if(t&&v&&v!==t.t){t.t=v;save(lpath(c.key));if(t.plan)await ltDayItem(t,(A,i)=>{if(i>=0)A[i].t=v})}if(!keep)render()}
 document.addEventListener('keydown',e=>{const n=e.target;if(!n.dataset||!n.dataset.lte)return;if(e.key==='Enter'&&!e.isComposing){e.preventDefault();n.dataset.done=1;ltRename(n.dataset.lte,n.value)}else if(e.key==='Escape'){n.dataset.done=1;S.ltEdit=null;render()}});
 document.addEventListener('focusout',e=>{const n=e.target;if(n.dataset&&n.dataset.lte&&!n.dataset.done){n.dataset.done=1;ltRename(n.dataset.lte,n.value)}});
+(()=>{let d=null;
+ const box=()=>document.querySelector('.ltasks');
+ const commit=()=>{const c=curList(),u=box();if(!c||!c.it||!u)return false;const ids=[...u.querySelectorAll('li[data-tid]')].map(x=>x.dataset.tid),by=new Map((c.it.tasks||[]).map(t=>[t.id,t]));const nw=ids.map(i=>by.get(i)).filter(Boolean);if(nw.length!==(c.it.tasks||[]).length)return false;const ch=nw.some((t,i)=>t!==c.it.tasks[i]);if(ch){c.it.tasks=nw;save(lpath(c.key))}return ch};
+ document.addEventListener('pointerdown',e=>{const g=e.target.closest('.ltgrip');if(!g||e.button)return;const li=g.closest('li[data-tid]');if(!li)return;e.preventDefault();d={li,id:e.pointerId};li.classList.add('lifting');try{g.setPointerCapture(e.pointerId)}catch(_){}});
+ document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;e.preventDefault();const u=box();if(!u)return;
+  if(e.clientY<70)scrollBy(0,-10);else if(e.clientY>innerHeight-50)scrollBy(0,10);
+  const sibs=[...u.querySelectorAll('li[data-tid]')].filter(x=>x!==d.li);let before=null;
+  for(const x of sibs){const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=x;break}}
+  if(before){if(before!==d.li.nextSibling)u.insertBefore(d.li,before)}else{const last=sibs[sibs.length-1];if(last&&last.nextSibling!==d.li)u.insertBefore(d.li,last.nextSibling)}});
+ const end=()=>{if(!d)return;d.li.classList.remove('lifting');d=null;if(commit())render()};
+ document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+ document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.ltgrip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();const li=g.closest('li[data-tid]'),u=box();if(!li||!u)return;
+  if(e.key==='ArrowUp'&&li.previousElementSibling)u.insertBefore(li,li.previousElementSibling);else if(e.key==='ArrowDown'&&li.nextElementSibling)u.insertBefore(li.nextElementSibling,li);else return;
+  const id=li.dataset.tid;if(commit()){render();const n=document.querySelector(`li[data-tid="${id}"] .ltgrip`);n&&n.focus()}});
+})();
 function ltParse(v){return String(v||'').split(/\r?\n/).map(s=>{s=s.trim();let d=false;const m=s.match(/^(?:[-*+•·◦▪–]\s*|\d+[.)]\s*)?\[( |x|X|✓)\]\s*/);if(m){d=m[1]!==' ';s=s.slice(m[0].length)}else s=s.replace(/^(?:[-*+•·◦▪–☐]|\d+[.)])\s+/,'');if(/^[✓✔☑]/.test(s)){d=true;s=s.replace(/^[✓✔☑]\s*/,'')}return{t:s.trim(),d}}).filter(x=>x.t)}
 function ltAddAll(){const n=$('#ltask'),c=curList();if(!n||!c||!c.it)return;const rows=ltParse(n.value);if(!rows.length)return;(c.it.tasks=c.it.tasks||[]).push(...rows.map(r=>({id:uid(),t:r.t,d:r.d})));save(lpath(c.key));render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#ltask');m&&m.focus()}
 function ltSize(n){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,360)+'px';const w=n.nextElementSibling;if(w&&w.classList.contains('ltadd')){const k=ltParse(n.value).length;w.hidden=!k;const b=w.querySelector('button');if(b)b.textContent=k>1?`Add ${k}`:'Add'}}
