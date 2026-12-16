@@ -1295,7 +1295,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 const tripById=id=>trips().find(t=>t.id===id);
 
 const TIMELEAD=/\s+(?=\d{1,2}(?::\d{2})?\s?(?:am|pm|a\.m\.|p\.m\.)\s*[–—-]\s)/i;
-function itemSplit(t){return String(t||'').split(/\n|\s+[·•]\s+|;\s+/).flatMap(x=>x.split(TIMELEAD)).map(x=>x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').trim()).filter(Boolean)}
+function itemSplit(t){return String(t||'').split(/\n|\s*[·•‧⋅・∙●▪]\s*|;\s+|\s+\|\s+/).flatMap(x=>x.split(TIMELEAD)).map(x=>x.replace(/^\s*(?:[-*•·]|\d+[.)])\s+/,'').trim()).filter(Boolean)}
 function actsHTML(scope,it,rec){
  const A=[],b=(a,l)=>`<button type="button" data-act="${a}">${l}</button>`;
  if(scope==='n')A.push(b('pin',it.pin?'Unpin':'Pin to top'));
@@ -1477,7 +1477,7 @@ function readPlanDays(html,text,start){
  const MO={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
  const pad=n=>String(n).padStart(2,'0'),sy=start?+start.slice(0,4):new Date().getFullYear(),smo=start?+start.slice(5,7):1;
  const clean=s=>String(s||'').replace(/\*\*|__|`/g,'').replace(/^\s*(?:[-*•·◦▪]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim();
- const items=s=>String(s||'').split(/\s*(?:<br\s*\/?>|\n|;\s+)\s*|\s+[·•]\s+/i).flatMap(x=>x.split(/\s+(?=\d{1,2}(?::\d{2})?\s?(?:am|pm)\s*[–—-]\s)/i)).map(clean).filter(x=>x&&!/^[-–—]+$/.test(x));
+ const items=s=>String(s||'').split(/\s*(?:<br\s*\/?>|\n|;\s+)\s*|\s*[·•‧⋅・∙●▪]\s*/i).flatMap(x=>x.split(/\s+(?=\d{1,2}(?::\d{2})?\s?(?:am|pm)\s*[–—-]\s)/i)).map(clean).filter(x=>x&&!/^[-–—]+$/.test(x));
  function pdate(s){s=String(s||'');let m=s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b(?:,?\s*(\d{4}))?/i)||null;let mo,d,y;
   if(m){mo=MO[m[1].toLowerCase()];d=+m[2];y=m[3]?+m[3]:0}else if((m=s.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?/i))){mo=MO[m[2].toLowerCase()];d=+m[1];y=m[3]?+m[3]:0}
   else if((m=s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))){mo=+m[1];d=+m[2];y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):0}
