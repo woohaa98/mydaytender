@@ -639,6 +639,8 @@ dialog .fld{margin-bottom:12px}
 
 .ilink{flex:none;align-self:center;display:inline-flex;align-items:center;gap:3px;max-width:46%;margin:0 4px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,var(--card));color:var(--acc);font:13px 'Figtree','IBM Plex Sans KR',sans-serif;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ilink:hover{background:var(--hl);color:#15200d}.ilink span{font-size:11px}
 .timain .ilink,.ltmain .ilink{align-self:flex-start;margin:0 0 6px}
+.ddh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ppbox{margin-top:4px}.pprows{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:8px}.pprows .fprow{margin:0}
+.tichk{flex:none;width:18px;height:18px;margin:8px 10px 0 2px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line))}.tichk.on{background:var(--hl);border-color:transparent;box-shadow:inset 0 0 0 4px var(--hl),inset 0 0 0 10px #15200d22}
 .tibar{display:flex;align-items:baseline;gap:12px;width:100%;margin:26px 0 4px;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.tibar:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--card)}
 .tib1{font-weight:600;font-size:15px;color:var(--acc);white-space:nowrap}.tib2{flex:1;min-width:0;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tibar i{font-style:normal;color:var(--mut)}
 .tideas{margin:26px 0 6px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:10px 14px 12px}
@@ -1420,7 +1422,7 @@ function tripText(t){
  if(t.budget!=null&&t.budget!=='')L.push(`Budget: ${money(t.budget)}${t.budgetNote?` (${t.budgetNote})`:''}`);
  if((t.costs||[]).length){L.push('Budget breakdown');t.costs.forEach(c=>L.push(`  ${c.t}${c.amt!=null?`: ${money(c.amt)}`:''}${c.paid?' (paid)':''}`))}
  if(t.link)L.push(`Link: ${t.link}`);
- if(t.saved&&t.saved.length){L.push('','Ideas for this trip');t.saved.forEach(x=>L.push(`  ${x.star?'★ ':''}${x.t}`))}
+ if(t.saved&&t.saved.length){L.push('','Ideas and bookings');t.saved.forEach(x=>L.push(`  ${x.k==='book'?(x.d?'[x] ':'[ ] '):x.star?'★ ':''}${x.t}`))}
  if(t.days&&t.days.length){L.push('','Itinerary');
   for(const d of t.days){L.push('',`${dayLabel(d.date)}${d.place?` · ${d.place}`:''}`);
    if(d.am&&d.am.length)L.push(`  Day: ${d.am.map(x=>x.t).join('; ')}`);
@@ -1445,20 +1447,89 @@ function refreshShare(){
  a.href=mailHref();const pre=$('#shareBody');if(pre)pre.textContent=S.share.body;
  const to=cache['planner/settings'].partner||'';$('#mailhint').textContent=`Starts a new message in your mail app${to?` to ${to}`:''}. If nothing opens, copy the text and paste it into an email.`;
 }
-const TIK={do:{n:'Things to do',one:'To do',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>'},see:{n:'Places to see',one:'Place',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'},eat:{n:'Food',one:'Food',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>'}};
+const readPlan=(()=>{// Read a day-by-day plan copied from an AI chat: HTML table, markdown table, tab-separated, or "Day" sections.
+function readPlanDays(html,text,start){
+ const MO={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,sept:9,oct:10,nov:11,dec:12};
+ const pad=n=>String(n).padStart(2,'0'),sy=start?+start.slice(0,4):new Date().getFullYear(),smo=start?+start.slice(5,7):1;
+ const clean=s=>String(s||'').replace(/\*\*|__|`/g,'').replace(/^\s*(?:[-*•·◦▪]|\d+[.)])\s+/,'').replace(/\s+/g,' ').trim();
+ const items=s=>String(s||'').split(/\s*(?:<br\s*\/?>|\n|;\s+)\s*/i).map(clean).filter(x=>x&&!/^[-–—]+$/.test(x));
+ function pdate(s){s=String(s||'');let m=s.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b(?:,?\s*(\d{4}))?/i)||null;let mo,d,y;
+  if(m){mo=MO[m[1].toLowerCase()];d=+m[2];y=m[3]?+m[3]:0}else if((m=s.match(/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?/i))){mo=MO[m[2].toLowerCase()];d=+m[1];y=m[3]?+m[3]:0}
+  else if((m=s.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))){mo=+m[1];d=+m[2];y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):0}
+  else if((m=s.match(/(\d{1,2})월\s*(\d{1,2})일/))){mo=+m[1];d=+m[2];y=0}
+  if(mo&&d>=1&&d<=31){if(!y)y=sy+(mo<smo-6?1:0);return `${y}-${pad(mo)}-${pad(d)}`}
+  if((m=s.match(/\bday\s*(\d{1,2})\b/i))||(m=s.match(/(\d{1,2})\s*일차/)))return {n:+m[1]};return ''}
+ const role=h=>{h=String(h||'').toLowerCase();if(/even|night|dinner|저녁|밤/.test(h))return 'pm';if(/daytime|morning|afternoon|activit|plan|낮|오전|오후|일정/.test(h))return 'am';if(/where|place|area|location|city|base|region|stay|장소|지역/.test(h))return 'place';if(/date|day|when|날짜/.test(h))return 'date';return ''};
+ function fromGrid(grid){grid=grid.filter(r=>r.some(c=>String(c).trim()));if(!grid.length)return [];
+  let head=grid[0].map(c=>role(String(c).replace(/<[^>]+>/g,'')));let body=grid.slice(1);
+  if(head.filter(Boolean).length<2){body=grid;const n=grid[0].length;head=n>=4?['date','place','am','pm']:n===3?['date','am','pm']:['date','am']}
+  if(!head.includes('date')&&!pdate(body[0]&&body[0][0]))return [];
+  if(!head.includes('date'))head[0]='date';
+  return body.map(r=>{const o={date:'',place:'',am:[],pm:[]};r.forEach((c,i)=>{const k=head[i];if(k==='date')o.date=pdate(c);else if(k==='place')o.place=clean(String(c).replace(/<br\s*\/?>/gi,' '));else if(k==='am')o.am.push(...items(c));else if(k==='pm')o.pm.push(...items(c))});return o}).filter(o=>o.date||o.place||o.am.length||o.pm.length)}
+ // 1. HTML table
+ if(html&&/<table/i.test(html)&&typeof DOMParser!=='undefined'){const doc=new DOMParser().parseFromString(html,'text/html'),tb=doc.querySelector('table');
+  if(tb){const grid=[...tb.querySelectorAll('tr')].map(tr=>[...tr.children].map(td=>{const c=td.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));c.querySelectorAll('p,li,div').forEach(b=>b.append('\n'));return c.textContent}));const r=fromGrid(grid);if(r.length)return r}}
+ text=String(text||'').replace(/\r/g,'');
+ // 2. markdown table
+ const mdRows=text.split('\n').filter(l=>/^\s*\|.*\|\s*$/.test(l)).filter(l=>!/^\s*\|(\s*:?-{2,}:?\s*\|)+\s*$/.test(l));
+ if(mdRows.length>=2){const grid=mdRows.map(l=>l.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim()));const r=fromGrid(grid);if(r.length)return r}
+ // 3. tab-separated
+ const tl=text.split('\n').filter(l=>l.includes('\t'));if(tl.length>=2){const r=fromGrid(tl.map(l=>l.split('\t')));if(r.length)return r}
+ // 4. sections: a line with a date starts a day
+ const out=[];let cur=null,slot='am';
+ for(let raw of text.split('\n')){const l=raw.trim();if(!l)continue;const plain=l.replace(/\*\*|__|#+\s*/g,'').trim();const d=pdate(plain);
+  if(d&&(/^(?:#|\*\*)?\s*(?:day\s*\d|(?:mon|tue|wed|thu|fri|sat|sun)|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}[/월])/i.test(plain))&&plain.length<80){
+   cur={date:d,place:'',am:[],pm:[]};out.push(cur);slot='am';const rest=plain.split(/\s*[·|–—:]\s*|\s+-\s+|,\s*/).map(x=>x.trim()).filter(x=>x&&!pdate(x)&&!/^(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?$/i.test(x)&&!/^day\s*\d+$/i.test(x)).join(', ');if(rest)cur.place=clean(rest);continue}
+  if(!cur)continue;const lab=plain.match(/^(daytime|morning|afternoon|day|evening|night|dinner|where|place|area)\s*[:：-]\s*(.*)$/i);
+  if(lab){const k=role(lab[1]);if(k==='place'){cur.place=clean(lab[2]);continue}slot=k==='pm'?'pm':'am';if(lab[2])cur[slot].push(...items(lab[2]));continue}
+  if(/^(daytime|morning|afternoon|evening|night)\b\s*$/i.test(plain.replace(/[^a-z ]/gi,'').trim())){slot=/even|night/i.test(plain)?'pm':'am';continue}
+  cur[slot].push(...items(plain))}
+ return out.filter(o=>o.am.length||o.pm.length||o.place)}
+function readPlan(html,text,start){
+ const days=readPlanDays(html,text,start);let plain=String(text||'');
+ if(html&&typeof DOMParser!=='undefined'){const doc=new DOMParser().parseFromString(html,'text/html');doc.querySelectorAll('table').forEach(t=>t.remove());doc.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));doc.querySelectorAll('h1,h2,h3,h4,h5,h6').forEach(b=>{b.prepend('# ');b.append('\n')});doc.querySelectorAll('li').forEach(b=>{b.prepend('- ');b.append('\n')});doc.querySelectorAll('p,div,tr').forEach(b=>b.append('\n'));const ht=doc.body.textContent;if(ht.trim())plain=ht+'\n'+plain}
+ let mode=false;const book=[],L=plain.replace(/\r/g,'').split('\n');let on=false,gap=0;
+ for(const raw of L){const l=raw.trim();const h=l.replace(/^#+\s*|\*\*|__|:$/g,'').trim();
+  const HD=/^(?:things\s+|still\s+)?(?:to\s+book|book(?:ings?)?\s*(?:$|&|and|or|to)|reservations?\b|to\s+arrange|pre-?\s?trip|before\s+(?:you\s+go|the\s+trip|we\s+go)|trip\s+prep|prep(?:aration)?\b|packing|checklist|to\s+do\s+before|예약|준비|체크리스트)/i;const looksHead=/^#|^\*\*|:$/.test(l)||!book.length;
+  if(/completed$|^\d+\s*\/\s*\d+$/i.test(h))continue;
+  if(h&&h.length<60&&looksHead&&HD.test(h)&&!/^\s*(?:[-*•·◦▪]|\d+[.)]|\[[ xX]\])\s+/.test(l)&&!/\|/.test(l)){on=true;gap=0;continue}
+  if(!on)continue;if(!l){if(book.length)gap++;continue}const isB=/^\s*(?:[-*•·◦▪○◯☐□]|\d+[.)]|\[[ xX]\])\s+/.test(l);if(!book.length)mode=isB;else if((mode&&!isB)||(!mode&&gap)){on=false;continue}
+  if(/^\|/.test(l)||/^#+\s/.test(l)||(/^\*\*.*\*\*$/.test(l)&&book.length)){on=false;continue}
+  const it=l.replace(/^\s*(?:(?:[-*•·◦▪○◯☐□]|\d+[.)]|\[[ xX✓]?\])\s*)+/,'').replace(/\*\*|__/g,'').trim();if(it&&it.length<140&&!book.includes(it))book.push(it)}
+ return {days,book}}
+
+
+return readPlan})();
+const TIK={book:{n:'Before the trip',one:'To book',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9.5 15 2 2 3.5-4"/></svg>'},do:{n:'Things to do',one:'To do',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>'},see:{n:'Places to see',one:'Place',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>'},eat:{n:'Food',one:'Food',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1.5-3 4-3 7v3h3"/></svg>'}};
+function ppasteHTML(t){const P=S.ppaste&&S.ppaste.trip===t.id?S.ppaste:null;if(!P)return '';
+ if(!P.r)return `<div class="fpbox on ppbox"><label class="fld"><span>Paste a day-by-day plan</span><textarea id="pptext" rows="6" placeholder="Copy the plan from your notes or an AI chat, table and all, and paste it here">${esc(P.text||'')}</textarea></label>${P.miss?`<p class="fpmiss">I couldn't find days in that text. A table with a date column works best, or lines that start with a date or "Day 1".</p>`:''}<div class="fpb"><button class="btn pri" data-act="pp-read">Read it</button><button class="lnk" data-act="pp-close">Not now</button></div><p class="fpnote">Dates, where, daytime and evening go into Day by day. A "To book" or pre-trip checklist goes into Before the trip.</p></div>`;
+ const r=P.r,rows=r.days.map(o=>{const dd=ppDate(t,o.date),ex=t.days.find(d=>dd&&d.date===dd);return `<div class="fprow"><span class="fpl2">${dd?esc(fmtLong(dd)):'No date'}${ex?' · adds to the day you have':' · new day'}</span><b>${esc(o.place||'')}</b><span>${[o.am.length?`${o.am.length} daytime`:'',o.pm.length?`${o.pm.length} evening`:''].filter(Boolean).join(' · ')}${o.am[0]?` · ${esc(o.am[0])}${o.am.length>1?'…':''}`:''}</span></div>`}).join('');
+ const overlap=r.days.some(o=>{const dd=ppDate(t,o.date),ex=t.days.find(d=>dd&&d.date===dd);return ex&&((ex.am||[]).length||(ex.pm||[]).length)});
+ return `<div class="fpbox on ppbox"><p class="fph">Here's what I found: ${r.days.length} day${r.days.length===1?'':'s'}${r.book.length?` and ${r.book.length} thing${r.book.length===1?'':'s'} to book`:''}.</p><div class="pprows">${rows}</div>${r.book.length?`<div class="fprow"><span class="fpl2">Before the trip</span><span>${r.book.map(esc).join(' · ')}</span></div>`:''}
+<div class="fpb"><button class="btn pri" data-act="pp-apply" data-mode="add">${overlap?'Add to my plan':'Put it on my plan'}</button>${overlap?`<button class="btn" data-act="pp-apply" data-mode="replace">Replace those days</button>`:''}<button class="lnk" data-act="pp-again">Paste again</button><button class="lnk" data-act="pp-close">Not now</button></div></div>`}
+function ppDate(t,d){if(!d)return '';if(typeof d==='object'){const base=t.start||(t.days[0]&&t.days[0].date);return base?addDays(base,d.n-1):''}return d}
+function ppApply(t,r,mode){const snap=JSON.stringify({days:t.days,saved:t.saved||[],start:t.start,end:t.end,month:t.month});
+ r.days.forEach((o,idx)=>{let dd=ppDate(t,o.date);let day=dd?t.days.find(d=>d.date===dd):(typeof o.date==='object'?t.days[o.date.n-1]:null);
+  if(!day){day={id:uid(),date:dd||'',place:'',am:[],pm:[]};t.days.push(day)}
+  if(mode==='replace'){day.am=[];day.pm=[];if(o.place)day.place=o.place}else if(o.place&&!day.place)day.place=o.place;
+  for(const k of['am','pm']){day[k]=day[k]||[];for(const x of o[k])if(!day[k].some(y=>y.t===x))day[k].push({id:uid(),t:x,d:false})}});
+ t.days.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+ const ds=t.days.map(d=>d.date).filter(Boolean).sort();if(ds.length){if(!t.start)t.start=ds[0];if(!t.end)t.end=ds[ds.length-1];t.month=t.start.slice(0,7)}
+ if(r.book.length){const L=t.saved||(t.saved=[]);r.book.forEach(x=>{if(!L.some(y=>y.t===x))L.push({id:uid(),t:x,d:false,k:'book'})});S.tiShow=S.tiShow||{};S.tiShow[t.id]=true}
+ return snap}
 function tiPlan(t,x){const p=x.plan;if(!p)return null;const i=t.days.findIndex(d=>d.id===p.day);if(i<0)return null;const d=t.days[i];if(!(d[p.slot]||[]).some(y=>y.id===p.iid))return null;return {i,d,slot:p.slot}}
 function tideasHTML(t){const id=esc(t.id),L=t.saved||[],kk=S.tiKind||'do',open=S.tiOpen;
- const nPl=L.filter(x=>tiPlan(t,x)).length,nSt=L.filter(x=>x.star).length,cnt=L.length?`${L.length} idea${L.length===1?'':'s'}${nSt?` · ${nSt} must do`:''}${nPl?` · ${nPl} on the plan`:''}`:'';
- if(!(S.tiShow||{})[t.id])return `<button type="button" class="tibar" data-act="ti-show" aria-expanded="false"><span class="tib1">${L.length?'':'+ '}Ideas for this trip</span><span class="tib2">${cnt||'Places, food and things to do, for brainstorming'}</span><i aria-hidden="true">›</i></button>`;
+ const LB=L.filter(x=>x.k==='book'),LI=L.filter(x=>x.k!=='book'),nPl=LI.filter(x=>tiPlan(t,x)).length,nSt=LI.filter(x=>x.star).length,nB=LB.filter(x=>x.d).length,cnt=[LI.length?`${LI.length} idea${LI.length===1?'':'s'}`:'',nSt?`${nSt} must do`:'',nPl?`${nPl} on the plan`:'',LB.length?`${nB} of ${LB.length} ready`:''].filter(Boolean).join(' · ');
+ if(!(S.tiShow||{})[t.id])return `<button type="button" class="tibar" data-act="ti-show" aria-expanded="false"><span class="tib1">${L.length?'':'+ '}Ideas and bookings</span><span class="tib2">${cnt||'Places, food, things to do and what to book before you go'}</span><i aria-hidden="true">›</i></button>`;
  const row=x=>{const k=TIK[x.k]?x.k:'do',pl=tiPlan(t,x),ed=S.tiEdit===x.id;
   let pick='';if(open===x.id){if(!t.days.length)pick=`<div class="tipick"><span>Add days to your plan first, then put this on one.</span>${t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:`<button class="btn" data-act="day-add">+ Add a day</button>`}</div>`;
    else pick=`<div class="tipick"><select id="tiday" aria-label="Which day">${t.days.map((d,i)=>`<option value="${esc(d.id)}"${pl&&pl.d.id===d.id?' selected':''}>Day ${i+1}${d.date?` · ${fmtLong(d.date)}`:''}${d.place?` · ${esc(d.place)}`:''}</option>`).join('')}</select><select id="tislot" aria-label="Daytime or evening"><option value="am">Daytime</option><option value="pm"${pl&&pl.slot==='pm'?' selected':''}>Evening</option></select><button class="btn pri" data-act="ti-plan">${pl?'Move':'Put on this day'}</button>${pl?`<button class="lnk" data-act="ti-unplan">Take it off the plan</button>`:''}<button class="lnk" data-act="ti-pick">Not now</button></div>`}
-  return `<li class="tidea${x.d?' done':''}${x.star?' star':''}" data-sid="${esc(x.id)}"><div class="timain">${ed?`<input class="ltedit" data-tie="${esc(x.id)}" value="${esc(x.t)}" aria-label="Idea">`:`<button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${ltxt(x.t)}</span></button>${llinks(x.t)}`}${pl?`<button class="tiwhen" data-act="ti-pick">Day ${pl.i+1}${pl.d.date?` · ${fmtLong(pl.d.date)}`:''} · ${pl.slot==='pm'?'Evening':'Daytime'}</button>`:''}</div><button class="ic tistar" data-act="ti-star" aria-pressed="${!!x.star}" aria-label="${x.star?'Not a must':'Must do'}" title="${x.star?'Not a must':'Must do'}">${x.star?'★':'☆'}</button>${pl||x.d?'':`<button class="ic" data-act="ti-pick" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="ti-edit" aria-label="Rename" title="Rename">${I.edit}</button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button>${pick}</li>`};
- const groups=Object.keys(TIK).map(k=>{const g=L.filter(x=>(TIK[x.k]?x.k:'do')===k).sort((a,b)=>(b.star?1:0)-(a.star?1:0));return g.length?`<div class="tigrp"><h3><span aria-hidden="true">${TIK[k].ic}</span>${TIK[k].n}<small>${g.length}</small></h3><ul class="tilist">${g.map(row).join('')}</ul></div>`:''}).join('');
+  return `<li class="tidea${x.d?' done':''}${x.star?' star':''}" data-sid="${esc(x.id)}">${k==='book'?`<span class="tichk${x.d?' on':''}" aria-hidden="true"></span>`:''}<div class="timain">${ed?`<input class="ltedit" data-tie="${esc(x.id)}" value="${esc(x.t)}" aria-label="Idea">`:`<button class="txt" data-act="ts-toggle" aria-pressed="${!!x.d}"><span class="hl">${ltxt(x.t)}</span></button>${llinks(x.t)}`}${pl?`<button class="tiwhen" data-act="ti-pick">Day ${pl.i+1}${pl.d.date?` · ${fmtLong(pl.d.date)}`:''} · ${pl.slot==='pm'?'Evening':'Daytime'}</button>`:''}</div>${k==='book'?'':`<button class="ic tistar" data-act="ti-star" aria-pressed="${!!x.star}" aria-label="${x.star?'Not a must':'Must do'}" title="${x.star?'Not a must':'Must do'}">${x.star?'★':'☆'}</button>`}${pl||x.d||k==='book'?'':`<button class="ic" data-act="ti-pick" aria-label="Put on a day" title="Put on a day">${I.cal}</button>`}<button class="ic" data-act="ti-edit" aria-label="Rename" title="Rename">${I.edit}</button><button class="ic" data-act="ts-del" aria-label="Remove">${I.del}</button>${pick}</li>`};
+ const groups=['book','do','see','eat'].map(k=>{const g=L.filter(x=>(TIK[x.k]?x.k:'do')===k).sort((a,b)=>(b.star?1:0)-(a.star?1:0));return g.length?`<div class="tigrp"><h3><span aria-hidden="true">${TIK[k].ic}</span>${TIK[k].n}<small>${g.length}</small></h3><ul class="tilist">${g.map(row).join('')}</ul></div>`:''}).join('');
  const planned=L.filter(x=>tiPlan(t,x)).length,stars=L.filter(x=>x.star).length;
- return `<section class="tideas"><div class="tih"><button type="button" class="tihb" data-act="ti-show" aria-expanded="true">Ideas for this trip<i aria-hidden="true">⌃</i></button>${cnt?`<span class="tic">${cnt}</span>`:''}</div>
-${L.length?'':`<p class="tiempty">Jot down places, food and things to do. Star the must-dos, then put them on a day when you're ready.</p>`}
-<form class="tiadd" data-trip="${id}" autocomplete="off"><div class="tikinds" role="group" aria-label="Kind">${Object.entries(TIK).map(([k,v])=>`<button type="button" class="tkc${kk===k?' on':''}" data-act="ti-kind" data-k="${k}" aria-pressed="${kk===k}"><span aria-hidden="true">${v.ic}</span>${v.one}</button>`).join('')}</div><div class="tiin"><textarea id="tinew" rows="1" placeholder="${kk==='see'?'Akaka Falls, the night market…':kk==='eat'?'Shave ice at Original Big Island…':'Snorkel at Kahaluu Bay…'} Paste a list, one per line" aria-label="New idea"></textarea><button class="btn">Add</button></div></form>
+ return `<section class="tideas"><div class="tih"><button type="button" class="tihb" data-act="ti-show" aria-expanded="true">Ideas and bookings<i aria-hidden="true">⌃</i></button>${cnt?`<span class="tic">${cnt}</span>`:''}</div>
+${L.length?'':`<p class="tiempty">Jot down places, food and things to do, and what still needs booking. Star the must-dos, then put them on a day when you're ready.</p>`}
+<form class="tiadd" data-trip="${id}" autocomplete="off"><div class="tikinds" role="group" aria-label="Kind">${['do','see','eat','book'].map(k=>[k,TIK[k]]).map(([k,v])=>`<button type="button" class="tkc${kk===k?' on':''}" data-act="ti-kind" data-k="${k}" aria-pressed="${kk===k}"><span aria-hidden="true">${v.ic}</span>${v.one}</button>`).join('')}</div><div class="tiin"><textarea id="tinew" rows="1" placeholder="${kk==='see'?'Akaka Falls, the night market…':kk==='eat'?'Shave ice at Original Big Island…':kk==='book'?'Rental car, dinner reservation…':'Snorkel at Kahaluu Bay…'} Paste a list, one per line" aria-label="New idea"></textarea><button class="btn">Add</button></div></form>
 ${groups}</section>`}
 function renderTrip(t){
  t.days=t.days||[];
@@ -1477,7 +1548,8 @@ function renderTrip(t){
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 ${coverHTML(t)}<div class="facts">${fact('who','Who’s going',`<input data-f="who" data-trip="${esc(t.id)}" value="${esc(t.who||'')}" placeholder="Family" aria-label="Who’s going">`)}${fact('go','Leaving',dtIn('start','startTime','Leaving')+tdetBtn(t,'go'))}${fact('back','Coming home',dtIn('end','endTime','Coming home')+tdetBtn(t,'back'))}${t.start?'':fact('month','Roughly when',`<input type="month" data-f="month" data-trip="${esc(t.id)}" value="${esc(t.month||'')}" aria-label="Month">`)}${fact('money','Budget',`<span class="fmoney">$<input type="number" data-f="budget" data-trip="${esc(t.id)}" value="${esc(t.budget??'')}" placeholder="0" aria-label="Budget in dollars"></span><input class="fsmall" data-f="budgetNote" data-trip="${esc(t.id)}" value="${esc(t.budgetNote||'')}" placeholder="What it covers, like flight + lodging" aria-label="What the budget covers">${tdetBtn(t,'money')}`)}${tdetPanel(t)}${fact('link','Booking link',linkBody)}${t.times?fact('note','Earlier time note',`<input class="fsmall" data-f="times" data-trip="${esc(t.id)}" value="${esc(t.times)}" aria-label="Earlier time note">`):''}</div>
 ${tideasHTML(t)}
-<h2 class="sec">Day by day</h2>
+<div class="ddh"><h2 class="sec">Day by day</h2>${S.ppaste&&S.ppaste.trip===t.id?'':`<button class="lnk" data-act="pp-open">Paste a plan</button>`}</div>
+${ppasteHTML(t)}
 ${t.days.length?`<div class="itin">${days}</div>`:`<p class="empty">No days planned yet.</p>`}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
 ${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}</div>`;
@@ -2759,6 +2831,12 @@ document.addEventListener('click',e=>{
  case'idea-filter':S.ifilter=b.dataset.w;render();break;
  case'idea-toggle':case'idea-del':{const L=ideas(),i=L.findIndex(x=>x.id===b.closest('li').dataset.iid);if(i<0)break;
   if(act==='idea-toggle'){L[i].d=!L[i].d;save('planner/trips');render()}else{const[x]=L.splice(i,1);save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{L.splice(i,0,x);save('planner/trips');render()}})}break}
+ case'pp-open':S.ppaste={trip:S.trip};S.ppHtml='';render();{const n=$('#pptext');n&&n.focus()}break;
+ case'pp-close':S.ppaste=null;S.ppHtml='';render();break;
+ case'pp-again':S.ppaste={trip:S.trip,text:S.ppaste&&S.ppaste.text};render();break;
+ case'pp-read':{const n=$('#pptext');if(!n||!n.value.trim()){n&&n.focus();return}const t=tripById(S.trip);const r=readPlan(S.ppHtml||'',n.value,(t&&t.start)||today);S.ppaste={trip:S.trip,text:n.value,r:(r.days.length||r.book.length)?r:null,miss:!(r.days.length||r.book.length)};render();break}
+ case'pp-apply':{const t=tripById(S.trip),r=S.ppaste&&S.ppaste.r;if(!t||!r)return;const snap=ppApply(t,r,b.dataset.mode);S.ppaste=null;S.ppHtml='';save('planner/trips');render();
+  toast(`Added ${r.days.length} day${r.days.length===1?'':'s'} to your plan`,{label:'Undo',fn:()=>{const o=JSON.parse(snap);Object.assign(t,o);save('planner/trips');render()}});break}
  case'ti-show':{S.tiShow=S.tiShow||{};S.tiShow[S.trip]=!S.tiShow[S.trip];render();if(S.tiShow[S.trip]){const n=$('#tinew');n&&n.focus({preventScroll:true})}break}
  case'ti-kind':S.tiKind=b.dataset.k;{const v=$('#tinew')&&$('#tinew').value;render();const n=$('#tinew');if(n){n.value=v||'';n.focus({preventScroll:true})}}break;
  case'ti-star':{const t=tripById(S.trip),x=t&&(t.saved||[]).find(y=>y.id===b.closest('li').dataset.sid);if(!x)return;x.star=!x.star;save('planner/trips');render();break}
@@ -2905,6 +2983,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
 function tiAdd(tid){const t=tripById(tid),n=$('#tinew');if(!t||!n)return;const rows=ltParse(n.value);if(!rows.length){n.focus();return}const L=t.saved||(t.saved=[]);rows.forEach(r=>L.push({id:uid(),t:r.t,d:r.d,k:S.tiKind||'do'}));save('planner/trips');render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#tinew');m&&m.focus({preventScroll:true})}
 document.addEventListener('keydown',e=>{const n=e.target;if(n.id==='tinew'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const f=n.closest('form');f&&tiAdd(f.dataset.trip);return}
  if(n.dataset&&n.dataset.tie){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();n.dataset.done=1;tiRename(n.dataset.tie,n.value)}else if(e.key==='Escape'){n.dataset.done=1;S.tiEdit=null;render()}}});
+document.addEventListener('paste',e=>{if(e.target.id!=='pptext')return;const h=e.clipboardData&&e.clipboardData.getData('text/html');S.ppHtml=h&&/<table|<li|<br/i.test(h)?h:''});
 document.addEventListener('focusout',e=>{const n=e.target;if(n.dataset&&n.dataset.tie&&!n.dataset.done){n.dataset.done=1;tiRename(n.dataset.tie,n.value)}});
 document.addEventListener('input',e=>{if(e.target.id==='tinew'){const n=e.target;n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,300)+'px'}});
 function tiRename(id,v){const t=tripById(S.trip);S.tiEdit=null;const x=t&&(t.saved||[]).find(y=>y.id===id);v=String(v||'').trim();if(x&&v&&v!==x.t){x.t=v;const pl=tiPlan(t,x);if(pl){const m=pl.d[pl.slot].find(y=>y.id===x.plan.iid);if(m)m.t=v}save('planner/trips')}render()}
