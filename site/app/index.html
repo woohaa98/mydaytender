@@ -722,6 +722,26 @@ dialog .fld{margin-bottom:12px}
 .dplc{background:var(--card);border-radius:20px;overflow:hidden;max-width:min(880px,100%);max-height:100%;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.4)}.dplc img{display:block;max-width:100%;max-height:70vh;object-fit:contain;background:#111}
 .dplb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 18px}.dplb b{font:400 22px Fraunces,'Noto Serif KR',serif;margin-right:auto}.dplb a{color:var(--mut);font-size:13px}.dpla{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
+
+.mlwrap{max-width:1100px;padding-bottom:60px}
+.mlnav{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.mlnb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;color:var(--ink);cursor:pointer}.mlnb:hover{border-color:var(--acc)}
+.mlquick{display:none}.mlnav div{display:flex;flex-direction:column}.mlnav b{font:400 24px Fraunces,'Noto Serif KR',serif}.mlnav span{color:var(--mut);font-size:14px}
+.mlweek{display:flex;flex-direction:column;gap:12px}
+.mlday{display:grid;grid-template-columns:110px repeat(var(--mlc,3),minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--csh);overflow:hidden}
+.mlday.today{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 60%,transparent),var(--csh)}.mlday.past{opacity:.7}
+.mldate{display:flex;align-items:center;gap:10px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 6%,var(--card))}.mldate b{font:400 34px/1 Fraunces,serif}.mldate span{display:flex;flex-direction:column;font-size:13px;color:var(--mut)}.mldate em{font-style:normal;font-weight:600;color:var(--ink)}
+.mlslot{padding:12px 14px 10px;border-left:1px solid var(--line);min-width:0}.ms-b{background:color-mix(in srgb,#f3dfb4 22%,var(--card))}.ms-l{background:var(--card)}.ms-d{background:color-mix(in srgb,#cfd5ec 22%,var(--card))}
+.mllab{display:flex;align-items:center;gap:6px;font:600 11.5px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}.mllab svg{width:14px;height:14px}
+.mlslot ul{list-style:none;margin:0;padding:0}.mlit{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px;padding:1px 0}.mlit .txt{flex:1 1 auto;min-width:0;text-align:left;font-size:15.5px;padding:4px 0;min-height:30px}.mlit .ic{width:26px;height:26px;opacity:.45}.mlit:hover .ic{opacity:1}.mlit .ic svg{width:14px;height:14px}
+.mlit.done .hl{background:var(--hl);border-radius:4px;padding:0 3px}
+.mlr{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 8px;font:12px 'Figtree',sans-serif;color:var(--acc);cursor:pointer}.mlr:hover{background:var(--hl);color:#15200d;border-color:transparent}
+.mladd{width:100%;border:0;border-bottom:1px dashed transparent;background:none;font:15px 'Figtree','IBM Plex Sans KR',sans-serif;padding:4px 0;color:var(--ink);outline:none}.mladd::placeholder{color:var(--mut);font-size:17px}.mladd:focus{border-bottom-color:var(--acc)}.mladd:focus::placeholder{font-size:14px}.mladd:focus::placeholder{color:transparent}
+.mlshow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:14px 2px 0;color:var(--mut);font-size:13.5px}.mlshow .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 11px;font:13px 'Figtree',sans-serif;color:var(--ink);cursor:pointer}.mlshow .chip.off{border-style:dashed;color:var(--acc)}
+.mlideas{margin-top:34px}.mlif{display:flex;gap:10px;align-items:flex-end;margin-bottom:10px}.mlif textarea{flex:1;min-width:0;resize:none;border:0;border-bottom:1px solid var(--line);background:none;font:16px/1.45 'Figtree','IBM Plex Sans KR',sans-serif;padding:6px 2px;outline:none;color:var(--ink);field-sizing:content}
+.mlilist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}
+.mlidea{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 6px 6px 14px}.mlidea>.hl{flex:1;min-width:0}.mlhas{color:var(--acc);font-size:12px}
+.mlput{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:3px 10px;font:13px 'Figtree',sans-serif;color:var(--acc);cursor:pointer}.mlidea .ic{width:28px;height:28px;opacity:.5}.mlidea .tipick{margin-left:0}
+@media(max-width:760px){.mlday{grid-template-columns:1fr}.mlslot.empty:not(.open){display:none}.mldate{padding:10px 14px;flex-wrap:wrap}.mldate .mlquick{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px;flex-basis:100%;margin-top:2px}.mlquick button{border:1px dashed var(--line);background:none;border-radius:999px;padding:3px 10px;font:13px 'Figtree',sans-serif;color:var(--acc);cursor:pointer}.mldate b{font-size:28px}.mlslot{border-left:0;border-top:1px solid var(--line)}}
 .ddh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ppbox{margin-top:4px}.pprows{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin-bottom:8px}.pprows .fprow{margin:0}
 .tichk{flex:none;width:18px;height:18px;margin:8px 10px 0 2px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--acc) 45%,var(--line))}.tichk.on{background:var(--hl);border-color:transparent;box-shadow:inset 0 0 0 4px var(--hl),inset 0 0 0 10px #15200d22}
 .tisug{margin:0 0 8px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--hl) 40%,var(--card));border-radius:10px;padding:6px 12px;display:inline-block}.tisug .lnk{font-size:14px;margin-left:4px}
@@ -2654,7 +2674,7 @@ const PAGES={month:{name:'Days',about:'Your days, with everything in one place'}
  keep:{name:'Keep in mind',about:'Reminders, things you’re waiting for, things to get to, and notes'},
  someday:{hidden:true,name:'Someday',about:'To-dos with no date yet, ready when you are',list:{one:'to-do',body:'Description',check:'',mark:'Done',someday:true}},
  projects:{name:'Projects',about:'Goals, notes and tasks',list:{one:'project',body:'Goal, notes, links',check:'Tasks',mark:'Did it',timeline:true}},
- recipes:{name:'Recipes',about:'Ingredients and steps',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
+ recipes:{name:'Meals',about:'What to cook this week, ideas to cook, and your recipes',list:{one:'recipe',body:'Steps',check:'Ingredients'}}};
 const PIC=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const FICON={who:PIC('<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="16.5" cy="9.5" r="2.3"/><path d="M15.5 14.2c2.6-.3 4.5 1.3 5 4.3"/>'),go:PIC('<path d="M3 20h18"/><path d="M4.5 13.5l3 2.2 12-5.2a1.8 1.8 0 0 0-1.4-3.3l-4 1.6-5-3.3-1.8.8 3.2 3.9-3.6 1.5-2-1.2-1.4.6z"/>'),back:PIC('<path d="M3 20h18"/><path d="M5 9.5l2.2 1 1.2 3.4 11.2 3.2a1.6 1.6 0 0 0 .8-3.1l-4-1.2-2.4-5.6-1.9-.5.6 4.9-3.6-1-1-2.2z"/>'),month:PIC('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),money:PIC('<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1.3"/>'),link:PIC('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),note:PIC('<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6"/>')};
 const MKIC={Show:PIC('<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M9 21h6M12 17v4"/>'),Movie:PIC('<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M8 5l1.5 4.5M13 5l1.5 4.5"/>'),Book:PIC('<path d="M5 4.5h10.5a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h10.5"/>'),Podcast:PIC('<rect x="9" y="3.5" width="6" height="10" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>'),Other:PIC('<path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2-4.6-2.5-4.6 2.5.9-5.2-3.8-3.6 5.2-.7z"/>')};
@@ -2715,11 +2735,53 @@ function render(){
  renderBrand();
  const v=S.view;document.documentElement.dataset.view=v;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords,keep:renderKeep}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords,keep:renderKeep,recipes:renderMeals}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
  heroIcon();
 }
 
+
+/* ---------- Meals: this week's menu, ideas to cook, recipes ---------- */
+const MLP='planner/meals',MSLOT=[['b','Breakfast'],['l','Lunch'],['d','Dinner']];
+const MLIC={b:PIC('<path d="M4 15h16M6 15a6 6 0 0 1 12 0"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9"/>'),l:PIC('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'),d:PIC('<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>')};
+function mlDoc(){return cache[MLP]}
+function mlSeg(){const r=S.mlmode==='recipes';return `<span class="seg" role="group" aria-label="Meals"><button type="button" data-act="ml-mode" data-v="week" aria-pressed="${!r}">This week</button><button type="button" data-act="ml-mode" data-v="recipes" aria-pressed="${r}">Recipes</button></span>`}
+function mlWeekStart(d){const x=parse(d);x.setDate(x.getDate()-x.getDay());return ymd(x)}
+function mlRecipes(){const R=cache[lpath('recipes')];return R?R.items:[]}
+function mlRecipeFor(t){const n=String(t||'').toLowerCase().trim();if(!n)return null;const R=mlRecipes();return R.find(r=>(r.title||'').toLowerCase().trim()===n)||R.find(r=>{const k=(r.title||'').toLowerCase().trim();return k.length>3&&(n.includes(k)||k.includes(n))})||null}
+function mlShown(){const D=mlDoc();return MSLOT.filter(([k])=>!(D.hide||{})[k])}
+function renderMeals(){
+ if(S.mlmode==='recipes'||S.lsel.recipes){renderList('recipes');if(!S.lsel.recipes){const h=document.querySelector('#hero .hctl');if(h)h.insertAdjacentHTML('afterbegin',mlSeg())}return}
+ if(!cache[MLP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(MLP,{days:{},ideas:[],hide:{}}).then(()=>S.view==='recipes'&&render());return}
+ if(!cache[lpath('recipes')]&&!S.mlR){S.mlR=1;load(lpath('recipes'),{items:[]}).then(()=>S.view==='recipes'&&render())}
+ if(!cache[SHP]&&!S.mlS){S.mlS=1;load(SHP,{items:[]})}
+ const D=mlDoc();D.days=D.days||{};D.ideas=D.ideas||[];D.hide=D.hide||{};
+ const ws=S.mlweek||mlWeekStart(today),days=[...Array(7)].map((_,i)=>addDays(ws,i)),shown=mlShown(),hidden=MSLOT.filter(([k])=>D.hide[k]);
+ const tn=(D.days[today]||{}).d||[];const sub=tn.length?`Tonight: ${tn.map(x=>x.t).join(', ')}`:'Plan what you’ll eat, as loosely as you like';
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Meals</h1><p class="sub">${esc(sub)}</p></div><div class="hctl">${mlSeg()}</div></div>`;
+ const opts=[...new Set([...D.ideas.map(x=>x.t),...mlRecipes().map(r=>r.title).filter(Boolean)])];
+ const item=(d,k,x)=>{const r=x.rid?mlRecipes().find(q=>q.id===x.rid):mlRecipeFor(x.t);const ing=r?(r.tasks||[]).length:0;
+  return `<li class="mlit${x.d?' done':''}" data-mid="${esc(x.id)}"><button type="button" class="txt" data-act="ml-made" aria-pressed="${!!x.d}"><span class="hl">${ltxt(x.t)}</span></button>${llinks(x.t)}${r?`<button type="button" class="mlr" data-act="ml-recipe" data-rid="${esc(r.id)}" title="Open the recipe">Recipe</button>`:''}${ing?`<button type="button" class="mlr" data-act="ml-groc" data-rid="${esc(r.id)}" title="Add this recipe's ingredients to Groceries">+ Groceries</button>`:''}<button type="button" class="ic" data-act="ml-del" aria-label="Remove">${I.del}</button></li>`};
+ const slot=(d,k,n)=>{const L=(D.days[d]||{})[k]||[];return `<div class="mlslot ms-${k}${L.length?'':' empty'}" data-day="${d}" data-k="${k}"><span class="mllab">${MLIC[k]}${n}</span><ul>${L.map(x=>item(d,k,x)).join('')}</ul><input class="mladd" data-mladd="${d}|${k}" list="mlopts" placeholder="+" aria-label="Add to ${n.toLowerCase()} on ${esc(fmtLong(d))}"></div>`};
+ const dayCard=d=>{const x=parse(d),past=d<today,isT=d===today;return `<section class="mlday${isT?' today':''}${past?' past':''}" id="ml-${d}" style="--mlc:${shown.length}"><div class="mldate"><b>${x.getDate()}</b><span><em>${WD[x.getDay()]}</em>${isT?'Today':MN[x.getMonth()].slice(0,3)}</span>${(()=>{const em=shown.filter(([k])=>!((D.days[d]||{})[k]||[]).length);return em.length?`<span class="mlquick">${em.map(([k,n])=>`<button type="button" data-act="ml-open" data-k="${k}">+ ${n}</button>`).join('')}</span>`:''})()}</div>${shown.map(([k,n])=>slot(d,k,n)).join('')}</section>`};
+ const we=addDays(ws,6),lab=ws===mlWeekStart(today)?'This week':ws===addDays(mlWeekStart(today),7)?'Next week':ws===addDays(mlWeekStart(today),-7)?'Last week':'';
+ const ideaRow=x=>`<li class="mlidea" data-iid="${esc(x.id)}"><span class="hl">${ltxt(x.t)}</span>${llinks(x.t)}${mlRecipeFor(x.t)?'<small class="mlhas">recipe</small>':''}<button type="button" class="mlput" data-act="ml-put">Put on a day</button><button type="button" class="ic" data-act="ml-idel" aria-label="Remove">${I.del}</button>${S.mlPut===x.id?`<div class="tipick"><select id="mlpday">${days.map(d=>`<option value="${d}"${d===(today>=ws&&today<=we?today:ws)?' selected':''}>${esc(fmtLong(d))}</option>`).join('')}</select><select id="mlpk">${shown.map(([k,n])=>`<option value="${k}"${k==='d'?' selected':''}>${n}</option>`).join('')}</select><button class="btn pri" data-act="ml-putgo">Put it there</button><button class="lnk" data-act="ml-put">Not now</button></div>`:''}</li>`;
+ $('#view').innerHTML=`<div class="wrap mlwrap"><datalist id="mlopts">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
+<div class="mlnav"><button class="mlnb" data-act="ml-wk" data-n="-7" aria-label="Previous week">‹</button><div><b>${lab||'Week of'}</b><span>${esc(fmtLong(ws))} – ${esc(fmtLong(we))}</span></div><button class="mlnb" data-act="ml-wk" data-n="7" aria-label="Next week">›</button>${lab==='This week'?'':`<button class="lnk" data-act="ml-wk" data-n="0">This week</button>`}</div>
+${shown.length?`<div class="mlweek">${days.map(dayCard).join('')}</div>`:'<p class="empty">All meals are hidden. Show one again below.</p>'}
+<p class="mlshow">${shown.map(([k,n])=>`<button type="button" class="chip" data-act="ml-hide" data-k="${k}" title="Hide ${n.toLowerCase()}">${n} ×</button>`).join('')}${hidden.map(([k,n])=>`<button type="button" class="chip off" data-act="ml-hide" data-k="${k}">+ ${n}</button>`).join('')}<span>Showing ${shown.map(([,n])=>n.toLowerCase()).join(', ')||'nothing'}. Tap to hide or bring one back.</span></p>
+<section class="mlideas"><h2 class="sec">Ideas to cook</h2><p class="mut" style="margin:-4px 0 10px">Dishes you could make or pick up. Put one on a day when you’re ready.</p>
+<form class="mlif" autocomplete="off"><textarea id="mlinew" rows="1" placeholder="Kimchi jjigae, salmon rice bowls, pho takeout… one per line" aria-label="New idea"></textarea><button class="btn">Add</button></form>
+${D.ideas.length?`<ul class="mlilist">${D.ideas.map(ideaRow).join('')}</ul>`:''}</section>
+<p class="mvt" style="margin-top:22px">Type in any meal to add a dish, or pick from your ideas and recipes as you type. Tap a dish to highlight it once it's made. When a dish matches one of your recipes, you can open it or add its ingredients to Groceries.</p></div>`;
+ if(!S.mlScrolled&&ws===mlWeekStart(today)){S.mlScrolled=1;const t=document.getElementById('ml-'+today);if(t&&innerWidth<700)setTimeout(()=>t.scrollIntoView({block:'start'}),30)}
+}
+function mlAddTo(d,k,t){const D=mlDoc(),dy=D.days[d]||(D.days[d]={}),L=dy[k]||(dy[k]=[]);const r=mlRecipeFor(t);L.push({id:uid(),t,d:false,...(r?{rid:r.id}:{})});save(MLP)}
+function mlFind(id){const D=mlDoc();for(const[d,dy]of Object.entries(D.days))for(const k of Object.keys(dy)){const i=(dy[k]||[]).findIndex(x=>x.id===id);if(i>=0)return{d,k,L:dy[k],i,x:dy[k][i]}}return null}
+document.addEventListener('keydown',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd||e.key!=='Enter'||e.isComposing)return;e.preventDefault();const v=n.value.trim();if(!v)return;const[d,k]=n.dataset.mladd.split('|');itemSplit(v).forEach(t=>mlAddTo(d,k,t));render();const m=document.querySelector(`[data-mladd="${d}|${k}"]`);m&&m.focus()});
+document.addEventListener('change',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd)return;const v=n.value.trim();if(!v)return;const D=mlDoc();if(!D.ideas.some(x=>x.t===v)&&!mlRecipes().some(r=>r.title===v))return;const[d,k]=n.dataset.mladd.split('|');mlAddTo(d,k,v);render()});
+document.addEventListener('submit',e=>{if(!e.target.classList||!e.target.classList.contains('mlif'))return;e.preventDefault();const n=$('#mlinew'),rows=ltParse(n.value);if(!rows.length){n.focus();return}const D=mlDoc();rows.forEach(r=>{if(!D.ideas.some(x=>x.t.toLowerCase()===r.t.toLowerCase()))D.ideas.push({id:uid(),t:r.t})});save(MLP);render();const m=$('#mlinew');m&&m.focus()});
+document.addEventListener('keydown',e=>{if(e.target.id==='mlinew'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.closest('form').requestSubmit()}});
 /* ---------- Keep in mind: waiting for, and little reminders ---------- */
 const KP=()=>lpath('keep');
 const KKIND={wait:{n:'Waiting for',one:'Waiting for',done:'Arrived',ph:'A check, a package, a reply…',ic:PIC('<path d="M4 7.5h16v11H4z"/><path d="M4 7.5l8 6 8-6"/>')},
@@ -3115,6 +3177,18 @@ document.addEventListener('click',e=>{
  case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
  case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
+ case'ml-mode':S.mlmode=b.dataset.v==='recipes'?'recipes':'week';S.lsel.recipes=null;render();break;
+ case'ml-wk':{const n=+b.dataset.n;S.mlweek=n?addDays(S.mlweek||mlWeekStart(today),n):mlWeekStart(today);render();break}
+ case'ml-open':{const sec=b.closest('.mlday'),sl=sec&&sec.querySelector(`.ms-${b.dataset.k}`);if(!sl)return;sl.classList.add('open');b.remove();const i=sl.querySelector('.mladd');i&&i.focus();break}
+ case'ml-hide':{const D=mlDoc(),k=b.dataset.k;D.hide[k]=!D.hide[k];save(MLP);render();break}
+ case'ml-made':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;f.x.d=!f.x.d;save(MLP);render();break}
+ case'ml-del':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;f.L.splice(f.i,1);save(MLP);render();toast(`Removed ${f.x.t}`,{label:'Undo',fn:()=>{f.L.splice(f.i,0,f.x);save(MLP);render()}});break}
+ case'ml-recipe':S.mlmode='recipes';S.lsel.recipes=b.dataset.rid;render();scrollTo(0,0);break;
+ case'ml-groc':{const r=mlRecipes().find(q=>q.id===b.dataset.rid);if(!r)return;(async()=>{if(!cache[SHP])await load(SHP,{items:[]});const L=gList(),before=L.map(x=>({id:x.id,got:x.got}));const names=(r.tasks||[]).map(t=>t.t.replace(/^[\d½¼¾⅓⅔.,/\s]+(?:(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|g|kg|ml|l|oz|lbs?|pounds?|cloves?|pinch|handful|pieces?|slices?|cans?|blocks?|bunch(?:es)?|heads?|packs?|packages?|bags?|bottles?|jars?|sticks?|stalks?)\b\.?)?\s*(?:of\s+)?/i,'').trim()).filter(Boolean);const n=gAdd(names.join('\n'));render();
+  toast(n?`Added ${n} to Groceries`:'Already on your grocery list',n?{label:'Undo',fn:()=>{const keep=new Set(before.map(x=>x.id));const G=gList();for(let i=G.length-1;i>=0;i--)if(!keep.has(G[i].id))G.splice(i,1);before.forEach(o=>{const x=G.find(q=>q.id===o.id);if(x)x.got=o.got});save(SHP);render()}}:undefined)})();break}
+ case'ml-put':{const id=b.closest('li').dataset.iid;S.mlPut=S.mlPut===id?null:id;render();break}
+ case'ml-putgo':{const x=mlDoc().ideas.find(q=>q.id===b.closest('li').dataset.iid);if(!x)return;const d=$('#mlpday').value,k=$('#mlpk').value;mlAddTo(d,k,x.t);S.mlPut=null;render();toast(`On ${fmtLong(d)} · ${MSLOT.find(m=>m[0]===k)[1]}`);break}
+ case'ml-idel':{const D=mlDoc(),i=D.ideas.findIndex(q=>q.id===b.closest('li').dataset.iid);if(i<0)return;const[x]=D.ideas.splice(i,1);save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{D.ideas.splice(i,0,x);save(MLP);render()}});break}
  case'l-open':S.prjPick=false;S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
  case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
   if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
