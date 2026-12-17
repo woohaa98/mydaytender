@@ -723,9 +723,22 @@ dialog .fld{margin-bottom:12px}
 .dplb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 18px}.dplb b{font:400 22px Fraunces,'Noto Serif KR',serif;margin-right:auto}.dplb a{color:var(--mut);font-size:13px}.dpla{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 
+
+.mlit{position:relative}.mlit .txt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}.mlhas{color:var(--acc);font-size:11.5px}.mlneed{font-size:11.5px;color:#8a5a12;background:#f6ead0;border-radius:999px;padding:0 7px}
+.mlit.open>.txt .hl{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
+.mlpanel{flex-basis:100%;margin:4px 0 8px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px -14px rgba(31,58,46,.4);font-size:14px}
+.mlprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:8px}.mlpl{font:600 11px 'Figtree',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);width:100%}.sm{font-size:13px}.btn.sm{min-height:30px;padding:0 12px}
+.mlsel{max-width:100%;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:var(--bg)}
+.mlings{display:flex;flex-wrap:wrap;gap:5px}.ing{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 4px 2px 10px;font-size:13px;border:1px solid var(--line);background:var(--bg)}.ing small{font-size:10.5px;color:var(--mut)}.ing button{border:0;background:none;color:var(--mut);cursor:pointer;padding:0 4px;font-size:14px}
+.ing-have{background:color-mix(in srgb,var(--hl) 45%,var(--card));border-color:transparent}.ing-list{background:color-mix(in srgb,var(--acc) 9%,var(--card))}.ing-need{border-style:dashed}
+.mlingin{width:100%;border:0;border-bottom:1px solid var(--line);background:none;font:14px 'Figtree','IBM Plex Sans KR',sans-serif;padding:6px 2px;margin-bottom:8px;outline:none;color:var(--ink)}.mlingin:focus{border-bottom-color:var(--acc)}
+.mlpacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.mlpacts .btn[aria-pressed=true]{background:var(--hl);border-color:transparent;color:#15200d}
+.mlsum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--hl) 18%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line));font-size:15px}.mlsum>span{flex:1 1 260px}
+.prow{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}.prow .hl{flex:1;min-width:0}
+.pl-fridge h3{color:#3d6b8a}.pl-freezer h3{color:#4a5a9a}.pl-pantry h3{color:#8a5a12}
 .mlwrap{max-width:1100px;padding-bottom:60px}
 .mlnav{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.mlnb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:20px;color:var(--ink);cursor:pointer}.mlnb:hover{border-color:var(--acc)}
-.mlquick{display:none}.mlnav div{display:flex;flex-direction:column}.mlnav b{font:400 24px Fraunces,'Noto Serif KR',serif}.mlnav span{color:var(--mut);font-size:14px}
+.mldate .mlquick{display:none}.mlnav div{display:flex;flex-direction:column}.mlnav b{font:400 24px Fraunces,'Noto Serif KR',serif}.mlnav span{color:var(--mut);font-size:14px}
 .mlweek{display:flex;flex-direction:column;gap:12px}
 .mlday{display:grid;grid-template-columns:110px repeat(var(--mlc,3),minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:var(--csh);overflow:hidden}
 .mlday.today{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 60%,transparent),var(--csh)}.mlday.past{opacity:.7}
@@ -2741,47 +2754,76 @@ function render(){
 }
 
 
-/* ---------- Meals: this week's menu, ideas to cook, recipes ---------- */
+/* ---------- Meals: this week's menu, recipes, pantry ---------- */
 const MLP='planner/meals',MSLOT=[['b','Breakfast'],['l','Lunch'],['d','Dinner']];
 const MLIC={b:PIC('<path d="M4 15h16M6 15a6 6 0 0 1 12 0"/><path d="M12 5v2M5.6 7.6l1.4 1.4M18.4 7.6 17 9"/>'),l:PIC('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'),d:PIC('<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>')};
-function mlDoc(){return cache[MLP]}
-function mlSeg(){const r=S.mlmode==='recipes';return `<span class="seg" role="group" aria-label="Meals"><button type="button" data-act="ml-mode" data-v="week" aria-pressed="${!r}">This week</button><button type="button" data-act="ml-mode" data-v="recipes" aria-pressed="${r}">Recipes</button></span>`}
+const PLOC=[['fridge','Fridge'],['freezer','Freezer'],['pantry','Pantry']];
+function mlDoc(){const D=cache[MLP];D.days=D.days||{};D.ideas=D.ideas||[];D.hide=D.hide||{};D.pantry=D.pantry||[];return D}
+function mlSeg(){const m=S.mlmode||'week';return `<span class="seg" role="group" aria-label="Meals">${[['week','This week'],['recipes','Recipes'],['pantry','Pantry']].map(([k,n])=>`<button type="button" data-act="ml-mode" data-v="${k}" aria-pressed="${m===k}">${n}</button>`).join('')}</span>`}
 function mlWeekStart(d){const x=parse(d);x.setDate(x.getDate()-x.getDay());return ymd(x)}
 function mlRecipes(){const R=cache[lpath('recipes')];return R?R.items:[]}
 function mlRecipeFor(t){const n=String(t||'').toLowerCase().trim();if(!n)return null;const R=mlRecipes();return R.find(r=>(r.title||'').toLowerCase().trim()===n)||R.find(r=>{const k=(r.title||'').toLowerCase().trim();return k.length>3&&(n.includes(k)||k.includes(n))})||null}
-function mlShown(){const D=mlDoc();return MSLOT.filter(([k])=>!(D.hide||{})[k])}
-function renderMeals(){
- if(S.mlmode==='recipes'||S.lsel.recipes){renderList('recipes');if(!S.lsel.recipes){const h=document.querySelector('#hero .hctl');if(h)h.insertAdjacentHTML('afterbegin',mlSeg())}return}
- if(!cache[MLP]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(MLP,{days:{},ideas:[],hide:{}}).then(()=>S.view==='recipes'&&render());return}
+function mlShown(){const D=mlDoc();return MSLOT.filter(([k])=>!D.hide[k])}
+const ING_UNIT=/^[\d½¼¾⅓⅔.,/\-\s]+(?:(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|g|kg|ml|l|oz|lbs?|pounds?|cloves?|pinch|handful|pieces?|slices?|cans?|blocks?|bunch(?:es)?|heads?|packs?|packages?|bags?|bottles?|jars?|sticks?|stalks?)\b\.?)?\s*(?:of\s+)?/i;
+const ingName=t=>String(t||'').replace(ING_UNIT,'').replace(/\(.*?\)/g,'').split(/,| - | – /)[0].replace(/\s+/g,' ').trim();
+const ingKey=t=>ingName(t).toLowerCase().replace(/[^a-z0-9가-힣 ]/g,'').replace(/\b(fresh|large|small|medium|chopped|diced|sliced|minced|ripe|organic)\b/g,'').trim().split(' ').map(w=>w.replace(/(?:es|s)$/,'')).filter(Boolean).join(' ');
+const ingMatch=(a,b)=>{const x=ingKey(a),y=ingKey(b);return !!x&&!!y&&(x===y||(' '+y+' ').includes(' '+x+' ')||(' '+x+' ').includes(' '+y+' '))};
+function dishIng(x){const r=x.rid?mlRecipes().find(q=>q.id===x.rid):x.norecipe?null:mlRecipeFor(x.t);return r?{r,list:(r.tasks||[]).map(t=>ingName(t.t)).filter(Boolean),fromRecipe:true}:{r:null,list:(x.ing||[]).slice(),fromRecipe:false}}
+function ingState(n){const D=mlDoc();if(D.pantry.some(p=>ingMatch(n,p.t)))return 'have';const G=cache[SHP]&&cache[SHP].groc||[];if(G.some(g=>!g.got&&ingMatch(n,g.t)))return 'list';return 'need'}
+function mlWeekNeeds(ws){const D=mlDoc(),seen=[],need=[];for(let i=0;i<7;i++){const d=addDays(ws,i);if(d<today)continue;const dy=D.days[d]||{};for(const[k] of mlShown())for(const x of dy[k]||[]){if(x.d)continue;for(const n of dishIng(x).list){if(seen.some(q=>ingMatch(q,n)))continue;seen.push(n);if(ingState(n)==='need')need.push(n)}}}return {all:seen,need}}
+function mlLoadAll(){let w=false;if(!cache[MLP]){w=true;load(MLP,{days:{},ideas:[],hide:{},pantry:[]}).then(()=>S.view==='recipes'&&render())}
  if(!cache[lpath('recipes')]&&!S.mlR){S.mlR=1;load(lpath('recipes'),{items:[]}).then(()=>S.view==='recipes'&&render())}
- if(!cache[SHP]&&!S.mlS){S.mlS=1;load(SHP,{items:[]})}
- const D=mlDoc();D.days=D.days||{};D.ideas=D.ideas||[];D.hide=D.hide||{};
- const ws=S.mlweek||mlWeekStart(today),days=[...Array(7)].map((_,i)=>addDays(ws,i)),shown=mlShown(),hidden=MSLOT.filter(([k])=>D.hide[k]);
+ if(!cache[SHP]&&!S.mlS){S.mlS=1;load(SHP,{items:[]}).then(()=>S.view==='recipes'&&render())}return w}
+function renderMeals(){
+ const m=S.mlmode||'week';
+ if(m==='recipes'||S.lsel.recipes){renderList('recipes');if(!S.lsel.recipes){const h=document.querySelector('#hero .hctl');if(h)h.insertAdjacentHTML('afterbegin',mlSeg())}return}
+ if(mlLoadAll()){$('#view').innerHTML='<p class="loading">Opening…</p>';return}
+ if(m==='pantry')return renderPantry();
+ const D=mlDoc(),ws=S.mlweek||mlWeekStart(today),days=[...Array(7)].map((_,i)=>addDays(ws,i)),shown=mlShown(),hidden=MSLOT.filter(([k])=>D.hide[k]);
  const tn=(D.days[today]||{}).d||[];const sub=tn.length?`Tonight: ${tn.map(x=>x.t).join(', ')}`:'Plan what you’ll eat, as loosely as you like';
  $('#hero').innerHTML=`<div class="hero"><div><h1>Meals</h1><p class="sub">${esc(sub)}</p></div><div class="hctl">${mlSeg()}</div></div>`;
- const opts=[...new Set([...D.ideas.map(x=>x.t),...mlRecipes().map(r=>r.title).filter(Boolean)])];
- const item=(d,k,x)=>{const r=x.rid?mlRecipes().find(q=>q.id===x.rid):mlRecipeFor(x.t);const ing=r?(r.tasks||[]).length:0;
-  return `<li class="mlit${x.d?' done':''}" data-mid="${esc(x.id)}"><button type="button" class="txt" data-act="ml-made" aria-pressed="${!!x.d}"><span class="hl">${ltxt(x.t)}</span></button>${llinks(x.t)}${r?`<button type="button" class="mlr" data-act="ml-recipe" data-rid="${esc(r.id)}" title="Open the recipe">Recipe</button>`:''}${ing?`<button type="button" class="mlr" data-act="ml-groc" data-rid="${esc(r.id)}" title="Add this recipe's ingredients to Groceries">+ Groceries</button>`:''}<button type="button" class="ic" data-act="ml-del" aria-label="Remove">${I.del}</button></li>`};
- const slot=(d,k,n)=>{const L=(D.days[d]||{})[k]||[];return `<div class="mlslot ms-${k}${L.length?'':' empty'}" data-day="${d}" data-k="${k}"><span class="mllab">${MLIC[k]}${n}</span><ul>${L.map(x=>item(d,k,x)).join('')}</ul><input class="mladd" data-mladd="${d}|${k}" list="mlopts" placeholder="+" aria-label="Add to ${n.toLowerCase()} on ${esc(fmtLong(d))}"></div>`};
- const dayCard=d=>{const x=parse(d),past=d<today,isT=d===today;return `<section class="mlday${isT?' today':''}${past?' past':''}" id="ml-${d}" style="--mlc:${shown.length}"><div class="mldate"><b>${x.getDate()}</b><span><em>${WD[x.getDay()]}</em>${isT?'Today':MN[x.getMonth()].slice(0,3)}</span>${(()=>{const em=shown.filter(([k])=>!((D.days[d]||{})[k]||[]).length);return em.length?`<span class="mlquick">${em.map(([k,n])=>`<button type="button" data-act="ml-open" data-k="${k}">+ ${n}</button>`).join('')}</span>`:''})()}</div>${shown.map(([k,n])=>slot(d,k,n)).join('')}</section>`};
- const we=addDays(ws,6),lab=ws===mlWeekStart(today)?'This week':ws===addDays(mlWeekStart(today),7)?'Next week':ws===addDays(mlWeekStart(today),-7)?'Last week':'';
- const ideaRow=x=>`<li class="mlidea" data-iid="${esc(x.id)}"><span class="hl">${ltxt(x.t)}</span>${llinks(x.t)}${mlRecipeFor(x.t)?'<small class="mlhas">recipe</small>':''}<button type="button" class="mlput" data-act="ml-put">Put on a day</button><button type="button" class="ic" data-act="ml-idel" aria-label="Remove">${I.del}</button>${S.mlPut===x.id?`<div class="tipick"><select id="mlpday">${days.map(d=>`<option value="${d}"${d===(today>=ws&&today<=we?today:ws)?' selected':''}>${esc(fmtLong(d))}</option>`).join('')}</select><select id="mlpk">${shown.map(([k,n])=>`<option value="${k}"${k==='d'?' selected':''}>${n}</option>`).join('')}</select><button class="btn pri" data-act="ml-putgo">Put it there</button><button class="lnk" data-act="ml-put">Not now</button></div>`:''}</li>`;
+ const past=[];Object.values(D.days).forEach(dy=>Object.values(dy).forEach(L=>(L||[]).forEach(x=>past.push(x.t))));
+ const opts=[...new Set([...mlRecipes().map(r=>r.title).filter(Boolean),...D.ideas.map(x=>x.t),...past])].slice(0,200);
+ const panel=x=>{const I2=dishIng(x),r=I2.r,st=I2.list.map(n=>[n,ingState(n)]),need=st.filter(q=>q[1]==='need');
+  return `<div class="mlpanel"><div class="mlprow">${r?`<span class="mlpl">Recipe</span><button type="button" class="lnk" data-act="ml-recipe" data-rid="${esc(r.id)}">${esc(r.title)} ›</button>${x.rid?`<button type="button" class="lnk sm" data-act="ml-unlink">Unlink</button>`:''}`:`<span class="mlpl">Recipe</span>${mlRecipes().length?`<select class="mlsel" data-mllink aria-label="Link a recipe"><option value="">Link a recipe…</option>${mlRecipes().map(q=>`<option value="${esc(q.id)}">${esc(q.title||'Untitled')}</option>`).join('')}</select>`:''}<button type="button" class="lnk sm" data-act="ml-mkrecipe">Start a recipe from this dish</button>`}</div>
+<div class="mlprow"><span class="mlpl">Ingredients</span>${st.length?`<span class="mlings">${st.map(([n,v],i)=>`<span class="ing ing-${v}" title="${v==='have'?'In your pantry':v==='list'?'On your grocery list':'Not in your pantry'}">${esc(n)}<small>${v==='have'?'have':v==='list'?'on list':'need'}</small>${I2.fromRecipe?'':`<button type="button" data-act="ml-ingdel" data-i="${i}" aria-label="Remove ${esc(n)}">×</button>`}</span>`).join('')}</span>`:`<span class="mut sm">${r?'This recipe has no ingredients yet.':'None yet.'}</span>`}</div>
+${I2.fromRecipe?'':`<input class="mlingin" data-mling="${esc(x.id)}" placeholder="Add ingredients, with commas: salmon, rice, cucumber" aria-label="Add ingredients">`}
+<div class="mlpacts">${need.length?`<button type="button" class="btn pri sm" data-act="ml-need">Add ${need.length} to Groceries</button>`:st.length?'<span class="mut sm">You have everything for this.</span>':''}<button type="button" class="btn sm" data-act="ml-made" aria-pressed="${!!x.d}">${x.d?'Made ✓':'Made it'}</button><button type="button" class="lnk sm" data-act="ml-del">Remove</button><button type="button" class="lnk sm" data-act="ml-close">Close</button></div></div>`};
+ const item=x=>{const I2=dishIng(x),open=S.mlOpen===x.id,nn=I2.list.filter(n=>ingState(n)==='need').length;
+  return `<li class="mlit${x.d?' done':''}${open?' open':''}" data-mid="${esc(x.id)}"><button type="button" class="txt" data-act="ml-tap" aria-expanded="${open}"><span class="hl">${ltxt(x.t)}</span>${I2.r?'<small class="mlhas">recipe</small>':''}${nn&&!x.d?`<small class="mlneed">${nn} to get</small>`:''}</button>${llinks(x.t)}${open?panel(x):''}</li>`};
+ const slot=(d,k,n)=>{const L=(D.days[d]||{})[k]||[];return `<div class="mlslot ms-${k}${L.length?'':' empty'}" data-day="${d}" data-k="${k}"><span class="mllab">${MLIC[k]}${n}</span><ul>${L.map(item).join('')}</ul><input class="mladd" data-mladd="${d}|${k}" list="mlopts" placeholder="+" aria-label="Add to ${n.toLowerCase()} on ${esc(fmtLong(d))}"></div>`};
+ const dayCard=d=>{const x=parse(d),past=d<today,isT=d===today,em=shown.filter(([k])=>!((D.days[d]||{})[k]||[]).length);return `<section class="mlday${isT?' today':''}${past?' past':''}" id="ml-${d}" style="--mlc:${shown.length}"><div class="mldate"><b>${x.getDate()}</b><span><em>${WD[x.getDay()]}</em>${isT?'Today':MN[x.getMonth()].slice(0,3)}</span>${em.length?`<span class="mlquick">${em.map(([k,n])=>`<button type="button" data-act="ml-open" data-k="${k}">+ ${n}</button>`).join('')}</span>`:''}</div>${shown.map(([k,n])=>slot(d,k,n)).join('')}</section>`};
+ const we=addDays(ws,6),tw=mlWeekStart(today),lab=ws===tw?'This week':ws===addDays(tw,7)?'Next week':ws===addDays(tw,-7)?'Last week':'';
+ const W=we>=today?mlWeekNeeds(ws):{all:[],need:[]};const G=(cache[SHP]&&cache[SHP].groc||[]).filter(g=>!g.got).length;
+ const sum=W.all.length?`<div class="mlsum">${W.need.length?`<span>This week needs <b>${W.need.length}</b> thing${W.need.length===1?'':'s'} you don’t have: ${esc(W.need.slice(0,6).join(', '))}${W.need.length>6?'…':''}</span><button class="btn pri sm" data-act="ml-weekneed">Add ${W.need.length===1?'it':'them'} to Groceries</button>`:`<span>You have everything for this week’s dishes, or it’s on your list.</span>`}${G?`<button class="lnk sm" data-act="ml-togroc">Groceries: ${G} to get ›</button>`:''}</div>`:'';
  $('#view').innerHTML=`<div class="wrap mlwrap"><datalist id="mlopts">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
 <div class="mlnav"><button class="mlnb" data-act="ml-wk" data-n="-7" aria-label="Previous week">‹</button><div><b>${lab||'Week of'}</b><span>${esc(fmtLong(ws))} – ${esc(fmtLong(we))}</span></div><button class="mlnb" data-act="ml-wk" data-n="7" aria-label="Next week">›</button>${lab==='This week'?'':`<button class="lnk" data-act="ml-wk" data-n="0">This week</button>`}</div>
+${sum}
 ${shown.length?`<div class="mlweek">${days.map(dayCard).join('')}</div>`:'<p class="empty">All meals are hidden. Show one again below.</p>'}
-<p class="mlshow">${shown.map(([k,n])=>`<button type="button" class="chip" data-act="ml-hide" data-k="${k}" title="Hide ${n.toLowerCase()}">${n} ×</button>`).join('')}${hidden.map(([k,n])=>`<button type="button" class="chip off" data-act="ml-hide" data-k="${k}">+ ${n}</button>`).join('')}<span>Showing ${shown.map(([,n])=>n.toLowerCase()).join(', ')||'nothing'}. Tap to hide or bring one back.</span></p>
-<section class="mlideas"><h2 class="sec">Ideas to cook</h2><p class="mut" style="margin:-4px 0 10px">Dishes you could make or pick up. Put one on a day when you’re ready.</p>
-<form class="mlif" autocomplete="off"><textarea id="mlinew" rows="1" placeholder="Kimchi jjigae, salmon rice bowls, pho takeout… one per line" aria-label="New idea"></textarea><button class="btn">Add</button></form>
-${D.ideas.length?`<ul class="mlilist">${D.ideas.map(ideaRow).join('')}</ul>`:''}</section>
-<p class="mvt" style="margin-top:22px">Type in any meal to add a dish, or pick from your ideas and recipes as you type. Tap a dish to highlight it once it's made. When a dish matches one of your recipes, you can open it or add its ingredients to Groceries.</p></div>`;
- if(!S.mlScrolled&&ws===mlWeekStart(today)){S.mlScrolled=1;const t=document.getElementById('ml-'+today);if(t&&innerWidth<700)setTimeout(()=>t.scrollIntoView({block:'start'}),30)}
+<p class="mlshow">${shown.map(([k,n])=>`<button type="button" class="chip" data-act="ml-hide" data-k="${k}" title="Hide ${n.toLowerCase()}">${n} ×</button>`).join('')}${hidden.map(([k,n])=>`<button type="button" class="chip off" data-act="ml-hide" data-k="${k}">+ ${n}</button>`).join('')}<span>Tap to hide a meal or bring one back.</span></p>
+<p class="mvt" style="margin-top:22px">Type a dish into any meal. Tap a dish to link a recipe, list its ingredients, see what you have in your Pantry, and add what you need to Groceries.</p></div>`;
+ if(!S.mlScrolled&&ws===tw){S.mlScrolled=1;const t=document.getElementById('ml-'+today);if(t&&innerWidth<700)setTimeout(()=>t.scrollIntoView({block:'start'}),30)}
 }
-function mlAddTo(d,k,t){const D=mlDoc(),dy=D.days[d]||(D.days[d]={}),L=dy[k]||(dy[k]=[]);const r=mlRecipeFor(t);L.push({id:uid(),t,d:false,...(r?{rid:r.id}:{})});save(MLP)}
+function pGuess(t){const g=gGuess(t);return g==='frozen'?'freezer':['produce','dairy','meat'].includes(g)?'fridge':'pantry'}
+function pAdd(raw,loc){const D=mlDoc();let n=0;String(raw).split(/[,\n、，]+/).map(x=>ingName(x)).filter(Boolean).forEach(t=>{if(D.pantry.some(p=>ingMatch(p.t,t)))return;D.pantry.push({id:uid(),t,loc:loc||pGuess(t)});n++});save(MLP);return n}
+function renderPantry(){const D=mlDoc(),P=D.pantry;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Meals</h1><p class="sub">${P.length?`${P.length} thing${P.length===1?'':'s'} at home`:'What you already have at home'}</p></div><div class="hctl">${mlSeg()}</div></div>`;
+ const row=x=>`<li class="prow" data-pid="${esc(x.id)}"><span class="hl">${esc(x.t)}</span><select class="gsec" data-ploc aria-label="Where ${esc(x.t)} is">${PLOC.map(([k,n])=>`<option value="${k}"${x.loc===k?' selected':''}>${n}</option>`).join('')}</select><button type="button" class="mlr" data-act="p-used" title="Used it up">Used up</button></li>`;
+ $('#view').innerHTML=`<div class="wrap groc" style="max-width:860px;padding-bottom:60px">
+<form id="pf" class="gform" autocomplete="off"><label class="sr" for="pt">Add to your pantry</label><input id="pt" placeholder="Eggs, rice, frozen dumplings, kimchi…" autocomplete="off"><button class="btn pri">Add</button><p class="ghint">Add a few at once with commas. Each one finds its place: fridge, freezer or pantry.</p></form>
+${P.length?`<div class="ggrid">${PLOC.map(([k,n])=>{const L=P.filter(x=>x.loc===k);return L.length?`<section class="gcard pl-${k}"><h3>${n} <small>${L.length}</small></h3><ul>${L.map(row).join('')}</ul></section>`:''}).join('')}</div>`:`<p class="empty">Nothing here yet. List what you have, and dishes on This week will show what you still need.</p>`}
+<p class="mvt" style="margin-top:18px">No counting needed, just what’s at home. Tap Used up when something runs out, and you can put it straight on Groceries.</p></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='pf')return;e.preventDefault();const i=$('#pt'),v=i.value.trim();if(!v)return;const n=pAdd(v);render();const j=$('#pt');j&&j.focus();if(!n)toast('Already in your pantry')});
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.ploc!==undefined&&el.closest('[data-pid]')){const x=mlDoc().pantry.find(q=>q.id===el.closest('[data-pid]').dataset.pid);if(x){x.loc=el.value;save(MLP);render()}}
+ if(el.dataset&&el.dataset.mllink!==undefined&&el.value){const f=mlFind(el.closest('li').dataset.mid);if(f){f.x.rid=el.value;save(MLP);render()}}});
+function mlAddTo(d,k,t){const D=mlDoc(),dy=D.days[d]||(D.days[d]={}),L=dy[k]||(dy[k]=[]);const r=mlRecipeFor(t);const x={id:uid(),t,d:false,...(r?{rid:r.id}:{})};if(!r){for(const L2 of Object.values(D.days).flatMap(z=>Object.values(z)))for(const y of L2||[])if(y.t.toLowerCase()===t.toLowerCase()&&y.ing&&y.ing.length&&!x.ing)x.ing=y.ing.slice()}L.push(x);save(MLP);return x}
 function mlFind(id){const D=mlDoc();for(const[d,dy]of Object.entries(D.days))for(const k of Object.keys(dy)){const i=(dy[k]||[]).findIndex(x=>x.id===id);if(i>=0)return{d,k,L:dy[k],i,x:dy[k][i]}}return null}
-document.addEventListener('keydown',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd||e.key!=='Enter'||e.isComposing)return;e.preventDefault();const v=n.value.trim();if(!v)return;const[d,k]=n.dataset.mladd.split('|');itemSplit(v).forEach(t=>mlAddTo(d,k,t));render();const m=document.querySelector(`[data-mladd="${d}|${k}"]`);m&&m.focus()});
-document.addEventListener('change',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd)return;const v=n.value.trim();if(!v)return;const D=mlDoc();if(!D.ideas.some(x=>x.t===v)&&!mlRecipes().some(r=>r.title===v))return;const[d,k]=n.dataset.mladd.split('|');mlAddTo(d,k,v);render()});
-document.addEventListener('submit',e=>{if(!e.target.classList||!e.target.classList.contains('mlif'))return;e.preventDefault();const n=$('#mlinew'),rows=ltParse(n.value);if(!rows.length){n.focus();return}const D=mlDoc();rows.forEach(r=>{if(!D.ideas.some(x=>x.t.toLowerCase()===r.t.toLowerCase()))D.ideas.push({id:uid(),t:r.t})});save(MLP);render();const m=$('#mlinew');m&&m.focus()});
-document.addEventListener('keydown',e=>{if(e.target.id==='mlinew'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.closest('form').requestSubmit()}});
+async function mlToGroc(names){if(!cache[SHP])await load(SHP,{items:[]});const L=gList(),before=new Set(L.map(x=>x.id)),gotB=L.map(x=>[x,x.got]);const n=gAdd(names.join('\n'));render();
+ toast(n?`Added ${n} to Groceries`:'Already on your grocery list',n?{label:'Undo',fn:()=>{const G=gList();for(let i=G.length-1;i>=0;i--)if(!before.has(G[i].id))G.splice(i,1);gotB.forEach(([x,g])=>x.got=g);save(SHP);render()}}:undefined)}
+document.addEventListener('keydown',e=>{const n=e.target;if(!n.dataset)return;
+ if(n.dataset.mladd&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=n.value.trim();if(!v)return;const[d,k]=n.dataset.mladd.split('|');itemSplit(v).forEach(t=>mlAddTo(d,k,t));render();const m=document.querySelector(`[data-mladd="${d}|${k}"]`);m&&m.focus()}
+ if(n.dataset.mling&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=n.value.trim();if(!v)return;const f=mlFind(n.dataset.mling);if(!f)return;const L=f.x.ing||(f.x.ing=[]);v.split(/[,\n、，]+/).map(ingName).filter(Boolean).forEach(t=>{if(!L.some(q=>ingMatch(q,t)))L.push(t)});save(MLP);render();const m=document.querySelector(`[data-mling="${f.x.id}"]`);m&&m.focus()}});
+document.addEventListener('change',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd)return;const v=n.value.trim();if(!v)return;const ok=[...document.querySelectorAll('#mlopts option')].some(o=>o.value===v);if(!ok)return;const[d,k]=n.dataset.mladd.split('|');mlAddTo(d,k,v);render()});
 /* ---------- Keep in mind: waiting for, and little reminders ---------- */
 const KP=()=>lpath('keep');
 const KKIND={wait:{n:'Waiting for',one:'Waiting for',done:'Arrived',ph:'A check, a package, a reply…',ic:PIC('<path d="M4 7.5h16v11H4z"/><path d="M4 7.5l8 6 8-6"/>')},
@@ -3139,7 +3181,7 @@ document.addEventListener('click',e=>{
  case'g-del':{const L=gList(),i=L.findIndex(q=>q.id===b.closest('[data-gid]').dataset.gid);if(i>=0){const[x]=L.splice(i,1);save(SHP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{L.splice(i,0,x);save(SHP);render()}})}break}
  case'g-usual':{const x=gList().find(q=>q.id===b.closest('[data-gid]').dataset.gid);if(!x)break;const U=gUsual(),i=U.findIndex(u=>u.t.toLowerCase()===x.t.toLowerCase());if(i>=0)U.splice(i,1);else U.push({t:x.t,sec:x.sec});save(SHP);render();break}
  case'g-from':gAdd(b.dataset.t);render();break;
- case'g-clear':{const D=cache[SHP],old=D.groc.slice();D.groc=D.groc.filter(x=>!x.got);save(SHP);render();toast('Cleared',{label:'Undo',fn:()=>{D.groc=old;save(SHP);render()}});break}
+ case'g-clear':{const D=cache[SHP],got=D.groc.filter(x=>x.got);D.groc=D.groc.filter(x=>!x.got);save(SHP);render();toast(`Cleared ${got.length}`,{label:'Put them in the Pantry',fn:async()=>{if(!cache[MLP])await load(MLP,{days:{},ideas:[],hide:{},pantry:[]});const n=pAdd(got.map(x=>x.t).join('\n'));toast(n?`${n} in your Pantry`:'Already in your Pantry')}});break}
  case'shop-filter':S.shwh=undefined;S.shfilt=b.dataset.k;render();break;
  case'shop-edit':{const id=b.closest('[data-sid]').dataset.sid;S.shEdit=S.shEdit===id?null:id;render();break}
  case'shop-bought':{const x=cache[SHP].items.find(q=>q.id===b.closest('[data-sid]').dataset.sid);if(x)shBought(x);break}
@@ -3177,18 +3219,22 @@ document.addEventListener('click',e=>{
  case'm-del':{const arr=cache[lpath('media')].items,i=arr.findIndex(x=>x.id===b.closest('li').dataset.mid);if(i<0)return;const[x]=arr.splice(i,1);save(lpath('media'));render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(lpath('media'));render()}});break}
  case'm-filter':S.mfilter=b.dataset.k;render();break;
  case'l-new':{const key=S.view,doc=cache[lpath(key)];if(!doc)return;const x={id:uid(),title:'',body:'',tasks:[],at:Date.now()};doc.items.unshift(x);save(lpath(key));S.lsel[key]=x.id;render();const h=$('.h1in');h&&h.focus();break}
- case'ml-mode':S.mlmode=b.dataset.v==='recipes'?'recipes':'week';S.lsel.recipes=null;render();break;
+ case'ml-mode':S.mlmode=['recipes','pantry'].includes(b.dataset.v)?b.dataset.v:'week';S.lsel.recipes=null;render();break;
  case'ml-wk':{const n=+b.dataset.n;S.mlweek=n?addDays(S.mlweek||mlWeekStart(today),n):mlWeekStart(today);render();break}
  case'ml-open':{const sec=b.closest('.mlday'),sl=sec&&sec.querySelector(`.ms-${b.dataset.k}`);if(!sl)return;sl.classList.add('open');b.remove();const i=sl.querySelector('.mladd');i&&i.focus();break}
  case'ml-hide':{const D=mlDoc(),k=b.dataset.k;D.hide[k]=!D.hide[k];save(MLP);render();break}
+ case'ml-tap':{const id=b.closest('li').dataset.mid;S.mlOpen=S.mlOpen===id?null:id;render();break}
+ case'ml-close':S.mlOpen=null;render();break;
  case'ml-made':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;f.x.d=!f.x.d;save(MLP);render();break}
- case'ml-del':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;f.L.splice(f.i,1);save(MLP);render();toast(`Removed ${f.x.t}`,{label:'Undo',fn:()=>{f.L.splice(f.i,0,f.x);save(MLP);render()}});break}
+ case'ml-del':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;f.L.splice(f.i,1);S.mlOpen=null;save(MLP);render();toast(`Removed ${f.x.t}`,{label:'Undo',fn:()=>{f.L.splice(f.i,0,f.x);save(MLP);render()}});break}
+ case'ml-unlink':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;delete f.x.rid;f.x.norecipe=true;save(MLP);render();break}
+ case'ml-mkrecipe':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;const p=lpath('recipes');(async()=>{if(!cache[p])await load(p,{items:[]});const r={id:uid(),title:f.x.t,body:'',tasks:(f.x.ing||[]).map(t=>({id:uid(),t,d:false}))};cache[p].items.unshift(r);f.x.rid=r.id;save(p);save(MLP);render();toast('Recipe started',{label:'Open it',fn:()=>{S.mlmode='recipes';S.lsel.recipes=r.id;render();scrollTo(0,0)}})})();break}
+ case'ml-ingdel':{const f=mlFind(b.closest('li').dataset.mid);if(!f||!f.x.ing)return;f.x.ing.splice(+b.dataset.i,1);save(MLP);render();break}
+ case'ml-need':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;mlToGroc(dishIng(f.x).list.filter(n=>ingState(n)==='need'));break}
+ case'ml-weekneed':mlToGroc(mlWeekNeeds(S.mlweek||mlWeekStart(today)).need);break;
+ case'ml-togroc':S.view='shopping';S.shmode='groc';location.hash='#shopping';render();break;
  case'ml-recipe':S.mlmode='recipes';S.lsel.recipes=b.dataset.rid;render();scrollTo(0,0);break;
- case'ml-groc':{const r=mlRecipes().find(q=>q.id===b.dataset.rid);if(!r)return;(async()=>{if(!cache[SHP])await load(SHP,{items:[]});const L=gList(),before=L.map(x=>({id:x.id,got:x.got}));const names=(r.tasks||[]).map(t=>t.t.replace(/^[\d½¼¾⅓⅔.,/\s]+(?:(?:cups?|tbsp|tsp|tablespoons?|teaspoons?|g|kg|ml|l|oz|lbs?|pounds?|cloves?|pinch|handful|pieces?|slices?|cans?|blocks?|bunch(?:es)?|heads?|packs?|packages?|bags?|bottles?|jars?|sticks?|stalks?)\b\.?)?\s*(?:of\s+)?/i,'').trim()).filter(Boolean);const n=gAdd(names.join('\n'));render();
-  toast(n?`Added ${n} to Groceries`:'Already on your grocery list',n?{label:'Undo',fn:()=>{const keep=new Set(before.map(x=>x.id));const G=gList();for(let i=G.length-1;i>=0;i--)if(!keep.has(G[i].id))G.splice(i,1);before.forEach(o=>{const x=G.find(q=>q.id===o.id);if(x)x.got=o.got});save(SHP);render()}}:undefined)})();break}
- case'ml-put':{const id=b.closest('li').dataset.iid;S.mlPut=S.mlPut===id?null:id;render();break}
- case'ml-putgo':{const x=mlDoc().ideas.find(q=>q.id===b.closest('li').dataset.iid);if(!x)return;const d=$('#mlpday').value,k=$('#mlpk').value;mlAddTo(d,k,x.t);S.mlPut=null;render();toast(`On ${fmtLong(d)} · ${MSLOT.find(m=>m[0]===k)[1]}`);break}
- case'ml-idel':{const D=mlDoc(),i=D.ideas.findIndex(q=>q.id===b.closest('li').dataset.iid);if(i<0)return;const[x]=D.ideas.splice(i,1);save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{D.ideas.splice(i,0,x);save(MLP);render()}});break}
+ case'p-used':{const D=mlDoc(),i=D.pantry.findIndex(q=>q.id===b.closest('li').dataset.pid);if(i<0)return;const[x]=D.pantry.splice(i,1);save(MLP);render();toast(`Used up ${x.t}`,{label:'Add to Groceries',fn:()=>mlToGroc([x.t])});break}
  case'l-open':S.prjPick=false;S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
  case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
   if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
