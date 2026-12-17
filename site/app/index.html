@@ -520,7 +520,9 @@ table.bal{border-collapse:collapse;width:100%;min-width:1040px;font-variant-nume
 .bal .bsec th{font:400 20px/1.3 var(--serif);padding:18px 0 4px;border-bottom:0}
 .bal .bbank th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:600;padding:12px 0 2px}
 .bal .btot th,.bal .btot td{font-weight:600;padding:10px 6px;border-bottom:2px solid var(--line)}
-.lv .lvh{font:400 22px/1.25 var(--serif);margin:0}.lv .bnudge{margin:16px 0 18px}.bnudge p{margin:8px 0 0}
+.lv .lvh{font:400 22px/1.25 var(--serif);margin:0}.bal .bkind{display:block;border:0;background:none;color:var(--mut);font:inherit;font-size:12px;padding:0;min-height:24px;max-width:100%}
+.bal .btype th,.bal .btype td{padding:8px 6px;color:var(--ink)}.bal .btype th{text-align:left;font-weight:400}.bal .btype td{font-weight:500}.bal .bnet th,.bal .bnet td{border-top:2px solid var(--ink)}
+.lv .bnudge{margin:16px 0 18px}.bnudge p{margin:8px 0 0}
 .lv .btable{padding:14px 18px}
 @media(max-width:760px){.bal th:first-child{min-width:128px;max-width:128px}.lv .btable{padding:12px}}
 .lvfig{margin:6px 0 0;grid-column:1/-1}.lvfig figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
@@ -537,7 +539,7 @@ table.bal{border-collapse:collapse;width:100%;min-width:1040px;font-variant-nume
 .lvtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .lvtile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
 .lvtile b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
-.lvtile.soft b{color:var(--mut);font-weight:400}
+.lvtile small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.lvtile.soft b{color:var(--mut);font-weight:400}
 .lvchart{width:100%;height:auto;display:block}
 .lvline{margin:10px 0 0;line-height:1.55}.lvline .hlt{background:var(--hl);color:var(--hlink);padding:0 5px;border-radius:4px;font-weight:600}
 .lvnote{font-size:13.5px;color:var(--mut);margin:12px 0 0;line-height:1.5}
@@ -1884,19 +1886,24 @@ ${(g.acc||[]).length?'<small class="lvnote">Counting the accounts you picked. Th
 <button class="lnk lvrm" data-lv="g-del" data-gid="${esc(g.id)}">Remove this goal</button></div>`:''}</article>`}
 /* balances by month, per account */
 const curM=()=>today.slice(0,7);
-function lvAt(a,m){const b=a.bal||{},ks=Object.keys(b).filter(k=>b[k]!=null);if(!ks.length)return a.val==null?null:+a.val;const p=ks.filter(k=>k<=m).sort().pop();return p?+b[p]:null}
+function lvFirst(P){let f=curM();for(const a of P.acc)for(const k of Object.keys(a.bal||{}))if(a.bal[k]!=null&&k<f)f=k;return f}
+function lvAt(P,a,m){const b=a.bal||{},ks=Object.keys(b).filter(k=>b[k]!=null);if(!ks.length)return a.val==null||m<lvFirst(P)?null:+a.val;const p=ks.filter(k=>k<=m).sort().pop();return p?+b[p]:null}
 function lvRestamp(P){P.hist=P.hist||{};const ms=new Set([curM()]);for(const a of P.acc)for(const k of Object.keys(a.bal||{}))if(k<=curM())ms.add(k);
- for(const m of ms){let own=0,owe=0,any=false;for(const a of P.acc){const v=lvAt(a,m);if(v==null)continue;any=true;if(a.owe)owe+=v;else own+=v}if(any)P.hist[m]={a:Math.round(own),d:Math.round(owe)}}
- for(const a of P.acc){const v=lvAt(a,curM());if(v!=null)a.val=v}}
+ for(const m of ms){let own=0,owe=0,any=false;for(const a of P.acc){const v=lvAt(P,a,m);if(v==null)continue;any=true;if(a.owe)owe+=v;else own+=v}if(any)P.hist[m]={a:Math.round(own),d:Math.round(owe)}}
+ for(const a of P.acc){const v=lvAt(P,a,curM());if(v!=null)a.val=v}}
 function lvSetBal(P,a,m,v){a.bal=a.bal||{};if(v==null)delete a.bal[m];else a.bal[m]=v;lvRestamp(P)}
-function lvCushion(P,m){const out=[];for(const a of P.acc){if(a.owe||!(+a.keep>0))continue;const v=lvAt(a,m);if(v==null)continue;const d=v-a.keep;if(Math.abs(d)>=1)out.push({a,d})}return out}
+function lvCushion(P,m){const out=[];for(const a of P.acc){if(a.owe||!(+a.keep>0))continue;const v=lvAt(P,a,m);if(v==null)continue;const d=v-a.keep;if(Math.abs(d)>=1)out.push({a,d})}return out}
 function renderBal(){const P=cache[LVP],y=S.byear||+today.slice(0,4),ms=MS.map((_,i)=>`${y}-${pad(i+1)}`),cm=curM();
  $('#hero').innerHTML=`<div class="hero"><div><h1>Balances by month</h1><p class="sub">${y} · each account, month by month</p></div><div class="hctl"><button class="nb" data-lv="bal-close">‹ Long view</button><div class="mnav"><button class="nb" data-lv="by" data-v="-1" aria-label="Previous year">‹</button><button class="nb" data-lv="by" data-v="0">This year</button><button class="nb" data-lv="by" data-v="1" aria-label="Next year">›</button></div><button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
  const grp=owe=>{const L=P.acc.filter(a=>!!a.owe===owe),banks=[...new Set(L.map(a=>(a.bank||'').trim()))].sort((a,b)=>!a?1:!b?-1:a.localeCompare(b));
-  return banks.map(bk=>`<tr class="bbank"><th colspan="${ms.length+2}" scope="colgroup"><span>${esc(bk||'No bank yet')}</span></th></tr>`+L.filter(a=>(a.bank||'').trim()===bk).map(a=>`<tr data-aid="${esc(a.id)}"><th scope="row" class="bacc"><input class="bnm" data-lvf="name" data-aid="${esc(a.id)}" data-k="bn-${esc(a.id)}" value="${esc(a.name)}" placeholder="Checking" aria-label="Account name"><input class="bbk" data-lvf="bank" data-aid="${esc(a.id)}" data-k="bb-${esc(a.id)}" value="${esc(a.bank||'')}" placeholder="Bank" aria-label="Bank for ${esc(a.name||'account')}"></th>
+  return banks.map(bk=>`<tr class="bbank"><th colspan="${ms.length+2}" scope="colgroup"><span>${esc(bk||'No bank yet')}</span></th></tr>`+L.filter(a=>(a.bank||'').trim()===bk).map(a=>`<tr data-aid="${esc(a.id)}"><th scope="row" class="bacc"><input class="bnm" data-lvf="name" data-aid="${esc(a.id)}" data-k="bn-${esc(a.id)}" value="${esc(a.name)}" placeholder="Checking" aria-label="Account name"><input class="bbk" data-lvf="bank" data-aid="${esc(a.id)}" data-k="bb-${esc(a.id)}" value="${esc(a.bank||'')}" placeholder="Bank" aria-label="Bank for ${esc(a.name||'account')}"><select class="bkind" data-lvf="kind" data-aid="${esc(a.id)}" aria-label="Type of ${esc(a.name||'account')}">${(owe?DK:AK).map(([k,n])=>`<option value="${k}"${a.kind===k?' selected':''}>${n}</option>`).join('')}</select></th>
 <td class="bkeep">${owe?'':`<input type="number" inputmode="decimal" min="0" data-lvf="keep" data-aid="${esc(a.id)}" data-k="bk-${esc(a.id)}" value="${a.keep??''}" placeholder="–" aria-label="Keep about, ${esc(a.name||'account')}">`}</td>
-${ms.map(m=>{const v=(a.bal||{})[m],carry=v==null?lvAt(a,m):null;return `<td class="${m===cm?'now':''}"><input type="number" inputmode="decimal" min="0" data-lvf="bal" data-m="${m}" data-aid="${esc(a.id)}" data-k="bv-${esc(a.id)}-${m}" value="${v??''}" placeholder="${carry!=null&&m<=cm?Math.round(carry):''}" aria-label="${esc(a.name||'Account')} balance, ${MN[+m.slice(5)-1]} ${y}"></td>`}).join('')}</tr>`).join('')).join('')};
- const tot=(owe,lab)=>`<tr class="btot"><th scope="row">${lab}</th><td></td>${ms.map(m=>{let s=0,any=false;for(const a of P.acc)if(!!a.owe===owe){const v=lvAt(a,m);if(v!=null&&(Object.keys(a.bal||{}).length||m>=cm)){s+=v;any=true}}return `<td class="${m===cm?'now':''}">${any&&m<=cm?fmt(s):''}</td>`}).join('')}</tr>`;
+${ms.map(m=>{const v=(a.bal||{})[m],carry=v==null?lvAt(P,a,m):null;return `<td class="${m===cm?'now':''}"><input type="number" inputmode="decimal" min="0" data-lvf="bal" data-m="${m}" data-aid="${esc(a.id)}" data-k="bv-${esc(a.id)}-${m}" value="${v??''}" placeholder="${carry!=null&&m<=cm?Math.round(carry):''}" aria-label="${esc(a.name||'Account')} balance, ${MN[+m.slice(5)-1]} ${y}"></td>`}).join('')}</tr>`).join('')).join('')};
+ const tot=(owe,lab)=>`<tr class="btot"><th scope="row">${lab}</th><td></td>${ms.map(m=>{let s=0,any=false;for(const a of P.acc)if(!!a.owe===owe){const v=lvAt(P,a,m);if(v!=null){s+=v;any=true}}return `<td class="${m===cm?'now':''}">${any&&m<=cm?fmt(s):''}</td>`}).join('')}</tr>`;
+ const sumAt=(m,f)=>{let x=0,any=false;for(const a of P.acc)if(f(a)){const v=lvAt(P,a,m);if(v!=null){x+=v;any=true}}return any?x:null};
+ const trow=(lab,f,cls='')=>{const vals=ms.map(m=>m<=cm?sumAt(m,f):null);return vals.some(v=>v!=null)?`<tr class="btype ${cls}"><th scope="row">${lab}</th><td></td>${ms.map((m,i)=>`<td class="${m===cm?'now':''}">${vals[i]!=null?fmt(vals[i]):''}</td>`).join('')}</tr>`:''};
+ const netF=m=>{let x=0,any=false;for(const a of P.acc){const v=lvAt(P,a,m);if(v!=null){x+=a.owe?-v:v;any=true}}return any?x:null};
+ const summary=`<tr class="bsec"><th colspan="${ms.length+2}"><span>All up, by type</span></th></tr>${AK.map(([k,n])=>trow(n,a=>!a.owe&&a.kind===k)).join('')}${P.acc.some(a=>a.kind==='home')&&P.acc.some(a=>a.kind==='mortgage')?`<tr class="btype"><th scope="row">Home equity</th><td></td>${ms.map(m=>{const h=sumAt(m,a=>a.kind==='home'),g=sumAt(m,a=>a.kind==='mortgage');return `<td class="${m===cm?'now':''}">${m<=cm&&h!=null?fmt(h-(g||0)):''}</td>`}).join('')}</tr>`:''}${trow('Owed',a=>a.owe)}<tr class="btot bnet"><th scope="row">Net worth</th><td></td>${ms.map(m=>{const v=m<=cm?netF(m):null;return `<td class="${m===cm?'now':''}">${v!=null?fmt(v):''}</td>`}).join('')}</tr>`;
  const head=`<tr><th scope="col">Account</th><th scope="col" class="bkeep">Keep about</th>${ms.map(m=>`<th scope="col" class="${m===cm?'now':''}">${MS[+m.slice(5)-1]}</th>`).join('')}</tr>`;
  const own=P.acc.some(a=>!a.owe),owe=P.acc.some(a=>a.owe);
  const cs=lvCushion(P,cm),low=cs.filter(x=>x.d<0),extra=cs.filter(x=>x.d>0);
@@ -1905,7 +1912,7 @@ ${ms.map(m=>{const v=(a.bal||{})[m],carry=v==null?lvAt(a,m):null;return `<td cla
  $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">
 <p class="hint" style="margin-top:22px">Type each balance when you check your accounts. A grey number is carried from the month before. "Keep about" is the cushion you like in that account, and helps you see where to move money.</p>
 ${nudge}
-<div class="lvcard btable"><div class="bscroll"><table class="bal"><thead>${head}</thead><tbody>${own?`<tr class="bsec"><th colspan="${ms.length+2}"><span>Own</span></th></tr>${grp(false)}${tot(false,'Total')}`:''}${owe?`<tr class="bsec"><th colspan="${ms.length+2}"><span>Owe</span></th></tr>${grp(true)}${tot(true,'Total owed')}`:''}</tbody></table></div>
+<div class="lvcard btable"><div class="bscroll"><table class="bal"><thead>${head}</thead><tbody>${own?`<tr class="bsec"><th colspan="${ms.length+2}"><span>Own</span></th></tr>${grp(false)}${tot(false,'Total')}`:''}${owe?`<tr class="bsec"><th colspan="${ms.length+2}"><span>Owe</span></th></tr>${grp(true)}${tot(true,'Total owed')}`:''}${P.acc.length?summary:''}</tbody></table></div>
 <div class="tacts" style="margin-top:12px"><button class="btn" data-lv="acc-add" data-kind="cash">+ Add an account</button><button class="btn" data-lv="acc-add" data-kind="loan" data-owe="1">+ Add something you owe</button>${y===+today.slice(0,4)&&!lastFilled?`<button class="btn ghost" data-lv="bal-carry">Carry last balances into ${MS[+cm.slice(5)-1]}</button>`:''}</div></div></div>`;
  const sc=$('.bscroll'),th=sc&&sc.querySelector('thead th.now');if(sc&&th&&S.bscroll!==y){const left=th.offsetLeft+th.offsetWidth-sc.clientWidth+24;if(left>0)sc.scrollLeft=left}else if(sc&&S.bscrollX!=null)sc.scrollLeft=S.bscrollX;S.bscroll=y;
  if(sc)sc.addEventListener('scroll',()=>{S.bscrollX=sc.scrollLeft},{passive:true});
@@ -1913,12 +1920,12 @@ ${nudge}
 function renderLong(){
  if(cache[LVP]&&S.lvsub==='bal')return renderBal();
  if(!cache[LVP]){$('#view').innerHTML='<p class="loading">Opening the long view…</p>';load(LVP,lvdef()).then(()=>S.view==='finance'&&render());return}
- const P=cache[LVP];P.acc=P.acc||[];P.goals=P.goals||[];P.hist=P.hist||{};const t=lvTot(P),has=P.acc.length;
- const ks=Object.keys(P.hist).sort(),pk=ks.filter(k=>k<today.slice(0,7)).pop();let prev=null,ch=0;if(pk){const hasB=P.acc.some(a=>Object.keys(a.bal||{}).length);if(hasB){for(const a of P.acc){const x=lvAt(a,pk),y=lvAt(a,curM());if(x!=null&&y!=null){prev=1;ch+=(a.owe?-1:1)*(y-x)}}}else{const h=P.hist[pk];prev=h;ch=t.net-(h.a-h.d)}}
+ const P=cache[LVP];P.acc=P.acc||[];P.goals=P.goals||[];P.hist=P.hist||{};lvRestamp(P);const t=lvTot(P),has=P.acc.length;
+ const ks=Object.keys(P.hist).sort(),pk=ks.filter(k=>k<today.slice(0,7)).pop();let prev=null,ch=0;if(pk){const hasB=P.acc.some(a=>Object.keys(a.bal||{}).length);if(hasB){for(const a of P.acc){const x=lvAt(P,a,pk),y=lvAt(P,a,curM());if(x!=null&&y!=null){prev=1;ch+=(a.owe?-1:1)*(y-x)}}}else{const h=P.hist[pk];prev=h;ch=t.net-(h.a-h.d)}}
  $('#hero').innerHTML=`<div class="hero"><div><h1>The long view</h1><p class="sub">Where you are, and where you\u2019re heading</p></div><div class="hctl">${finSeg()}<button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
- const tile=(k,v,cls='')=>`<div class="lvtile ${cls}"><span>${k}</span><b class="amt">${fmt(v)}</b></div>`;
+ const tile=(k,v,cls='',sub='')=>`<div class="lvtile ${cls}"><span>${k}</span><b class="amt">${fmt(v)}</b>${sub?`<small class="amt">${sub}</small>`:''}</div>`;
  const snap=has?`<section class="lvcard lvsnap"><div class="lvnet"><span>Net worth</span><b class="amt"><span class="hl">${fmt(t.net)}</span></b><small>What you own, minus what you owe${ks.length?` · updated ${ym(ks[ks.length-1])}`:''}</small>${prev&&Math.abs(ch)>=1?`<p class="lvline amt">${ch>0?`Up ${fmt(ch)} since ${ym(pk)}.`:`Down ${fmt(-ch)} since ${ym(pk)}. Values rise and fall with markets; one month is a small part of a long story.`}</p>`:''}</div>
-<div class="lvtiles">${tile('Cash & savings',t.cash)}${tile('Invested',t.inv)}${t.by.home||t.by.mortgage?tile('Home equity',t.home):''}${tile('Owed',t.owe,'soft')}</div>${lvChart(P)}</section>`:
+<div class="lvtiles">${tile('Cash & savings',t.cash)}${tile('Investments',t.by.invest||0)}${tile('Retirement',t.by.retire||0)}${t.by.home||t.by.mortgage?tile('Home equity',t.home,'',(t.by.home?`${fmt(t.by.home)} home, ${fmt(t.by.mortgage||0)} mortgage`:'')):''}${t.by.other?tile('Other',t.by.other):''}${t.by.loan||t.by.card||t.by.otherd?tile('Other debts',(t.by.loan||0)+(t.by.card||0)+(t.by.otherd||0),'soft'):''}</div>${lvChart(P)}</section>`:
  `<section class="lvcard lvintro"><h2>A calm look at the bigger picture</h2><p>Start with what you have. Add each account with a rough value. Rough is enough, and you can update it whenever you like, monthly or once a season. Each update adds a point to your long line.</p><div class="lvquick">${AK.map(([k,n])=>`<button type="button" class="chip chipb" data-lv="acc-add" data-kind="${k}">+ ${n}</button>`).join('')}<button type="button" class="chip chipb" data-lv="acc-add" data-kind="mortgage" data-owe="1">+ Mortgage or loan</button></div></section>`;
  const r=lvRet(P),R=r.R,racc=P.acc.filter(a=>!a.owe);
  const pc=Math.round(r.rate*100),gap=r.target-r.mid,f1=fv(0,1,r.rate,r.n);
@@ -1943,7 +1950,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!
  case'bal-open':S.lvsub='bal';S.bscroll=null;S.bscrollX=null;S.byear=+today.slice(0,4);render();scrollTo(0,0);return;
  case'bal-close':S.lvsub=null;render();scrollTo(0,0);return;
  case'by':S.bscroll=null;S.bscrollX=null;S.byear=+b.dataset.v?(S.byear||+today.slice(0,4))+(+b.dataset.v):+today.slice(0,4);render();return;
- case'bal-carry':{const cm=curM();for(const a of P.acc){const v=lvAt(a,shiftMonth(cm,-1));if(v!=null&&(a.bal||{})[cm]==null&&Object.keys(a.bal||{}).length)lvSetBal(P,a,cm,v)}break}
+ case'bal-carry':{const cm=curM();for(const a of P.acc){const v=lvAt(P,a,shiftMonth(cm,-1));if(v!=null&&(a.bal||{})[cm]==null&&Object.keys(a.bal||{}).length)lvSetBal(P,a,cm,v)}break}
  case'acc-add':{const a={id:uid(),name:'',kind:b.dataset.kind,val:null,owe:!!b.dataset.owe};P.acc.push(a);save(LVP);render();const n=document.querySelector(`[data-k="an-${a.id}"],[data-k="bn-${a.id}"]`);if(n)n.focus();return}
  case'acc-del':P.acc=P.acc.filter(a=>a.id!==b.dataset.aid);P.goals.forEach(x=>{if(x.acc)x.acc=x.acc.filter(i=>i!==b.dataset.aid)});lvRestamp(P);break;
  case'g-add':{const x={id:uid(),name:b.dataset.v||'',target:null,date:'',monthly:null,saved:null,acc:[]};P.goals.push(x);S.gopen=x.id;save(LVP);render();const n=document.querySelector(`[data-k="${x.name?'gt':'gn'}-${x.id}"]`);if(n)n.focus();return}
