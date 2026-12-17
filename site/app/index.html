@@ -500,6 +500,47 @@ summary{cursor:pointer;color:var(--acc);margin-top:12px;min-height:32px}
 .stamp{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .pinned .stamp::before{content:"Pinned · "}
 /* finance */
+/* finance: long view */
+.lvfig{margin:6px 0 0;grid-column:1/-1}.lvfig figcaption{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:6px}
+.lvplot{position:relative}.lvgoal-tag{position:absolute;left:0;transform:translateY(-120%);font-size:12px;color:var(--mut);background:var(--card);padding:0 4px}
+.lv .lvchart{height:120px}
+.lv .lvcard{border:1px solid var(--line);border-radius:20px;padding:20px 22px;background:var(--card);box-shadow:var(--csh);min-width:0}
+.lv .lvcard h3{font:400 22px/1.25 var(--serif);margin:0}
+.lv .lvsnap{margin-top:28px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+.lv .lvsnap>.lvnote{grid-column:1/-1;margin:0}
+.lvnet>span,.lvtile span{display:block;font-size:13px;color:var(--mut);letter-spacing:.02em}
+.lvnet b{display:block;font:400 clamp(36px,5vw,50px)/1.1 var(--serif);margin:4px 0 6px;font-variant-numeric:tabular-nums}
+.lvnet b .hl{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 4px}
+.lvnet small{color:var(--mut);font-size:13px}
+.lvtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lvtile{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--bg)}
+.lvtile b{display:block;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;margin-top:2px}
+.lvtile.soft b{color:var(--mut);font-weight:400}
+.lvchart{width:100%;height:auto;display:block}
+.lvline{margin:10px 0 0;line-height:1.55}.lvline .hlt{background:var(--hl);color:var(--hlink);padding:0 5px;border-radius:4px;font-weight:600}
+.lvnote{font-size:13.5px;color:var(--mut);margin:12px 0 0;line-height:1.5}
+.lv .lvintro{margin-top:28px;max-width:720px}.lv .lvintro h2{font:400 26px/1.2 var(--serif);margin:0 0 8px}.lv .lvintro p{margin:0 0 14px}
+.lvquick{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.lv .chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:38px}
+.lv .chip:hover{border-color:var(--acc)}.lv .chip.on{background:var(--hl);color:var(--hlink);border-color:transparent;font-weight:600}
+.lvadd{margin-top:14px;align-items:center}
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}.lvgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lvgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lvbig{margin:10px 0 10px;font-variant-numeric:tabular-nums}.lvbig b{font:400 28px/1.2 var(--serif)}.lvbig span{color:var(--mut);font-size:14px}
+.lvgoal.lit{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}.lvgoal h3 .hl{background:var(--hl);color:var(--hlink);padding:0 6px;border-radius:4px}
+.lv .lvret{margin-top:34px}
+.lvedit{display:grid;gap:12px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.lvedit .lvquick{margin-top:-4px}
+@media(min-width:900px){.lvret .lvedit{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.lvret .lvedit>.lvnote{grid-column:1/-1}}
+.lvrm{justify-self:start;color:var(--mut);font-size:14px}
+.lvlist{list-style:none;margin:10px 0 6px;padding:0}
+.lvacc{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 36px;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.lvacc .fname{font-size:17px}.lvacc select{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;min-height:40px;width:100%}
+.lvacc .fmoney{display:flex;align-items:center;gap:2px;color:var(--mut)}.lvacc .fmoney input{border:0;border-bottom:1px solid transparent;background:none;width:100%;text-align:right;font-size:16px;min-height:40px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lvacc .fmoney input:focus,.lvacc .fmoney input:hover{border-bottom-color:var(--acc);outline:none}
+.lvsum{text-align:right;margin:10px 0 0;color:var(--mut)}.lvsum b{color:var(--ink);font-weight:600;margin-left:6px}
+.hero .lvhide{font-size:14px}
+.lv.hid .amt{filter:blur(8px);user-select:none}.lv.hid .lvacc .fmoney{filter:blur(8px);pointer-events:none}
+@media(max-width:760px){.lv .lvsnap{grid-template-columns:1fr}.lvgrid.two{grid-template-columns:1fr}.lvacc{grid-template-columns:minmax(0,1fr) 108px 36px}.lvacc select{grid-column:1;grid-row:2;min-height:30px;margin-top:-6px}.lvacc .fmoney{grid-column:2;grid-row:1/3}.lvacc .ic{grid-column:3;grid-row:1/3}.lv .lvcard{padding:18px 16px}}
 .meter i.past,.ftrack i.past{background:light-dark(#8f8470,#b4a98f)}
 .ftrack i.ok{background:var(--acc)}
 .setup{max-width:640px}
@@ -1709,6 +1750,7 @@ function finStats(f){
 }
 const barClass=(s,t)=>!t?'':s>t?'past':'ok';
 function renderFinance(){
+ if(S.fmode==='long')return renderLong();
  const k=S.fmonth,p=fpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,fdef()).then(()=>S.view==='finance'&&render());return}
  const f=cache[p],[y,m]=k.split('-').map(Number),st=finStats(f),left=st.target-st.spent;
@@ -1759,7 +1801,7 @@ function finHero(f){
  const isNow=k===today.slice(0,7),dim=new Date(y,m,0).getDate(),daysLeft=isNow?dim-(+today.slice(8))+1:0;
  const pct=st.target?Math.min(st.spent/st.target,1)*100:0;
  return `<div class="hero"><div><h1>${MN[m-1]} budget</h1><p class="sub">${y}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="ftoday">This month</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></div>
+<div class="hctl">${finSeg()}<div class="mnav"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="ftoday">This month</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></div>
 <div class="meter"><div class="mt"><b>${fmt(st.spent)}</b> of ${fmt(st.target)}${st.target?` · ${left>=0?fmt(left)+' left':fmt(-left)+' past plan'}`:''}</div><div class="track"><i class="${barClass(st.spent,st.target)}" style="width:${pct}%"></i></div></div></div></div>`;
 }
 function finHint(f,st){const u=st.target-st.alloc;return `Categories add up to <b>${fmt(st.alloc)}</b>${f.total!=null?` · ${u>=0?`${fmt(u)} not assigned yet`:`${fmt(-u)} more than the target`}`:' · leave the target blank to use this sum'}`}
@@ -1767,6 +1809,105 @@ function finLeft(c,st){const s=st.by[c.id]||0,t=+c.target||0,l=t-s;return{cls:t&
 function finSoft(){const f=cache[fpath(S.fmonth)],st=finStats(f);$('#hero').innerHTML=finHero(f);const h=$('#fhint');if(h)h.innerHTML=finHint(f,st);
  for(const c of f.cats){const r=document.querySelector(`.frow[data-cid="${c.id}"]`);if(!r)continue;const L=finLeft(c,st),el=r.querySelector('.fleft');el.className='fleft '+L.cls;el.innerHTML=L.html;const i=r.querySelector('.ftrack i');i.className=L.bar;i.style.width=L.w+'%'}}
 function finSave(){save(fpath(S.fmonth))}
+/* ---------- finance: the long view (goals, net worth, retirement) ---------- */
+const LVP='finance/plan';
+const lvdef=()=>({acc:[],goals:[],ret:null,hist:{},hide:false});
+const AK=[['cash','Cash & savings'],['invest','Investments'],['retire','Retirement'],['home','Home & property'],['other','Other']];
+const DK=[['mortgage','Mortgage'],['loan','Loan'],['card','Card'],['otherd','Other']];
+const GSTART=['Emergency fund','Travel fund','Kids\u2019 education','Home project','Pay off a loan','Next car'];
+function finSeg(){const l=S.fmode==='long';return `<span class="seg" role="group" aria-label="Finance view"><button type="button" data-act="f-mode" data-v="month" aria-pressed="${!l}">This month</button><button type="button" data-act="f-mode" data-v="long" aria-pressed="${l}">Long view</button></span>`}
+function lvTot(P){let own=0,owe=0;const by={};for(const a of P.acc){const v=+a.val||0;if(a.owe)owe+=v;else own+=v;by[a.kind]=(by[a.kind]||0)+v}
+ return{own,owe,net:own-owe,by,home:(by.home||0)-(by.mortgage||0),cash:by.cash||0,inv:(by.invest||0)+(by.retire||0)}}
+const ym=d=>`${MS[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
+const addM=(k,n)=>{let [y,m]=k.split('-').map(Number);m+=n;y+=Math.floor((m-1)/12);m=((m-1)%12+12)%12+1;return `${y}-${pad(m)}`};
+const mBetween=(a,b)=>{const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number);return (y2-y1)*12+(m2-m1)};
+const fmtR=n=>fmt(n>=1e5?Math.round(n/1e4)*1e4:Math.round(n/100)*100);
+function fv(p,mo,rate,n){const r=rate/12;if(!r)return p+mo*n;const g=Math.pow(1+r,n);return p*g+mo*(g-1)/r}
+function lvSaved(P,g){return g.acc&&g.acc.length?P.acc.filter(a=>g.acc.includes(a.id)&&!a.owe).reduce((s,a)=>s+(+a.val||0),0):(+g.saved||0)}
+function lvStamp(P){const t=lvTot(P),k=today.slice(0,7);P.hist=P.hist||{};P.hist[k]={a:Math.round(t.own),d:Math.round(t.owe)}}
+function lvGoalLine(P,g){
+ const t=+g.target||0,s=lvSaved(P,g),left=t-s,mo=+g.monthly||0,now=today.slice(0,7);
+ if(!t)return 'Add a target amount, and this card will show the way there.';
+ if(left<=0)return '<span class="hlt">Reached.</span> Something to feel good about.';
+ const out=[],n=g.date?mBetween(now,g.date.slice(0,7)):0,need=n>0?Math.ceil(left/n):0;
+ if(mo>0){const k=Math.ceil(left/mo);out.push(`At <b class="amt">${fmt(mo)}</b> a month, you\u2019d get there around ${ym(addM(now,k))}.`);
+  if(n>0)out.push(k<=n?'That\u2019s on time, with room to breathe.':`About <b class="amt">${fmt(need)}</b> a month would make ${ym(g.date)}. Or let it take a little longer; both are fine.`)}
+ else if(n>0)out.push(`About <b class="amt">${fmt(need)}</b> a month gets you there by ${ym(g.date)}.`);
+ if(!out.length)out.push(g.date&&n<=0?'The date has passed. Pick a new one whenever you\u2019re ready, or keep going at your own pace.':'Add a date or a monthly amount to see the path.');
+ return out.join(' ')}
+function lvRet(P){const R=P.ret||{};const acc=R.acc&&R.acc.length?R.acc:P.acc.filter(a=>a.kind==='retire').map(a=>a.id);
+ const now=+(R.now??P.acc.filter(a=>acc.includes(a.id)&&!a.owe).reduce((s,a)=>s+(+a.val||0),0));
+ const yr=+R.year||0,n=yr?Math.max(0,(yr-+today.slice(0,4))*12):0,mo=+R.monthly||0,rate=(R.rate??5)/100;
+ return{R,acc,now,yr,n,mo,rate,lo:fv(now,mo,.03,n),mid:fv(now,mo,rate,n),hi:fv(now,mo,.07,n),target:+R.target||0}}
+function lvChart(P){const ks=Object.keys(P.hist||{}).sort();if(ks.length<2)return `<p class="lvnote">Your story starts here. Each month you update a value, a point is added, so over time you see the long line, not just one moment.</p>`;
+ const v=ks.map(k=>P.hist[k].a-P.hist[k].d),W=600,H=100,lo=Math.min(...v),hi=Math.max(...v),pad=(hi-lo)*.25||Math.abs(hi)*.05||1,mn=lo-pad,mx=hi+pad,x=i=>i*W/(ks.length-1),y=n=>H-(n-mn)/(mx-mn)*H;
+ const pts=v.map((n,i)=>`${x(i).toFixed(1)},${y(n).toFixed(1)}`).join(' ');
+ return `<figure class="lvfig amt"><svg class="lvchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Net worth from ${ym(ks[0])} to ${ym(ks[ks.length-1])}"><polygon points="0,${H} ${pts} ${W},${H}" fill="var(--hl)" opacity=".35"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><figcaption><span>${ym(ks[0])}</span><span>${ym(ks[ks.length-1])}</span></figcaption></figure>`}
+function lvRetChart(r){if(!r.n)return'';const W=600,H=110,N=24,pts=[];for(let i=0;i<=N;i++){const n=r.n*i/N;pts.push([fv(r.now,r.mo,.03,n),fv(r.now,r.mo,r.rate,n),fv(r.now,r.mo,.07,n)])}
+ const mx=Math.max(r.hi,r.target)*1.06||1,x=i=>i*W/N,y=n=>H-n/mx*H,P2=(k,rev)=>{const a=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p[k]).toFixed(1)}`);return (rev?a.reverse():a).join(' ')};
+ return `<figure class="lvfig amt"><div class="lvplot"><svg class="lvchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Retirement savings sketch to ${r.yr}"><polygon points="${P2(2)} ${P2(0,1)}" fill="var(--hl)" opacity=".45"/><polyline points="${P2(1)}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>${r.target?`<line x1="0" x2="${W}" y1="${y(r.target)}" y2="${y(r.target)}" stroke="var(--mut)" stroke-width="1.2" stroke-dasharray="3 6" vector-effect="non-scaling-stroke"/>`:''}</svg>${r.target?`<span class="lvgoal-tag" style="top:${(y(r.target)/H*100).toFixed(1)}%">Your goal</span>`:''}</div><figcaption><span>Today</span><span>${r.yr}</span></figcaption></figure>`}
+function lvAccRows(P,owe){const kinds=owe?DK:AK,L=P.acc.filter(a=>!!a.owe===owe);
+ return L.map(a=>`<li class="lvacc" data-aid="${esc(a.id)}"><input class="fname" data-lvf="name" data-aid="${esc(a.id)}" data-k="an-${esc(a.id)}" value="${esc(a.name)}" placeholder="${esc(([...AK,...DK].find(x=>x[0]===a.kind)||[])[1]||'Name')}" aria-label="Name"><select data-lvf="kind" data-aid="${esc(a.id)}" aria-label="Kind">${kinds.map(([k,n])=>`<option value="${k}"${a.kind===k?' selected':''}>${n}</option>`).join('')}</select><span class="fmoney amt">$<input type="number" inputmode="decimal" min="0" step="1" data-lvf="val" data-aid="${esc(a.id)}" data-k="av-${esc(a.id)}" value="${a.val??''}" placeholder="0" aria-label="Value of ${esc(a.name||'account')}"></span><button class="ic" data-lv="acc-del" data-aid="${esc(a.id)}" aria-label="Remove ${esc(a.name||'item')}">${I.del}</button></li>`).join('')}
+function lvGoalCard(P,g){const t=+g.target||0,s=lvSaved(P,g),w=t?Math.min(s/t,1)*100:0,open=S.gopen===g.id,done=t&&s>=t;
+ const own=P.acc.filter(a=>!a.owe);
+ return `<article class="lvcard lvgoal${done?' lit':''}"><div class="lvgh"><h3>${done?`<span class="hl">${esc(g.name||'Goal')}</span>`:esc(g.name||'Goal')}</h3><button class="lnk" data-lv="g-open" data-gid="${esc(g.id)}">${open?'Done':'Edit'}</button></div>
+<p class="lvbig amt"><b>${fmt(s)}</b> <span>of ${t?fmt(t):'a target to set'}${g.date?` · by ${ym(g.date)}`:''}</span></p><div class="ftrack"><i class="ok" style="width:${w}%"></i></div><p class="lvline">${lvGoalLine(P,g)}</p>
+${open?`<div class="lvedit"><label class="fld"><span>Name</span><input data-lvf="g.name" data-gid="${esc(g.id)}" data-k="gn-${esc(g.id)}" value="${esc(g.name||'')}"></label>
+<label class="fld"><span>Target ($)</span><input type="number" inputmode="decimal" min="0" data-lvf="g.target" data-gid="${esc(g.id)}" data-k="gt-${esc(g.id)}" value="${g.target??''}" placeholder="10000"></label>
+<label class="fld"><span>By when (optional)</span><input type="month" data-lvf="g.date" data-gid="${esc(g.id)}" data-k="gd-${esc(g.id)}" value="${esc((g.date||'').slice(0,7))}"></label>
+<div class="lvquick">${[['End of this year',`${today.slice(0,4)}-12`],['End of next year',`${+today.slice(0,4)+1}-12`],['In 5 years',addM(today.slice(0,7),60)]].map(([n,v])=>`<button type="button" class="chip chipb" data-lv="g-date" data-gid="${esc(g.id)}" data-v="${v}">${n}</button>`).join('')}</div>
+<label class="fld"><span>Setting aside each month ($, optional)</span><input type="number" inputmode="decimal" min="0" data-lvf="g.monthly" data-gid="${esc(g.id)}" data-k="gm-${esc(g.id)}" value="${g.monthly??''}" placeholder="0"></label>
+<div class="fld"><span>What counts toward it</span>${own.length?`<div class="lvquick">${own.map(a=>`<button type="button" class="chip chipb${(g.acc||[]).includes(a.id)?' on':''}" data-lv="g-acc" data-gid="${esc(g.id)}" data-aid="${esc(a.id)}">${esc(a.name||'Account')}</button>`).join('')}</div>`:''}
+${(g.acc||[]).length?'<small class="lvnote">Counting the accounts you picked. Their values update this goal.</small>':`<label class="fld"><span>${own.length?'Or type what you have so far':'What you have so far'} ($)</span><input type="number" inputmode="decimal" min="0" data-lvf="g.saved" data-gid="${esc(g.id)}" data-k="gs-${esc(g.id)}" value="${g.saved??''}" placeholder="0"></label>`}</div>
+<button class="lnk lvrm" data-lv="g-del" data-gid="${esc(g.id)}">Remove this goal</button></div>`:''}</article>`}
+function renderLong(){
+ if(!cache[LVP]){$('#view').innerHTML='<p class="loading">Opening the long view…</p>';load(LVP,lvdef()).then(()=>S.view==='finance'&&render());return}
+ const P=cache[LVP];P.acc=P.acc||[];P.goals=P.goals||[];P.hist=P.hist||{};const t=lvTot(P),has=P.acc.length;
+ const ks=Object.keys(P.hist).sort(),pk=ks.filter(k=>k<today.slice(0,7)).pop(),prev=pk&&P.hist[pk],ch=prev?t.net-(prev.a-prev.d):0;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>The long view</h1><p class="sub">Where you are, and where you\u2019re heading</p></div><div class="hctl">${finSeg()}<button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
+ const tile=(k,v,cls='')=>`<div class="lvtile ${cls}"><span>${k}</span><b class="amt">${fmt(v)}</b></div>`;
+ const snap=has?`<section class="lvcard lvsnap"><div class="lvnet"><span>Net worth</span><b class="amt"><span class="hl">${fmt(t.net)}</span></b><small>What you own, minus what you owe${ks.length?` · updated ${ym(ks[ks.length-1])}`:''}</small>${prev&&Math.abs(ch)>=1?`<p class="lvline amt">${ch>0?`Up ${fmt(ch)} since ${ym(pk)}.`:`Down ${fmt(-ch)} since ${ym(pk)}. Values rise and fall with markets; one month is a small part of a long story.`}</p>`:''}</div>
+<div class="lvtiles">${tile('Cash & savings',t.cash)}${tile('Invested',t.inv)}${t.by.home||t.by.mortgage?tile('Home equity',t.home):''}${tile('Owed',t.owe,'soft')}</div>${lvChart(P)}</section>`:
+ `<section class="lvcard lvintro"><h2>A calm look at the bigger picture</h2><p>Start with what you have. Add each account with a rough value. Rough is enough, and you can update it whenever you like, monthly or once a season. Each update adds a point to your long line.</p><div class="lvquick">${AK.map(([k,n])=>`<button type="button" class="chip chipb" data-lv="acc-add" data-kind="${k}">+ ${n}</button>`).join('')}<button type="button" class="chip chipb" data-lv="acc-add" data-kind="mortgage" data-owe="1">+ Mortgage or loan</button></div></section>`;
+ const r=lvRet(P),R=r.R,racc=P.acc.filter(a=>!a.owe);
+ const pc=Math.round(r.rate*100),gap=r.target-r.mid,f1=fv(0,1,r.rate,r.n);
+ const retLine=!r.yr?'Add the year you\u2019d like to retire, and this becomes a gentle sketch of the road there.':!r.now&&!r.mo?'Pick the accounts that count toward retirement, or add what you set aside each month, and the sketch will appear.':`${r.mo?`Adding ${fmt(r.mo)} a month, `:''}by ${r.yr} this could grow to around <b class="amt">${fmtR(r.mid)}</b> at ${pc}% a year, and somewhere between <b class="amt">${fmtR(r.lo)}</b> and <b class="amt">${fmtR(r.hi)}</b> across the range.${!r.target?'':gap<=0?(r.lo>=r.target?' Even the cautious path reaches your goal.':' That reaches your goal in the middle path. The cautious path lands a bit below, which is worth a glance once a year.'):` That\u2019s about ${fmtR(gap)} short of your goal at ${pc}%. Adding about <b class="amt">${fmt(Math.ceil(gap/f1/50)*50)}</b> more a month would close it. A later year, or a different goal, is just as valid a choice.`}`;
+ const ret=`<section class="lvcard lvret"><div class="lvgh"><h3>Retirement</h3><button class="lnk" data-lv="r-open">${S.ropen?'Done':R.year?'Edit':'Set it up'}</button></div>
+${r.yr?`<p class="lvbig amt"><b>${fmt(r.now)}</b> <span>today${r.target?` · goal ${fmt(r.target)}`:''} · retiring around ${r.yr}</span></p>`:''}<p class="lvline">${retLine}</p>${r.now||r.mo?lvRetChart(r):''}
+${S.ropen?`<div class="lvedit"><label class="fld"><span>Retire around (year)</span><input type="number" inputmode="numeric" min="${today.slice(0,4)}" max="2100" data-lvf="r.year" data-k="ry" value="${R.year??''}" placeholder="${+today.slice(0,4)+20}"></label>
+<label class="fld"><span>Your goal ($, optional)</span><input type="number" inputmode="decimal" min="0" data-lvf="r.target" data-k="rt" value="${R.target??''}" placeholder="1500000"></label>
+<label class="fld"><span>Not sure? Yearly spending you\u2019d like in retirement ($)</span><input type="number" inputmode="decimal" min="0" data-lvf="r.spend" data-k="rs" value="${R.spend??''}" placeholder="60000"></label>${+R.spend?`<p class="lvnote">A common rule of thumb is about 25 times yearly spending: <b class="amt">${fmt(R.spend*25)}</b>. <button class="linkb" data-lv="r-use">Use it as the goal</button></p>`:''}
+<label class="fld"><span>Adding each month ($)</span><input type="number" inputmode="decimal" min="0" data-lvf="r.monthly" data-k="rm" value="${R.monthly??''}" placeholder="0"></label>
+<div class="fld"><span>Growth to sketch with, after inflation</span><div class="lvquick">${[3,5,7].map(v=>`<button type="button" class="chip chipb${(R.rate??5)===v?' on':''}" data-lv="r-rate" data-v="${v}" aria-pressed="${(R.rate??5)===v}">${v}% ${v===3?'cautious':v===5?'middle':'hopeful'}</button>`).join('')}</div></div>
+<div class="fld"><span>What counts toward it</span>${racc.length?`<div class="lvquick">${racc.map(a=>`<button type="button" class="chip chipb${r.acc.includes(a.id)?' on':''}" data-lv="r-acc" data-aid="${esc(a.id)}">${esc(a.name||'Account')}</button>`).join('')}</div>`:'<small class="lvnote">Add your retirement accounts below and pick them here.</small>'}</div></div>`:''}
+<p class="lvnote">A rough sketch in today\u2019s dollars, not a promise. Returns aren\u2019t guaranteed and can be lower, or negative in some years. For decisions, a financial planner can help.</p></section>`;
+ const goals=`<h2 class="sec">Goals</h2>${P.goals.length?`<div class="lvgrid">${P.goals.map(g=>lvGoalCard(P,g)).join('')}</div>`:''}<div class="lvquick lvadd">${(P.goals.length?[]:GSTART).map(n=>`<button type="button" class="chip chipb" data-lv="g-add" data-v="${esc(n)}">+ ${esc(n)}</button>`).join('')}<button type="button" class="btn" data-lv="g-add">+ ${P.goals.length?'Add a goal':'Your own'}</button></div>`;
+ const accs=`<h2 class="sec">What you own, and what you owe</h2><p class="hint" style="margin-top:-6px">Update the values whenever you like. Rough numbers are fine.</p><div class="lvgrid two"><section class="lvcard"><h3>Own</h3><ul class="lvlist">${lvAccRows(P,false)}</ul><button class="lnk" data-lv="acc-add" data-kind="cash">+ Add</button><p class="lvsum amt">Total <b>${fmt(t.own)}</b></p></section><section class="lvcard"><h3>Owe</h3><ul class="lvlist">${lvAccRows(P,true)}</ul><button class="lnk" data-lv="acc-add" data-kind="mortgage" data-owe="1">+ Add</button><p class="lvsum amt">Total <b>${fmt(t.owe)}</b></p></section></div>`;
+ $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">${snap}${has?goals+ret+accs:''}</div>`;
+}
+function lvRender(){const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,ss=a&&a.selectionStart;render();if(k){const n=document.querySelector(`[data-k="${k}"]`);if(n){n.focus();try{if(ss!=null)n.setSelectionRange(ss,ss)}catch(_){}}}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||S.view!=='finance')return;const P=cache[LVP];if(!P)return;const act=b.dataset.lv,g=b.dataset.gid&&P.goals.find(x=>x.id===b.dataset.gid);
+ switch(act){
+ case'hide':P.hide=!P.hide;break;
+ case'acc-add':{const a={id:uid(),name:'',kind:b.dataset.kind,val:null,owe:!!b.dataset.owe};P.acc.push(a);save(LVP);render();const n=document.querySelector(`[data-k="an-${a.id}"]`);if(n)n.focus();return}
+ case'acc-del':P.acc=P.acc.filter(a=>a.id!==b.dataset.aid);P.goals.forEach(x=>{if(x.acc)x.acc=x.acc.filter(i=>i!==b.dataset.aid)});lvStamp(P);break;
+ case'g-add':{const x={id:uid(),name:b.dataset.v||'',target:null,date:'',monthly:null,saved:null,acc:[]};P.goals.push(x);S.gopen=x.id;save(LVP);render();const n=document.querySelector(`[data-k="${x.name?'gt':'gn'}-${x.id}"]`);if(n)n.focus();return}
+ case'g-open':S.gopen=S.gopen===b.dataset.gid?null:b.dataset.gid;render();return;
+ case'g-del':{const i=P.goals.indexOf(g);if(i<0)return;P.goals.splice(i,1);save(LVP);render();toast('Goal removed',{label:'Undo',fn:()=>{P.goals.splice(i,0,g);save(LVP);render()}});return}
+ case'g-date':if(g)g.date=b.dataset.v;break;
+ case'g-acc':if(g){g.acc=g.acc||[];const i=g.acc.indexOf(b.dataset.aid);i<0?g.acc.push(b.dataset.aid):g.acc.splice(i,1)}break;
+ case'r-open':S.ropen=!S.ropen;render();return;
+ case'r-rate':P.ret=P.ret||{};P.ret.rate=+b.dataset.v;break;
+ case'r-use':P.ret=P.ret||{};P.ret.target=Math.round((+P.ret.spend||0)*25);break;
+ case'r-acc':{P.ret=P.ret||{};const cur=lvRet(P).acc.slice(),i=cur.indexOf(b.dataset.aid);i<0?cur.push(b.dataset.aid):cur.splice(i,1);P.ret.acc=cur;break}
+ default:return}
+ save(LVP);render()});
+document.addEventListener('input',e=>{const el=e.target.closest('[data-lvf]');if(!el)return;const P=cache[LVP];if(!P)return;const f=el.dataset.lvf,v=el.value,nv=v===''?null:Math.max(0,Number(v));
+ if(el.dataset.aid){const a=P.acc.find(x=>x.id===el.dataset.aid);if(!a)return;if(f==='val'){a.val=nv;lvStamp(P)}else if(f==='kind'){a.kind=v}else a[f]=v}
+ else if(f.startsWith('g.')){const g=P.goals.find(x=>x.id===el.dataset.gid);if(!g)return;const k=f.slice(2);g[k]=k==='name'||k==='date'?v:nv}
+ else if(f.startsWith('r.')){P.ret=P.ret||{};P.ret[f.slice(2)]=nv}
+ save(LVP)});
+document.addEventListener('change',e=>{if(e.target.closest('[data-lvf]'))setTimeout(lvRender,0)});
 
 /* ---------- diary ---------- */
 const dpath=k=>`diary/${k}`;
@@ -2442,7 +2583,7 @@ function keepMigrate(){const st=cache['planner/settings'];if(!st)return;let ch=f
 const mottoOf=()=>((cache['planner/settings']||{}).motto||'').trim();
 /* ---------- pages menu ---------- */
 const PAGES={month:{name:'Days',about:'Your days, with everything in one place'},travel:{name:'Travel',about:'Trips and milestones by month'},notes:{hidden:true,name:'Notes',about:'Little things to remember'},
- finance:{name:'Finance',about:'Monthly budget and spending'},diary:{name:'Diary',about:'A few lines of reflection each day'},
+ finance:{name:'Finance',about:'Monthly budget, goals and the long view'},diary:{name:'Diary',about:'A few lines of reflection each day'},
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
@@ -3022,6 +3163,7 @@ document.addEventListener('click',e=>{
  case'day-del':{const i=t.days.findIndex(x=>x.id===b.dataset.day);if(i<0)return;const[x]=t.days.splice(i,1);save('planner/trips');render();
   toast(`Removed ${dayLabel(x.date)||'the day'}`,{label:'Undo',fn:()=>{t.days.splice(i,0,x);save('planner/trips');render()}});break}
  case'note-keep':keepNote();break;
+ case'f-mode':S.fmode=b.dataset.v;render();break;
  case'fprev':case'fnext':case'ftoday':S.fmonth=act==='ftoday'?today.slice(0,7):shiftMonth(S.fmonth,act==='fprev'?-1:1);S.fcat=null;S.fedit=null;render();break;
  case'f-copy':case'f-suggest':case'f-blank':{const f=cache[fpath(S.fmonth)];
   if(act==='f-copy'){const pv=cache[fpath(shiftMonth(S.fmonth,-1))];f.cats=pv.cats.map(c=>({...c,paid:false}));f.total=pv.total??null}
