@@ -585,6 +585,12 @@ table.bal{border-collapse:collapse;width:100%;min-width:1040px;font-variant-nume
 .lvgrp>button,.bal .bgh th button{display:flex;align-items:baseline;gap:8px;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;text-align:left}.lvgrp>button b{margin-left:auto}.lvgrp i,.bgh th i{font-style:normal;width:10px;color:var(--mut)}.lvgrp small,.bgh th small{font-weight:500;color:var(--mut);letter-spacing:0}.lvgrp>button:hover span{text-decoration:underline;text-underline-offset:3px}
 .bal .bgh th button{position:sticky;left:0;width:auto;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
 .fic{display:inline-grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--hl) 38%,transparent);color:var(--acc)}.fic svg{width:15px;height:15px}
+
+#view .flist .fnm .fname{flex:1 1 calc(100% - 50px);min-width:0}#view .flist .fnm .fpaid{order:3}.fnm .fic{width:30px;height:30px}.fnm .fic svg{width:16px;height:16px}
+.xn .xic{display:inline-flex;vertical-align:middle;margin-right:8px}.xn .xic .fic{width:24px;height:24px}.xn .xic svg{width:13px;height:13px}
+.fmix{flex-basis:100%;margin-top:14px}.fmixl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
+.fmixbar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)}.fmixbar i{display:block;min-width:3px}
+.fmixk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--ink)}.fmixk span{display:inline-flex;align-items:center;gap:6px}.fmixk b{width:10px;height:10px;border-radius:3px;display:inline-block}.fmixk .fic{width:22px;height:22px}.fmixk .fic svg{width:12px;height:12px}.fmixk em{font-style:normal;color:var(--mut)}
 .lvsech{display:flex;align-items:center;gap:10px}.lvsech .fic{width:32px;height:32px}.lvsech .fic svg{width:18px;height:18px}
 .lvnl{display:flex!important;align-items:center;gap:8px}.lvnl .fic{width:24px;height:24px}
 .lvgrp>button{align-items:center}.lvgrp>button b{font:600 17px/1.2 'Figtree',sans-serif;color:var(--ink);letter-spacing:0;font-variant-numeric:tabular-nums}
@@ -1929,7 +1935,7 @@ function renderFinance(){
  const first=`${k}-01`,last=`${k}-${pad(dim)}`,defDate=isNow?today:first;
  const opts=sel=>`<option value="">Uncategorized</option>`+f.cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
  const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);return `<div class="frow${S.fcat===c.id?' sel':''}" data-cid="${esc(c.id)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>
-<div class="fnm"><input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">${c.paid?`<button type="button" class="fpaid on" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="true" title="Tap to undo">Paid</button>`:(!f.exp.some(e=>e.cat===c.id)&&+c.target>0?`<button type="button" class="fpaid" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="false" title="Counts the full budget as spent, no entry needed">Mark paid</button>`:'')}</div>
+<div class="fnm">${fic(catIco(c.name))}<input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">${c.paid?`<button type="button" class="fpaid on" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="true" title="Tap to undo">Paid</button>`:(!f.exp.some(e=>e.cat===c.id)&&+c.target>0?`<button type="button" class="fpaid" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="false" title="Counts the full budget as spent, no entry needed">Mark paid</button>`:'')}</div>
 <label class="fin"><span>Budget</span><input type="number" inputmode="decimal" min="0" step="0.01" data-cf="target" data-cid="${esc(c.id)}" value="${c.target??''}" placeholder="0" aria-label="Budget for ${esc(c.name)}"></label>
 <button class="fspent" data-act="fcat" data-cid="${esc(c.id)}" title="Show these expenses"><span>Spent</span>${fmt(s)}</button>
 <span class="fleft ${L.cls}">${L.html}</span>
@@ -1939,20 +1945,20 @@ function renderFinance(){
  const catName=id=>{const c=f.cats.find(x=>x.id===id);return c?c.name:'Uncategorized'};
  const shown=f.exp.filter(e=>S.fcat==null||(st.ids.has(e.cat)?e.cat:'')===S.fcat).sort((a,b)=>b.date.localeCompare(a.date));
  const shownSum=shown.reduce((s,e)=>s+(+e.amt||0),0);
- const xrows=shown.map(e=>`<li class="xrow${e.id===S.fedit?' sel':''}" data-xid="${esc(e.id)}" data-date="${esc(e.date)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span><span class="xd">${esc(dayLabel(e.date))}</span><span class="xn">${esc(e.note||catName(e.cat))}${e.note?`<small>${esc(catName(e.cat))}</small>`:''}</span><span class="xa">${fmt(e.amt)}</span><span class="tools" style="opacity:1"><button class="ic" data-act="x-edit" data-xid="${esc(e.id)}" aria-label="Edit expense">${I.edit}</button><button class="ic" data-act="x-del" data-xid="${esc(e.id)}" aria-label="Delete expense">${I.del}</button></span></li>`).join('');
+ const xrows=shown.map(e=>`<li class="xrow${e.id===S.fedit?' sel':''}" data-xid="${esc(e.id)}" data-date="${esc(e.date)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span><span class="xd">${esc(dayLabel(e.date))}</span><span class="xn"><span class="xic">${fic(catIco(catName(e.cat)))}</span>${esc(e.note||catName(e.cat))}${e.note?`<small>${esc(catName(e.cat))}</small>`:''}</span><span class="xa">${fmt(e.amt)}</span><span class="tools" style="opacity:1"><button class="ic" data-act="x-edit" data-xid="${esc(e.id)}" aria-label="Edit expense">${I.edit}</button><button class="ic" data-act="x-del" data-xid="${esc(e.id)}" aria-label="Delete expense">${I.del}</button></span></li>`).join('');
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<form id="xf" class="xform" autocomplete="off"><h2 class="sec">${ed?'Edit expense':'Log an expense'}</h2><div class="xgrid">
+<form id="xf" class="xform" autocomplete="off"><h2 class="sec lvsech">${fic('receipt')}${ed?'Edit expense':'Log an expense'}</h2><div class="xgrid">
 <label class="fld"><span>Amount ($)</span><input id="xa" type="number" inputmode="decimal" min="0.01" step="0.01" required value="${ed?esc(ed.amt):''}" placeholder="0.00"></label>
 <label class="fld"><span>Category</span><select id="xc">${opts(ed?ed.cat:(S.fcat||S.lastCat||''))}</select></label>
 <label class="fld"><span>Date</span><input id="xd" type="date" min="${first}" max="${last}" required value="${esc(ed?ed.date:defDate)}"></label>
 <label class="fld xnote"><span>What for</span><input id="xn" value="${esc(ed?ed.note:'')}" placeholder="Costco run"></label>
 <div class="xbtn"><button class="btn pri">${ed?'Save':'Add'}</button>${ed?'<button type="button" class="btn ghost" data-act="x-cancel">Cancel</button>':''}</div></div></form>
-<h2 class="sec">Budget by category</h2>
+<h2 class="sec lvsech">${fic('pie')}Budget by category</h2>
 <div class="ftot"><label class="fld"><span>Monthly target ($)</span><input id="ftotal" type="number" inputmode="decimal" min="0" step="0.01" value="${f.total??''}" placeholder="${st.alloc||0}"></label>
-<p class="hint" id="fhint" style="margin:0">${finHint(f,st)}</p></div>
+<p class="hint" id="fhint" style="margin:0">${finHint(f,st)}</p>${(()=>{const L=[...f.cats.map(c=>[c.name,st.by[c.id]||0]),['Uncategorized',st.by['']||0]].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tot=L.reduce((s,x)=>s+x[1],0);if(!tot)return '';const sh=i=>[100,78,58,42,30,22,16,12][Math.min(i,7)];return `<div class="fmix"><span class="fmixl">Where it went so far</span><div class="fmixbar" role="img" aria-label="Spending by category">${L.map((x,i)=>`<i style="flex:${x[1]};background:color-mix(in srgb,var(--acc) ${sh(i)}%,var(--hl))" title="${esc(x[0])} ${fmt(x[1])}"></i>`).join('')}</div><div class="fmixk">${L.slice(0,6).map((x,i)=>`<span><b style="background:color-mix(in srgb,var(--acc) ${sh(i)}%,var(--hl))"></b>${fic(catIco(x[0]))}${esc(x[0])} <em class="amt">${Math.round(x[1]/tot*100)}%</em></span>`).join('')}</div></div>`})()}</div>
 <div class="flist">${rows}${unc}</div>
 <div class="tacts"><button class="btn" data-act="cat-add">+ Add category</button></div>
-<h2 class="sec">Expenses${S.fcat!=null?` · ${esc(S.fcat?catName(S.fcat):'Uncategorized')}`:''}</h2>
+<h2 class="sec lvsech">${fic('list')}Expenses${S.fcat!=null?` · ${esc(S.fcat?catName(S.fcat):'Uncategorized')}`:''}</h2>
 ${S.fcat!=null?`<p class="hint" style="margin-top:-6px">${shown.length} item${shown.length===1?'':'s'} · ${fmt(shownSum)} · <button class="linkb" data-act="fcat-all">Show all</button></p>`:''}
 ${shown.length?`<ul class="xlist">${xrows}</ul>`:`<p class="empty">No expenses logged${S.fcat!=null?' in this category':' this month'} yet.</p>`}</div>`;
 }
@@ -1988,7 +1994,25 @@ otherd:w('<circle cx="12" cy="12" r="8"/><path d="M8 12h8"/>'),
 net:w('<path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0z"/><path d="M9 21h6"/>'),
 goal:w('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2"/>'),
 plan:w('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M10 15h5M13 12.5l2.5 2.5-2.5 2.5"/>'),
-bal:w('<path d="M12 4v16M8 20h8"/><path d="M4 8h16"/><path d="M6 8l-2.5 5h5zM18 8l-2.5 5h5z"/>')}})();
+bal:w('<path d="M12 4v16M8 20h8"/><path d="M4 8h16"/><path d="M6 8l-2.5 5h5zM18 8l-2.5 5h5z"/>'),
+cart:w('<path d="M3 4h2.5l2 11h10.5l2-8H7"/><circle cx="9.5" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/>'),
+fork:w('<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18"/><path d="M16 21V3c2.2 1.4 3 4 3 7h-3"/>'),
+kids:w('<circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/><path d="M9.5 6.5h.01M14.5 6.5h.01"/>'),
+car:w('<path d="M5 16V12l2-5h10l2 5v4"/><path d="M3.5 16h17v2.5h-17z"/><circle cx="7.5" cy="13" r=".8"/><circle cx="16.5" cy="13" r=".8"/>'),
+plane:w('<path d="M10.5 13.5L4 11l1.5-1.5 7 1 4-4.5c1-1 2.5-1.2 3-.7s.3 2-.7 3l-4.5 4 1 7L14 20.5l-2.5-6.5-3 3v2.5L7 21l-1-3-3-1 1.5-1.5H7z"/>'),
+bolt:w('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>'),
+gift:w('<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18v-3H3zM12 6v14"/><path d="M12 6c-1-2.5-4.5-3-4.5-.5S12 6 12 6s4.5 1 4.5-1.5S13 3.5 12 6z"/>'),
+bag:w('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),
+heart:w('<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'),
+repeat:w('<path d="M4 11a7 7 0 0 1 12-5l2 2"/><path d="M18 3v5h-5"/><path d="M20 13a7 7 0 0 1-12 5l-2-2"/><path d="M6 21v-5h5"/>'),
+paw:w('<circle cx="7" cy="10" r="1.6"/><circle cx="17" cy="10" r="1.6"/><circle cx="10" cy="6" r="1.6"/><circle cx="14" cy="6" r="1.6"/><path d="M12 12c-3 0-5 3.5-5 5.5S9 20 12 19s5 .5 5-1.5S15 12 12 12z"/>'),
+book:w('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/>'),
+phone:w('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>'),
+receipt:w('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
+pie:w('<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/>'),
+list:w('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".9"/><circle cx="4.5" cy="12" r=".9"/><circle cx="4.5" cy="18" r=".9"/>'),
+tag:w('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/>')}})();
+function catIco(n){n=String(n||'').toLowerCase();const R=[[/grocer|food|market|costco|trader|pantry/,'cart'],[/din|restaurant|eat|coffee|cafe|takeout|lunch/,'fork'],[/kid|child|school|activit|class|lesson|camp|daycare/,'kids'],[/house|home|rent|mortgage|repair|furnish|clean/,'home'],[/car|gas|fuel|transport|uber|parking|auto|commut/,'car'],[/travel|trip|vacation|flight|hotel/,'plane'],[/util|electric|water|internet|power|bill/,'bolt'],[/gift|donat|charit|giving|church|tithe/,'gift'],[/shop|cloth|amazon|personal|beauty/,'bag'],[/health|medic|doctor|dental|fitness|gym|yoga|wellness|therapy/,'heart'],[/subscri|stream|netflix|software|app|membership/,'repeat'],[/pet|dog|cat|vet/,'paw'],[/book|educat|tuition|learn|course/,'book'],[/phone|mobile|cell/,'phone'],[/saving|invest|retire/,'invest'],[/insur/,'bal'],[/loan|debt|card/,'card']];for(const[r,k]of R)if(r.test(n))return k;return 'tag'}
 const fic=k=>FIC[k]?`<span class="fic" aria-hidden="true">${FIC[k]}</span>`:'';
 function finSeg(){const l=S.fmode==='long';return `<span class="seg" role="group" aria-label="Finance view"><button type="button" data-act="f-mode" data-v="month" aria-pressed="${!l}">This month</button><button type="button" data-act="f-mode" data-v="long" aria-pressed="${l}">Long view</button></span>`}
 function lvTot(P){let own=0,owe=0;const by={};for(const a of P.acc){const v=+a.val||0;if(a.owe)owe+=v;else own+=v;by[a.kind]=(by[a.kind]||0)+v}
