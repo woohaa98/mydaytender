@@ -95,7 +95,7 @@ h2{font-size:clamp(34px,4.4vw,44px);line-height:1.1;margin-bottom:16px}
 .srcs div{border:1px dashed var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.35;background:rgba(255,255,255,.5)}
 .srcs b{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 .flab.arr{margin:14px 0 10px;text-align:center}.flab.arr::before{content:'';display:block;width:1px;height:22px;background:var(--line);margin:0 auto 6px}.flab.arr::after{content:'';display:block;width:1px;height:14px;background:var(--line);margin:6px auto 0}
-.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;max-width:900px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:1100px}
 .ct{display:block;text-align:left;font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:16px 18px;text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s}
 .ct[aria-pressed=true]{border-color:#1f3a2e;box-shadow:inset 0 -4px 0 #dcf36a}
 .cform{max-width:900px;margin-top:16px;display:flex;flex-direction:column;gap:12px}.cform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--mut);flex:1 1 240px}
@@ -433,18 +433,19 @@ footer span{margin-right:auto}
 <section id="contact" style="padding-top:20px">
  <div class="wrap">
   <h2 class="disp" style="font-size:40px;margin-bottom:10px">Get in touch</h2>
-  <p class="measure mut" style="margin-bottom:22px">An idea for a feature, a way to work together, or just a note about how your days are going. Every message is read by me, Elise.</p>
+  <p class="measure mut" style="margin-bottom:22px">Feedback from your first days, an idea for a feature, a way to work together, or just a note about how your days are going. Every message is read by me, Elise.</p>
   <div class="contacts" role="group" aria-label="What is it about">
-   <button type="button" class="ct" data-topic="Feature idea" aria-pressed="true"><b>Share a feature idea</b><span>Something that would make your days easier</span></button>
+   <button type="button" class="ct" data-topic="Trial feedback" aria-pressed="true"><b>Share trial feedback</b><span>What felt easy, what felt confusing, what you wish it did</span></button>
+   <button type="button" class="ct" data-topic="Feature idea" aria-pressed="false"><b>Share a feature idea</b><span>Something that would make your days easier</span></button>
    <button type="button" class="ct" data-topic="Partnership" aria-pressed="false"><b>Partnership</b><span>Collaborations, research, or bringing it to your community</span></button>
    <button type="button" class="ct" data-topic="Hello" aria-pressed="false"><b>Say hello</b><span>Questions, thoughts, or a kind word</span></button>
   </div>
   <form class="cform" id="cform" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
    <input type="hidden" name="form-name" value="contact">
-   <input type="hidden" name="topic" id="ctopic" value="Feature idea">
+   <input type="hidden" name="topic" id="ctopic" value="Trial feedback">
    <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
    <div class="crow"><label><span>Your name</span><input name="name" autocomplete="name" required></label><label><span>Your email, so I can reply</span><input name="email" type="email" autocomplete="email" required></label></div>
-   <label><span id="cmsglab">Your idea</span><textarea name="message" rows="4" required></textarea></label>
+   <label><span id="cmsglab">What did you notice? Anything small helps</span><textarea name="message" rows="4" required></textarea></label>
    <div class="cact"><button type="submit">Send</button><p class="cdone" id="cdone" aria-live="polite"></p></div>
   </form>
  </div>
@@ -462,8 +463,9 @@ footer span{margin-right:auto}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
-(()=>{const f=document.getElementById('cform');if(!f)return;const lab={'Feature idea':'Your idea','Partnership':'Tell me a little about what you have in mind','Hello':'Your message'};
+(()=>{const f=document.getElementById('cform');if(!f)return;const lab={'Trial feedback':'What did you notice? Anything small helps','Feature idea':'Your idea','Partnership':'Tell me a little about what you have in mind','Hello':'Your message'};
  document.querySelectorAll('.ct[data-topic]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ct[data-topic]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('ctopic').value=b.dataset.topic;document.getElementById('cmsglab').textContent=lab[b.dataset.topic];f.querySelector('textarea').focus()}));
+ if(location.hash==='#feedback'){const b=document.querySelector('.ct[data-topic="Trial feedback"]');if(b){b.click();document.getElementById('contact').scrollIntoView({block:'start'})}}
  f.addEventListener('submit',async e=>{e.preventDefault();const btn=f.querySelector('button[type=submit]'),m=document.getElementById('cdone');btn.disabled=true;m.textContent='Sending…';
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;
    f.reset();document.getElementById('ctopic').value=document.querySelector('.ct[aria-pressed=true]').dataset.topic;m.textContent="Thank you. Your note is on its way, and I'll write back soon."}
@@ -478,7 +480,7 @@ footer span{margin-right:auto}
   const{error}=await sb.from('access').insert({email});
   b.disabled=false;
   if(error&&error.code!=='23505'){m.textContent="That didn't go through. Please try again in a moment.";return}
-  m.textContent=error?`You're already on the list with ${email}. You'll get an email once you're in.`:`Thank you. You're on the list, and you'll get an email at ${email} once you're approved.`;inp.value=''}))})();
+  m.textContent=error?`You're already on the list with ${email}. Your sign-in link will come by email once you're in. If you've been approved, sign in from the top of this page.`:`Thank you. You're on the list. Once you're approved, usually within a day, an email from My DayTender will bring your sign-in link to ${email}. If you don't see it, check spam or Promotions.`;inp.value=''}))})();
 </script>
 <script>
 {
