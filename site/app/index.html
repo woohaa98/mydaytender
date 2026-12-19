@@ -3965,7 +3965,9 @@ function inviteWhy(e){const t=String(e&&e.message||e||'');
  if(/captcha/i.test(t))return 'Supabase has a captcha turned on for sign-ups, which blocks invites from here. Turn it off under Authentication, then Attack Protection.';
  return `Supabase said: ${t}. Then tap Send link again.`}
 async function approve(em){const m=$('#admm');m.textContent='Approving…';
- const{error}=await S.sb.from('access').upsert({email:em,status:'approved',decided_at:new Date().toISOString()});if(error){m.textContent=`That didn't save: ${error.message}`;return}
+ const now=new Date().toISOString();let{data:up,error}=await S.sb.from('access').update({status:'approved',decided_at:now}).eq('email',em).select('email,status');
+ if(!error&&(!up||!up.length)){const r=await S.sb.from('access').insert({email:em,status:'approved',decided_at:now}).select('email,status');error=r.error;up=r.data}
+ if(error||!up||!up.length||up[0].status!=='approved'){m.textContent=`Supabase didn't save the approval for ${em}${error?` (${error.message})`:''}. This usually means the access rules need refreshing: in Supabase, open SQL Editor, paste docs/access.sql and run it. Then try Approve again.`;return}
  const e2=await sendInvite(em);m.textContent=e2?`Approved ${em}, but the sign-in email didn't go out, so their account isn't made yet. ${inviteWhy(e2)}`:`Approved. ${em} has been sent a sign-in link. It may land in junk, so let them know to look there.`;renderAdmin()}
 $('#admlist').addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b)return;const em=b.closest('li').dataset.em;
  if(b.dataset.adm==='approve')return approve(em);
