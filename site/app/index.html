@@ -3936,7 +3936,7 @@ async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box
  const pend=data.filter(x=>x.status==='pending'),appr=data.filter(x=>x.status==='approved'),dec=data.filter(x=>x.status==='declined');
  const row=(x,btns)=>`<li data-em="${esc(x.email)}"><span>${esc(x.email)}<small>${x.status==='pending'?'asked '+md(x.created_at.slice(0,10)):x.status}</small></span>${btns}</li>`;
  L.innerHTML=(pend.length?pend.map(x=>row(x,'<button type="button" class="btn pri" data-adm="approve">Approve</button><button type="button" class="btn ghost" data-adm="decline">Not now</button>')).join(''):'<li class="mvt">No one is waiting right now.</li>')
-  +(appr.length?`<li class="admsub">${appr.length} approved: ${appr.map(x=>esc(x.email)).join(', ')}</li>`:'')
+  +(appr.length?`<li class="admsub">Approved (${appr.length}). If someone never got their email, send it again.</li>`+appr.filter(x=>x.email!==OWNER).map(x=>row(x,'<button type="button" class="btn ghost" data-adm="resend">Send link again</button>')).join(''):'')
   +(dec.length?dec.map(x=>row(x,'<button type="button" class="btn ghost" data-adm="approve">Approve</button>')).join(''):'')}
 async function sendInvite(em){const c=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dt-invite'}});
  const{error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});return error}
@@ -3945,6 +3945,7 @@ async function approve(em){const m=$('#admm');m.textContent='Approving…';
  const e2=await sendInvite(em);m.textContent=e2?`Approved ${em}. The email couldn't be sent yet (${e2.message}). Once your email sender is set up, approve again to resend.`:`Approved. ${em} has been sent a sign-in link.`;renderAdmin()}
 $('#admlist').addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b)return;const em=b.closest('li').dataset.em;
  if(b.dataset.adm==='approve')return approve(em);
+ if(b.dataset.adm==='resend'){const m=$('#admm');m.textContent='Sending…';b.disabled=true;const e2=await sendInvite(em);b.disabled=false;m.textContent=e2?`The email to ${em} couldn't be sent: ${e2.message}. This usually means the email sender isn't connected in Supabase yet, or the hourly email limit was reached.`:`Sent. ${em} should get a sign-in link in a minute or two. If it doesn't arrive, check that your email sender is connected in Supabase.`;return}
  const{error}=await S.sb.from('access').update({status:'declined',decided_at:new Date().toISOString()}).eq('email',em);$('#admm').textContent=error?`That didn't save: ${error.message}`:`${em} won't be let in for now. You can still approve them later.`;renderAdmin()});
 $('#admf').addEventListener('submit',e=>{e.preventDefault();const em=$('#adme').value.trim().toLowerCase();if(!em)return;$('#adme').value='';approve(em)});
 $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm'),v=$('#pwn').value;if(v.length<8)return;m.textContent='Saving…';
