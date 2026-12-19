@@ -1145,6 +1145,13 @@ html.wzon body{overflow:hidden}
 
 .wzmark{width:64px;height:64px;border-radius:18px;display:block;margin:4px 0 18px;box-shadow:0 14px 28px -18px rgba(20,40,30,.5)}
 #welcome h1{font:400 44px/1.08 var(--serif);margin:0 0 12px;color:var(--ink)}#welcome h1 i{font-style:italic}
+.wzhi .wzbody{text-align:center;padding:4vh 0 2vh}.wzhi .wzmark{margin:0 auto 18px}.wzhi h1{font-size:52px!important}.wzhi .wzlead{max-width:30em;margin:0 auto}
+#hero .seg button.newtab{position:relative}#hero .seg button.newtab::after{content:"";position:absolute;top:5px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--hl);box-shadow:0 0 0 2px color-mix(in srgb,var(--hl) 35%,transparent);animation:tabpulse 2.4s ease-in-out 3}
+@keyframes tabpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--hl) 0%,transparent)}}
+.dhint:has(.dhint2){flex-wrap:wrap}.dhint .dhint2{margin:8px 0 0;display:block;flex:1 1 100%;order:3}.dhint .dhint2 .tabtipx{margin-left:8px;vertical-align:baseline}#mmv.newtab{position:relative}#mmv.newtab::after{content:"";position:absolute;top:2px;right:0;width:7px;height:7px;border-radius:50%;background:var(--hl)}
+.hero .tabtip{flex-basis:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:14px 0 0;padding:8px 8px 8px 14px;border-radius:12px;background:color-mix(in srgb,var(--hl) 16%,transparent);color:inherit;font-size:14px;width:fit-content;max-width:100%}.hero .tabtip b{font-weight:600}
+.tabtipx{border:0;background:var(--hl);color:#1f3a2e;font:600 13px 'Figtree',sans-serif;border-radius:999px;padding:5px 12px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#hero .seg button.newtab::after{animation:none}}
 #welcome h2{font:500 32px/1.15 var(--serif);margin:0 0 10px;color:var(--ink)}
 .wzlead{font-size:17.5px;line-height:1.6;color:var(--mut);margin:0 0 22px;max-width:520px}
 .wzf{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}.wzf span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}.wzf em{font-style:normal;font-weight:500;color:var(--mut);text-transform:none;letter-spacing:0;margin-left:4px}
@@ -2842,7 +2849,7 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
   r.onresult=ev=>{$('#qai').value=[...ev.results].map(x=>x[0].transcript).join('');qaPreview()};r.onend=()=>{r=null;b.classList.remove('on');if($('#qamsg').textContent==='Listening…')$('#qamsg').textContent=''};r.onerror=ev=>{r=null;b.classList.remove('on');$('#qamsg').textContent=ev&&/not-allowed|service/.test(ev.error)?'This browser blocked the microphone. Allow it in the address bar, or use your keyboard\'s microphone.':'Voice didn\'t catch that. Try again, or type it.'};try{r.start();$('#qamsg').textContent='Listening…'}catch(_){r=null;b.classList.remove('on')}})})();
 /* ---------- pages dialog ---------- */
 function renderPages(){
- const menu=getMenu(),all=[...Object.keys(PAGES).filter(k=>!PAGES[k].hidden),...customPages().map(c=>'p-'+c.id)];
+ const menu=getMenu(),all=[...Object.keys(PAGES).filter(k=>!PAGES[k].hidden&&(k!=='media'||menu.includes('media'))),...customPages().map(c=>'p-'+c.id)];
  const order=[...menu,...all.filter(k=>!menu.includes(k))];
  $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span class="pgi">${picon(k)}</span><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
 }
@@ -2967,7 +2974,13 @@ function miniCheck(){const mn=$('#mini');if(!mn||!S.ready){if(mn)mn.hidden=true;
 window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
 document.addEventListener('click',e=>{const a=e.target.closest('#mtabs a');if(!a)return;const h=a.getAttribute('href');if(h==='#month'&&location.hash==='#month'){toToday();return}
  if(h!=='#month')setTimeout(()=>scrollTo(0,0),0)});
-function render(){
+function tabHints(){const st=cache['planner/settings'];if(!st||!S.ready)return;const sg=document.querySelector('#hero .seg:not([aria-label="Months shown"])');if(!sg)return;const bs=[...sg.querySelectorAll('button')];if(bs.length<2)return;
+ const pg=S.view+(sg.getAttribute('aria-label')||''),seen=(st.seenTabs=st.seenTabs||{}),key=b=>pg+':'+b.textContent.trim(),on=bs.find(b=>b.getAttribute('aria-pressed')==='true');if(on&&!seen[key(on)]){seen[key(on)]=1;save('planner/settings')}
+ const fresh=bs.filter(b=>!seen[key(b)]);fresh.forEach(b=>{b.classList.add('newtab');b.title='Not opened yet'});const mv=$('#mmv');if(mv)mv.classList.toggle('newtab',S.view==='month'&&!seen[pg+':Month']);
+ if(fresh.length&&!(st.tabTip||{})[pg]&&!sg.closest('.hero').querySelector('.tabtip')){const n=bs.length,names=bs.map(b=>b.textContent.trim());const tip=document.createElement('p');tip.className='tabtip';tip.innerHTML=`<span>${n===2?'Two':n===3?'Three':n===4?'Four':n} views here: ${names.map(x=>`<b>${esc(x)}</b>`).join(n===2?' and ':', ')}. Tap one to look around.</span><button type="button" class="tabtipx" aria-label="Got it">Got it</button>`;sg.closest('.hero').appendChild(tip);if(S.view!=='month'&&scrollY>200)scrollTo({top:0,behavior:'smooth'});
+  tip.querySelector('.tabtipx').addEventListener('click',()=>{st.tabTip=st.tabTip||{};st.tabTip[pg]=1;save('planner/settings');tip.remove()})}
+ sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seen[key(b)]=1;if(!bs.some(x=>!seen[key(x)])){st.tabTip=st.tabTip||{};st.tabTip[pg]=1}save('planner/settings')},{once:true,capture:true})}
+function render(){requestAnimationFrame(tabHints);
  renderBrand();
  const v=S.view;document.documentElement.dataset.view=v;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
@@ -3221,14 +3234,14 @@ document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
  const doc=cache[mpath(S.month)],has=(doc&&Object.values(doc.days||{}).some(d=>Object.values(d||{}).some(a=>Array.isArray(a)&&a.length)))||((cache['planner/trips']||{}).list||[]).length||((cache['planner/notes']||{}).list||[]).length;
  if(Array.isArray(st.menu)||st.name||has){st.onb=1;save('planner/settings');return false}return true}
-const WPICK=['keep','travel','diary','words','finance','shopping','projects','bucket','media','trackers','recipes'];
+const WPICK=['keep','travel','recipes','finance','diary','words','projects','shopping','bucket','trackers'];
 const WDEF=['keep','travel','diary','words'];
 const WCHIPS=['Events & meetings','Work','Errands','Family','Kids','School','Home','Self-care','Friends','Study'];
 function maybeWelcome(){if(!needsWelcome())return;S.wz={step:0,name:'',motto:'',pages:[...WDEF],cols:['Events & meetings','Work to do','Errands'],lit:{}};let w=$('#welcome');if(!w){w=document.createElement('div');w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Welcome to My DayTender');document.body.appendChild(w)}document.documentElement.classList.add('wzon');wzRender()}
 function wzRender(){const z=S.wz,w=$('#welcome');if(!z||!w)return;const dots=`<div class="wzdots" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i===z.step?'on':i<z.step?'past':''}"></i>`).join('')}</div>`;
  const mark=`<svg class="wzmark" viewBox="0 0 64 64" aria-hidden="true">${$('.brand .mark')?$('.brand .mark').innerHTML:''}</svg>`;
  let body='';
- if(z.step===0)body=`${mark}<h1>Tend your days, <i>gently.</i></h1><p class="wzlead">A calm place for your days, the things on your mind, and the little things that matter. Nothing here measures you.</p>
+ if(z.step===0)z.hi=0;if(z.step===0)body=`${mark}<h1>Tend your days, <i>gently.</i></h1><p class="wzlead">A calm place for your days, the things on your mind, and the little things that matter. Nothing here measures you.</p>
 <label class="wzf"><span>What should we call you?</span><input id="wzname" value="${esc(z.name)}" placeholder="Your first name" autocomplete="given-name"></label>
 <label class="wzf"><span>A line that grounds you <em>optional</em></span><input id="wzmotto" value="${esc(z.motto)}" placeholder="One day at a time"></label>
 <p class="wzsmall">It shows quietly next to your name, as a reminder of what matters to you.</p>`;
@@ -3246,19 +3259,23 @@ ${WPICK.map(k=>`<button type="button" class="wzpg${z.pages.includes(k)?' on':''}
  const next=z.step<3?`<button type="button" class="btn pri" data-wz="next">Continue</button>`:`<button type="button" class="btn pri" data-wz="done">Open my days</button>`;
  const anim=z._last!==z.step;z._last=z.step;w.innerHTML=`<div class="wzcard${anim?' anim':''}">${dots}<div class="wzbody">${body}</div><div class="wznav">${back}${next}</div></div>`;
  const f=w.querySelector('input');if(anim&&f&&z.step!==3)setTimeout(()=>f.focus(),60)}
+function wzHi(){const z=S.wz,w=$('#welcome');if(!w)return;const mark=`<svg class="wzmark" viewBox="0 0 64 64" aria-hidden="true">${$('.brand .mark')?$('.brand .mark').innerHTML:''}</svg>`;
+ w.innerHTML=`<div class="wzcard anim wzhi"><div class="wzbody">${mark}<h1>${z.name?`Welcome, <span class="hl">${esc(z.name)}</span>.`:'<span class="hl">Welcome.</span>'}</h1><p class="wzlead">${z.motto?`“${esc(z.motto)}.” A good line to come back to.<br>`:''}Let’s set up your days together. Three small steps, and you can change anything later.</p></div><div class="wznav"><button type="button" class="btn ghost" data-wz="hiback">Back</button><button type="button" class="btn pri" data-wz="hinext">Let’s begin</button></div></div>`;
+ setTimeout(()=>{const b=w.querySelector('[data-wz=hinext]');b&&b.focus()},60)}
 function wzGrab(){const z=S.wz;if(z.step===0){z.name=($('#wzname')||{}).value?.trim()||'';z.motto=($('#wzmotto')||{}).value?.trim()||''}if(z.step===2)document.querySelectorAll('[data-wzcol]').forEach(i=>z.cols[+i.dataset.wzcol]=i.value.trim())}
 function wzFinish(){wzGrab();const z=S.wz,st=cache['planner/settings'];if(z.name)st.name=z.name;if(z.motto)st.motto=z.motto;
  st.menu=['month',...WPICK.filter(k=>z.pages.includes(k))];const names=z.cols.filter(Boolean);const ids=['ev','wk','er'];st.columns=(names.length?names:['Events & meetings']).map((n,i)=>({id:ids[i]||uid(),name:n,w:1}));
  st.onb=1;save('planner/settings');S.wz=null;$('#welcome').remove();document.documentElement.classList.remove('wzon');location.hash='#month';render();toast(z.name?`Welcome, ${z.name}. Your days are ready.`:'Your days are ready.')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wz]');if(!b||!S.wz)return;const z=S.wz,a=b.dataset.wz;
- if(a==='next'){wzGrab();z.step++;wzRender();return}if(a==='back'){wzGrab();z.step--;wzRender();return}if(a==='done'){wzFinish();return}
+ if(a==='next'){wzGrab();if(z.step===0&&!z.hi){z.hi=1;wzHi();return}z.step++;wzRender();return}if(a==='back'){wzGrab();z.step--;wzRender();return}
+ if(a==='hinext'){z.step=1;wzRender();return}if(a==='hiback'){z.hi=0;z.step=0;z._last=null;wzRender();return}if(a==='done'){wzFinish();return}
  if(a==='page'){const k=b.dataset.k,i=z.pages.indexOf(k);if(i>=0)z.pages.splice(i,1);else z.pages.push(k);wzRender();return}
  if(a==='chip'){wzGrab();const v=b.dataset.v;if(z.cols.includes(v))return;let i=z.cols.findIndex(c=>!c);if(i<0)i=S.wzLast??2;z.cols[i]=v;wzRender();return}
  if(a==='lit'){const on=!z.lit[b.dataset.i];z.lit[b.dataset.i]=on;b.classList.toggle('lit',on);b.setAttribute('aria-pressed',on);const l=$('#welcome .wzlit');if(l)l.classList.toggle('show',Object.values(z.lit).some(Boolean));return}});
 document.addEventListener('focusin',e=>{const i=e.target.dataset&&e.target.dataset.wzcol;if(i!=null)S.wzLast=+i});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&S.wz&&e.target.closest&&e.target.closest('#welcome')&&e.target.tagName==='INPUT'){e.preventDefault();const n=$('#welcome [data-wz=next]');n&&n.click()}});
 function daysHint(doc){const st=cache['planner/settings']||{};if(st.hintDays)return '';const has=Object.values(doc.days||{}).some(d=>Object.values(d||{}).some(a=>Array.isArray(a)&&a.length));if(has)return '';
- return `<div class="dhint" role="note"><p><b>Your month, one day at a time.</b> Tap <span class="dplus">+</span> in any column to add something. Or tap <b>+ Add</b> and just type it, like “Dentist Thursday 3 pm.” When it’s done, tap it and it lights up.</p><button class="ic" data-act="hint-x" aria-label="Hide this tip">${I.del}</button></div>`}
+ return `<div class="dhint" role="note"><p><b>Your month, one day at a time.</b> Tap <span class="dplus">+</span> in any column to add something. Or tap <b>+ Add</b> and just type it, like “Dentist Thursday 3 pm.” When it’s done, tap it and it lights up.</p><p class="dhint2">For the big picture, switch to <b>Month</b> at the top to see your whole month at a glance. <button type="button" class="tabtipx" data-act="mview" data-v="grid">Try Month</button></p><button class="ic" data-act="hint-x" aria-label="Hide this tip">${I.del}</button></div>`}
 /* ---------- Words: quotes and poems that hold you ---------- */
 const WKINDS=[['courage','Courage','#d9a066'],['grace','Grace','#c7a6c9'],['gratitude','Gratitude','#e3c76a'],['calm','Calm','#9fc3c7'],['hope','Hope','#b8d69a'],['love','Love','#e0a9a0'],['strength','Strength','#a7b59a'],['rest','Rest','#a9b4cf'],['joy','Joy','#f0d36a']];
 const WP=()=>lpath('words');
