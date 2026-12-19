@@ -3957,12 +3957,19 @@ async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box
   +(dec.length?dec.map(x=>row(x,'<button type="button" class="btn ghost" data-adm="approve">Approve</button>')).join(''):'')}
 async function sendInvite(em){const c=supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'dt-invite'}});
  const{error}=await c.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:true}});return error}
+function inviteWhy(e){const t=String(e&&e.message||e||'');
+ if(/signups? not allowed|signup.*disabled/i.test(t))return 'Supabase has new sign-ups turned off. In Supabase, go to Authentication, then Sign In / Providers, then Email, and turn on "Allow new users to sign up". Then tap Send link again.';
+ if(/rate limit|too many|429/i.test(t))return 'Supabase hit its hourly email limit. Wait a little, or raise it in Supabase under Authentication, then Rate Limits. Then tap Send link again.';
+ if(/security purposes|after \d+ seconds/i.test(t))return 'Supabase asks for a short wait between emails to the same person. Try Send link again in a minute.';
+ if(/sending|smtp|email.*(error|failed)|confirmation/i.test(t))return 'Supabase couldn\u2019t send the email. Check the email sender (SMTP) settings in Supabase under Authentication, then Emails. Then tap Send link again.';
+ if(/captcha/i.test(t))return 'Supabase has a captcha turned on for sign-ups, which blocks invites from here. Turn it off under Authentication, then Attack Protection.';
+ return `Supabase said: ${t}. Then tap Send link again.`}
 async function approve(em){const m=$('#admm');m.textContent='Approving…';
  const{error}=await S.sb.from('access').upsert({email:em,status:'approved',decided_at:new Date().toISOString()});if(error){m.textContent=`That didn't save: ${error.message}`;return}
- const e2=await sendInvite(em);m.textContent=e2?`Approved ${em}. The email couldn't be sent yet (${e2.message}). Once your email sender is set up, approve again to resend.`:`Approved. ${em} has been sent a sign-in link.`;renderAdmin()}
+ const e2=await sendInvite(em);m.textContent=e2?`Approved ${em}, but the sign-in email didn't go out, so their account isn't made yet. ${inviteWhy(e2)}`:`Approved. ${em} has been sent a sign-in link. It may land in junk, so let them know to look there.`;renderAdmin()}
 $('#admlist').addEventListener('click',async e=>{const b=e.target.closest('[data-adm]');if(!b)return;const em=b.closest('li').dataset.em;
  if(b.dataset.adm==='approve')return approve(em);
- if(b.dataset.adm==='resend'){const m=$('#admm');m.textContent='Sending…';b.disabled=true;const e2=await sendInvite(em);b.disabled=false;m.textContent=e2?`The email to ${em} couldn't be sent: ${e2.message}. This usually means the email sender isn't connected in Supabase yet, or the hourly email limit was reached.`:`Sent. ${em} should get a sign-in link in a minute or two. If it doesn't arrive, check that your email sender is connected in Supabase.`;return}
+ if(b.dataset.adm==='resend'){const m=$('#admm');m.textContent='Sending…';b.disabled=true;const e2=await sendInvite(em);b.disabled=false;m.textContent=e2?`The email to ${em} didn't go out. ${inviteWhy(e2)}`:`Sent. ${em} should get a sign-in link in a minute or two, maybe in junk. Their account appears in Supabase once it's sent.`;return}
  const{error}=await S.sb.from('access').update({status:'declined',decided_at:new Date().toISOString()}).eq('email',em);$('#admm').textContent=error?`That didn't save: ${error.message}`:`${em} won't be let in for now. You can still approve them later.`;renderAdmin()});
 $('#admf').addEventListener('submit',e=>{e.preventDefault();const em=$('#adme').value.trim().toLowerCase();if(!em)return;$('#adme').value='';approve(em)});
 $('#pwf').addEventListener('submit',async e=>{e.preventDefault();const m=$('#pwm'),v=$('#pwn').value;if(v.length<8)return;m.textContent='Saving…';
