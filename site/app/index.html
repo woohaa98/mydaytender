@@ -296,6 +296,16 @@ body.carding{cursor:grabbing}
 .tkcard{gap:6px}.lcard .tkline{display:block;font-size:15px;color:var(--ink);line-height:1.5}.lcard .tkline small{color:var(--mut);font-size:13px}.lcard .tkline .hl{display:inline}
 .tklog{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 18px}.tklog .fld{flex:0 1 220px}
 .tkin.tkdate{max-width:175px;min-width:150px;width:auto}
+.dtopen{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin:24px 0 0;padding:16px 18px;border-radius:16px;background:color-mix(in srgb,var(--hl) 22%,var(--card));border:1px solid color-mix(in srgb,var(--hl) 55%,var(--line))}
+.dtopen>div:first-child{display:flex;flex-direction:column;gap:2px}.dtk{font:600 11.5px 'Figtree',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}.dtopen b{font:400 22px/1.2 var(--serif)}.dtopen small{color:var(--mut);font-size:14px}
+.dtend{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}.dtpick{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mut)}
+.dtlog{margin-top:22px}.dtboth{font-size:14px;align-self:center}
+.dthint{margin:22px 0 4px;font-size:13.5px;color:var(--mut)}
+.tkin.dtfield,.dtpick .dtfield{border:1px solid var(--line)!important;background:var(--card)!important;border-radius:10px;min-height:38px;padding:0 10px;cursor:pointer;-webkit-appearance:none;appearance:none;color:var(--ink);font:inherit;font-size:15px}
+.tkin.dtfield:hover,.dtfield:focus{border-color:var(--acc)!important;outline:none}
+.tkin.dtempty{border-style:dashed!important;color:var(--mut)}
+@media(max-width:560px){.tkin.dtfield{min-width:118px;max-width:132px;font-size:14px;padding:0 6px}.dtopen{padding:14px}}
+
 .rfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:22px}
 .rfcard{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
 .rfhead{display:flex;align-items:center;gap:8px}.rfname{flex:1;font:600 20px/1.2 var(--serif);border:0;border-bottom:1px dashed transparent;background:transparent;color:var(--ink);padding:4px 0;min-width:0}.rfname:focus{outline:none;border-bottom-color:var(--acc)}
@@ -2604,11 +2614,12 @@ const calBox=(t,txt)=>`<label class="tkauto" style="margin:22px 0 0"><input type
 function renderDates(t){const s=dtStats(t);
  const sub=[s.open?`Started ${md(s.open.from)}, day ${dDiff(s.open.from,today)+1}`:'',s.aGap?`typical cycle ${s.aGap} days`:'',s.aLen?`typical length ${s.aLen} days`:'',!s.open&&s.next?`next expected around ${md(s.next)}`:''].filter(Boolean).join(' · ')||'Log a start date to begin. Averages appear after two entries.';
  kindHero(t,esc(sub.charAt(0).toUpperCase()+sub.slice(1)));
- const rows=[...s.L].reverse().map((x,i,a)=>{const prev=a[i+1];return `<tr data-lid="${esc(x.id)}"><td><input class="tkin tkdate" type="date" data-dl="from" value="${esc(x.from)}" aria-label="Start"></td><td><input class="tkin tkdate" type="date" data-dl="to" value="${esc(x.to||'')}" aria-label="End"></td>
+ const rows=[...s.L].reverse().map((x,i,a)=>{const prev=a[i+1];return `<tr data-lid="${esc(x.id)}"><td><input class="tkin tkdate dtfield" type="date" data-dl="from" value="${esc(x.from)}" aria-label="Start date, tap to change"></td><td><input class="tkin tkdate dtfield${x.to?'':' dtempty'}" type="date" data-dl="to" value="${esc(x.to||'')}" min="${esc(x.from)}" aria-label="End date, tap to ${x.to?'change':'add'}"></td>
 <td>${x.to?`${dDiff(x.from,x.to)+1} days`:`<button type="button" class="linkbtn" data-act="dt-end">Ended today</button>`}</td><td>${prev?`${dDiff(prev.from,x.from)} days`:'<small class="mvt">first</small>'}</td><td><button class="ic" data-act="dt-del" aria-label="Remove this entry">${I.del}</button></td></tr>`}).join('');
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<form class="tklog" id="dtf"><label class="fld"><span>Started</span><input type="date" id="dts" value="${today}" required></label><label class="fld"><span>Ended (add later if ongoing)</span><input type="date" id="dte"></label><button class="btn pri">Log</button></form>
-${rows?`<div class="tkwrap"><table class="tktab"><thead><tr><th>Started</th><th>Ended</th><th>Lasted</th><th>Since last start</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
+${s.open?`<div class="dtopen" data-lid="${esc(s.open.id)}"><div><span class="dtk">Going now</span><b>Started ${md(s.open.from)}</b><small>Day ${dDiff(s.open.from,today)+1}</small></div><div class="dtend"><button type="button" class="btn pri" data-act="dt-end">Ended today</button><label class="dtpick"><span>or pick the end date</span><input type="date" class="tkdate dtfield" data-dl="to" min="${esc(s.open.from)}" aria-label="End date"></label></div></div>`:''}
+<form class="tklog dtlog" id="dtf"><label class="fld"><span>${s.open?'Log another start':'When did it start?'}</span><input type="date" id="dts" value="${s.open?'':today}" required></label>${S.dtBoth?`<label class="fld"><span>Ended</span><input type="date" id="dte"></label>`:''}<button class="btn${s.open?'':' pri'}">Log start</button>${S.dtBoth?'':`<button type="button" class="linkbtn dtboth" data-act="dt-both">Adding a past one? Include the end date</button>`}</form>
+${rows?`<p class="dthint">Tap any date to change it. Leave the end empty while it's still going.</p><div class="tkwrap"><table class="tktab"><thead><tr><th>Started</th><th>Ended</th><th>Lasted</th><th>Since last start</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:''}
 ${calBox(t,s.next?`Marks the expected start (${md(s.next)}) on that day.`:'Marks the expected next start once there are two entries.')}
 <div class="tacts"><button class="btn ghost" data-act="tk-del">Delete tracker</button></div></div>`}
 function renderRefill(t){const meds=t.meds||(t.meds=[]);
@@ -2631,10 +2642,10 @@ function tkCalChips(date){const L=cache[TKP];if(!L)return'';let out='';
   if(tkKind(t)==='refill')(t.meds||[]).forEach(m=>{const r=rfStat(m);if(!r.last)return;const on=r.by>=today?r.by:today;if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">Order ${esc(m.name||'refill')}</button>`})});
  return out}
 document.addEventListener('submit',e=>{if(e.target.id!=='dtf')return;e.preventDefault();const t=cache[TKP].items.find(x=>x.id===S.tk);if(!t)return;
- const f=$('#dts').value,to=$('#dte').value;if(!f)return;t.logs.push({id:uid(),from:f,to:to&&to>=f?to:''});save(TKP);render()});
+ const f=$('#dts').value,te=$('#dte'),to=te?te.value:'';if(!f)return;t.logs.push({id:uid(),from:f,to:to&&to>=f?to:''});S.dtBoth=false;save(TKP);render();toast(to?'Logged':'Start logged. Add the end date whenever it ends.')});
 document.addEventListener('change',e=>{const el=e.target,t=S.view==='trackers'&&S.tk&&(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
  if(el.id==='tkcal'){t.cal=el.checked;save(TKP);return}
- if(el.dataset.dl){const x=t.logs.find(l=>l.id===el.closest('tr').dataset.lid);if(!x)return;x[el.dataset.dl]=el.value;if(x.to&&x.to<x.from)x.to='';save(TKP);setTimeout(render,0);return}
+ if(el.dataset.dl){const x=t.logs.find(l=>l.id===el.closest('[data-lid]').dataset.lid);if(!x)return;x[el.dataset.dl]=el.value;if(x.to&&x.to<x.from)x.to='';save(TKP);setTimeout(render,0);return}
  if(el.dataset.rf){const m=t.meds.find(q=>q.id===el.closest('[data-mid]').dataset.mid);if(!m)return;m[el.dataset.rf]=el.value.trim();save(TKP);if(el.dataset.rf!=='name')setTimeout(render,0)}});
 /* ---------- renewals ---------- */
 const rnNew=()=>({id:uid(),name:'',renew:'',repeat:'year',fee:'',plan:'cancel',by:'',done:false});
@@ -3536,7 +3547,8 @@ document.addEventListener('click',e=>{
  case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
   if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
  case'tk-back':S.tk=null;render();scrollTo(0,0);break;
- case'dt-end':{const t=cache[TKP].items.find(x=>x.id===S.tk),x=t&&t.logs.find(l=>l.id===b.closest('tr').dataset.lid);if(x){x.to=today<x.from?x.from:today;save(TKP);render()}break}
+ case'dt-both':S.dtBoth=true;render();break;
+ case'dt-end':{const t=cache[TKP].items.find(x=>x.id===S.tk),x=t&&t.logs.find(l=>l.id===b.closest('[data-lid]').dataset.lid);if(x){x.to=today<x.from?x.from:today;save(TKP);render()}break}
  case'dt-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.logs.findIndex(l=>l.id===b.closest('tr').dataset.lid);if(i<0)break;const[x]=t.logs.splice(i,1);save(TKP);render();toast('Removed',{label:'Undo',fn:()=>{t.logs.splice(i,0,x);save(TKP);render()}});break}
  case'rn-add':{const t=cache[TKP].items.find(x=>x.id===S.tk);t.subs.push(rnNew());save(TKP);render();const a=document.querySelectorAll('[data-rn=name]');a.length&&a[a.length-1].focus();break}
  case'rn-del':{const t=cache[TKP].items.find(x=>x.id===S.tk),i=t.subs.findIndex(x=>x.id===b.closest('[data-sid]').dataset.sid);if(i<0)break;const[x]=t.subs.splice(i,1);save(TKP);render();toast(`Removed ${x.name||'item'}`,{label:'Undo',fn:()=>{t.subs.splice(i,0,x);save(TKP);render()}});break}
