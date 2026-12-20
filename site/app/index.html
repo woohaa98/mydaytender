@@ -991,6 +991,30 @@ dialog .fld{margin-bottom:12px}
 #view .flist .fin{flex-direction:column;align-items:flex-start;gap:3px}#view .flist .fin input{text-align:left;width:110px}
 #view .xlist{border-top:0}#view .mlist{max-width:none}
 #view .shwhen{min-width:124px;max-width:none}
+
+/* compact category cards: summary first, details on tap */
+#view .flist .frow{cursor:pointer}
+#view .flist .ftog{grid-area:tg;justify-self:end;align-self:center;width:30px;height:30px;border:0;border-radius:99px;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+#view .flist .ftog:hover{background:var(--chip);color:var(--ink)}#view .flist .ftog svg{transition:transform .2s}
+#view .flist .frow.open .ftog svg{transform:rotate(180deg)}
+#view .flist .fsub{grid-area:sb;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+#view .flist .frow:not(.open):not(.func){grid-template-columns:minmax(0,1fr) auto 30px;grid-template-areas:"nm lf tg" "tr tr tr" "sb sb sb";gap:6px 10px;padding:12px 12px 12px 16px;border-radius:16px}
+#view .flist .frow:not(.open):not(.func) :is(.fin,.fspent,.frow>.ic){display:none}
+#view .flist .frow:not(.open):not(.func)>.ic{display:none}
+#view .flist .frow:not(.open):not(.func) .fpaid:not(.on){display:none}
+#view .flist .frow:not(.open):not(.func) .fname{flex:1 1 0!important;font-size:17px;pointer-events:none;background:none;text-overflow:ellipsis}
+#view .flist .frow:not(.open):not(.func) .fnm{flex-wrap:nowrap}
+#view .flist .frow:not(.open):not(.func) .fleft{display:flex;flex-direction:row-reverse;align-items:baseline;gap:5px;font:500 18px/1.1 var(--serif);text-align:right}
+#view .flist .frow:not(.open):not(.func) .fleft span{text-transform:lowercase;font-size:12.5px}
+#view .flist .frow:not(.open):not(.func) .ftrack{height:5px}
+#view .flist .frow:not(.open):not(.func) .fgrip{top:14px}
+#view .flist .frow.open{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30px 30px;grid-template-areas:"nm nm del tg" "lf lf lf lf" "tr tr tr tr" "fin sp sp sp"}
+#view .flist .frow.open .fsub{display:none}#view .flist .frow.open>.ic{align-self:start}
+#view .flist .frow.open .fnm{align-self:start}
+#view .flist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+#view .flist .frow:not(.open):not(.func) .fnm .fic{width:28px;height:28px}
+#view .flist .frow:not(.open):not(.func) .fpaid.on{padding:3px 10px;font-size:12px;min-height:0}
+#view .flist .frow.paid:not(.open) .fleft{display:none}
 @media(max-width:760px){
  .facts{grid-template-columns:1fr 1fr;gap:10px}.fact{flex-direction:column;gap:8px;padding:14px;border-radius:18px}.f-money,.f-link,.f-car,.f-who,.f-note{grid-column:1/-1}.f-who,.f-money,.f-link,.f-car{flex-direction:row}
  .fdate b{font-size:28px}
@@ -1506,7 +1530,7 @@ const I={
  rep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
  plane:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5.5z"/></svg>'};
 
-const S={view:'month',month:today.slice(0,7),fmonth:today.slice(0,7),fcat:null,fedit:null,year:+today.slice(0,4),trip:null,q:'',ready:false};
+const S={view:'month',month:today.slice(0,7),fmonth:today.slice(0,7),fcat:null,fedit:null,fopen:new Set(),year:+today.slice(0,4),trip:null,q:'',ready:false};
 const cache={},failed={};
 let backend=null;
 const local={async get(p){try{const v=localStorage.getItem('daybook:'+p);return v?JSON.parse(v):null}catch(e){return null}},
@@ -2077,7 +2101,7 @@ function renderFinance(){
  const ed=S.fedit&&f.exp.find(e=>e.id===S.fedit);
  const first=`${k}-01`,last=`${k}-${pad(dim)}`,defDate=isNow?today:first;
  const opts=sel=>`<option value="">Uncategorized</option>`+f.cats.map(c=>`<option value="${esc(c.id)}"${c.id===sel?' selected':''}>${esc(c.name)}</option>`).join('');
- const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);return `<div class="frow${S.fcat===c.id?' sel':''}" data-cid="${esc(c.id)}"><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>
+ const rows=f.cats.map(c=>{const s=st.by[c.id]||0,L=finLeft(c,st);const op=S.fopen.has(c.id),t=+c.target||0,sub=c.paid?`Paid in full${t?` · ${fmt(t)}`:''}`:t?`${fmt(s)} spent of ${fmt(t)}`:`${fmt(s)} spent · no budget yet`;return `<div class="frow${S.fcat===c.id?' sel':''}${op?' open':''}${c.paid?' paid':''}" data-cid="${esc(c.id)}"><button type="button" class="ftog" data-ftog="${esc(c.id)}" aria-expanded="${op}" aria-label="${op?'Hide':'Show'} details for ${esc(c.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><span class="fsub">${sub}</span><span class="grip fgrip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>
 <div class="fnm">${fic(catIco(c.name))}<input class="fname" data-cf="name" data-cid="${esc(c.id)}" value="${esc(c.name)}" aria-label="Category name">${c.paid?`<button type="button" class="fpaid on" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="true" title="Tap to undo">Paid</button>`:(!f.exp.some(e=>e.cat===c.id)&&+c.target>0?`<button type="button" class="fpaid" data-act="f-paid" data-cid="${esc(c.id)}" aria-pressed="false" title="Counts the full budget as spent, no entry needed">Mark paid</button>`:'')}</div>
 <label class="fin"><span>Budget</span><input type="number" inputmode="decimal" min="0" step="0.01" data-cf="target" data-cid="${esc(c.id)}" value="${c.target??''}" placeholder="0" aria-label="Budget for ${esc(c.name)}"></label>
 <button class="fspent" data-act="fcat" data-cid="${esc(c.id)}" title="Show these expenses"><span>Spent</span>${fmt(s)}</button>
@@ -2755,6 +2779,7 @@ function tkCalChips(date){const L=cache[TKP];if(!L)return'';let out='';
   if(tkKind(t)==='dates'){const s=dtStats(t);if(s.next&&!s.open&&s.next===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">${esc(t.name)} expected</button>`}
   if(tkKind(t)==='refill')(t.meds||[]).forEach(m=>{const r=rfStat(m);if(!r.last)return;const on=r.by>=today?r.by:today;if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">Order ${esc(m.name||'refill')}</button>`})});
  return out}
+document.addEventListener('click',e=>{if(S.view!=='finance'||!e.target.closest)return;const r=e.target.closest('.flist .frow[data-cid]');if(!r)return;const tg=e.target.closest('[data-ftog]');if(!tg&&e.target.closest('input,button,select,label,a,.fgrip'))return;const id=r.dataset.cid;S.fopen.has(id)?S.fopen.delete(id):S.fopen.add(id);render()});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.xcat||!el.value)return;const f=cache[fpath(S.fmonth)],x=f&&(f.exp||[]).find(y=>y.id===el.dataset.xcat);if(!x)return;x.cat=el.value;finSave();render();const c=f.cats.find(y=>y.id===x.cat);toast(`Moved to ${c?c.name:'that category'}`)});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fshf')return;e.preventDefault();const n=$('#fshem'),m=$('#fshm'),b=e.target.querySelector('.btn');b.disabled=true;m.textContent='Sharing…';
  try{await finShare(n.value);const st=cache['planner/settings'];if(st&&!st.partner){st.partner=n.value.trim();save('planner/settings')}S.fshOpen=false;render();toast(`Shared with ${n.value.trim()}. They\u2019ll see it under Finance.`)}catch(err){b.disabled=false;m.textContent=`Couldn\u2019t share: ${err.message||err}`}});
