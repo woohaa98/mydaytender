@@ -600,6 +600,12 @@ table.bal{border-collapse:collapse;width:100%;min-width:1040px;font-variant-nume
 
 #view .flist .fnm .fname{flex:1 1 calc(100% - 50px);min-width:0}#view .flist .fnm .fpaid{order:3}.fnm .fic{width:30px;height:30px}.fnm .fic svg{width:16px;height:16px}
 .xn .xic{display:inline-flex;vertical-align:middle;margin-right:8px}.xn .xic .fic{width:24px;height:24px}.xn .xic svg{width:13px;height:13px}
+.frow.func{flex-wrap:wrap}.func .fname{display:inline-flex;align-items:center;gap:10px}.func .fname .fic{width:28px;height:28px}.func .fname .fic svg{width:14px;height:14px}
+.uncl{grid-column:1/-1;flex:1 1 100%;width:100%;list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.uncl li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:10px 0;border-bottom:1px solid var(--line)}.uncn{flex:1 1 100%!important}.uncm{flex:1;min-width:0}.uncm select{width:100%;max-width:none!important}#view .flist .frow.func .uncl{grid-row:10}.uncl li:last-child{border-bottom:0}
+.uncn{flex:1;min-width:0;display:flex;flex-direction:column}.uncn b{font-weight:500;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uncn small{font-size:12.5px;color:var(--mut)}
+.uncm select{font:14px 'Figtree',sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:6px 8px;max-width:150px;color:var(--ink)}
+.uncl .ic{width:34px;height:34px;min-height:0;opacity:.7}.uncl .ic:hover{opacity:1}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .fmix{flex-basis:100%;margin-top:14px}.fmixl{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:6px}
 .fmixbar{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--line)}.fmixbar i{display:block;min-width:3px}
 .fmixk{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13.5px;color:var(--ink)}.fmixk span{display:inline-flex;align-items:center;gap:6px}.fmixk b{width:10px;height:10px;border-radius:3px;display:inline-block}.fmixk .fic{width:22px;height:22px}.fmixk .fic svg{width:12px;height:12px}.fmixk em{font-style:normal;color:var(--mut)}
@@ -2078,7 +2084,9 @@ function renderFinance(){
 <span class="fleft ${L.cls}">${L.html}</span>
 <button class="ic" data-act="cat-del" data-cid="${esc(c.id)}" aria-label="Delete ${esc(c.name)}">${I.del}</button>
 <div class="ftrack"><i class="${L.bar}" style="width:${L.w}%"></i></div></div>`}).join('');
- const unc=st.by['']?`<div class="frow${S.fcat===''?' sel':''}"><span class="fname">Uncategorized</span><span class="fin"></span><button class="fspent" data-act="fcat" data-cid=""><span>Spent</span>${fmt(st.by[''])}</button><span class="fleft"></span><span></span></div>`:'';
+ const ux=(f.exp||[]).filter(e=>!e.cat||!f.cats.some(c=>c.id===e.cat));
+ const unc=ux.length?`<div class="frow func${S.fcat===''?' sel':''}"><span class="fname">${fic('tag')}Uncategorized</span><span class="fin"></span><button class="fspent" data-act="fcat" data-cid=""><span>Spent</span>${fmt(ux.reduce((x,e)=>x+(+e.amt||0),0))}</button><span class="fleft"></span><span></span>
+<ul class="uncl">${ux.map(e=>`<li data-xid="${esc(e.id)}"><span class="uncn"><b>${esc(e.note||'No note')}</b><small>${esc(fmtLong(e.date))} · <span class="amt">${fmt(+e.amt||0)}</span></small></span><label class="uncm"><span class="sr">Move to a category</span><select data-xcat="${esc(e.id)}"><option value="">Move to…</option>${f.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select></label><button class="ic" data-act="x-edit" data-xid="${esc(e.id)}" aria-label="Edit">${I.edit}</button><button class="ic" data-act="x-del" data-xid="${esc(e.id)}" aria-label="Remove">${I.del}</button></li>`).join('')}</ul></div>`:'';
  const catName=id=>{const c=f.cats.find(x=>x.id===id);return c?c.name:'Uncategorized'};
  const shown=f.exp.filter(e=>S.fcat==null||(st.ids.has(e.cat)?e.cat:'')===S.fcat).sort((a,b)=>b.date.localeCompare(a.date));
  const shownSum=shown.reduce((s,e)=>s+(+e.amt||0),0);
@@ -2747,6 +2755,7 @@ function tkCalChips(date){const L=cache[TKP];if(!L)return'';let out='';
   if(tkKind(t)==='dates'){const s=dtStats(t);if(s.next&&!s.open&&s.next===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">${esc(t.name)} expected</button>`}
   if(tkKind(t)==='refill')(t.meds||[]).forEach(m=>{const r=rfStat(m);if(!r.last)return;const on=r.by>=today?r.by:today;if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">Order ${esc(m.name||'refill')}</button>`})});
  return out}
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.xcat||!el.value)return;const f=cache[fpath(S.fmonth)],x=f&&(f.exp||[]).find(y=>y.id===el.dataset.xcat);if(!x)return;x.cat=el.value;finSave();render();const c=f.cats.find(y=>y.id===x.cat);toast(`Moved to ${c?c.name:'that category'}`)});
 document.addEventListener('submit',async e=>{if(e.target.id!=='fshf')return;e.preventDefault();const n=$('#fshem'),m=$('#fshm'),b=e.target.querySelector('.btn');b.disabled=true;m.textContent='Sharing…';
  try{await finShare(n.value);const st=cache['planner/settings'];if(st&&!st.partner){st.partner=n.value.trim();save('planner/settings')}S.fshOpen=false;render();toast(`Shared with ${n.value.trim()}. They\u2019ll see it under Finance.`)}catch(err){b.disabled=false;m.textContent=`Couldn\u2019t share: ${err.message||err}`}});
 document.addEventListener('submit',e=>{if(e.target.id!=='dtf')return;e.preventDefault();const t=cache[TKP].items.find(x=>x.id===S.tk);if(!t)return;
