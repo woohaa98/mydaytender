@@ -1444,13 +1444,14 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 async function load(p,def){
  if(cache[p])return cache[p];
+ if(isFin(p)&&FSH.row){const d=FSH.row.data,v=p===LVP?d.plan:d.months[p.slice(8)];if(v||finMember()){cache[p]=clone(v||def);return cache[p]}}
  let v=null;
  try{v=await backend.get(p)}catch(e){
   try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;console.error('MyDayTender load failed',p,e2);status(`Couldn't load (${(e2&&(e2.code||e2.message))||'unknown'}). Edits won't be saved`,1)}}
  cache[p]=v||JSON.parse(JSON.stringify(def));if(p==='finance/plan'&&typeof finAttach==='function')finAttach();return cache[p];
 }
 const timers={},writing={},dirty={};
-function save(p){if(p==='planner/trips'&&Object.keys(SH.rows).length)shSync();if(p===LVP)finSync();if(failed[p])return;clearTimeout(timers[p]);status('Saving…');timers[p]=setTimeout(()=>flush(p),500)}
+function save(p){if(p==='planner/trips'&&Object.keys(SH.rows).length)shSync();if(isFin(p)&&FSH.row){finSync(p);if(finMember()){status('Saving…');return}}if(failed[p])return;clearTimeout(timers[p]);status('Saving…');timers[p]=setTimeout(()=>flush(p),500)}
 async function flush(p){
  delete timers[p];
  if(writing[p]){dirty[p]=true;return}
@@ -1488,20 +1489,30 @@ async function loadShared(){if(!S.sb||S.localOnly||!S.user)return;
    SH.rows[r.id]=r;SH.last[r.id]=JSON.stringify(r.data)}
   for(const k of Object.keys(SH.rows))if(!seen.has(k))delete SH.rows[k];
   SH.ok=true}catch(e){SH.ok=false;console.warn('MyDayTender shared trips',e)}}
-const FSH={row:null,last:null,t:null};
+const FSH={row:null,t:null,dirty:new Set()};
+const isFin=p=>/^finance\//.test(p),finKey=p=>p===LVP?'plan':p.slice(8),clone=o=>JSON.parse(JSON.stringify(o));
+const finMember=()=>!!(FSH.row&&S.user&&FSH.row.owner!==S.user.id);
+function finData(d){d=d||{};if(!d.plan&&(d.acc||d.plans))return{plan:{acc:d.acc||[],plans:d.plans||[]},months:{}};return{plan:d.plan||null,months:d.months||{}}}
+function finDrop(){for(const k of Object.keys(cache))if(isFin(k))delete cache[k];S.budLoad=0}
 async function loadFinShare(){if(!S.sb||S.localOnly||!S.user)return;
  try{const{data,error}=await S.sb.from('shared').select(SHCOLS).eq('kind','finance');if(error)throw error;const r=(data||[]).sort((a,b)=>(b.owner===S.user.id)-(a.owner===S.user.id)||String(b.updated_at).localeCompare(String(a.updated_at)))[0]||null;
-  if(r&&FSH.row&&r.id===FSH.row.id&&FSH.dirty){FSH.row.members=r.members;return}
-  FSH.row=r;FSH.last=r?JSON.stringify(r.data):null;finAttach()}catch(e){console.warn('MyDayTender shared finances',e)}}
-function finAttach(){const P=cache[LVP];if(!P)return;const r=FSH.row;
- if(r){if(r.owner!==S.user.id&&!P.own)P.own={acc:P.acc||[],plans:P.plans||[]};P.acc=JSON.parse(JSON.stringify(r.data.acc||[]));P.plans=JSON.parse(JSON.stringify(r.data.plans||[]))}
- else if(P.own){P.acc=P.own.acc||[];P.plans=P.own.plans||[];delete P.own}}
-function finSync(){if(!FSH.row)return;FSH.dirty=true;clearTimeout(FSH.t);FSH.t=setTimeout(finFlush,600)}
-async function finFlush(){const r=FSH.row,P=cache[LVP];if(!r||!P)return;r.data={...r.data,acc:P.acc,plans:P.plans};const j=JSON.stringify(r.data);if(j===FSH.last){FSH.dirty=false;return}
- const{error}=await S.sb.from('shared').update({data:JSON.parse(j),updated_at:new Date().toISOString()}).eq('id',r.id);if(error){console.error(error);status("Couldn't save the shared finances",1)}else{FSH.last=j;FSH.dirty=false;status('Saved')}}
-async function finShare(em){const P=cache[LVP];em=em.trim().toLowerCase();if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(em))throw new Error('That email doesn\u2019t look right');if(em===myEmail())throw new Error('That\u2019s your own email');
- if(!FSH.row){const{data,error}=await S.sb.from('shared').insert({id:uid(),kind:'finance',members:[em],data:{acc:P.acc,plans:P.plans}}).select(SHCOLS).single();if(error)throw error;FSH.row=data;FSH.last=JSON.stringify(data.data);return}
+  if(r&&FSH.row&&r.id===FSH.row.id&&FSH.dirty.size){FSH.row.members=r.members;return}
+  const was=finMember(),wasJ=FSH.row?JSON.stringify(FSH.row.data):'';if(r)r.data=finData(r.data);FSH.row=r;
+  if(r&&JSON.stringify(r.data)!==wasJ||was&&!finMember())finDrop()}catch(e){console.warn('MyDayTender shared finances',e)}}
+function finAttach(){const P=cache[LVP];if(P&&P.own&&!finMember()){P.acc=P.own.acc||[];P.plans=P.own.plans||[];delete P.own}}
+function finSync(p){if(!FSH.row)return;FSH.dirty.add(finKey(p));clearTimeout(FSH.t);FSH.t=setTimeout(finFlush,700)}
+async function finFlush(){const r=FSH.row;if(!r||!FSH.dirty.size)return;const keys=[...FSH.dirty];FSH.dirty.clear();
+ let cur=r.data;try{const{data,error}=await S.sb.from('shared').select('data').eq('id',r.id).single();if(!error&&data)cur=finData(data.data)}catch(e){}
+ const nd={plan:cur.plan,months:{...cur.months}};for(const k of keys){if(k==='plan'){if(cache[LVP]){nd.plan=clone(cache[LVP]);delete nd.plan.own}}else if(cache[fpath(k)])nd.months[k]=clone(cache[fpath(k)])}
+ const{error}=await S.sb.from('shared').update({data:nd,updated_at:new Date().toISOString()}).eq('id',r.id);
+ if(error){console.error(error);keys.forEach(k=>FSH.dirty.add(k));status("Couldn't save the shared finances",1)}else{r.data=nd;status('Saved')}}
+async function finShare(em){em=em.trim().toLowerCase();if(!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(em))throw new Error('That email doesn\u2019t look right');if(em===myEmail())throw new Error('That\u2019s your own email');
+ if(!FSH.row){const P=await load(LVP,lvdef()),months={},cm=curM();
+  await Promise.all(Array.from({length:30},(_,i)=>addM(cm,i-26)).map(async k=>{const f=await load(fpath(k),fdef());if(f&&(f.started||(f.exp||[]).length))months[k]=clone(f)}));
+  const plan=clone(P);delete plan.own;const{data,error}=await S.sb.from('shared').insert({id:uid(),kind:'finance',members:[em],data:{plan,months}}).select(SHCOLS).single();if(error)throw error;data.data=finData(data.data);FSH.row=data;return}
  if(FSH.row.members.includes(em))return;const m=[...FSH.row.members,em];const{error}=await S.sb.from('shared').update({members:m}).eq('id',FSH.row.id);if(error)throw error;FSH.row.members=m}
+function finKeep(){const r=FSH.row;if(!r)return;const d=r.data;FSH.row=null;if(d.plan){cache[LVP]=clone(d.plan);save(LVP)}for(const[k,v]of Object.entries(d.months||{})){cache[fpath(k)]=clone(v);save(fpath(k))}}
+function finShareBtn(){return S.localOnly?'':`<button class="nb fshb${FSH.row?' on':''}" data-lv="fsh-open" aria-expanded="${!!S.fshOpen}">${FSH.row?(finMember()?'Shared with you':'Shared'):'Share'}</button>`}
 function shSync(){clearTimeout(SH.t);SH.t=setTimeout(shFlush,600)}
 async function shFlush(){for(const r of Object.values(SH.rows)){const j=JSON.stringify(r.data);if(j===SH.last[r.id])continue;
  const{error}=await S.sb.from('shared').update({data:JSON.parse(j),updated_at:new Date().toISOString()}).eq('id',r.id);
@@ -2028,7 +2039,7 @@ function finHero(f){
  const isNow=k===today.slice(0,7),dim=new Date(y,m,0).getDate(),daysLeft=isNow?dim-(+today.slice(8))+1:0;
  const pct=st.target?Math.min(st.spent/st.target,1)*100:0;
  return `<div class="hero"><div><h1>${MN[m-1]} budget</h1><p class="sub">${y}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p></div>
-<div class="hctl">${finSeg()}<div class="mnav"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="ftoday">This month</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></div>
+<div class="hctl">${finSeg()}${finShareBtn()}<div class="mnav"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="ftoday">This month</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></div>
 <div class="meter"><div class="mt"><b>${fmt(st.spent)}</b> of ${fmt(st.target)}${st.target?` · ${left>=0?fmt(left)+' left':fmt(-left)+' past plan'}`:''}</div><div class="track"><i class="${barClass(st.spent,st.target)}" style="width:${pct}%"></i></div></div></div></div>`;
 }
 function finHint(f,st){const u=st.target-st.alloc;return `Categories add up to <b>${fmt(st.alloc)}</b>${f.total!=null?` · ${u>=0?`${fmt(u)} not assigned yet`:`${fmt(-u)} more than the target`}`:' · leave the target blank to use this sum'}`}
@@ -2139,15 +2150,15 @@ function lvProjAt(P,a,m,memo){if(m<=curM())return lvAt(P,a,m);const k=a.id+'|'+m
  if(o!=null)r=+o;else{const prev=lvProjAt(P,a,addM(m,-1),memo),d=lvPlanD(P,a,m);r=prev==null&&!d?null:(prev||0)+d;if(r!=null&&a.owe)r=Math.max(0,r)}
  if(memo)memo[k]=r;return r}
 function fshHTML(){if(S.localOnly||!S.user)return '';const r=FSH.row,mine=r&&r.owner===S.user.id;
- if(r&&!mine)return `<section class="lvcard fsh on"><div class="fshh">${fic('kids')}<div><b>Shared with you by ${esc(r.owner_email)}</b><small>You both see and edit the same accounts, balances and Coming up. Your goals and retirement stay your own.</small></div></div>${S.fshOpen?`<div class="fshacts"><button class="lnk mut" data-lv="fsh-leave">Stop seeing these</button></div>`:''}</section>`;
+ if(r&&!mine)return `<section class="lvcard fsh on"><div class="fshh">${fic('kids')}<div><b>Shared with you by ${esc(r.owner_email)}</b><small>You both see and edit the whole Finance page: monthly budgets and expenses, the long view, goals, balances and Coming up.</small></div></div>${S.fshOpen?`<div class="fshacts"><button class="lnk mut" data-lv="fsh-leave">Stop seeing these</button></div>`:''}</section>`;
  if(!S.fshOpen&&!r)return '';
  const sug=(cache['planner/settings']||{}).partner||'';
- return `<section class="lvcard fsh${r?' on':''}"><div class="fshh">${fic('kids')}<div><b>${r?'Shared with your partner':'Share with your partner'}</b><small>${r?'You both see and edit the same accounts, balances and Coming up, each from your own My DayTender.':'They see and edit the same accounts, balances and Coming up from their own My DayTender. Your goals, retirement and monthly budget stay private.'}</small></div></div>
+ return `<section class="lvcard fsh${r?' on':''}"><div class="fshh">${fic('kids')}<div><b>${r?'Shared with your partner':'Share with your partner'}</b><small>${r?'You both see and edit the whole Finance page, each from your own My DayTender.':'Share your whole Finance page: monthly budgets and expenses, the long view, goals, balances and Coming up. You both see and edit it from your own My DayTender.'}</small></div></div>
 ${r?`<ul class="fshl">${r.members.map(m=>`<li><span>${esc(m)}</span><button class="lnk mut" data-lv="fsh-rm" data-em="${esc(m)}">Remove</button></li>`).join('')}</ul>`:''}
 ${S.fshOpen||!r?`<form class="fshf" id="fshf"><input type="email" id="fshem" value="${r?'':esc(sug)}" placeholder="Their email" autocomplete="email" aria-label="Partner's email"><button class="btn pri">${r?'Add':'Share'}</button>${r?`<button type="button" class="lnk mut" data-lv="fsh-stop">Stop sharing</button>`:`<button type="button" class="lnk" data-lv="fsh-open">Not now</button>`}</form><p class="lvnote" id="fshm">${r?'':'They need a My DayTender account with this email, approved by you.'}</p>`:''}</section>`}
 function renderBal(){const P=cache[LVP],cm=curM();P.plans=P.plans||[];if(!cache[fpath(cm)]&&!S.budLoad){S.budLoad=1;load(fpath(cm),fdef()).then(()=>S.view==='finance'&&render())}const n=+P.bn||6,st=S.bstart&&S.bstart<cm?S.bstart:cm,ms=Array.from({length:n},(_,i)=>addM(st,i)),memo={},at=(a,m)=>lvProjAt(P,a,m,memo),cc=m=>m===cm?'now':m>cm?'fut':'';
  const mlab=(m,i)=>`${MS[+m.slice(5)-1]}${i===0||m.slice(5)==='01'?`<small>${m.slice(0,4)}</small>`:''}${m===cm?'<small>now</small>':''}`;
- $('#hero').innerHTML=`<div class="hero"><div><h1>Balances and the months ahead</h1><p class="sub">${ym(ms[0])} to ${ym(ms[n-1])} · what you have, and a sketch of what\u2019s coming</p></div><div class="hctl">${finSeg()}<div class="mnav"><button class="nb" data-lv="bst" data-v="-1" aria-label="Earlier months">‹ Earlier</button>${st<cm?`<button class="nb" data-lv="bst" data-v="0">This month</button><button class="nb" data-lv="bst" data-v="1" aria-label="Later months">›</button>`:''}</div><span class="seg" role="group" aria-label="Months shown">${[3,6,12].map(k=>`<button type="button" data-lv="bn" data-v="${k}" aria-pressed="${n===k}">${k} mo</button>`).join('')}</span><button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button>${S.localOnly?'':`<button class="nb fshb${FSH.row?' on':''}" data-lv="fsh-open" aria-expanded="${!!S.fshOpen}">${FSH.row?(FSH.row.owner===S.user.id?'Shared':'Shared with you'):'Share'}</button>`}</div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Balances and the months ahead</h1><p class="sub">${ym(ms[0])} to ${ym(ms[n-1])} · what you have, and a sketch of what\u2019s coming</p></div><div class="hctl">${finSeg()}${finShareBtn()}<div class="mnav"><button class="nb" data-lv="bst" data-v="-1" aria-label="Earlier months">‹ Earlier</button>${st<cm?`<button class="nb" data-lv="bst" data-v="0">This month</button><button class="nb" data-lv="bst" data-v="1" aria-label="Later months">›</button>`:''}</div><span class="seg" role="group" aria-label="Months shown">${[3,6,12].map(k=>`<button type="button" data-lv="bn" data-v="${k}" aria-pressed="${n===k}">${k} mo</button>`).join('')}</span><button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
  const sumAt=(m,f)=>{let x=0,any=false;for(const a of P.acc)if(f(a)){const v=at(a,m);if(v!=null){x+=v;any=true}}return any?x:null};
  const pl=(a,m)=>P.plans.filter(p=>p.m===m&&+p.amt&&(p.from===a.id||p.to===a.id));
  const grp=owe=>{const L=P.acc.filter(a=>!!a.owe===owe);
@@ -2192,7 +2203,7 @@ ${toOwe?F('Lowers the balance by',`<span class="bpmd">$<input type="number" inpu
 ${(()=>{const B=P.bud||{},bt=lvBudAt(addM(cm,1)),own=P.acc.filter(a=>!a.owe);return `<div class="bpbud${B.on?' on':''}"><button type="button" class="chip pkchip${B.on?' on':''}" data-lv="bud-on" aria-pressed="${!!B.on}">${fic('pie')}Use my monthly budget</button>${B.on?`<label class="bpsel"><span>Paid from</span><select data-lvf="bud.aid">${own.map(a=>`<option value="${esc(a.id)}"${B.aid===a.id?' selected':''}>${esc(a.name||'Account')}</option>`).join('')}</select></label><label class="bpsel"><span>Leave out (already above)</span><span class="fmoney amt">$<input type="number" inputmode="decimal" min="0" data-lvf="bud.less" data-k="budl" value="${B.less??''}" placeholder="0" aria-label="Amount to leave out"></span></label><p class="lvnote">${bt?`Each month ahead takes <b class="amt">${fmt(Math.max(0,bt-(+B.less||0)))}</b> out of this account: your budget target of <b class="amt">${fmt(bt)}</b>${+B.less?`, minus ${fmt(+B.less)} already counted above`:''}. If you plan a different budget for a later month, that month uses it.`:'Set a monthly target in This month, and it will show up here.'}</p>`:`<span class="lvnote">Takes your budget target out of an account each month ahead, so spending is part of the picture.</span>`}</div>`})()}
 ${RP.length?`<h3 class="bpgh">${fic('repeat')}Regular</h3><ul class="bpl">${RP.map(prow).join('')}</ul>`:''}${OP.length?`<h3 class="bpgh">${fic('plan')}One time</h3><ul class="bpl">${OP.map(prow).join('')}</ul>`:''}
 </section>`;
- $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">${fshHTML()}
+ $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">
 <p class="hint" style="margin-top:22px">This month sits on the left. Type each balance when you check your accounts; a grey number is carried from before. Months ahead are a sketch you can type over. "Keep about" is the cushion you like in that account.</p>
 ${plans}${nudge}
 <div class="lvcard btable"><div class="bscroll"><table class="bal" style="min-width:${300+n*108}px"><thead>${head}</thead><tbody>${plRow}${P.acc.length?summary:''}${own?`<tr class="bsec"><th colspan="${n+2}"><span>Own</span></th></tr>${grp(false)}${tot(false,'Total')}`:''}${owe?`<tr class="bsec"><th colspan="${n+2}"><span>Owe</span></th></tr>${grp(true)}${tot(true,'Total owed')}`:''}</tbody></table></div>
@@ -2204,7 +2215,7 @@ function renderLong(){
  if(!cache[LVP]){$('#view').innerHTML='<p class="loading">Opening the long view…</p>';load(LVP,lvdef()).then(()=>{finAttach();S.view==='finance'&&render()});return}
  const P=cache[LVP];P.acc=P.acc||[];P.goals=P.goals||[];P.hist=P.hist||{};lvRestamp(P);const t=lvTot(P),has=P.acc.length;
  const ks=Object.keys(P.hist).sort(),pk=ks.filter(k=>k<today.slice(0,7)).pop();let prev=null,ch=0;if(pk){const hasB=P.acc.some(a=>Object.keys(a.bal||{}).length);if(hasB){for(const a of P.acc){const x=lvAt(P,a,pk),y=lvAt(P,a,curM());if(x!=null&&y!=null){prev=1;ch+=(a.owe?-1:1)*(y-x)}}}else{const h=P.hist[pk];prev=h;ch=t.net-(h.a-h.d)}}
- $('#hero').innerHTML=`<div class="hero"><div><h1>The long view</h1><p class="sub">Where you are, and where you\u2019re heading</p></div><div class="hctl">${finSeg()}<button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div><h1>The long view</h1><p class="sub">Where you are, and where you\u2019re heading</p></div><div class="hctl">${finSeg()}${finShareBtn()}<button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
  const tile=(k,v,cls='',sub='',c='')=>`<button type="button" class="lvtile ${cls}${S.lvcat===c?' on':''}" data-lv="cat" data-c="${c}" aria-expanded="${S.lvcat===c}"><span>${k}<i aria-hidden="true">${S.lvcat===c?'⌃':'›'}</i></span><b class="amt">${fmt(v)}</b>${sub?`<small class="amt">${sub}</small>`:''}</button>`;
  const CATS={cash:a=>!a.owe&&a.kind==='cash',invest:a=>!a.owe&&a.kind==='invest',retire:a=>!a.owe&&a.kind==='retire',home:a=>a.kind==='home'||a.kind==='mortgage',other:a=>!a.owe&&a.kind==='other',debts:a=>a.owe&&a.kind!=='mortgage'};
  const catPanel=()=>{const c=S.lvcat;if(!c||!CATS[c])return '';const L=P.acc.filter(CATS[c]);const nm={cash:'Cash & savings',invest:'Investments',retire:'Retirement',home:'Home equity',other:'Other',debts:'Other debts'}[c];
@@ -2230,7 +2241,7 @@ ${S.ropen?`<div class="lvedit"><label class="fld"><span>Retire around (year)</sp
  $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">${snap}${has?accs+goals+ret:''}</div>`;if(S.lvflash){const k=S.lvflash;S.lvflash=null;const n=document.getElementById('lvg-'+k);if(n)n.scrollIntoView({block:'center',behavior:'smooth'})}
 }
 function lvRender(){const a=document.activeElement,k=a&&a.dataset&&a.dataset.k,ss=a&&a.selectionStart;render();if(k){const n=document.querySelector(`[data-k="${k}"]`);if(n){n.focus();try{if(ss!=null)n.setSelectionRange(ss,ss)}catch(_){}}}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||S.view!=='finance')return;const P=cache[LVP];if(!P)return;const act=b.dataset.lv,g=b.dataset.gid&&P.goals.find(x=>x.id===b.dataset.gid);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b||S.view!=='finance')return;const P=cache[LVP];if(!P&&!/^fsh-/.test(b.dataset.lv))return;const act=b.dataset.lv,g=b.dataset.gid&&P.goals.find(x=>x.id===b.dataset.gid);
  switch(act){
  case'hide':P.hide=!P.hide;break;
  case'col':P.col=P.col||{};P.col[b.dataset.k]=!P.col[b.dataset.k];break;
@@ -2243,9 +2254,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!
  case'bal-close':S.lvsub=null;render();scrollTo(0,0);return;
  case'bst':{const n=+P.bn||6,cm=curM(),v=+b.dataset.v,st=S.bstart&&S.bstart<cm?S.bstart:cm;S.bstart=!v?null:addM(st,v*n)>=cm?null:addM(st,v*n);S.bscrollX=null;render();return}
  case'fsh-open':S.fshOpen=!S.fshOpen;render();{const n=$('#fshem');n&&!n.value&&n.focus()}return;
- case'fsh-rm':{const r=FSH.row,em=b.dataset.em;if(!r)return;(async()=>{const m=r.members.filter(x=>x!==em);if(!m.length){const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error){toast("Couldn't change that right now");return}FSH.row=null;FSH.last=null}else{const{error}=await S.sb.from('shared').update({members:m}).eq('id',r.id);if(error){toast("Couldn't change that right now");return}r.members=m}render();toast(`${em} no longer sees your balances`)})();return}
- case'fsh-stop':{const r=FSH.row;if(!r)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Stop sharing with everyone?';return}(async()=>{await finFlush();const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error){toast("Couldn't stop sharing right now");return}FSH.row=null;FSH.last=null;S.fshOpen=false;save(LVP);render();toast('Sharing stopped. Everything stays here for you.')})();return}
- case'fsh-leave':{const r=FSH.row;if(!r)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Stop seeing these balances?';return}(async()=>{const{error}=await S.sb.rpc('leave_shared',{sid:r.id});if(error){toast("Couldn't change that right now");return}FSH.row=null;FSH.last=null;finAttach();S.fshOpen=false;save(LVP);render();toast('Removed. Your own balances are back.')})();return}
+ case'fsh-rm':{const r=FSH.row,em=b.dataset.em;if(!r)return;(async()=>{const m=r.members.filter(x=>x!==em);if(!m.length){await finFlush();const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error){toast("Couldn't change that right now");return}finKeep()}else{const{error}=await S.sb.from('shared').update({members:m}).eq('id',r.id);if(error){toast("Couldn't change that right now");return}r.members=m}render();toast(`${em} no longer sees your finances`)})();return}
+ case'fsh-stop':{const r=FSH.row;if(!r)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Stop sharing with everyone?';return}(async()=>{await finFlush();const{error}=await S.sb.from('shared').delete().eq('id',r.id);if(error){toast("Couldn't stop sharing right now");return}finKeep();S.fshOpen=false;render();toast('Sharing stopped. Everything stays here for you.')})();return}
+ case'fsh-leave':{const r=FSH.row;if(!r)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Stop seeing these finances?';return}(async()=>{const{error}=await S.sb.rpc('leave_shared',{sid:r.id});if(error){toast("Couldn't change that right now");return}FSH.row=null;finDrop();render();toast('Removed. Your own finances are back.')})();return}
  case'p-open':S.pOpen=S.pOpen===b.dataset.pid?null:b.dataset.pid;render();return;
  case'p-fold':P.pfold=!P.pfold;break;
  case'bud-on':{P.bud=P.bud||{};P.bud.on=!P.bud.on;if(P.bud.on&&!P.bud.aid){const C=P.acc.find(a=>!a.owe&&a.kind==='cash')||P.acc.find(a=>!a.owe);P.bud.aid=C?C.id:''}break}
@@ -2672,7 +2683,7 @@ function tkCalChips(date){const L=cache[TKP];if(!L)return'';let out='';
   if(tkKind(t)==='refill')(t.meds||[]).forEach(m=>{const r=rfStat(m);if(!r.last)return;const on=r.by>=today?r.by:today;if(on===date)out+=`<button type="button" class="chip chipb" data-act="tk-open" data-id="${esc(t.id)}">Order ${esc(m.name||'refill')}</button>`})});
  return out}
 document.addEventListener('submit',async e=>{if(e.target.id!=='fshf')return;e.preventDefault();const n=$('#fshem'),m=$('#fshm'),b=e.target.querySelector('.btn');b.disabled=true;m.textContent='Sharing…';
- try{await finShare(n.value);const st=cache['planner/settings'];if(st&&!st.partner){st.partner=n.value.trim();save('planner/settings')}S.fshOpen=false;render();toast(`Shared with ${n.value.trim()}. They\u2019ll see it under Finance, then Long view.`)}catch(err){b.disabled=false;m.textContent=`Couldn\u2019t share: ${err.message||err}`}});
+ try{await finShare(n.value);const st=cache['planner/settings'];if(st&&!st.partner){st.partner=n.value.trim();save('planner/settings')}S.fshOpen=false;render();toast(`Shared with ${n.value.trim()}. They\u2019ll see it under Finance.`)}catch(err){b.disabled=false;m.textContent=`Couldn\u2019t share: ${err.message||err}`}});
 document.addEventListener('submit',e=>{if(e.target.id!=='dtf')return;e.preventDefault();const t=cache[TKP].items.find(x=>x.id===S.tk);if(!t)return;
  const f=$('#dts').value,te=$('#dte'),to=te?te.value:'';if(!f)return;t.logs.push({id:uid(),from:f,to:to&&to>=f?to:''});S.dtBoth=false;save(TKP);render();toast(to?'Logged':'Start logged. Add the end date whenever it ends.')});
 document.addEventListener('change',e=>{const el=e.target,t=S.view==='trackers'&&S.tk&&(cache[TKP]||{items:[]}).items.find(x=>x.id===S.tk);if(!t)return;
@@ -3029,7 +3040,7 @@ function render(){requestAnimationFrame(tabHints);
  renderBrand();
  const v=S.view;document.documentElement.dataset.view=v;renderTabs();renderMini();requestAnimationFrame(miniCheck);
  if(!S.ready)return;
- const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:renderFinance,diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords,keep:renderKeep,recipes:renderMeals}[v];
+ const fn={month:renderMonth,travel:renderTravel,notes:renderNotes,finance:()=>{renderFinance();const w=$('#view .wrap'),h=fshHTML();if(w&&h)w.insertAdjacentHTML('afterbegin',h)},diary:renderDiary,media:renderMedia,trackers:renderTrackers,shopping:renderShop,words:renderWords,keep:renderKeep,recipes:renderMeals}[v];
  if(fn)fn();else if(pageInfo(v)&&pageInfo(v).list)renderList(v);else renderMonth();
  heroIcon();
 }
