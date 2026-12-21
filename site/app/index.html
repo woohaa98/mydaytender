@@ -789,10 +789,13 @@ dialog .fld{margin-bottom:12px}
 .tmchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px;background:var(--card);max-width:100%;min-width:0}.tmchip.on{border-color:var(--acc)}
 .tmchip a,.tmchip b{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.tmchip a{border-bottom:2px solid var(--hl)}.tmchip a:hover{background:color-mix(in srgb,var(--hl) 40%,transparent)}
 .tmpen{border:0;background:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;color:var(--mut);cursor:pointer;padding:0;flex:none}.tmpen:hover{background:var(--chip);color:var(--ink)}.tmpen svg{width:14px;height:14px}
-.tmed{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
-.tmed input{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font:14px 'Figtree',sans-serif;min-height:0;color:var(--ink)}
-.tmbtn{display:flex;gap:6px}.tmbtn .btn{padding:7px 12px;min-height:0;font-size:13.5px}
-@media(max-width:760px){.itin .tday .tmeals{flex:1 1 100%;padding:4px 14px 14px;border-top:0}.tmed{grid-template-columns:1fr}}
+.tmed{flex:1 1 340px;display:flex;align-items:center;gap:6px;border:1px solid var(--acc);border-radius:99px;padding:3px 4px 3px 12px;background:var(--card);min-width:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 14%,transparent)}
+.tmed input{flex:1;min-width:0;border:0;background:none;padding:5px 4px;font:14px 'Figtree',sans-serif;min-height:0;color:var(--ink);outline:none}
+.tmed button{border:0;cursor:pointer;font:13px 'Figtree',sans-serif;border-radius:99px;min-height:0;flex:none}
+.tmp{background:var(--hl);color:#1f3a2e;font-weight:600!important;padding:6px 12px}
+.tmok{background:var(--acc);color:#fff;width:30px;height:30px;display:grid;place-items:center;padding:0}.tmok svg{width:15px;height:15px}
+.tmx{background:none;color:var(--mut);padding:6px 8px;font-size:15px}.tmx:hover{color:var(--ink)}
+@media(max-width:760px){.itin .tday .tmeals{flex:1 1 100%;padding:4px 14px 14px;border-top:0}.tmed{flex-basis:100%;flex-wrap:wrap;border-radius:16px;padding:6px 6px 6px 12px}.tmed input{flex:1 1 60%;font-size:16px}.tmed .tml{flex:1 1 calc(100% - 46px);padding-top:4px;order:-2}.tmed [data-act=tm-x]{order:-1}}
 /* Soft cards everywhere: content shown as cards and tiles, not forms */
 :root{--card:color-mix(in srgb,#fff 62%,var(--bg));--csh:0 14px 30px -24px rgba(20,40,30,.35);--tint:color-mix(in srgb,var(--acc) 6%,var(--bg))}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--card:color-mix(in srgb,#fff 4%,var(--bg))}}
@@ -1381,10 +1384,14 @@ function linksHTML(t){const id=esc(t.id),L=tripLinks(t),ed=S.lkEdit;
 const TMEAL=[['b','Breakfast'],['l','Lunch'],['d','Dinner']];
 function mealGuess(u){try{const x=new URL(u);let m=x.pathname.match(/\/place\/([^/@]+)/);if(m)return decodeURIComponent(m[1].replace(/\+/g,' '));m=x.pathname.match(/\/biz\/([^/?]+)/);if(m)return decodeURIComponent(m[1]).replace(/-\d+$/,'').split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}catch(e){}return ''}
 function tmealsHTML(t,d){const M=d.meals||{},ed=S.tmEd&&S.tmEd.day===d.id?S.tmEd.k:null,a=k=>`data-trip="${esc(t.id)}" data-day="${esc(d.id)}" data-k="${k}"`;
- const chips=TMEAL.map(([k,n])=>{const m=M[k];if(!m)return `<button type="button" class="tmadd${ed===k?' on':''}" data-act="tm-ed" ${a(k)}>+ ${n}</button>`;
-  return `<span class="tmchip${ed===k?' on':''}"><span class="tml">${n}</span>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nm||lkHost(m.url))}<span aria-hidden="true"> ↗</span></a>`:`<b>${esc(m.nm)}</b>`}<button type="button" class="tmpen" data-act="tm-ed" ${a(k)} aria-label="Edit ${n.toLowerCase()}">${I.edit}</button></span>`}).join('');
- let form='';if(ed){const m=M[ed]||{},n=TMEAL.find(x=>x[0]===ed)[1];form=`<form class="tmed" ${a(ed)} autocomplete="off"><span class="tml">${n}</span><input name="url" inputmode="url" value="${esc(m.url||'')}" placeholder="Paste a link: Google Maps, Yelp or their site" aria-label="${n} link"><input name="nm" value="${esc(m.nm||'')}" placeholder="Place name" aria-label="${n} place"><span class="tmbtn"><button class="btn pri">Save</button>${M[ed]?`<button type="button" class="btn ghost" data-act="tm-del" ${a(ed)}>Remove</button>`:''}<button type="button" class="btn ghost" data-act="tm-x">Cancel</button></span></form>`}
- return `<div class="tmeals"><div class="tmrow">${chips}</div>${form}</div>`}
+ const chips=TMEAL.map(([k,n])=>{const m=M[k];
+  if(ed===k)return `<form class="tmed" ${a(k)} autocomplete="off"><span class="tml">${n}</span><input name="v" inputmode="url" value="${esc(m?[m.nm,m.url].filter(Boolean).join(' '):'')}" placeholder="Paste a link or type a name" aria-label="${n}: paste a link or type a name">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="tmp" data-act="tm-paste">Paste</button>`:''}<button class="tmok" aria-label="Save">${I.check||'✓'}</button>${m?`<button type="button" class="tmx" data-act="tm-del" ${a(k)}>Remove</button>`:''}<button type="button" class="tmx" data-act="tm-x" aria-label="Cancel">×</button></form>`;
+  if(!m)return `<button type="button" class="tmadd" data-act="tm-ed" ${a(k)}>+ ${n}</button>`;
+  return `<span class="tmchip"><span class="tml">${n}</span>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nm||lkHost(m.url))}<span aria-hidden="true"> ↗</span></a>`:`<b>${esc(m.nm)}</b>`}<button type="button" class="tmpen" data-act="tm-ed" ${a(k)} aria-label="Edit ${n.toLowerCase()}">${I.edit}</button></span>`}).join('');
+ return `<div class="tmeals"><div class="tmrow">${chips}</div></div>`}
+function tmSave(f){const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f.dataset.day);if(!d)return;const k=f.dataset.k,v=f.v.value.trim();
+ const um=v.match(/(https?:\/\/[^\s<>"']+|\b[\w-]+(\.[\w-]+)+\/[^\s<>"']*)/i),u=um?linkUrl(um[0]):'',nm=(um?v.replace(um[0],''):v).replace(/\s+/g,' ').trim()||mealGuess(u);
+ d.meals=d.meals||{};if(!nm&&!u)delete d.meals[k];else d.meals[k]={nm,url:u};S.tmEd=null;save('planner/trips');render()}
 const linkUrl=v=>{v=String(v||'').trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v))return 'https://'+v;return''};
 const FLK=[['airline','Airline','Alaska'],['num','Flight number','AS 843'],['from','From','SEA'],['to','To','KOA'],['arr','Lands at','','time'],['conf','Confirmation','ABC123'],['seat','Seats','12A, 12B'],['note','Notes','Terminal, connection, bags']];
 const flSum=f=>f?[f.num||f.airline||'',f.from||f.to?`${f.from||'?'} → ${f.to||'?'}`:''].filter(Boolean).join(' · '):'';
@@ -3832,8 +3839,9 @@ document.addEventListener('click',e=>{
   toast(`Deleted ${x.name}`,{label:'Undo',fn:()=>{list.splice(i,0,x);save('planner/trips');S.trip=x.id;render()}});break}
  case'day-add':{const last=t.days[t.days.length-1];const date=last&&last.date?addDays(last.date,1):(t.start||today);t.days.push({id:uid(),date,place:last?last.place:'',am:[],pm:[]});save('planner/trips');render();break}
  case'days-fill':{for(let d=t.start;d<=t.end&&t.days.length<60;d=addDays(d,1))t.days.push({id:uid(),date:d,place:'',am:[],pm:[]});save('planner/trips');render();break}
- case'tm-ed':S.tmEd={day:b.dataset.day,k:b.dataset.k};render();{const f=document.querySelector('form.tmed input[name=url]');f&&f.focus({preventScroll:true})}break;
+ case'tm-ed':S.tmEd={day:b.dataset.day,k:b.dataset.k};render();{const f=document.querySelector('form.tmed input[name=v]');f&&f.focus({preventScroll:true})}break;
  case'tm-x':S.tmEd=null;render();break;
+ case'tm-paste':{const f=b.form;navigator.clipboard.readText().then(x=>{x=String(x||'').trim();if(!x){toast('Nothing to paste yet. Copy a link first.');return}f.v.value=x;tmSave(f)},()=>{f.v.focus();toast('Long-press the box and choose Paste')});break}
  case'tm-del':{const tt=tripById(b.dataset.trip),d=tt&&tt.days.find(x=>x.id===b.dataset.day);if(!d||!d.meals)return;const k=b.dataset.k,old=d.meals[k];delete d.meals[k];S.tmEd=null;save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{d.meals=d.meals||{};d.meals[k]=old;save('planner/trips');render()}});break}
  case'day-del':{const i=t.days.findIndex(x=>x.id===b.dataset.day);if(i<0)return;const[x]=t.days.splice(i,1);save('planner/trips');render();
   toast(`Removed ${dayLabel(x.date)||'the day'}`,{label:'Undo',fn:()=>{t.days.splice(i,0,x);save('planner/trips');render()}});break}
@@ -3857,9 +3865,9 @@ document.addEventListener('click',e=>{
  case'copy':{const txt=S.share.body;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Plan copied. Paste it into an email.'),()=>{const d=$('.share details');d.open=true;const r=document.createRange();r.selectNodeContents($('#shareBody'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected. Press Ctrl or ⌘ + C to copy.')});break}
  }
 });
-document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tmed'))return;e.preventDefault();const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f.dataset.day);if(!d)return;const k=f.dataset.k,raw=f.url.value.trim(),u=raw?linkUrl(raw):'';if(raw&&!u){toast('That doesn\u2019t look like a link');f.url.focus();return}
- const nm=f.nm.value.trim()||mealGuess(u);d.meals=d.meals||{};if(!nm&&!u)delete d.meals[k];else d.meals[k]={nm,url:u};S.tmEd=null;save('planner/trips');render()});
-document.addEventListener('input',e=>{const n=e.target;if(n.name!=='url'||!n.closest||!n.closest('form.tmed'))return;const f=n.form;if(f.nm.value.trim())return;const g=mealGuess(linkUrl(n.value.trim()));if(g)f.nm.value=g});
+document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tmed'))return;e.preventDefault();tmSave(f)});
+document.addEventListener('paste',e=>{const n=e.target;if(n.name!=='v'||!n.closest||!n.closest('form.tmed')||n.value.trim())return;const x=(e.clipboardData&&e.clipboardData.getData('text'))||'';if(/https?:\/\/|\b[\w-]+\.[a-z]{2,}\//i.test(x)){e.preventDefault();n.value=x.trim();tmSave(n.form)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&e.target.closest&&e.target.closest('form.tmed')){S.tmEd=null;render()}});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tlkadd'))return;e.preventDefault();const t=tripById(f.dataset.trip),n=$('#lknew');if(!t||!n)return;
  const us=(n.value.match(/(https?:\/\/[^\s<>"']+|\b[\w-]+(\.[\w-]+)+\/[^\s<>"']*|\b[\w-]+\.(com|net|org|co|io|gov|travel|kr|jp)\b[^\s<>"']*)/gi)||[]).map(linkUrl).filter(Boolean);
  if(!us.length){n.focus();toast('That doesn\u2019t look like a link');return}const L=tripLinks(t);let add=0;for(const u of us)if(!L.some(x=>x.url===u)){L.push({id:uid(),url:u,label:'',k:lkGuess(u)});add++}delete t.link;save('planner/trips');render();if(add>1)toast(`Added ${add} links`);const m=$('#lknew');m&&m.focus({preventScroll:true})});
