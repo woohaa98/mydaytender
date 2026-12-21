@@ -779,6 +779,20 @@ dialog .fld{margin-bottom:12px}
  .itin .tday .tam::before{content:'☀︎  Daytime'!important;display:flex!important}.itin .tday .tpm::before{content:'☾  Evening'!important;display:flex!important}
 }
 
+
+/* meals per trip day */
+.itin .tday .dl{grid-row:span 2}
+.itin .tday .tmeals{grid-column:2/-1;border-top:1px solid var(--line);padding:10px 16px;background:var(--bg)}
+.tmrow{display:flex;flex-wrap:wrap;gap:8px}
+.tml{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.tmadd{border:1px dashed var(--line);background:none;border-radius:99px;padding:5px 12px;font:13px 'Figtree',sans-serif;color:var(--mut);cursor:pointer}.tmadd:hover,.tmadd.on{border-style:solid;color:var(--ink);background:var(--tint)}
+.tmchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px;background:var(--card);max-width:100%;min-width:0}.tmchip.on{border-color:var(--acc)}
+.tmchip a,.tmchip b{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.tmchip a{border-bottom:2px solid var(--hl)}.tmchip a:hover{background:color-mix(in srgb,var(--hl) 40%,transparent)}
+.tmpen{border:0;background:none;width:26px;height:26px;border-radius:99px;display:grid;place-items:center;color:var(--mut);cursor:pointer;padding:0;flex:none}.tmpen:hover{background:var(--chip);color:var(--ink)}.tmpen svg{width:14px;height:14px}
+.tmed{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:10px}
+.tmed input{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 10px;font:14px 'Figtree',sans-serif;min-height:0;color:var(--ink)}
+.tmbtn{display:flex;gap:6px}.tmbtn .btn{padding:7px 12px;min-height:0;font-size:13.5px}
+@media(max-width:760px){.itin .tday .tmeals{flex:1 1 100%;padding:4px 14px 14px;border-top:0}.tmed{grid-template-columns:1fr}}
 /* Soft cards everywhere: content shown as cards and tiles, not forms */
 :root{--card:color-mix(in srgb,#fff 62%,var(--bg));--csh:0 14px 30px -24px rgba(20,40,30,.35);--tint:color-mix(in srgb,var(--acc) 6%,var(--bg))}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--card:color-mix(in srgb,#fff 4%,var(--bg))}}
@@ -1364,6 +1378,13 @@ function linksHTML(t){const id=esc(t.id),L=tripLinks(t),ed=S.lkEdit;
  const row=x=>ed===x.id?`<li class="tlk on" data-lk="${esc(x.id)}"><input class="fsmall" data-lkf="label" data-trip="${id}" value="${esc(x.label||'')}" placeholder="${esc(lkName(x.url))}" aria-label="Name"><input class="fsmall" type="url" data-lkf="url" data-trip="${id}" value="${esc(x.url)}" aria-label="Link"><select data-lkf="k" data-trip="${id}" aria-label="Kind">${Object.entries(LKIND).map(([k,v])=>`<option value="${k}"${x.k===k?' selected':''}>${v.n}</option>`).join('')}</select><span class="tlka"><button class="lnk mut" data-act="lk-del" data-trip="${id}">Remove</button><button class="lnk" data-act="lk-edit" data-trip="${id}">Done</button></span></li>`
   :`<li class="tlk" data-lk="${esc(x.id)}"><a class="tlko" href="${esc(x.url)}" target="_blank" rel="noopener">${fic(LKIND[x.k]?LKIND[x.k].ic:'list')}<span class="tlkt"><b>${esc(x.label||lkName(x.url))}</b><small>${esc(lkHost(x.url))}</small></span><span class="lgo">Open ↗</span></a><button type="button" class="ic" data-act="lk-edit" data-trip="${id}" aria-label="Edit ${esc(x.label||lkName(x.url))}">${I.edit}</button></li>`;
  return `${L.length?`<ul class="tlks">${L.map(row).join('')}</ul>`:''}<form class="tlkadd" data-trip="${id}" autocomplete="off"><input class="fsmall" id="lknew" placeholder="${L.length?'+ Add another link':'Paste a link: Airbnb, hotel, flight, rental car…'}" aria-label="Add a link"><button class="btn">Add</button></form>`}
+const TMEAL=[['b','Breakfast'],['l','Lunch'],['d','Dinner']];
+function mealGuess(u){try{const x=new URL(u);let m=x.pathname.match(/\/place\/([^/@]+)/);if(m)return decodeURIComponent(m[1].replace(/\+/g,' '));m=x.pathname.match(/\/biz\/([^/?]+)/);if(m)return decodeURIComponent(m[1]).replace(/-\d+$/,'').split('-').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}catch(e){}return ''}
+function tmealsHTML(t,d){const M=d.meals||{},ed=S.tmEd&&S.tmEd.day===d.id?S.tmEd.k:null,a=k=>`data-trip="${esc(t.id)}" data-day="${esc(d.id)}" data-k="${k}"`;
+ const chips=TMEAL.map(([k,n])=>{const m=M[k];if(!m)return `<button type="button" class="tmadd${ed===k?' on':''}" data-act="tm-ed" ${a(k)}>+ ${n}</button>`;
+  return `<span class="tmchip${ed===k?' on':''}"><span class="tml">${n}</span>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nm||lkHost(m.url))}<span aria-hidden="true"> ↗</span></a>`:`<b>${esc(m.nm)}</b>`}<button type="button" class="tmpen" data-act="tm-ed" ${a(k)} aria-label="Edit ${n.toLowerCase()}">${I.edit}</button></span>`}).join('');
+ let form='';if(ed){const m=M[ed]||{},n=TMEAL.find(x=>x[0]===ed)[1];form=`<form class="tmed" ${a(ed)} autocomplete="off"><span class="tml">${n}</span><input name="url" inputmode="url" value="${esc(m.url||'')}" placeholder="Paste a link: Google Maps, Yelp or their site" aria-label="${n} link"><input name="nm" value="${esc(m.nm||'')}" placeholder="Place name" aria-label="${n} place"><span class="tmbtn"><button class="btn pri">Save</button>${M[ed]?`<button type="button" class="btn ghost" data-act="tm-del" ${a(ed)}>Remove</button>`:''}<button type="button" class="btn ghost" data-act="tm-x">Cancel</button></span></form>`}
+ return `<div class="tmeals"><div class="tmrow">${chips}</div>${form}</div>`}
 const linkUrl=v=>{v=String(v||'').trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v))return 'https://'+v;return''};
 const FLK=[['airline','Airline','Alaska'],['num','Flight number','AS 843'],['from','From','SEA'],['to','To','KOA'],['arr','Lands at','','time'],['conf','Confirmation','ABC123'],['seat','Seats','12A, 12B'],['note','Notes','Terminal, connection, bags']];
 const flSum=f=>f?[f.num||f.airline||'',f.from||f.to?`${f.from||'?'} → ${f.to||'?'}`:''].filter(Boolean).join(' · '):'';
@@ -1798,7 +1819,8 @@ function tripText(t){
  if(t.days&&t.days.length){L.push('','Itinerary');
   for(const d of t.days){L.push('',`${dayLabel(d.date)}${d.place?` · ${d.place}`:''}${TGO[d.go]?` · ${TGO[d.go].n}`:''}`);
    if(d.am&&d.am.length)L.push(`  Day: ${d.am.map(x=>x.t).join('; ')}`);
-   if(d.pm&&d.pm.length)L.push(`  Evening: ${d.pm.map(x=>x.t).join('; ')}`)}}
+   if(d.pm&&d.pm.length)L.push(`  Evening: ${d.pm.map(x=>x.t).join('; ')}`);
+   const ml=TMEAL.filter(([k])=>d.meals&&d.meals[k]).map(([k,n])=>{const m=d.meals[k];return `${n}: ${m.nm||lkHost(m.url)}${m.url?` (${m.url})`:''}`});if(ml.length)L.push(`  Meals: ${ml.join('; ')}`)}}
  return L.join('\n');
 }
 function mailHref(){
@@ -1944,7 +1966,7 @@ function renderTrip(t){
  const fact=(k,label,body)=>`<div class="fact f-${k}"><span class="fico" aria-hidden="true">${FICON[k]}</span><div class="fbody"><span class="flab">${label}</span>${body}</div></div>`;
  const at=d=>`data-scope="t" data-trip="${esc(t.id)}" data-key="${esc(d.id)}"`;
  const days=t.days.map((d,i)=>{const x=d.date?parse(d.date):null,dow=x?x.getDay():-1;return `<section class="day tday${dow===0||dow===6?' we':''}${d.date===today?' today':''}"><div class="dl"><span class="tdx">Day ${i+1}</span><label class="tdate" title="Change date">${x?`<b>${x.getDate()}</b><span><em>${MN[x.getMonth()].slice(0,3)}</em>${WD[dow]}</span>`:'<span><em>Pick</em>a date</span>'}<input type="date" data-dayf="date" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.date)}" aria-label="Date for day ${i+1}"></label><button class="tdel" data-act="day-del" data-day="${esc(d.id)}" aria-label="Remove day ${i+1}">Remove</button></div>
-<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"')}${cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"')}</section>`}).join('');
+<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"')}${cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"')}${tmealsHTML(t,d)}</section>`}).join('');
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 ${coverHTML(t)}<div class="facts">${fact('who','Who’s going',`<input data-f="who" data-trip="${esc(t.id)}" value="${esc(t.who||'')}" placeholder="Family" aria-label="Who’s going">`)}${fact('go','Leaving',dtIn('start','startTime','Leaving')+tHint('startTime','go')+tdetBtn(t,'go'))}${fact('back','Coming home',dtIn('end','endTime','Coming home')+tHint('endTime','back')+tdetBtn(t,'back'))}${t.start?'':fact('month','Roughly when',`<input type="month" data-f="month" data-trip="${esc(t.id)}" value="${esc(t.month||'')}" aria-label="Month">`)}${fact('money','Budget',`<span class="fmoney">$<input type="number" data-f="budget" data-trip="${esc(t.id)}" value="${esc(t.budget??'')}" placeholder="0" aria-label="Budget in dollars"></span><input class="fsmall" data-f="budgetNote" data-trip="${esc(t.id)}" value="${esc(t.budgetNote||'')}" placeholder="What it covers, like flight + lodging" aria-label="What the budget covers">${tdetBtn(t,'money')}`)}${fact('car','Car rental',carBtn(t))}${tdetPanel(t)}${fact('link','Bookings and links',linksHTML(t))}</div>
@@ -3810,6 +3832,9 @@ document.addEventListener('click',e=>{
   toast(`Deleted ${x.name}`,{label:'Undo',fn:()=>{list.splice(i,0,x);save('planner/trips');S.trip=x.id;render()}});break}
  case'day-add':{const last=t.days[t.days.length-1];const date=last&&last.date?addDays(last.date,1):(t.start||today);t.days.push({id:uid(),date,place:last?last.place:'',am:[],pm:[]});save('planner/trips');render();break}
  case'days-fill':{for(let d=t.start;d<=t.end&&t.days.length<60;d=addDays(d,1))t.days.push({id:uid(),date:d,place:'',am:[],pm:[]});save('planner/trips');render();break}
+ case'tm-ed':S.tmEd={day:b.dataset.day,k:b.dataset.k};render();{const f=document.querySelector('form.tmed input[name=url]');f&&f.focus({preventScroll:true})}break;
+ case'tm-x':S.tmEd=null;render();break;
+ case'tm-del':{const tt=tripById(b.dataset.trip),d=tt&&tt.days.find(x=>x.id===b.dataset.day);if(!d||!d.meals)return;const k=b.dataset.k,old=d.meals[k];delete d.meals[k];S.tmEd=null;save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{d.meals=d.meals||{};d.meals[k]=old;save('planner/trips');render()}});break}
  case'day-del':{const i=t.days.findIndex(x=>x.id===b.dataset.day);if(i<0)return;const[x]=t.days.splice(i,1);save('planner/trips');render();
   toast(`Removed ${dayLabel(x.date)||'the day'}`,{label:'Undo',fn:()=>{t.days.splice(i,0,x);save('planner/trips');render()}});break}
  case'note-keep':keepNote();break;
@@ -3832,6 +3857,9 @@ document.addEventListener('click',e=>{
  case'copy':{const txt=S.share.body;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Plan copied. Paste it into an email.'),()=>{const d=$('.share details');d.open=true;const r=document.createRange();r.selectNodeContents($('#shareBody'));const s=getSelection();s.removeAllRanges();s.addRange(r);toast('Text selected. Press Ctrl or ⌘ + C to copy.')});break}
  }
 });
+document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tmed'))return;e.preventDefault();const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f.dataset.day);if(!d)return;const k=f.dataset.k,raw=f.url.value.trim(),u=raw?linkUrl(raw):'';if(raw&&!u){toast('That doesn\u2019t look like a link');f.url.focus();return}
+ const nm=f.nm.value.trim()||mealGuess(u);d.meals=d.meals||{};if(!nm&&!u)delete d.meals[k];else d.meals[k]={nm,url:u};S.tmEd=null;save('planner/trips');render()});
+document.addEventListener('input',e=>{const n=e.target;if(n.name!=='url'||!n.closest||!n.closest('form.tmed'))return;const f=n.form;if(f.nm.value.trim())return;const g=mealGuess(linkUrl(n.value.trim()));if(g)f.nm.value=g});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tlkadd'))return;e.preventDefault();const t=tripById(f.dataset.trip),n=$('#lknew');if(!t||!n)return;
  const us=(n.value.match(/(https?:\/\/[^\s<>"']+|\b[\w-]+(\.[\w-]+)+\/[^\s<>"']*|\b[\w-]+\.(com|net|org|co|io|gov|travel|kr|jp)\b[^\s<>"']*)/gi)||[]).map(linkUrl).filter(Boolean);
  if(!us.length){n.focus();toast('That doesn\u2019t look like a link');return}const L=tripLinks(t);let add=0;for(const u of us)if(!L.some(x=>x.url===u)){L.push({id:uid(),url:u,label:'',k:lkGuess(u)});add++}delete t.link;save('planner/trips');render();if(add>1)toast(`Added ${add} links`);const m=$('#lknew');m&&m.focus({preventScroll:true})});
