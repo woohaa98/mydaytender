@@ -780,6 +780,24 @@ dialog .fld{margin-bottom:12px}
 }
 
 
+
+/* trip: AI prompts, from-ideas picker, day strip, quick edit */
+.ddh{flex-wrap:wrap}.ddha{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+.tiai{margin:10px 0 4px;font-size:14px;color:var(--mut)}
+.tfib{display:inline-flex;align-items:center;gap:6px;margin:4px 0 0;border:0;background:none;color:var(--acc);font:600 13.5px 'Figtree',sans-serif;cursor:pointer;padding:4px 0}.tfib small{font-weight:500;color:var(--mut);background:var(--tint);border-radius:99px;padding:1px 7px}.tfib:hover{text-decoration:underline}
+.tfi{margin-top:8px;border-top:1px dashed var(--line);padding-top:8px}
+.tfih{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:6px}
+.tfic{display:flex;flex-wrap:wrap;gap:6px}
+.tfichip{display:inline-flex;align-items:center;gap:6px;max-width:100%;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px 5px 8px;font:13.5px 'Figtree',sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.tfichip:hover{border-color:var(--acc);background:color-mix(in srgb,var(--hl) 22%,var(--card))}
+.tfik{width:16px;height:16px;flex:none;color:var(--acc)}.tfik svg{width:16px;height:16px}.tfis{color:#a2742a;font-size:12px}.tfil{color:var(--mut);font-size:12px}
+.tmfi{margin-top:10px}.tfih1{flex:1 1 100%;font-size:12.5px;color:var(--mut)}
+.tdstrip{position:sticky;top:var(--minih,0px);z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 2px;margin:0 0 6px;background:var(--bg)}.tdstrip::-webkit-scrollbar{display:none}
+.tdsc{flex:none;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 12px;font:600 13px 'Figtree',sans-serif;color:var(--ink);cursor:pointer;line-height:1.2}
+.tdsc small{font-weight:400;font-size:11.5px;color:var(--mut)}.tdsc.past{opacity:.6}.tdsc:hover{border-color:var(--acc)}
+.tdsc.on{background:var(--hl);border-color:var(--hl);color:#1f3a2e;opacity:1}.tdsc.on small{color:#1f3a2e}
+.itin .tday{scroll-margin-top:calc(var(--minih,0px) + 70px)}
+.tied{border:0;background:none;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--mut);cursor:pointer;padding:0;flex:none;opacity:.55}.tied:hover{opacity:1;background:var(--chip);color:var(--ink)}.tied svg{width:15px;height:15px}
 /* meals per trip day */
 .itin .tday .dl{grid-row:span 2}
 .itin .tday .tmeals{grid-column:2/-1;border-top:1px solid var(--line);padding:10px 16px;background:var(--bg)}
@@ -1388,10 +1406,39 @@ function tmealsHTML(t,d){const M=d.meals||{},ed=S.tmEd&&S.tmEd.day===d.id?S.tmEd
   if(ed===k)return `<form class="tmed" ${a(k)} autocomplete="off"><span class="tml">${n}</span><input name="v" inputmode="url" value="${esc(m?[m.nm,m.url].filter(Boolean).join(' '):'')}" placeholder="Paste a link or type a name" aria-label="${n}: paste a link or type a name">${navigator.clipboard&&navigator.clipboard.readText?`<button type="button" class="tmp" data-act="tm-paste">Paste</button>`:''}<button class="tmok" aria-label="Save">${I.check||'✓'}</button>${m?`<button type="button" class="tmx" data-act="tm-del" ${a(k)}>Remove</button>`:''}<button type="button" class="tmx" data-act="tm-x" aria-label="Cancel">×</button></form>`;
   if(!m)return `<button type="button" class="tmadd" data-act="tm-ed" ${a(k)}>+ ${n}</button>`;
   return `<span class="tmchip"><span class="tml">${n}</span>${m.url?`<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.nm||lkHost(m.url))}<span aria-hidden="true"> ↗</span></a>`:`<b>${esc(m.nm)}</b>`}<button type="button" class="tmpen" data-act="tm-ed" ${a(k)} aria-label="Edit ${n.toLowerCase()}">${I.edit}</button></span>`}).join('');
- return `<div class="tmeals"><div class="tmrow">${chips}</div></div>`}
+ let pick='';if(ed){const P=tfiSort(tfiPool(t),true).filter(x=>x.k==='eat'||tiGuess(x.t,'')==='eat');if(P.length)pick=`<div class="tfic tmfi"><span class="tfih1">Or pick from your ideas</span>${P.map(x=>tfiChip(x,'tm-pick',a(ed))).join('')}</div>`}
+ return `<div class="tmeals"><div class="tmrow">${chips}</div>${pick}</div>`}
 function tmSave(f){const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f.dataset.day);if(!d)return;const k=f.dataset.k,v=f.v.value.trim();
  const um=v.match(/(https?:\/\/[^\s<>"']+|\b[\w-]+(\.[\w-]+)+\/[^\s<>"']*)/i),u=um?linkUrl(um[0]):'',nm=(um?v.replace(um[0],''):v).replace(/\s+/g,' ').trim()||mealGuess(u);
- d.meals=d.meals||{};if(!nm&&!u)delete d.meals[k];else d.meals[k]={nm,url:u};S.tmEd=null;save('planner/trips');render()}
+ const pv=d.meals&&d.meals[k];d.meals=d.meals||{};if(!nm&&!u)delete d.meals[k];else d.meals[k]={nm,url:u,...(pv&&pv.ti?{ti:pv.ti}:{})};S.tmEd=null;save('planner/trips');render()}
+function tmPick(t,d,k,x){const sp=lsplit(x.t);d.meals=d.meals||{};d.meals[k]={nm:(sp.text.split(/\s*(?:[:,–—]|\s-\s)\s*/)[0]||sp.text).trim(),url:sp.links[0]?sp.links[0].href:'',ti:x.id};x.meal={day:d.id,k};S.tmEd=null;save('planner/trips');render()}
+function tfiPool(t){const on=new Set();for(const d of t.days)for(const y of[...(d.am||[]),...(d.pm||[])])on.add(y.t);return (t.saved||[]).filter(x=>x.k!=='book'&&!tiPlan(t,x)&&!tiMeal(t,x)&&!on.has(x.t))}
+function tdGo(id,smooth){const el=document.getElementById('td-'+id);if(!el)return;const st=document.querySelector('.tdstrip'),off=st?(parseFloat(getComputedStyle(st).top)||0)+st.getBoundingClientRect().height+8:8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:smooth?'smooth':'auto'});const sc=st&&st.querySelector(`[data-day="${id}"]`);if(sc)st.scrollLeft=sc.offsetLeft-st.clientWidth/2+sc.offsetWidth/2}
+function tiMeal(t,x){if(!x.meal)return null;const d=t.days.find(y=>y.id===x.meal.day),m=d&&d.meals&&d.meals[x.meal.k];return m&&m.ti===x.id?{d,k:x.meal.k}:null}
+const tfiSort=(L,eat)=>[...L].sort((a,b)=>(eat?((b.k==='eat')-(a.k==='eat')):0)||((b.star?1:0)-(a.star?1:0)));
+const tfiChip=(x,act,extra)=>`<button type="button" class="tfichip k-${esc(x.k||'do')}${x.star?' star':''}" data-act="${act}" data-sid="${esc(x.id)}" ${extra}><span class="tfik" aria-hidden="true">${(TIK[x.k]||TIK.do).ic}</span>${x.star?'<span class="tfis" aria-label="Must do">★</span>':''}${ltxt(x.t)}${lsplit(x.t).links.length?'<span class="tfil" aria-hidden="true">↗</span>':''}</button>`;
+function tfiHTML(t,d,slot){const pool=tfiPool(t);if(!pool.length)return '';const a=`data-day="${esc(d.id)}" data-slot="${slot}"`;
+ if(!(S.tfi&&S.tfi.day===d.id&&S.tfi.slot===slot))return `<button type="button" class="tfib" data-act="tfi-open" ${a}>+ From ideas<small>${pool.length}</small></button>`;
+ return `<div class="tfi"><div class="tfih"><span>Tap to add to ${slot==='pm'?'the evening':'the daytime'}</span><button type="button" class="lnk" data-act="tfi-x">Done</button></div><div class="tfic">${tfiSort(pool,slot==='pm').map(x=>tfiChip(x,'tfi-pick',a)).join('')}</div></div>`}
+function tcell(html,t,d,slot){return html.slice(0,-6)+tfiHTML(t,d,slot)+'</div>'}
+function tPromptFind(t){const pl=[...new Set(t.days.map(d=>d.place).filter(Boolean))],have=(t.saved||[]).filter(x=>x.k!=='book').map(x=>lsplit(x.t).text).slice(0,40);
+ return [`I'm planning a trip: ${t.name||'my trip'}${rangeText(t)?`, ${rangeText(t)}`:''}${t.who?`, with ${t.who}`:''}.${pl.length?` We'll be around ${pl.join(', ')}.`:''}`,
+ `Please suggest restaurants, places to see and things to do${have.length?`, beyond what I already have: ${have.join('; ')}`:''}.`,'',
+ 'Reply as a plain list, one place per line, with no numbers, bold text or tables.',
+ 'Start each line with Eat:, See: or Do:, or Book: for anything that needs a reservation ahead.',
+ 'Then give the name, a short note, and its Google Maps or website link.','',
+ 'For example:','Eat: Place name, what to order and when to go, https://...','See: Place name, why it is worth it, https://...'].join('\n')}
+function tPromptPlan(t){const L=(t.saved||[]).filter(x=>x.k!=='book'),st=L.filter(x=>x.star),ot=L.filter(x=>!x.star);
+ const days=t.days.filter(d=>d.date||d.place).map(d=>`- ${d.date?fmtLong(d.date):'A day'}${d.place?`: ${d.place}`:''}`);
+ return [`Help me plan my days for ${t.name||'my trip'}${rangeText(t)?` (${rangeText(t)})`:''}${t.who?`, with ${t.who}`:''}.`,
+ ...(days.length?['','The days and where we are:',...days]:[]),
+ ...(st.length?['','Must do:',...st.map(x=>`- ${x.t}`)]:[]),
+ ...(ot.length?['','Ideas I like:',...ot.map(x=>`- ${x.t}`)]:[]),'',
+ 'Make a day-by-day plan as one table with these columns: Date | Place | Daytime | Evening.',
+ 'Use real dates like Dec 20. Separate plans in a cell with semicolons.',
+ 'Put meals inside Daytime or Evening as "Breakfast: name link", "Lunch: name link" and "Dinner: name link", with a Google Maps or website link.',
+ 'Keep the days relaxed, group places that are close together, and leave room for travel time.'].join('\n')}
+function tCopy(txt,msg){const ok=()=>toast(msg),bad=()=>{const w=window.open('','_blank');if(w){w.document.write('<pre style="white-space:pre-wrap;font:15px system-ui;padding:16px">'+esc(txt)+'</pre>')}else toast('Couldn\u2019t copy. Try again.')};navigator.clipboard?navigator.clipboard.writeText(txt).then(ok,bad):bad()}
 const linkUrl=v=>{v=String(v||'').trim();if(!v)return'';if(/^https?:\/\//i.test(v))return v;if(/^[\w-]+(\.[\w-]+)+(\/|$)/.test(v))return 'https://'+v;return''};
 const FLK=[['airline','Airline','Alaska'],['num','Flight number','AS 843'],['from','From','SEA'],['to','To','KOA'],['arr','Lands at','','time'],['conf','Confirmation','ABC123'],['seat','Seats','12A, 12B'],['note','Notes','Terminal, connection, bags']];
 const flSum=f=>f?[f.num||f.airline||'',f.from||f.to?`${f.from||'?'} → ${f.to||'?'}`:''].filter(Boolean).join(' · '):'';
@@ -1686,7 +1733,7 @@ function actsHTML(scope,it,rec){
 function itemHTML(it,scope,rec){
  const n=scope==='n',drag=!n&&!rec;
  return `<li class="it${it.d?' done':''}${it.r?' rel':''}${rec?' rec':''}${n&&it.pin?' pinned':''}" data-id="${esc(it.id)}"${rec?` data-rid="${esc(it.id)}"`:''}${drag?' draggable="true"':''}>
-<div class="row">${drag?`<span class="grip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:''}<button class="txt" data-act="toggle" aria-pressed="${!!it.d}" title="${it.r?'Tap to bring back':'Tap to highlight as done'}"><span class="hl">${ltxt(it.t)}</span>${it.pj?'<small class="pjt">project</small>':''}${rec?`<span class="rep" title="Repeats weekly">${I.rep}</span>`:''}${it.r?'<span class="sr"> (let go)</span>':''}${n?`<small class="stamp">${esc(stamp(it.at))}</small>`:''}</button>${llinks(it.t)}<button class="more" data-act="more" aria-expanded="false" aria-label="More for ${esc(it.t.slice(0,40))}">${I.more}</button></div>
+<div class="row">${drag?`<span class="grip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:''}<button class="txt" data-act="toggle" aria-pressed="${!!it.d}" title="${it.r?'Tap to bring back':'Tap to highlight as done'}"><span class="hl">${ltxt(it.t)}</span>${it.pj?'<small class="pjt">project</small>':''}${rec?`<span class="rep" title="Repeats weekly">${I.rep}</span>`:''}${it.r?'<span class="sr"> (let go)</span>':''}${n?`<small class="stamp">${esc(stamp(it.at))}</small>`:''}</button>${llinks(it.t)}${scope==='t'&&!rec?`<button class="tied" data-act="edit" aria-label="Edit ${esc(it.t.slice(0,40))}">${I.edit}</button>`:''}<button class="more" data-act="more" aria-expanded="false" aria-label="More for ${esc(it.t.slice(0,40))}">${I.more}</button></div>
 <div class="acts">${actsHTML(scope,it,rec)}</div></li>`;
 }
 const recRules=()=>(cache['planner/settings'].rec||(cache['planner/settings'].rec=[]));
@@ -1915,7 +1962,8 @@ function ppApply(t,r,mode){const snap=JSON.stringify({days:t.days,saved:t.saved|
  r.days.forEach((o,idx)=>{let dd=ppDate(t,o.date);let day=dd?t.days.find(d=>d.date===dd):(typeof o.date==='object'?t.days[o.date.n-1]:null);
   if(!day){day={id:uid(),date:dd||'',place:'',am:[],pm:[]};t.days.push(day)}
   if(mode==='replace'){day.am=[];day.pm=[];if(o.place)day.place=o.place}else if(o.place&&!day.place)day.place=o.place;
-  for(const k of['am','pm']){day[k]=day[k]||[];for(const x of o[k])if(!day[k].some(y=>y.t===x))day[k].push({id:uid(),t:x,d:false})}});
+  for(const k of['am','pm']){day[k]=day[k]||[];for(const x of o[k]){const mm=x.match(/^(breakfast|brunch|lunch|dinner)\s*[:：–—-]\s*(.+)$/i);if(mm){const mk={breakfast:'b',brunch:'b',lunch:'l',dinner:'d'}[mm[1].toLowerCase()],sp=lsplit(mm[2]);day.meals=day.meals||{};if(mode==='replace'||!day.meals[mk]){day.meals[mk]={nm:sp.text.replace(/[,.;:\s–—-]+$/,'').trim(),url:sp.links[0]?sp.links[0].href:''};continue}}
+   if(!day[k].some(y=>y.t===x))day[k].push({id:uid(),t:x,d:false})}}});
  t.days.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
  const ds=t.days.map(d=>d.date).filter(Boolean).sort();if(ds.length){if(!t.start)t.start=ds[0];if(!t.end)t.end=ds[ds.length-1];t.month=t.start.slice(0,7)}
  if(r.book.length){const L=t.saved||(t.saved=[]);r.book.forEach(x=>{if(!L.some(y=>y.t===x))L.push({id:uid(),t:x,d:false,k:'book'})});S.tiShow=S.tiShow||{};S.tiShow[t.id]=true}
@@ -1933,6 +1981,7 @@ function tideasHTML(t){const id=esc(t.id),L=t.saved||[],kk=S.tiKind||'do',open=S
  return `<section class="tideas"><div class="tih"><button type="button" class="tihb" data-act="ti-show" aria-expanded="true">Ideas and bookings<i aria-hidden="true">⌃</i></button>${cnt?`<span class="tic">${cnt}</span>`:''}</div>
 ${(()=>{const mis=L.filter(x=>(x.k||'do')==='do'&&tiGuess(x.t,'do')!=='do');return mis.length?`<p class="tisug">${mis.length} item${mis.length===1?' looks':'s look'} like ${mis.length===1?'it belongs':'they belong'} in another group. <button class="lnk" data-act="ti-sort">Sort ${mis.length===1?'it':'them'}</button></p>`:''})()}${L.length?'':`<p class="tiempty">Jot down places, food and things to do, and what still needs booking. Star the must-dos, then put them on a day when you're ready.</p>`}
 <form class="tiadd" data-trip="${id}" autocomplete="off"><div class="tikinds" role="group" aria-label="Kind">${['do','see','eat','book'].map(k=>[k,TIK[k]]).map(([k,v])=>`<button type="button" class="tkc${kk===k?' on':''}" data-act="ti-kind" data-k="${k}" aria-pressed="${kk===k}"><span aria-hidden="true">${v.ic}</span>${v.one}</button>`).join('')}</div><div class="tiin"><textarea id="tinew" rows="1" placeholder="${kk==='see'?'Akaka Falls, the night market…':kk==='eat'?'Shave ice at Original Big Island…':kk==='book'?'Book the rental car, confirm parking, pack adapters…':'Snorkel at Kahaluu Bay…'} Paste a list, one per line" aria-label="New idea"></textarea><button class="btn">Add</button></div></form>
+<p class="tiai">Researching with an AI? <button type="button" class="lnk" data-act="ai-find">Copy a prompt to find places</button>, then paste its list in the box above.</p>
 ${groups}</section>`}
 /* packing lists: saved lists to reuse, one checklist per trip */
 const PKP='planner/packing';
@@ -1972,19 +2021,20 @@ function renderTrip(t){
  const dtIn=(dk,tk,label)=>{const v=t[dk],x=v?parse(v):null;return `<label class="fdate">${x?`<b>${x.getDate()}</b><span><em>${MN[x.getMonth()].slice(0,3)} ${x.getFullYear()}</em>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()]}</span>`:'<span><em>Pick a date</em></span>'}<input type="date" data-f="${dk}" data-trip="${esc(t.id)}" value="${esc(v||'')}" aria-label="${label} date"></label><input type="time" class="ftime" data-f="${tk}" data-trip="${esc(t.id)}" value="${esc(t[tk]||'')}" aria-label="${label} time">`};
  const fact=(k,label,body)=>`<div class="fact f-${k}"><span class="fico" aria-hidden="true">${FICON[k]}</span><div class="fbody"><span class="flab">${label}</span>${body}</div></div>`;
  const at=d=>`data-scope="t" data-trip="${esc(t.id)}" data-key="${esc(d.id)}"`;
- const days=t.days.map((d,i)=>{const x=d.date?parse(d.date):null,dow=x?x.getDay():-1;return `<section class="day tday${dow===0||dow===6?' we':''}${d.date===today?' today':''}"><div class="dl"><span class="tdx">Day ${i+1}</span><label class="tdate" title="Change date">${x?`<b>${x.getDate()}</b><span><em>${MN[x.getMonth()].slice(0,3)}</em>${WD[dow]}</span>`:'<span><em>Pick</em>a date</span>'}<input type="date" data-dayf="date" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.date)}" aria-label="Date for day ${i+1}"></label><button class="tdel" data-act="day-del" data-day="${esc(d.id)}" aria-label="Remove day ${i+1}">Remove</button></div>
-<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"')}${cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"')}${tmealsHTML(t,d)}</section>`}).join('');
+ const days=t.days.map((d,i)=>{const x=d.date?parse(d.date):null,dow=x?x.getDay():-1;return `<section class="day tday${dow===0||dow===6?' we':''}${d.date===today?' today':''}" id="td-${esc(d.id)}"><div class="dl"><span class="tdx">Day ${i+1}</span><label class="tdate" title="Change date">${x?`<b>${x.getDate()}</b><span><em>${MN[x.getMonth()].slice(0,3)}</em>${WD[dow]}</span>`:'<span><em>Pick</em>a date</span>'}<input type="date" data-dayf="date" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.date)}" aria-label="Date for day ${i+1}"></label><button class="tdel" data-act="day-del" data-day="${esc(d.id)}" aria-label="Remove day ${i+1}">Remove</button></div>
+<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${tcell(cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"'),t,d,'am')}${tcell(cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"'),t,d,'pm')}${tmealsHTML(t,d)}</section>`}).join('');
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 ${coverHTML(t)}<div class="facts">${fact('who','Who’s going',`<input data-f="who" data-trip="${esc(t.id)}" value="${esc(t.who||'')}" placeholder="Family" aria-label="Who’s going">`)}${fact('go','Leaving',dtIn('start','startTime','Leaving')+tHint('startTime','go')+tdetBtn(t,'go'))}${fact('back','Coming home',dtIn('end','endTime','Coming home')+tHint('endTime','back')+tdetBtn(t,'back'))}${t.start?'':fact('month','Roughly when',`<input type="month" data-f="month" data-trip="${esc(t.id)}" value="${esc(t.month||'')}" aria-label="Month">`)}${fact('money','Budget',`<span class="fmoney">$<input type="number" data-f="budget" data-trip="${esc(t.id)}" value="${esc(t.budget??'')}" placeholder="0" aria-label="Budget in dollars"></span><input class="fsmall" data-f="budgetNote" data-trip="${esc(t.id)}" value="${esc(t.budgetNote||'')}" placeholder="What it covers, like flight + lodging" aria-label="What the budget covers">${tdetBtn(t,'money')}`)}${fact('car','Car rental',carBtn(t))}${tdetPanel(t)}${fact('link','Bookings and links',linksHTML(t))}</div>
 ${tideasHTML(t)}
 ${pkHTML(t)}
-<div class="ddh"><h2 class="sec">Day by day</h2>${S.ppaste&&S.ppaste.trip===t.id?'':`<button class="lnk" data-act="pp-open">Paste a plan</button>`}</div>
+<div class="ddh"><h2 class="sec">Day by day</h2><span class="ddha"><button class="lnk" data-act="ai-plan" title="Copies your dates and ideas into a prompt for your AI">Copy a prompt for your AI</button>${S.ppaste&&S.ppaste.trip===t.id?'':`<button class="lnk" data-act="pp-open">Paste a plan</button>`}</span></div>
 ${ppasteHTML(t)}
-${t.days.length?`<div class="itin">${days}</div>`:`<p class="empty">No days planned yet.</p>`}
+${t.days.length>1?`<nav class="tdstrip" aria-label="Jump to a day">${t.days.map((d,i)=>{const x=d.date?parse(d.date):null,on=d.date===today;return `<button type="button" class="tdsc${on?' on':''}${d.date&&d.date<today?' past':''}" data-act="td-go" data-day="${esc(d.id)}">${on?'Today':`Day ${i+1}`}${x?`<small>${MS[x.getMonth()]} ${x.getDate()}</small>`:''}</button>`}).join('')}</nav>`:''}${t.days.length?`<div class="itin">${days}</div>`:`<p class="empty">No days planned yet.</p>`}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}<button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
 ${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}</div>`;
  updateProgress();
+ if(t.start&&t.start<=today&&(t.end||t.start)>=today&&S.tJump!==t.id){S.tJump=t.id;const td=t.days.find(d=>d.date===today);if(td){let last=null;const go=()=>{if(last!=null&&Math.abs(scrollY-last)>4)return;tdGo(td.id);last=scrollY};[80,450,1200].forEach(ms=>setTimeout(go,ms))}}
 }
 
 /* ---------- shopping ---------- */
@@ -3502,8 +3552,10 @@ function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.queryS
 function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&getMenu().includes(h)?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip,.ledger .dhint')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){S.hidAt=Date.now();return}if(S.hidAt&&Date.now()-S.hidAt>10*60e3&&S.view==='travel'){S.tJump=null;S.ready&&render()}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
+addEventListener('hashchange',()=>{if(!/travel/.test(location.hash))S.tJump=null});
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){if(a.getAttribute('href')==='#travel')S.tmode='next';S.trip=null;S.tk=null;S.lsel={};render()}});
 [].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
@@ -3841,8 +3893,16 @@ document.addEventListener('click',e=>{
  case'days-fill':{for(let d=t.start;d<=t.end&&t.days.length<60;d=addDays(d,1))t.days.push({id:uid(),date:d,place:'',am:[],pm:[]});save('planner/trips');render();break}
  case'tm-ed':S.tmEd={day:b.dataset.day,k:b.dataset.k};render();{const f=document.querySelector('form.tmed input[name=v]');f&&f.focus({preventScroll:true})}break;
  case'tm-x':S.tmEd=null;render();break;
+ case'tm-pick':{const tt=tripById(b.dataset.trip),d=tt&&tt.days.find(x=>x.id===b.dataset.day),x=tt&&(tt.saved||[]).find(y=>y.id===b.dataset.sid);if(d&&x)tmPick(tt,d,b.dataset.k,x);break}
+ case'tfi-open':S.tfi={day:b.dataset.day,slot:b.dataset.slot};render();break;
+ case'tfi-x':S.tfi=null;render();break;
+ case'tfi-pick':{const x=t&&(t.saved||[]).find(y=>y.id===b.dataset.sid),day=t&&t.days.find(d=>d.id===b.dataset.day),slot=b.dataset.slot;if(!x||!day)return;
+  const m={id:uid(),t:x.t,d:!!x.d,ti:x.id};(day[slot]=day[slot]||[]).push(m);x.plan={day:day.id,slot,iid:m.id};if(!tfiPool(t).length)S.tfi=null;save('planner/trips');render();break}
+ case'td-go':tdGo(b.dataset.day,true);break;
+ case'ai-find':if(t)tCopy(tPromptFind(t),'Prompt copied. Paste it into your AI, then paste its list into Ideas.');break;
+ case'ai-plan':if(t){tCopy(tPromptPlan(t),'Prompt copied. Paste it into your AI, then paste its plan here.');if(!(S.ppaste&&S.ppaste.trip===t.id)){S.ppaste={trip:t.id};S.ppHtml='';render()}}break;
  case'tm-paste':{const f=b.form;navigator.clipboard.readText().then(x=>{x=String(x||'').trim();if(!x){toast('Nothing to paste yet. Copy a link first.');return}f.v.value=x;tmSave(f)},()=>{f.v.focus();toast('Long-press the box and choose Paste')});break}
- case'tm-del':{const tt=tripById(b.dataset.trip),d=tt&&tt.days.find(x=>x.id===b.dataset.day);if(!d||!d.meals)return;const k=b.dataset.k,old=d.meals[k];delete d.meals[k];S.tmEd=null;save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{d.meals=d.meals||{};d.meals[k]=old;save('planner/trips');render()}});break}
+ case'tm-del':{const tt=tripById(b.dataset.trip),d=tt&&tt.days.find(x=>x.id===b.dataset.day);if(!d||!d.meals)return;const k=b.dataset.k,old=d.meals[k];delete d.meals[k];if(old&&old.ti){const x=(tt.saved||[]).find(y=>y.id===old.ti);if(x)delete x.meal}S.tmEd=null;save('planner/trips');render();toast('Removed',{label:'Undo',fn:()=>{d.meals=d.meals||{};d.meals[k]=old;save('planner/trips');render()}});break}
  case'day-del':{const i=t.days.findIndex(x=>x.id===b.dataset.day);if(i<0)return;const[x]=t.days.splice(i,1);save('planner/trips');render();
   toast(`Removed ${dayLabel(x.date)||'the day'}`,{label:'Undo',fn:()=>{t.days.splice(i,0,x);save('planner/trips');render()}});break}
  case'note-keep':keepNote();break;
@@ -3880,7 +3940,11 @@ function tiGuess(t,fb){t=String(t||'').toLowerCase();
  if(/\b(?:eat|food|lunch|dinner|breakfast|brunch|cafe|café|coffee|restaurant|bakery|doughnuts?|donuts?|malasadas?|poke|ramen|shave ice|shrimp|tacos?|pizza|sushi|bbq|dessert|ice cream|brewery|plate lunch|musubi|acai|açaí|noodles?|dumplings?|pho|bibimbap|kalguksu|tteokbokki|street food|food truck|happy hour)\b/.test(t))return 'eat';
  if(/\b(?:beach|temple|park|museum|falls|waterfall|lookout|viewpoint|valley|tower|palace|gardens?|bay|island|lighthouse|castle|cathedral|church|village|market|harbou?r|monument|memorial|crater|volcano|mountain|lake|pier|zoo|aquarium|gallery|street|shrine|square|bridge|old town|blowhole)\b/.test(t))return 'see';
  return fb}
-function tiAdd(tid){const t=tripById(tid),n=$('#tinew');if(!t||!n)return;const rows=ltParse(n.value);if(!rows.length){n.focus();return}const L=t.saved||(t.saved=[]);const multi=rows.length>1,kk=S.tiKind||'do';rows.forEach(r=>L.push({id:uid(),t:r.t,d:r.d,k:multi?tiGuess(r.t,kk):kk}));save('planner/trips');render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#tinew');m&&m.focus({preventScroll:true})}
+function tiAdd(tid){const t=tripById(tid),n=$('#tinew');if(!t||!n)return;const rows=ltParse(n.value);if(!rows.length){n.focus();return}const L=t.saved||(t.saved=[]);const multi=rows.length>1,kk=S.tiKind||'do';const KH={eat:'eat',food:'eat',restaurants:'eat',dining:'eat',see:'see',sights:'see',places:'see','places to see':'see',do:'do','things to do':'do',activities:'do',book:'book','to book':'book',reservations:'book'};let cur=null,cnt=0;
+ rows.forEach(r=>{let x=r.t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,(m0,a,u)=>/^(map|maps|google maps|link|website|site|here|menu|directions|more)$/i.test(a.trim())?u:`${a} ${u}`).replace(/\*\*|__/g,'').trim();const h=x.replace(/^#+\s*/,'').replace(/[:：]\s*$/,'').trim().toLowerCase();
+  if(KH[h]&&(/^#/.test(x)||/[:：]\s*$/.test(x)||h.length>4)){cur=KH[h];return}
+  let k=null;const m=x.match(/^(eat|see|do|book)\s*[:：–—-]\s*/i);if(m){k=m[1].toLowerCase();x=x.slice(m[0].length).trim()}if(!x)return;
+  L.push({id:uid(),t:x,d:r.d,k:k||cur||(multi?tiGuess(x,kk):kk)});cnt++});save('planner/trips');render();if(cnt>1)toast(`Added ${cnt}`);const m=$('#tinew');m&&m.focus({preventScroll:true})}
 document.addEventListener('keydown',e=>{const n=e.target;if(n.id==='tinew'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();const f=n.closest('form');f&&tiAdd(f.dataset.trip);return}
  if(n.dataset&&n.dataset.tie){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();n.dataset.done=1;tiRename(n.dataset.tie,n.value)}else if(e.key==='Escape'){n.dataset.done=1;S.tiEdit=null;render()}}});
 document.addEventListener('paste',e=>{if(e.target.id!=='pptext')return;const h=e.clipboardData&&e.clipboardData.getData('text/html');S.ppHtml=h&&/<table|<li|<br/i.test(h)?h:''});
