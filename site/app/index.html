@@ -812,6 +812,11 @@ dialog .fld{margin-bottom:12px}
 .tiedrow{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:flex-end}.tiedtm{flex:0 0 130px}.tmealc{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0}
 .tiedb{display:flex;gap:8px;margin-top:4px}
 .tipick #titm{font:14px 'Figtree',sans-serif;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);color:var(--ink);min-height:0}
+
+.itin .tday li.it>.row{flex-wrap:wrap;align-items:flex-start}.itin .tday li.it>.row>.txt{flex:1 1 calc(100% - 90px);min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.itin .tday li.it>.row>.ilink{order:5;margin:0 0 4px 18px;max-width:calc(100% - 18px)}.itin .tday li.it>.row>.grip{margin-top:3px}.itin .tday li.it>.row>.tied,.itin .tday li.it>.row>.more{margin-top:-3px}
+.tday li.it .timeta{margin:0 0 3px;white-space:nowrap}.tday li.it .timeta i{white-space:nowrap}.tday li.it .hl{overflow-wrap:anywhere}
+.tday li.it>.ilink{align-self:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* meals per trip day */
 
 .itin .tday .tmeals{grid-column:2/-1;border-top:1px solid var(--line);padding:10px 16px;background:var(--bg)}
@@ -1411,7 +1416,7 @@ const colShort=c=>colFull(c).replace(/\s*\(.*\)\s*$/,'')||colFull(c);
 const colHead=c=>{const f=colFull(c),m=f.match(/^(.*?)\s*\((.*)\)\s*$/);return m?`${esc(m[1])} <small>${esc(m[2])}</small>`:esc(f)};
 const tm12=v=>{if(!v)return'';let[h,m]=v.split(':').map(Number);const ap=h>=12?'pm':'am';h=h%12||12;return m?`${h}:${String(m).padStart(2,'0')} ${ap}`:`${h} ${ap}`};
 const URLRE=/(?<![@\w.])((?:https?:\/\/)[^\s<>()]+|(?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|co|io|app|me|kr|jp|us|ca|uk|au|nz|fr|de|it|es|travel|info|biz|gov|edu|tv|ly|gl|gg|ai|link|page|site)(?:\/[^\s<>()]*)?)(?![\w@])/gi;
-function lsplit(t){t=String(t||'');const links=[];const rest=t.replace(URLRE,(m0,_,off)=>{const tail=(m0.match(/[.,;:!?)\]]+$/)||[''])[0],u=m0.slice(0,m0.length-tail.length);const href=/^https?:/i.test(u)?u:'https://'+u;let host=href.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];if((/(^|\.)google\.[a-z.]+$/i.test(host)&&/\/maps/i.test(href))||/maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com/i.test(href))host='Map';links.push({href,host});const atEnd=!t.slice(off+m0.length).trim();return atEnd?' ':host+tail}).replace(/\s+/g,' ').replace(/[\s:–\-|,·]+$/,'').trim();return {text:rest||(links[0]?links[0].host:t),links}}
+function lsplit(t){t=String(t||'');const links=[];const rest=t.replace(URLRE,(m0,_,off)=>{const tail=(m0.match(/[.,;:!?)\]]+$/)||[''])[0],u=m0.slice(0,m0.length-tail.length);const href=/^https?:/i.test(u)?u:'https://'+u;let host=href.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];if((/(^|\.)google\.[a-z.]+$/i.test(host)&&/\/maps/i.test(href))||/maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com/i.test(href))host='Map';const nz=x=>x.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/+$/,'').toLowerCase();if(!links.some(l=>nz(l.href)===nz(href)))links.push({href,host});const atEnd=!t.slice(off+m0.length).trim();return atEnd?' ':host+tail}).replace(/\s+/g,' ').replace(/[\s:–\-|,·]+$/,'').trim();return {text:rest||(links[0]?links[0].host:t),links}}
 const ltxt=t=>esc(lsplit(t).text);
 const llinks=t=>lsplit(t).links.map(l=>`<a class="ilink" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.href)}">${esc(l.host)}<span aria-hidden="true">↗</span></a>`).join('');
 const LKIND={stay:{n:'Stay',ic:'home'},flight:{n:'Flight',ic:'plane'},car:{n:'Car',ic:'car'},do:{n:'Tickets',ic:'tag'},link:{n:'Link',ic:'list'}};
@@ -4001,7 +4006,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('tiedf'))return;e.preventDefault();const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f.dataset.day);if(!d)return;let slot=f.dataset.slot;const it=(d[slot]||[]).find(x=>x.id===f.dataset.id);if(!it)return;
- const raw=f.url.value.trim(),u=raw?linkUrl(raw):'';if(raw&&!u){toast('That doesn\u2019t look like a link');f.url.focus();return}const nm=f.nm.value.trim()||mealGuess(u);if(!nm&&!u){f.nm.focus();return}
+ let nm0=f.nm.value.trim(),raw=f.url.value.trim();const nl=lsplit(nm0);if(nl.links.length){if(!raw)raw=nl.links[0].href;nm0=nl.text===nl.links[0].host?'':nl.text}const u=raw?linkUrl(raw):'';if(raw&&!u){toast('That doesn\u2019t look like a link');f.url.focus();return}const nm=nm0||mealGuess(u);if(!nm&&!u){f.nm.focus();return}
  it.t=[nm,u].filter(Boolean).join(' ');for(const k of['tm','meal','note']){const v=f[k].value.trim();if(v)it[k]=v;else delete it[k]}
  const want=it.meal==='d'?'pm':(it.meal==='b'||it.meal==='l')?'am':slot;tiPlace(t,d,want,it);if(want!==slot){const A=d[slot],i=A.indexOf(it);if(i>=0)A.splice(i,1)}
  const x=it.ti&&(t.saved||[]).find(y=>y.id===it.ti);S.tiEd=null;save('planner/trips');render();toast(want!==slot?`Saved and moved to ${want==='pm'?'Evening':'Daytime'}`:'Saved')});
