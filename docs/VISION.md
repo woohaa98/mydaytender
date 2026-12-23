@@ -138,6 +138,16 @@ Users should retain ownership and control of their personal information.
 
 AI, if introduced later, should support the user's intentions rather than dictate priorities, evaluate performance, or make decisions on their behalf.
 
+## Your AI plans, Daytender remembers
+
+Most people now think things through with their favorite AI: researching before a trip, rearranging a day on the spot, comparing options. Daytender should not compete with that. It is the calm place that holds what you have decided, a picture of your own mind space.
+
+- The key moments are the hand-offs: sending your current plan to your AI, and bringing its answer back.
+- Every planning area should offer **Copy for AI** (the plan as it stands, so the AI starts from what is real) and **Paste from AI** (anything it gives back: a full plan, a small tweak, a list of places, a confirmation email).
+- A paste updates what is already there instead of adding duplicates, and shows the changes for a quick confirm before anything is saved. Nothing is removed without asking.
+- Editing by hand stays light: highlight what is done, fix a word, reorder. Bigger thinking happens with the AI.
+- If an AI already does something well, do not rebuild it in the app. Make the hand-off smooth instead.
+
 ## Feature decision framework
 
 Before proposing or implementing any new feature, evaluate it against the following questions:
@@ -149,6 +159,7 @@ Before proposing or implementing any new feature, evaluate it against the follow
 5. Does it increase flexibility without increasing complexity?
 6. Can it remain optional for users who do not need it?
 7. Does it reinforce Daytender's differentiation from existing products?
+8. Could the person's own AI do this part better? If so, make the hand-off smooth rather than building it.
 
 If a feature does not clearly improve the experience, do not implement it simply because competitors offer it.
 
