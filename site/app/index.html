@@ -1536,7 +1536,8 @@ function paRead(t,text,html){
  // 1. a day-by-day plan
  const r=readPlan(html,text,t.start||(t.month?t.month+'-01':''));let fl0=null;try{fl0=readFlights(text,today)}catch(e){}
  const isFl=fl0&&(fl0.go||fl0.back)&&r.days.length<2&&!/\|.*\|/.test(text);
- if(r.days.length&&!isFl){const all=d=>[...(d.am||[]).map(y=>({y,slot:'am'})),...(d.pm||[]).map(y=>({y,slot:'pm'}))];
+ const bookish=/confirm|ticket|reservation|booking|order|receipt|payment|total|passenger|guest|e-?ticket|voucher/i.test(text),tableish=/\|.*\|/.test(text)||/<table/i.test(html||'');
+ if(r.days.length&&!isFl&&!(bookish&&!tableish&&r.days.length<2)){const all=d=>[...(d.am||[]).map(y=>({y,slot:'am'})),...(d.pm||[]).map(y=>({y,slot:'pm'}))];
   const pdays=r.days.map(o=>{const dd=ppDate(t,o.date);const ex=dd?t.days.find(d=>d.date===dd):(typeof o.date==='object'?t.days[o.date.n-1]:null);return {o,dd,ex}});
   const covered=new Set(pdays.filter(p=>p.ex).map(p=>p.ex.id)),used=new Set();
   const index=[];t.days.forEach(d=>all(d).forEach(({y,slot})=>index.push({d,y,slot,k:paKey(y.t)})));
@@ -1572,9 +1573,10 @@ function paRead(t,text,html){
   add('Plan · on those days',{tag:'new',t:`${fmtLong(din)}${tin?` · ${tm12(tin)}`:''} · Check in`,fn:()=>{const d=paDayFor(t,din);tiPlace(t,d,'pm',{id:uid(),d:false,t:`Check in: ${name}`,...(tin?{tm:tin}:{})})}});
   return {kind:'stay',label:'Looks like a place to stay',G}}
  const cfm=(String(text).match(/\b(?:confirmation|conf\.|booking|reservation|order|ticket|reference|ref\.)(?![a-z])\s*(?:number|no\.?|#|code|id)?\s*[:#]?\s*((?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{4,})\b/i)||[])[1]||'';
+ const tot=((String(text).match(/\b(?:total|amount paid|paid)\b[^\n$]*\n?\s*(\$\s?[\d,]+(?:\.\d{2})?)/i)||[])[1]||'').replace(/\s/g,'');
  const rd=paDate(text,t);
  if(rd&&/reserv|booking|booked|confirm|ticket|table for|party of/i.test(text)){const tm=paTime(text),at=String(text).match(/(?:reservation|table|booking)\s+(?:for\s+\d+\s+)?at\s+([A-Z][^\n,.;]{2,40})/),nm=at?at[1].trim():name;
-  add('Plan · '+fmtLong(rd),{tag:'new',t:`${tm?tm12(tm)+' · ':''}${nm}`,sub:`Booked${cfm?` · confirmation ${cfm}`:''}`,fn:()=>{const d=paDayFor(t,rd);tiPlace(t,d,tm&&+tm.slice(0,2)>=16?'pm':'am',{id:uid(),d:false,t:nm+(urls[0]?' '+urls[0]:''),note:`Booked${cfm?` · confirmation ${cfm}`:''}`,...(tm?{tm}:{})})}});
+  add('Plan · '+fmtLong(rd),{tag:'new',t:`${tm?tm12(tm)+' · ':''}${nm}`,sub:`Booked${cfm?` · confirmation ${cfm}`:''}${tot?` · ${tot}`:''}`,fn:()=>{const d=paDayFor(t,rd);tiPlace(t,d,tm&&+tm.slice(0,2)>=16?'pm':'am',{id:uid(),d:false,t:nm+(urls[0]?' '+urls[0]:''),note:`Booked${cfm?` · confirmation ${cfm}`:''}${tot?` · ${tot}`:''}`,...(tm?{tm}:{})})}});
   return {kind:'res',label:'Looks like a reservation',G}}
  // 5. just links
  if(urls.length&&lines.every(l=>/^\S*https?:\/\/\S+$/.test(l)||l.length<4)){urls.forEach(u=>{if(!tripLinks(t).some(x=>x.url===u))add('Essentials · Booking links',{tag:'new',t:lkName(u),sub:lkHost(u),fn:()=>tripLinks(t).push({id:uid(),url:u,label:'',k:lkGuess(u)})})});
