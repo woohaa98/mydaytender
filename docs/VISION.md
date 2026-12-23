@@ -142,8 +142,8 @@ AI, if introduced later, should support the user's intentions rather than dictat
 
 Most people now think things through with their favorite AI: researching before a trip, rearranging a day on the spot, comparing options. Daytender should not compete with that. It is the calm place that holds what you have decided, a picture of your own mind space.
 
-- The key moments are the hand-offs: sending your current plan to your AI, and bringing its answer back.
-- Every planning area should offer **Copy for AI** (the plan as it stands, so the AI starts from what is real) and **Paste from AI** (anything it gives back: a full plan, a small tweak, a list of places, a confirmation email).
+- The key moments are the hand-offs: sending your current plan to your AI, and bringing back its answer or anything else you've been sent, like a booking email.
+- Every planning area should offer **Copy for AI** (the plan as it stands, so the AI starts from what is real) and **Paste anything** (whatever the person has: a plan or tweak from their AI, a booking or confirmation email, a list of places, a link). The app works out where each piece belongs.
 - A paste updates what is already there instead of adding duplicates, and shows the changes for a quick confirm before anything is saved. Nothing is removed without asking.
 - Editing by hand stays light: highlight what is done, fix a word, reorder. Bigger thinking happens with the AI.
 - If an AI already does something well, do not rebuild it in the app. Make the hand-off smooth instead.
