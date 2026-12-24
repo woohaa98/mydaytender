@@ -168,6 +168,48 @@ body{padding-bottom:72px}
 .mlist .txt{min-height:48px;font-size:17px}
 .mmeta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .mlist .ic{opacity:.5}.mlist .it:hover .ic{opacity:1}
+/* reflections: how your days felt */
+.drefl{grid-column:1/-1;flex:1 1 100%;border-top:1px solid var(--line);padding:12px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit;border-left:0;border-right:0;border-bottom:0;width:100%}
+.drefl:hover{background:color-mix(in srgb,var(--acc) 3%,var(--card))}
+.drh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rlab{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.rlab svg{width:13px;height:13px}
+.rws{display:flex;flex-wrap:wrap;gap:4px}.rw{font-size:12.5px;color:var(--acc);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));padding:1px 9px;border-radius:99px;background:var(--card)}
+.rtx{margin:0;font:400 16px/1.55 var(--serif);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.rg{margin:0;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink)}.rg svg{width:14px;height:14px;color:var(--acc);flex:none}
+.drefl.ask{flex-direction:row;align-items:center;gap:8px;padding:10px 16px;font:italic 400 16px/1.3 var(--serif);color:var(--mut)}
+.drefl.ask:hover{color:var(--acc)}
+.rform{display:flex;flex-direction:column;gap:12px}
+.rform textarea.rt{font:400 17px/1.55 var(--serif);min-height:96px;border:0;background:none;padding:0;resize:vertical;color:var(--ink)}
+.rform textarea.rt:focus{outline:none}
+.rform .rq{margin:0;font-size:13px;color:var(--mut)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font:14px 'Figtree','IBM Plex Sans KR',sans-serif;cursor:pointer}
+.rchip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.rchips .fadd{width:8em}
+.rgl{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:12px}.rgl svg{width:15px;height:15px;color:var(--acc);flex:none}
+.rgl input{flex:1;border:0;background:none;font:15px 'Figtree','IBM Plex Sans KR',sans-serif;color:var(--ink);padding:4px 0}.rgl input:focus{outline:none}
+.rfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.rfoot .rlab{font-size:13px}.rbtns{display:flex;gap:12px;align-items:center}
+.rnow{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;margin:0 0 14px}
+.rnow h3{margin:0 0 4px;font:400 26px/1.15 var(--serif)}
+dialog#rdlg{width:min(560px,94vw)}dialog#rdlg h3{margin:0 0 10px;font:400 24px/1.2 var(--serif)}
+dialog#rjd{width:min(640px,94vw);max-height:88vh}
+.rlist{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto}
+.rcard{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;cursor:pointer}
+.rcard:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.rcard .rd{font-size:13px;color:var(--mut)}
+.rago{border:1px dashed var(--line);border-radius:20px;padding:14px 20px;position:relative;display:flex;flex-direction:column;gap:4px}
+.rago .mhide{position:absolute;top:8px;right:8px}
+.rtop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:space-between;max-width:720px;margin:6px auto 14px}
+.rtop .fld{margin:0}
+.rempty{max-width:720px;margin:10px auto;color:var(--mut);font-size:15px}
+.rjday{padding:14px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}.rjday:last-child{border-bottom:0}
+.rjday h4{margin:0;font:500 18px/1.2 var(--serif)}.rjit{display:flex;flex-wrap:wrap;gap:6px}
+.tjc{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;cursor:pointer;margin:4px 0 8px}
+.tjc b{display:block;font:400 19px/1.2 var(--serif)}.tjc small{color:var(--mut);font-size:14px}
+.grefl{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--acc)}
+.glegend .grl{display:inline-block;width:6px;height:6px;border-radius:50%;border:1.5px solid var(--acc);margin-right:6px;vertical-align:1px}
+@media(max-width:760px){.grefl{top:5px;right:5px}.drefl{margin:4px 0 0}}
 /* diary + lists */
 .dentry{border:1px solid var(--line);border-radius:22px;padding:22px 24px;margin:16px 0;background:linear-gradient(160deg,color-mix(in srgb,var(--mc,var(--line)) 16%,var(--bg)) 0%,var(--bg) 55%);transition:background .4s}
 .dentry.now{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));box-shadow:0 10px 30px -18px color-mix(in srgb,var(--acc) 55%,transparent);padding:26px 28px}
@@ -1988,18 +2030,19 @@ function renderMonth(){
  if(!cache[lpath('projects')]&&!S.pjLoad&&getMenu().includes('projects')){S.pjLoad=true;load(lpath('projects'),{items:[]}).then(()=>S.view==='month'&&render())}
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
- prjMaterialize(k,doc);
+ prjMaterialize(k,doc);mDiary(k);
  $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>${mottoOf()?`<p class="gmotto">“${esc(mottoOf())}”</p>`:''}`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button></span>${S.mview==='grid'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
+<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'&&S.mview!=='refl'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button><button type="button" data-act="mview" data-v="refl" aria-pressed="${S.mview==='refl'}">Reflections</button></span>${S.mview==='grid'||S.mview==='refl'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
+ if(S.mview==='refl')return renderRefl(k,y,m);
  if(S.mview==='grid'){$('#view').innerHTML=(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
   const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
   const at=`data-scope="m" data-key="${date}"`;
-  rows+=(date===today?(ks||'')+(k===today.slice(0,7)?daysHint(doc):''):'')+`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}</section>`;
+  rows+=(date===today?(ks||'')+(k===today.slice(0,7)?daysHint(doc)+rNowHTML():''):'')+`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}${rStrip(date)}</section>`;
  }
  $('#view').innerHTML=`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
  updateProgress();
@@ -2240,7 +2283,7 @@ function renderTrip(t){
  if(tripMealsMigrate(t))save('planner/trips');
  const at=d=>`data-scope="t" data-trip="${esc(t.id)}" data-key="${esc(d.id)}"`;
  const days=t.days.map((d,i)=>{const x=d.date?parse(d.date):null,dow=x?x.getDay():-1;return `<section class="day tday${dow===0||dow===6?' we':''}${d.date===today?' today':''}" id="td-${esc(d.id)}"><div class="dl"><span class="tdx">Day ${i+1}</span><label class="tdate" title="Change date">${x?`<b>${x.getDate()}</b><span><em>${MN[x.getMonth()].slice(0,3)}</em>${WD[dow]}</span>`:'<span><em>Pick</em>a date</span>'}<input type="date" data-dayf="date" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" value="${esc(d.date)}" aria-label="Date for day ${i+1}"></label><button class="tdel" data-act="day-del" data-day="${esc(d.id)}" aria-label="Remove day ${i+1}">Remove</button></div>
-<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${tcell(cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"'),t,d,'am')}${tcell(cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"'),t,d,'pm')}</section>`}).join('');
+<div class="cell place" data-l="Place"><span class="tpin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><textarea rows="1" class="tplace" data-dayf="place" data-trip="${esc(t.id)}" data-day="${esc(d.id)}" placeholder="Where" aria-label="Place">${esc(d.place)}</textarea><div class="tgw">${d.pic?dpicHTML(t,d):''}${tgoHTML(t,d)}${d.pic?'':`<button type="button" class="tgo dpadd" data-act="dp-open" data-day="${esc(d.id)}">+ Photo</button>`}</div>${d.pic?'':dpicHTML(t,d)}</div>${tcell(cellHTML(at(d),'am',d.am,'Daytime').replace('<div class="cell"','<div class="cell tam"'),t,d,'am')}${tcell(cellHTML(at(d),'pm',d.pm,'Evening').replace('<div class="cell"','<div class="cell tpm"'),t,d,'pm')}${d.date?rStrip(d.date,1):''}</section>`}).join('');
  S.share={subject:`Trip plan: ${t.name}${rangeText(t)?` (${rangeText(t)})`:''}`,body:tripText(t)};
  const tab=ttabOf(t),io=ideasOn(t),tb=(k,n)=>`<button role="tab" class="ttab${tab===k?' on':''}" aria-selected="${tab===k}" data-act="ttab" data-k="${k}">${n}</button>`;
  const chips=[!t.who&&S.essWho!==t.id?`<button class="echip" data-act="ess-who">+ Who\u2019s going</button>`:'',!t.car&&(S.tdet||{})[t.id]!=='car'?`<button class="echip" data-act="tdet" data-k="car" data-trip="${esc(t.id)}">+ Car</button>`:'',!tripLinks(t).length&&S.essLk!==t.id?`<button class="echip" data-act="ess-lk">+ Booking link</button>`:'',!t.pack&&!(S.pkShow||{})[t.id]&&pkRelevant(t)?`<button class="echip" data-act="pk-show">+ Packing list</button>`:''].filter(Boolean).join('');
@@ -2252,7 +2295,7 @@ ${t.days.some(d=>(d.am||[]).length||(d.pm||[]).length)?'':`<button class="enext"
 ${io?'':`<div class="eideas"><b>Like to research first?</b><span>Turn on Ideas to collect places, food and things to do, then move them onto your days.</span><button class="lnk" data-act="ideas-on">Turn on Ideas</button></div>`}
 <div class="tacts"><button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
 ${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}`;
- const plan=`${!t.days.length?`<div class="pempty"><p>No days yet. Paste a plan from your AI or an email, or add days yourself.</p></div>`:''}${t.days.length>1?`<nav class="tdstrip" aria-label="Jump to a day">${t.days.map((d,i)=>{const x=d.date?parse(d.date):null,on=d.date===today;return `<button type="button" class="tdsc${on?' on':''}${d.date&&d.date<today?' past':''}" data-act="td-go" data-day="${esc(d.id)}">${on?'Today':`Day ${i+1}`}${x?`<small>${MS[x.getMonth()]} ${x.getDate()}</small>`:''}</button>`}).join('')}</nav>`:''}${t.days.length?`<div class="itin">${days}</div>`:''}
+ const plan=`${!t.days.length?`<div class="pempty"><p>No days yet. Paste a plan from your AI or an email, or add days yourself.</p></div>`:''}${t.days.length>1?`<nav class="tdstrip" aria-label="Jump to a day">${t.days.map((d,i)=>{const x=d.date?parse(d.date):null,on=d.date===today;return `<button type="button" class="tdsc${on?' on':''}${d.date&&d.date<today?' past':''}" data-act="td-go" data-day="${esc(d.id)}">${on?'Today':`Day ${i+1}`}${x?`<small>${MS[x.getMonth()]} ${x.getDate()}</small>`:''}</button>`}).join('')}</nav>`:''}${t.days.length?`<div class="itin">${days}</div>`:''}${t.days.some(d=>d.date&&d.date<=today&&rOf(d.date))?`<button type="button" class="tjc" data-act="tj-open"><span><b>Your ${esc(t.name||'trip')} journal</b><small>Each day's plan with how it felt, start to finish.</small></span><span aria-hidden="true">›</span></button>`:''}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}</div>`;
  const ideas=`${tideasHTML(t,'ideas')}<p class="ioff"><button class="lnk" data-act="ideas-off">Hide the Ideas tab</button></p>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
@@ -2702,7 +2745,7 @@ const dayNum=s=>Math.floor(parse(s)/864e5);
 const MOODS=[[1,'Heavy','#8f9fbd'],[2,'Low','#b3c2d3'],[3,'Steady','#ddd3bb'],[4,'Good','#b8d69a'],[5,'Bright','#e3ea6f']];
 const FEELS=['calm','grateful','hopeful','content','joyful','proud','loved','tired','anxious','sad','frustrated','overwhelmed','lonely','restless'];
 const moodOf=v=>MOODS.find(m=>m[0]===v);
-const dHas=e=>e&&((e.t||'').trim()||e.mood||(e.feel||[]).length);
+const dHas=e=>e&&((e.t||'').trim()||e.mood||(e.feel||[]).length||(e.g||'').trim());
 function moodHTML(dd,e){e=e||{};const fe=e.feel||[],extra=fe.filter(f=>!FEELS.includes(f));
  return `<div class="dmood"><p class="dq">How are you, right now?</p><div class="mrow" role="group" aria-label="Mood">${MOODS.map(([v,n,c])=>`<button type="button" class="mdot${e.mood===v?' on':''}" data-act="d-mood" data-dd="${dd}" data-v="${v}" aria-pressed="${e.mood===v}" style="--mc:${c}"><i></i><span>${n}</span></button>`).join('')}</div>
 <div class="dfrow" role="group" aria-label="Feelings">${[...FEELS,...extra].map(f=>`<button type="button" class="fchip${fe.includes(f)?' on':''}" data-act="d-feel" data-dd="${dd}" data-w="${esc(f)}" aria-pressed="${fe.includes(f)}">${esc(f)}</button>`).join('')}<input class="fadd" data-feeladd="${dd}" placeholder="+ your own word" aria-label="Add your own feeling"></div></div>`}
@@ -2710,6 +2753,45 @@ function moodBlock(dd,e){e=e||{};const sel=e.mood||(e.feel||[]).length;
  if(sel&&S.dfeel!==dd)return `<div class="dmood done" data-mb="${dd}">${moodTags(e)}<button class="lnk" data-act="d-feelopen" data-dd="${dd}">Change</button></div>`;
  return moodHTML(dd,e).replace(/<\/div><\/div>$/,`</div>${sel?`<button class="btn ghost dmdone" data-act="d-feelopen" data-dd="${dd}">Done</button>`:''}</div>`)}
 function moodTags(e){const m=e&&moodOf(e.mood),fe=(e&&e.feel)||[];if(!m&&!fe.length)return'';return `<p class="dtags">${m?`<span class="mtag" style="--mc:${m[2]}"><i></i>${m[1]}</span>`:''}${fe.map(f=>`<span class="ftag">${esc(f)}</span>`).join('')}</p>`}
+/* ---------- reflections ---------- */
+const rLab=d=>{const x=parse(d);return `${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()]}, ${MN[x.getMonth()]} ${x.getDate()}${d.slice(0,4)!==today.slice(0,4)?', '+d.slice(0,4):''}`};
+const RW=['calm','full','grateful','tired','tender','restless','hopeful','joyful','sad','anxious'];
+const ILOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const ILEAF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg>';
+function rDoc(date){const k=date.slice(0,7),p=dpath(k);if(!cache[p]&&!S['dl'+k]){S['dl'+k]=1;load(p,{entries:{}}).then(()=>{if(S.view==='month'||S.view==='travel')render()})}return cache[p]}
+function rOf(date){const D=rDoc(date),e=D&&(D.entries||{})[date.slice(8)];return e&&rHas(e)?e:null}
+const rHas=e=>e&&((e.t||'').trim()||(e.feel||[]).length||(e.g||'').trim()||e.mood);
+const rWords=e=>{const f=(e.feel||[]).slice();if(!f.length&&e.mood){const m=moodOf(e.mood);if(m)f.push(m[1].toLowerCase())}return f};
+function rShow(e,lock){const w=rWords(e);return `<span class="drh">${lock?`<span class="rlab">${ILOCK}How it felt</span>`:'<span></span>'}${w.length?`<span class="rws">${w.map(x=>`<span class="rw">${esc(x)}</span>`).join('')}</span>`:''}</span>${(e.t||'').trim()?`<p class="rtx">${esc(e.t.trim())}</p>`:''}${(e.g||'').trim()?`<p class="rg">${ILEAF}<span>${esc(e.g.trim())}</span></p>`:''}`}
+function rForm(date,e,mode){e=e||{};const fe=e.feel||[],all=[...RW,...fe.filter(f=>!RW.includes(f))];
+ return `<div class="rform" data-rdate="${date}"><label class="sr" for="rt-${mode}">How was the day</label><textarea class="rt" id="rt-${mode}" placeholder="A sentence or two, or just a word.">${esc(e.t||'')}</textarea>
+<div><p class="rq">A word for the day, if one fits</p><div class="rchips" role="group" aria-label="Words for the day">${all.map(f=>`<button type="button" class="rchip${fe.includes(f)?' on':''}" data-act="r-word" data-w="${esc(f)}" aria-pressed="${fe.includes(f)}">${esc(f)}</button>`).join('')}<input class="fadd" data-radd placeholder="+ your own" aria-label="Your own word"></div></div>
+<label class="rgl">${ILEAF}<span class="sr">One thing you're grateful for</span><input class="rgi" value="${esc(e.g||'')}" placeholder="One thing you're grateful for"></label>
+<div class="rfoot"><span class="rlab">${ILOCK}Only you can see this</span><span class="rbtns">${mode==='now'?'<button type="button" class="lnk" data-act="r-skip">Not tonight</button>':rHas(e)?'<button type="button" class="lnk" data-act="r-del">Delete</button>':''}${mode==='dlg'?'<button type="button" class="lnk" data-act="r-close">Close</button>':''}<button type="button" class="btn pri" data-act="r-keep">Keep it</button></span></div></div>`}
+function rRead(box){const date=box.dataset.rdate,words=[...box.querySelectorAll('.rchip.on')].map(b=>b.dataset.w);return {date,t:box.querySelector('.rt').value,feel:words,g:box.querySelector('.rgi').value}}
+function rSave(v){const p=dpath(v.date.slice(0,7)),D=cache[p];if(!D)return false;D.entries=D.entries||{};const dd=v.date.slice(8),x=D.entries[dd]||{};x.t=v.t;x.feel=v.feel;x.g=v.g.trim();x.at=Date.now();if(!x.feel.length)delete x.mood;if(rHas(x))D.entries[dd]=x;else delete D.entries[dd];save(p);return true}
+function rOpen(date){rDoc(date);let d=$('#rdlg');if(!d){d=document.createElement('dialog');d.id='rdlg';document.body.appendChild(d)}
+ const go=()=>{const D=cache[dpath(date.slice(0,7))];if(!D){setTimeout(go,120);return}d.innerHTML=`<h3>${esc(rLab(date))}</h3>${rForm(date,(D.entries||{})[date.slice(8)],'dlg')}`;if(!d.open)d.showModal();const t=d.querySelector('.rt');if(t&&!t.value)t.focus()};go()}
+function rEvening(){const st=cache['planner/settings']||{};return new Date().getHours()>=18&&st.rskip!==today&&!rOf(today)}
+function rStrip(date,trip){if(date>today)return '';const e=rOf(date);if(e)return `<button type="button" class="drefl" data-act="r-open" data-date="${date}" aria-label="How ${esc(rLab(date))} felt">${rShow(e,true)}</button>`;
+ if(date===today&&(trip||!rEvening()))return `<button type="button" class="drefl ask" data-act="r-open" data-date="${date}">How was today?</button>`;return ''}
+function rNowHTML(){if(S.month!==today.slice(0,7)||!rEvening())return '';const D=rDoc(today);if(!D)return '';return `<section class="rnow"><p class="klab" style="margin:0 0 2px">This evening</p><h3>How was today?</h3>${rForm(today,(D.entries||{})[today.slice(8)],'now')}</section>`}
+function rDayItems(date){const k=date.slice(0,7),doc=cache[mpath(k)];const out=[];if(doc){const day=doc.days[date.slice(8)]||{};getCols().forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.t)out.push(it)}))}
+ trips().forEach(t=>(t.days||[]).forEach(d=>{if(d.date===date)['am','pm'].forEach(sl=>(d[sl]||[]).forEach(it=>{if(it.t)out.push(it)}))}));return out}
+function rTripOn(date){const t=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start));return t?t.name:''}
+function renderRefl(k,y,m){const D=mDiary(k);if(!D){$('#view').innerHTML='<p class="loading">Opening…</p>';return}
+ const en=D.entries||{},cur=k===today.slice(0,7),days=Object.keys(en).filter(dd=>rHas(en[dd])).sort().reverse();
+ let ago='';if(cur&&mvOn('ago')){const ly=`${y-1}-${pad(m)}`,L=mDiary(ly),e=L&&(L.entries||{})[today.slice(8)];if(e&&rHas(e)&&(e.t||'').trim())ago=`<div class="rago"><button type="button" class="mhide" data-act="mv-hide" data-k="ago" aria-label="Hide this" title="Hide this">${I.del}</button><span class="rd" style="font-size:13px;color:var(--mut)">A year ago today</span><p class="rtx">${esc(e.t.trim())}</p></div>`}
+ const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date);return `<button type="button" class="rcard" data-act="r-open" data-date="${date}"><span class="drh"><span class="rd">${esc(rLab(date))}${tn?` · ${esc(tn)}`:''}</span>${rWords(en[dd]).length?`<span class="rws">${rWords(en[dd]).map(x=>`<span class="rw">${esc(x)}</span>`).join('')}</span>`:''}</span>${(en[dd].t||'').trim()?`<p class="rtx">${esc(en[dd].t.trim())}</p>`:''}${(en[dd].g||'').trim()?`<p class="rg">${ILEAF}<span>${esc(en[dd].g.trim())}</span></p>`:''}</button>`};
+ const last=new Date(y,m,0).getDate(),ask=cur&&!rHas(en[today.slice(8)])?`<button type="button" class="rcard" data-act="r-open" data-date="${today}" style="font:italic 400 18px/1.3 var(--serif);color:var(--mut)">How was today?</button>`:'';
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="rtop"><p class="mut" style="margin:0">How your days felt, in your own words. Only you can see these.</p><label class="fld"><span>Write for another day</span><input type="date" id="rpick" min="${k}-01" max="${cur?today:`${k}-${pad(last)}`}"></label></div>
+<div class="rlist">${ask}${days.map(card).join('')}${!days.length&&!ask?`<p class="rempty">Nothing written this month. When you write how a day felt, it gathers here like a journal.</p>`:''}${ago}${days.length?`<p style="text-align:center;margin:10px 0 0"><button class="btn ghost" data-act="r-ai">Copy this month for your AI</button></p>`:''}</div></div>`}
+function rMonthText(k){const D=cache[dpath(k)]||{},en=D.entries||{},[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),L=[`My ${MN[m-1]} ${y}: what I did and how it felt`,''];
+ for(let d=1;d<=n;d++){const date=`${k}-${pad(d)}`;if(date>today)break;const e=en[pad(d)],its=rDayItems(date),tn=rTripOn(date);if(!its.length&&!(e&&rHas(e)))continue;
+  L.push(`${dayLabel(date)}${tn?` (${tn})`:''}`);if(its.length)L.push('  Did or planned: '+its.map(x=>x.t+(x.d?'':' (planned)')).join('; '));if(e&&rHas(e)){const w=rWords(e);if(w.length)L.push('  Felt: '+w.join(', '));if((e.t||'').trim())L.push('  '+e.t.trim().replace(/\n+/g,' '));if((e.g||'').trim())L.push('  Grateful for: '+e.g.trim())}L.push('')}
+ L.push('Please help me reflect on this gently. What gave me energy, what felt heavy, and what I might want more of. No scores or judgments, please.');return L.join('\n')}
+function tJournal(t){const ds=(t.days||[]).filter(d=>d.date&&d.date<=today);let d=$('#rjd');if(!d){d=document.createElement('dialog');d.id='rjd';document.body.appendChild(d)}
+ d.innerHTML=`<h3 style="margin:0 0 4px;font:400 26px/1.2 var(--serif)">Your ${esc(t.name||'trip')} journal</h3><p class="mut" style="margin:0 0 6px">Each day's plan with how it felt. Only you can see your words.</p>${ds.map((x,i)=>{const its=[...(x.am||[]),...(x.pm||[])].filter(q=>q.t),e=rOf(x.date);return `<div class="rjday"><h4>Day ${t.days.indexOf(x)+1} · ${esc(rLab(x.date))}${x.place?` · ${esc(x.place)}`:''}</h4>${its.length?`<p class="rjit" style="margin:0">${its.map(q=>q.d?`<span class="hl">${esc(q.t)}</span>`:esc(q.t)).join(' · ')}</p>`:''}${e?rShow(e,false):''}</div>`}).join('')}<p style="text-align:right;margin:12px 0 0"><button class="btn" data-act="rj-close">Close</button></p>`;d.showModal()}
 function renderDiary(){
  S.dmonth=S.dmonth||today.slice(0,7);const k=S.dmonth,p=dpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your diary…</p>';load(p,{entries:{}}).then(()=>S.view==='diary'&&render());return}
@@ -3378,7 +3460,7 @@ function keepMigrate(){const st=cache['planner/settings'];if(!st)return;let ch=f
 const mottoOf=()=>((cache['planner/settings']||{}).motto||'').trim();
 /* ---------- pages menu ---------- */
 const PAGES={month:{name:'Days',about:'Your days, with everything in one place'},travel:{name:'Travel',about:'Trips, ideas, bookings and packing lists'},notes:{hidden:true,name:'Notes',about:'Little things to remember'},
- finance:{name:'Finance',about:'Monthly budget, goals and the long view'},diary:{name:'Diary',about:'A few lines of reflection each day'},
+ finance:{name:'Finance',about:'Monthly budget, goals and the long view'},diary:{hidden:true,name:'Diary',about:'A few lines of reflection each day'},
  media:{name:'Media',about:'Shows, movies and more to enjoy'},
  trackers:{name:'Trackers',about:'Hours or counts toward a goal, week by week'},
  shopping:{name:'Shopping',about:'Things to buy, this month, next month or someday'},
@@ -3410,7 +3492,7 @@ const PICONS={
 const picon=k=>PICONS[k]||(String(k).startsWith('p-')?PICONS.custom:'');
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
 function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
-const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','keep','travel','diary','words'];return [...new Set(base)].filter(k=>pageInfo(k))};
+const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','keep','travel','words'];return [...new Set(base)].filter(k=>k!=='diary'&&pageInfo(k))};
 function tabsFit(){const bar=document.querySelector('.bar'),t=$('#tabs');if(!bar||!t)return;if(innerWidth<=700){bar.classList.remove('two');return}
  bar.classList.remove('two');if(t.scrollWidth>t.clientWidth+1)bar.classList.add('two');if(typeof miniCheck==='function')miniCheck()}
 addEventListener('resize',()=>{clearTimeout(S.fitT);S.fitT=setTimeout(tabsFit,80)});
@@ -3438,10 +3520,10 @@ function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let c
   for(let i=0;i<Math.min(rd,3);i++)rbars.push('<i class="bd"></i>');for(let i=0;i<Math.min(rest-rd,3-rbars.length);i++)rbars.push('<i class="bp"></i>');
   const shownR=rbars.length,more=rest-shownR;
   const lab=`${MN[m-1]} ${d}: ${tot?`${done} done, ${plan} planned`:'nothing planned'}${trip?`, ${trip.name}`:''}`;
-  const dm=mvOn('felt')?mMood(k,dd):null,glow=!mvOn('glow')?'':done>=3?' g2':done?' g1':'';
-  cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}${glow}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${dm?`<span class="gmood" style="background:${dm[2]}" title="Felt ${esc(dm[1].toLowerCase())}"></span>`:''}${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
+  const dm=null,rf=rOf(date),glow=!mvOn('glow')?'':done>=3?' g2':done?' g1':'';
+  cells+=`<button type="button" class="gc${tot?'':' br'}${date===today?' gt':''}${glow}" data-act="mgo" data-date="${date}" aria-label="${esc(lab)}" title="${esc(names.slice(0,6).join(' · '))}"><span class="gn">${d}</span>${rf?'<span class="grefl" title="You wrote about this day"></span>':''}${dm?`<span class="gmood" style="background:${dm[2]}" title="Felt ${esc(dm[1].toLowerCase())}"></span>`:''}${trip?`<span class="gtrip" title="${esc(trip.name)}">${I.plane}</span>`:''}<span class="gb gball">${bars.join('')}</span>${tot>max?`<span class="gm gball">+${tot-max}</span>`:''}<span class="gtxt">${ms.map(x=>`<span class="gl${x.d?' d':''}">${esc(x.t)}</span>`).join('')}</span><span class="gb gbo">${rbars.join('')}</span>${more>0?`<span class="gm gmo">+${more} more</span>`:''}</button>`}
  return `<div class="wrap" style="padding-bottom:60px"><div class="grid7"><div class="gw">S</div><div class="gw">M</div><div class="gw">T</div><div class="gw">W</div><div class="gw">T</div><div class="gw">F</div><div class="gw">S</div>${cells}</div>
-<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span>${mvOn('glow')?'<span><i class="gglow"></i>A warmer glow, more lit up</span>':''}<span class="mvt">Tap a day to open it.</span></div></div>`}
+<div class="glegend"><label class="gmc">Names from <select id="gmcol">${cols.map(c=>`<option value="${esc(c.id)}"${c.id===mc?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label><span><i class="bd"></i>Done</span><span><i class="bp"></i>Planned</span><span><i class="gbr"></i>Breathing room</span><span><i class="grl"></i>You wrote about it</span>${mvOn('glow')?'<span><i class="gglow"></i>A warmer glow, more lit up</span>':''}<span class="mvt">Tap a day to open it.</span></div></div>`}
 document.addEventListener('input',e=>{if(e.target.id!=='mottof')return;cache['planner/settings'].motto=e.target.value.trim();save('planner/settings');renderBrand();tabsFit()});
 document.addEventListener('change',e=>{if(e.target.id!=='gmcol')return;const st=cache['planner/settings'];st.mcol=e.target.value;save('planner/settings');render()});
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#mmv'))return;S.mview='grid';const st=cache['planner/settings'];if(st){st.mview='grid';save('planner/settings')}render();scrollTo(0,0)});
@@ -3691,7 +3773,7 @@ function monthTop(k,doc,y,m,n){mDiary(k);const D=cache[dpath(k)],ents=(D&&D.entr
 ${any?`<div class="mrib" role="img" aria-label="Moods from your diary, day by day">${moods.map((x,i)=>`<i title="${MN[m-1]} ${i+1}${x?`: ${x[1]}`:''}"${x?` style="background:${x[2]}"`:''}></i>`).join('')}${Array.from({length:n-cap},()=>'<i class="fut"></i>').join('')}</div>`:`<p class="mfe">When you pick a mood in your Diary, each day shows here as a soft color, so you can see the rhythm of your month.</p>`}</div>`;
  const intent=`<div class="mint"><button type="button" class="mhide" data-act="mv-hide" data-k="int" aria-label="Hide this" title="Hide this">${I.del}</button><span class="klab">${past?'This month I wanted to feel':'This month, I’d like to feel'}</span><input id="mintent" data-k="${k}" value="${esc(doc.intent||'')}" placeholder="${past?'No intention was set':'Rested, present, a little braver…'}" aria-label="Intention for this month"${past&&!doc.intent?' readonly':''}></div>`;
  const back=mvOn('back')&&(past||(cur&&+today.slice(8)>=25))?lookBack(k,doc,y,m,n,ents):'';
- const showI=mvOn('int')&&!back,showF=mvOn('felt');if(!back&&!showI&&!showF)return '';
+ const showI=mvOn('int')&&!back,showF=false;if(!back&&!showI&&!showF)return '';
  return `<div class="wrap mtop">${back}${showI||showF?`<div class="mtopc${showI&&showF?'':' one'}">${showI?intent:''}${showF?ribbon:''}</div>`:''}</div>`}
 function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
  const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit)];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);const picks=[...new Set(pick)];
@@ -3712,8 +3794,8 @@ document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
  const doc=cache[mpath(S.month)],has=(doc&&Object.values(doc.days||{}).some(d=>Object.values(d||{}).some(a=>Array.isArray(a)&&a.length)))||((cache['planner/trips']||{}).list||[]).length||((cache['planner/notes']||{}).list||[]).length;
  if(Array.isArray(st.menu)||st.name||has){st.onb=1;save('planner/settings');return false}return true}
-const WPICK=['keep','travel','recipes','finance','diary','words','projects','shopping','bucket','trackers'];
-const WDEF=['keep','travel','diary','words'];
+const WPICK=['keep','travel','recipes','finance','words','projects','shopping','bucket','trackers'];
+const WDEF=['keep','travel','words'];
 const WCHIPS=['Events & meetings','Work','Errands','Family','Kids','School','Home','Self-care','Friends','Study'];
 function maybeWelcome(){if(!needsWelcome())return;S.wz={step:0,name:'',motto:'',pages:[...WDEF],cols:['Events & meetings','Work to do','Errands'],lit:{}};let w=$('#welcome');if(!w){w=document.createElement('div');w.id='welcome';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Welcome to My DayTender');document.body.appendChild(w)}document.documentElement.classList.add('wzon');wzRender()}
 function wzRender(){const z=S.wz,w=$('#welcome');if(!z||!w)return;const dots=`<div class="wzdots" aria-hidden="true">${[0,1,2,3].map(i=>`<i class="${i===z.step?'on':i<z.step?'past':''}"></i>`).join('')}</div>`;
@@ -3793,7 +3875,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='wnewcat'&&e.key==='Ent
  if(S.view==='words'&&S.wedit==null&&(S.wmode||'read')==='read'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')wStep(1);if(e.key==='ArrowLeft')wStep(-1)}});
 function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.querySelector('#hero h1');if(h){if(!h.querySelector('.hpi'))h.insertAdjacentHTML('afterbegin',`<span class="hpi">${ic}</span>`);return}
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
-function route(){const h=location.hash.slice(1),was=S.view;S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
+function route(){let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7))return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip,.ledger .dhint')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){S.hidAt=Date.now();return}if(S.hidAt&&Date.now()-S.hidAt>10*60e3&&S.view==='travel'){S.tJump=null;S.ready&&render()}});
@@ -4167,6 +4249,15 @@ document.addEventListener('click',e=>{
   const kind=P.r.kind;S.pa=null;S.ttab=S.ttab||{};S.ttab[t.id]=kind==='list'&&t.ideasOn?'ideas':['flight','car','stay','links'].includes(kind)?'ess':'plan';save('planner/trips');render();toast(`${n} change${n===1?'':'s'} made`,{label:'Undo',fn:()=>{const o=JSON.parse(snap);for(const k of Object.keys(t))if(!(k in o))delete t[k];Object.assign(t,o);save('planner/trips');render()}});break}
  case'more-pages':openPages();break;
  case'more-set':openSettings();break;
+ case'r-open':rOpen(b.dataset.date);break;
+ case'r-word':{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);break}
+ case'r-keep':{const box=b.closest('.rform');if(!box)break;const v=rRead(box);if(!rSave(v)){toast('One moment, still opening');break}const dl=b.closest('dialog');if(dl)dl.close();toast(rHas(v)?'Kept':'Cleared');render();break}
+ case'r-del':{const box=b.closest('.rform');if(!box)break;const date=box.dataset.rdate,p=dpath(date.slice(0,7)),D=cache[p];if(!D)break;const old=(D.entries||{})[date.slice(8)];delete D.entries[date.slice(8)];save(p);const dl=b.closest('dialog');if(dl)dl.close();render();toast('Deleted',{label:'Undo',fn:()=>{D.entries[date.slice(8)]=old;save(p);render()}});break}
+ case'r-close':{const dl=b.closest('dialog');if(dl)dl.close();break}
+ case'r-skip':{const st=cache['planner/settings'];st.rskip=today;save('planner/settings');render();break}
+ case'r-ai':tCopy(rMonthText(S.month),'Copied. Paste it into your AI whenever you like.');break;
+ case'tj-open':{const t=tripById(S.trip);if(t)tJournal(t);break}
+ case'rj-close':{const dl=b.closest('dialog');if(dl)dl.close();break}
  case'tfi-open':S.tfi={day:b.dataset.day,slot:b.dataset.slot};render();break;
  case'tfi-x':S.tfi=null;render();break;
  case'tfi-pick':{const x=t&&(t.saved||[]).find(y=>y.id===b.dataset.sid),day=t&&t.days.find(d=>d.id===b.dataset.day),slot=b.dataset.slot;if(!x||!day)return;
@@ -4344,6 +4435,13 @@ function ltAddAll(){const n=$('#ltask'),c=curList();if(!n||!c||!c.it)return;cons
 function ltSize(n){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,360)+'px';const w=n.nextElementSibling;if(w&&w.classList.contains('ltadd')){const k=ltParse(n.value).length;w.hidden=!k;const b=w.querySelector('button');if(b)b.textContent=k>1?`Add ${k}`:'Add'}}
 document.addEventListener('input',e=>{if(e.target.id==='ltask')ltSize(e.target)});
 document.addEventListener('keydown',e=>{if(e.target.id==='ltask'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();ltAddAll();return}});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||t.dataset.radd===undefined||e.key!=='Enter'||e.isComposing)return;e.preventDefault();const w=t.value.trim().toLowerCase();if(!w)return;const wrap=t.closest('.rchips');let ex=[...wrap.querySelectorAll('.rchip')].find(x=>x.dataset.w===w);if(!ex){wrap.insertAdjacentHTML('beforeend','');const n=document.createElement('button');n.type='button';n.className='rchip';n.dataset.act='r-word';n.dataset.w=w;n.textContent=w;t.before(n);ex=n}ex.classList.add('on');ex.setAttribute('aria-pressed','true');t.value=''});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#rdlg [data-act],#rjd [data-act]');if(!b)return;const dl=b.closest('dialog'),a=b.dataset.act;
+ if(a==='r-word'){const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+ else if(a==='r-close'||a==='rj-close')dl.close();
+ else if(a==='r-keep'){const v=rRead(b.closest('.rform'));if(rSave(v)){dl.close();toast(rHas(v)?'Kept':'Cleared');render()}}
+ else if(a==='r-del'){const date=b.closest('.rform').dataset.rdate,p=dpath(date.slice(0,7)),D=cache[p];if(!D)return;const old=D.entries[date.slice(8)];delete D.entries[date.slice(8)];save(p);dl.close();render();toast('Deleted',{label:'Undo',fn:()=>{D.entries[date.slice(8)]=old;save(p);render()}})}});
+document.addEventListener('change',e=>{if(e.target.id!=='rpick'||!e.target.value)return;const v=e.target.value;e.target.value='';rOpen(v)});
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.dataset||!t.dataset.dd||t.tagName!=='TEXTAREA'||S.view!=='diary'||S.dfeel!==t.dataset.dd)return;const dd=t.dataset.dd,x=((cache[dpath(S.dmonth)]||{}).entries||{})[dd];if(!x||!(x.mood||(x.feel||[]).length))return;S.dfeel=null;const box=t.closest('.dentry').querySelector('.dmood');if(box){const w=document.createElement('div');w.innerHTML=t.closest('.dentry.now')?moodBlock(dd,x):`<button class="lnk dedit" data-act="d-feelopen" data-dd="${dd}">Change mood and feelings</button>`;box.replaceWith(w.firstElementChild)}});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.feeladd||e.key!=='Enter')return;e.preventDefault();const w=t.value.trim().toLowerCase();if(!w)return;const doc=cache[dpath(S.dmonth)],dd=t.dataset.feeladd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()}),F=x.feel||(x.feel=[]);if(!F.includes(w))F.push(w);S.dfeel=dd;save(dpath(S.dmonth));const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`[data-feeladd="${dd}"]`);n&&n.focus({preventScroll:true})});
 document.addEventListener('change',e=>{if(e.target.id!=='dpick'||!e.target.value)return;const dd=e.target.value.slice(8),doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()}}render();const ta=document.getElementById('de-'+dd);if(ta){if(ta.value===' ')ta.value='';ta.focus();ta.scrollIntoView({block:'center'})}});

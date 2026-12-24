@@ -144,10 +144,11 @@ AI, if introduced later, should support the user's intentions rather than dictat
 
 - **The feeling:** calm control. Empowered and in charge of designing your own life, without pressure or guilt.
 - **First audience:** busy, thoughtful adults holding work, family and their own growth at once, who already use AI to think and are tired of productivity culture.
-- **Core at launch:** Days (the daily and monthly calendar), Travel, Finance and Projects, connected by Copy for AI and Paste anything. Other areas stay available but are not part of the launch story.
+- **Core at launch:** Days (your days and how they felt: the daily and monthly calendar plus Reflections), Travel, Finance and Projects, connected by Copy for AI and Paste anything. Other areas stay available but are not part of the launch story.
 - **A space earns its place** only if someone would choose My DayTender for it alone.
 - **Bring your own AI.** The app never needs its own AI to be useful. A later step is letting a person's AI write into My DayTender directly, always through a review the person approves.
 - **Never:** auto-scheduling, AI scoring or judging a day, AI choosing priorities. The person designs their life; the app holds it.
+- **Reflections live inside Days.** The plan and how the day felt share the date, and nothing more. Feelings are words, never numbers or charts. Reflections never change the plan, never get linked to how busy a day was, and stay private even on shared trips. A day with nothing written is a complete day. Your own AI can help you reflect if you copy your words to it.
 - **Not a productivity app.** Never count what someone did or didn't do: no tallies of things done, no "3 of 5", no percentages of a day. Describe a day or a month in plain, kind words instead.
 - **Signature moments:** lit up, not crossed out; paste anything; the month at a glance; letting go of what didn't happen.
 
