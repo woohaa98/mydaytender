@@ -148,6 +148,7 @@ AI, if introduced later, should support the user's intentions rather than dictat
 - **A space earns its place** only if someone would choose My DayTender for it alone.
 - **Bring your own AI.** The app never needs its own AI to be useful. A later step is letting a person's AI write into My DayTender directly, always through a review the person approves.
 - **Never:** auto-scheduling, AI scoring or judging a day, AI choosing priorities. The person designs their life; the app holds it.
+- **Arriving is a grounding moment.** Opening My DayTender starts with a breath and one grounding line (the person's own words when they have them, a gentle line that fits the day when they don't), then one way in: their day, or today's trip. Home shows "Today, gently", never what was missed.
 - **Reflections live inside Days.** The plan and how the day felt share the date, and nothing more. Feelings are words, never numbers or charts. Reflections never change the plan, never get linked to how busy a day was, and stay private even on shared trips. A day with nothing written is a complete day. Your own AI can help you reflect if you copy your words to it.
 - **Not a productivity app.** Never count what someone did or didn't do: no tallies of things done, no "3 of 5", no percentages of a day. Describe a day or a month in plain, kind words instead.
 - **Signature moments:** lit up, not crossed out; paste anything; the month at a glance; letting go of what didn't happen.

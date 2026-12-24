@@ -168,6 +168,40 @@ body{padding-bottom:72px}
 .mlist .txt{min-height:48px;font-size:17px}
 .mmeta{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .mlist .ic{opacity:.5}.mlist .it:hover .ic{opacity:1}
+/* arriving + home */
+#arrive{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 30px;transition:opacity .7s ease}
+#arrive.out{opacity:0;pointer-events:none}
+@keyframes arise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes abreathe{0%,100%{transform:scale(.72)}45%,55%{transform:scale(1)}}
+#arrive>*{animation:arise 1.2s ease both}#arrive .ab{animation-delay:.4s}#arrive .aq{animation-delay:.9s}#arrive .aacts{animation-delay:1.4s}
+#arrive .ad{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+#arrive h1{margin:10px 0 0;font:400 34px/1.15 var(--serif);color:var(--ink)}
+#arrive .ab{position:relative;width:210px;height:210px;margin:40px 0 34px;display:grid;place-items:center;border:0;background:none;cursor:default}
+#arrive .ab i{position:absolute;border-radius:50%;animation:abreathe 10s ease-in-out infinite}
+#arrive .ab i.o{inset:0;border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);background:radial-gradient(circle,transparent 0%,color-mix(in srgb,var(--acc) 7%,transparent) 60%,color-mix(in srgb,var(--acc) 12%,transparent) 100%)}
+#arrive .ab i.n{inset:38px;background:var(--card);box-shadow:0 10px 40px -10px color-mix(in srgb,var(--acc) 35%,transparent);animation-delay:.15s}
+#arrive .ab span{position:relative;font:italic 400 18px/1 var(--serif);color:var(--acc);transition:opacity .8s}
+#arrive .aq{margin:0;max-width:30ch;font:400 21px/1.45 var(--serif);color:var(--ink);white-space:pre-line}
+#arrive .aby{margin:8px 0 0;font-size:13px;color:var(--mut)}
+#arrive .aacts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:46px}
+#arrive .aacts .btn.pri{padding:14px 30px;font-size:15px}
+#arrive .alt{font-size:14px;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){#arrive>*,#arrive .ab i{animation:none}}
+.homeb{display:grid;gap:12px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;margin:4px auto 18px}
+.homeb .hcol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hline{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;color:inherit;border:0;border-radius:22px;padding:16px 20px;background:color-mix(in srgb,var(--acc) 7%,var(--card));cursor:pointer;width:100%}
+.hline .hdot{width:34px;height:34px;flex:none;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);display:grid;place-items:center}.hline .hdot i{width:14px;height:14px;border-radius:50%;background:var(--acc);opacity:.8}
+.hline b{display:block;font:400 17px/1.4 var(--serif);white-space:pre-line}.hline small{display:block;font-size:12.5px;color:var(--mut);margin-top:3px}
+.hcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 20px}
+.hcard .klab{display:block;margin:0 0 6px}
+.hcard ul{list-style:none;margin:0;padding:0}.hcard li{padding:9px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:16px}.hcard li:last-child{border-bottom:0}
+.hcard .hsee{margin-top:6px;font-size:14px}
+.hcard p.hm{margin:2px 0;color:var(--mut);font:italic 400 16px/1.4 var(--serif)}
+.htrip{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;border:0;border-radius:22px;padding:16px 20px;background:var(--acc);color:#f7f5f0;cursor:pointer;width:100%}
+.htrip small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.htrip b{font:400 21px/1.2 var(--serif)}.htrip span{font-size:14px;opacity:.85}
+.homeb .rnow{margin:0}
+@media(max-width:760px){.homeb{grid-template-columns:1fr;margin:0 0 14px}}
+:root[data-palette=quiet].dusk{--bg:#f3eee6}
 /* reflections: how your days felt */
 .drefl{grid-column:1/-1;flex:1 1 100%;border-top:1px solid var(--line);padding:12px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit;border-left:0;border-right:0;border-bottom:0;width:100%}
 .drefl:hover{background:color-mix(in srgb,var(--acc) 3%,var(--card))}
@@ -1480,6 +1514,8 @@ html[data-view=words] body{background:#fbf4ea}
  <h4 class="seth">Your planner</h4>
  <p class="mvt">New here, or showing someone around? <a href="/" target="_blank" rel="noopener">Visit mydaytender.com</a> for what each page does and how to get started.</p>
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Day columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
+ <h4 class="seth">Arriving</h4><p class="mvt">A quiet moment with a breath and a grounding line when you open My DayTender.</p>
+ <label class="fld" style="max-width:260px"><span class="sr">When to show it</span><select id="arrsel"><option value="day">The first time each day</option><option value="every">Every time I open it</option><option value="never">Never</option></select></label>
  <h4 class="seth">Month view</h4><p class="mvt">Optional touches for the Month view. Turn off anything you’d rather not see.</p>
  <div class="mvopts" id="mvopts"></div>
  <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
@@ -2032,20 +2068,20 @@ function renderMonth(){
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  prjMaterialize(k,doc);mDiary(k);
- $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>${mottoOf()?`<p class="gmotto">“${esc(mottoOf())}”</p>`:''}`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
+ $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
 <div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'&&S.mview!=='refl'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button><button type="button" data-act="mview" data-v="refl" aria-pressed="${S.mview==='refl'}">Reflections</button></span>${S.mview==='grid'||S.mview==='refl'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
  if(S.mview==='refl')return renderRefl(k,y,m);
- if(S.mview==='grid'){$('#view').innerHTML=(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
+ if(S.mview==='grid'){$('#view').innerHTML=homeHTML()+(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
   const chips=trips().filter(t=>t.start&&t.start<=date&&date<=(t.end||t.start)).map(t=>`<button type="button" class="chip chipb" data-act="chip-trip" data-id="${esc(t.id)}" title="Open this trip">${I.plane}${esc(t.name)}</button>`).join('')+tkCalChips(date)+shopChips(date);
   const at=`data-scope="m" data-key="${date}"`;
-  rows+=(date===today?(ks||'')+(k===today.slice(0,7)?daysHint(doc)+rNowHTML():''):'')+`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}${rStrip(date)}</section>`;
+  rows+=(date===today?(ks||'')+(k===today.slice(0,7)?daysHint(doc):''):'')+`<section class="day${dow===0||dow===6?' we':''}${date===today?' today':''}" id="d-${date}"><div class="dl"><span class="dn">${d}</span><span class="dw">${WD[dow]}</span>${wxHTML(date)}${chips}</div>${cols.map(c=>cellHTML(at,c.id,day[c.id],colShort(c.id),recFor(date,c.id,doc.days[dd]))).join('')}${rStrip(date)}</section>`;
  }
- $('#view').innerHTML=`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
+ $('#view').innerHTML=homeHTML()+`<div class="ledger" style="--cols:${colVar(cols)}"><div class="lhead"><div class="ch0"><button class="addcol" data-act="col-add" title="Add a column">+ Column</button></div>${cols.map((c,i)=>`<div class="ch" data-col="${esc(c.id)}"><div class="chrow"><button class="colh" data-act="col-edit" data-col="${esc(c.id)}" title="Rename this column">${colHead(c.id)}<span class="pen">${I.edit}</span></button><button class="cmore" data-act="col-more" aria-label="Options for ${esc(colShort(c.id))}" aria-expanded="false">${I.more}</button></div><div class="cacts">${i>0?'<button type="button" data-act="col-left">Move left</button>':''}${i<cols.length-1?'<button type="button" data-act="col-right">Move right</button>':''}<button type="button" data-act="col-del">Delete column</button></div>${i<cols.length-1?`<span class="rz" data-i="${i}" title="Drag to resize" aria-hidden="true"></span>`:''}</div>`).join('')}</div>${rows}</div>`;
  updateProgress();
 }
 async function goMonth(k,scrollTo){
@@ -2754,6 +2790,49 @@ function moodBlock(dd,e){e=e||{};const sel=e.mood||(e.feel||[]).length;
  if(sel&&S.dfeel!==dd)return `<div class="dmood done" data-mb="${dd}">${moodTags(e)}<button class="lnk" data-act="d-feelopen" data-dd="${dd}">Change</button></div>`;
  return moodHTML(dd,e).replace(/<\/div><\/div>$/,`</div>${sel?`<button class="btn ghost dmdone" data-act="d-feelopen" data-dd="${dd}">Done</button>`:''}</div>`)}
 function moodTags(e){const m=e&&moodOf(e.mood),fe=(e&&e.feel)||[];if(!m&&!fe.length)return'';return `<p class="dtags">${m?`<span class="mtag" style="--mc:${m[2]}"><i></i>${m[1]}</span>`:''}${fe.map(f=>`<span class="ftag">${esc(f)}</span>`).join('')}</p>`}
+/* ---------- arriving + home ---------- */
+const ALINES={full:["You don't have to do it all.\nJust the next kind thing.","A full day. You can take it one piece at a time.","Go at the pace of your breath, not your list."],
+ open:["An open day.\nLet it be spacious.","Nothing has to happen today for it to be a good day.","Room to breathe. Use it however feels right."],
+ leave:["Today you go.\nYou have what you need.","Let the getting there be part of it.","Travel lightly, inside and out."],
+ trip:["You're somewhere new.\nLet yourself arrive.","Notice one small thing today that you'd miss at home.","There's no wrong way to spend a day away."],
+ home:["Welcome back.\nTake your time landing.","Home again. Go gently while you settle in."],
+ mon:["A new week, a fresh page.\nNo need to fill it all.","Begin the week the way you'd like to live it."],
+ fri:["You carried a lot this week.\nLet some of it go.","Notice something that went well this week."],
+ wkend:["Rest counts too.","Slow is allowed today."],
+ eve:["The day is done enough.","Whatever got done, you showed up.","Let the evening be soft."],
+ any:["Begin where you are.","One breath, then the next thing.","You're allowed to go slowly.","This day is yours to shape, gently."]};
+function tripNow(){return trips().find(t=>t.start&&t.start<=today&&today<=(t.end||t.start))}
+function dayKind(){const h=new Date().getHours(),t=tripNow();if(h>=18||h<4)return 'eve';if(t){if(t.start===today)return 'leave';if((t.end||t.start)===today)return 'home';return 'trip'}
+ const n=rDayItems(today).length,dw=new Date().getDay();if(n>=5)return 'full';if(dw===1)return 'mon';if(dw===5)return 'fri';if(dw===0||dw===6)return 'wkend';if(!n)return 'open';return 'any'}
+function wordShort(w){const t=(w.text||'').trim();if(!t)return '';if(t.length<=150)return t;const f=t.split('\n').slice(0,2).join('\n');return f.length<=150?f:''}
+function groundLine(){const k=dayKind(),n=dayNum(today),W=[...(mottoOf()?[{t:mottoOf(),by:'',mine:1}]:[]),...((cache[WP()]||{}).items||[]).map(w=>({t:wordShort(w),by:w.by||''})).filter(x=>x.t)];
+ if(W.length&&n%3!==0){const w=W[n%W.length];return {t:w.t,by:w.mine?'Your line':w.by?`${w.by} · from your Words`:'From your Words'}}
+ const L=ALINES[k]||ALINES.any;return {t:L[n%L.length],by:''}}
+function tripDayN(t){return Math.round((parse(today)-parse(t.start))/864e5)+1}
+function goTripToday(t){const a=$('#arrive');S.trip=t.id;S.tmode='next';S.ttab=S.ttab||{};S.ttab[t.id]='plan';if(location.hash!=='#travel')location.hash='#travel';else render();scrollTo(0,0)}
+function arriveHTML(back){const g=groundLine(),t=tripNow(),d=parse(today),k=dayKind();
+ const main=back?`<button class="btn pri" data-arr="close">Back to my day</button>`:t?(k==='leave'?`<button class="btn pri" data-arr="trip">Show me the trip</button><button class="lnk alt" data-arr="day">or see my whole day</button>`:`<button class="btn pri" data-arr="trip">Show me today in ${esc(t.name||'your trip')}</button><button class="lnk alt" data-arr="day">or see my whole day</button>`):`<button class="btn pri" data-arr="day">Show me my day</button><span class="alt">Three slow breaths, or tap whenever you're ready</span>`;
+ return `<p class="ad">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]} · ${MN[d.getMonth()]} ${d.getDate()}${t&&k!=='leave'?` · ${esc(t.name||'')}`:''}</p><h1>${esc(greeting())}</h1>
+<div class="ab" aria-hidden="true"><i class="o"></i><i class="n"></i><span id="abt">breathe in</span></div>
+<p class="aq">“${esc(g.t)}”</p>${g.by?`<p class="aby">${esc(g.by)}</p>`:''}<div class="aacts">${main}</div>`}
+function showArrive(back){let a=$('#arrive');if(a)a.remove();a=document.createElement('div');a.id='arrive';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','A moment to arrive');a.innerHTML=arriveHTML(back);document.body.appendChild(a);
+ let inn=true;S.abt=setInterval(()=>{const e=$('#abt');if(!e){clearInterval(S.abt);return}inn=!inn;e.style.opacity=0;setTimeout(()=>{e.textContent=inn?'breathe in':'breathe out';e.style.opacity=1},450)},5000)}
+function closeArrive(){const a=$('#arrive');if(!a)return;clearInterval(S.abt);a.classList.add('out');setTimeout(()=>a.remove(),700)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arrive [data-arr]');if(!b)return;const k=b.dataset.arr;closeArrive();if(k==='close')return;
+ if(k==='trip'){const t=tripNow();if(t)goTripToday(t)}else if(k==='day'){S.mview=S.mview==='refl'?'list':S.mview;if(S.month!==today.slice(0,7)){goMonth(today.slice(0,7))}else if(location.hash!=='#month'&&location.hash!==''){location.hash='#month'}else render();scrollTo(0,0)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#arrive'))closeArrive()});
+function maybeArrive(){const st=cache['planner/settings']||{},m=st.arrive||'day';if(m==='never'||needsWelcome()||$('#welcome'))return;const h=location.hash.slice(1);if(h&&h!=='month')return;
+ let last='';try{last=localStorage.getItem('dt-arrived')||''}catch(_){}if(m==='day'&&last===today)return;try{localStorage.setItem('dt-arrived',today)}catch(_){}
+ const go=()=>showArrive(false);if(!cache[WP()])load(WP(),{items:[]}).then(go,go);else go()}
+function homeHTML(){if(S.month!==today.slice(0,7))return '';if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}const ev=new Date().getHours()>=18,g=groundLine(),t=tripNow(),its=rDayItems(today);
+ const line=`<button type="button" class="hline" data-act="h-breathe"><span class="hdot" aria-hidden="true"><i></i></span><span><b>“${esc(g.t)}”</b><small>${g.by?esc(g.by)+' · ':''}Tap to take a breath</small></span></button>`;
+ const trip=t?`<button type="button" class="htrip" data-act="h-trip"><small>Happening now</small><b>${esc(t.name||'Your trip')}, day ${tripDayN(t)}</b><span>See today's plan</span></button>`:'';
+ const li=x=>`<li>${x.d?`<span class="hl">${esc(x.t)}</span>`:esc(x.t)}</li>`;let gentle;
+ if(ev){const lit=its.filter(x=>x.d),tm=addDays(today,1),tom=rDayItems(tm).slice(0,3);
+  gentle=`${lit.length?`<div class="hcard"><span class="klab">From today</span><ul>${lit.slice(0,5).map(li).join('')}</ul></div>`:''}${tom.length?`<div class="hcard"><span class="klab">Tomorrow, when you're ready</span><ul>${tom.map(x=>`<li>${esc(x.t)}</li>`).join('')}</ul></div>`:''}`}
+ else gentle=`<div class="hcard"><span class="klab">Today, gently</span>${its.length?`<ul>${its.slice(0,5).map(li).join('')}</ul>${its.length>5?'':''}`:`<p class="hm">Nothing planned. An open day.</p>`}<button class="lnk hsee" data-act="h-day">See the whole day ↓</button></div>`;
+ const left=`${line}${ev?rNowHTML():''}`,right=`${trip}${gentle}`;
+ return `<div class="wrap"><div class="homeb"><div class="hcol">${left}</div><div class="hcol">${right}</div></div></div>`}
 /* ---------- reflections ---------- */
 const rLab=d=>{const x=parse(d);return `${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][x.getDay()]}, ${MN[x.getMonth()]} ${x.getDate()}${d.slice(0,4)!==today.slice(0,4)?', '+d.slice(0,4):''}`};
 const RW=['calm','full','grateful','tired','tender','restless','hopeful','joyful','sad','anxious'];
@@ -3762,7 +3841,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
 function mDiary(k){const p=dpath(k);if(!cache[p]&&!S['dl'+k]){S['dl'+k]=1;load(p,{entries:{}}).then(()=>S.view==='month'&&render())}return cache[p]}
 function mMood(k,dd){const D=cache[dpath(k)],x=D&&D.entries&&D.entries[dd];if(!x||!x.mood)return null;return MOODS.find(m=>m[0]===x.mood)||null}
 
-const MVOPTS=[['int','A month intention','One line for how you’d like the month to feel'],['felt','How the month felt','Diary moods as soft colors across the month'],['glow','A warmer glow on lit-up days','Days where you lit things up glow a little'],['back','Looking back','A small look back when you open a past month']];
+const MVOPTS=[['int','A month intention','One line for how you’d like the month to feel'],['ago','A year ago today','In Reflections, what you wrote on this day last year'],['glow','A warmer glow on lit-up days','Days where you lit things up glow a little'],['back','Looking back','A small look back when you open a past month']];
 const mvOn=k=>!((cache['planner/settings']||{}).mhide||{})[k];
 function mvOptsRender(){const el=$('#mvopts');if(!el)return;el.innerHTML=MVOPTS.map(([k,n,d])=>`<label class="mvopt"><input type="checkbox" data-mvopt="${k}"${mvOn(k)?' checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')}
 function mvSet(k,on){const st=cache['planner/settings'];const h=st.mhide||(st.mhide={});if(on)delete h[k];else h[k]=1;save('planner/settings');if(S.view==='month')render();mvOptsRender()}
@@ -4251,6 +4330,9 @@ document.addEventListener('click',e=>{
  case'more-pages':openPages();break;
  case'more-set':openSettings();break;
  case'r-open':rOpen(b.dataset.date);break;
+ case'h-breathe':showArrive(true);break;
+ case'h-trip':{const t=tripNow();if(t)goTripToday(t);break}
+ case'h-day':goDay(today);break;
  case'r-word':{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);break}
  case'r-keep':{const box=b.closest('.rform');if(!box)break;const v=rRead(box);if(!rSave(v)){toast('One moment, still opening');break}const dl=b.closest('dialog');if(dl)dl.close();toast(rHas(v)?'Kept':'Cleared');render();break}
  case'r-del':{const box=b.closest('.rform');if(!box)break;const date=box.dataset.rdate,p=dpath(date.slice(0,7)),D=cache[p];if(!D)break;const old=(D.entries||{})[date.slice(8)];delete D.entries[date.slice(8)];save(p);const dl=b.closest('dialog');if(dl)dl.close();render();toast('Deleted',{label:'Undo',fn:()=>{D.entries[date.slice(8)]=old;save(p);render()}});break}
@@ -4442,6 +4524,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
  else if(a==='r-close'||a==='rj-close')dl.close();
  else if(a==='r-keep'){const v=rRead(b.closest('.rform'));if(rSave(v)){dl.close();toast(rHas(v)?'Kept':'Cleared');render()}}
  else if(a==='r-del'){const date=b.closest('.rform').dataset.rdate,p=dpath(date.slice(0,7)),D=cache[p];if(!D)return;const old=D.entries[date.slice(8)];delete D.entries[date.slice(8)];save(p);dl.close();render();toast('Deleted',{label:'Undo',fn:()=>{D.entries[date.slice(8)]=old;save(p);render()}})}});
+document.addEventListener('change',e=>{if(e.target.id!=='arrsel')return;const st=cache['planner/settings'];st.arrive=e.target.value;save('planner/settings');toast(st.arrive==='never'?'The arriving moment is off':'Saved')});
 document.addEventListener('change',e=>{if(e.target.id!=='rpick'||!e.target.value)return;const v=e.target.value;e.target.value='';rOpen(v)});
 document.addEventListener('focusin',e=>{const t=e.target;if(!t.dataset||!t.dataset.dd||t.tagName!=='TEXTAREA'||S.view!=='diary'||S.dfeel!==t.dataset.dd)return;const dd=t.dataset.dd,x=((cache[dpath(S.dmonth)]||{}).entries||{})[dd];if(!x||!(x.mood||(x.feel||[]).length))return;S.dfeel=null;const box=t.closest('.dentry').querySelector('.dmood');if(box){const w=document.createElement('div');w.innerHTML=t.closest('.dentry.now')?moodBlock(dd,x):`<button class="lnk dedit" data-act="d-feelopen" data-dd="${dd}">Change mood and feelings</button>`;box.replaceWith(w.firstElementChild)}});
 document.addEventListener('keydown',e=>{const t=e.target;if(!t.dataset||!t.dataset.feeladd||e.key!=='Enter')return;e.preventDefault();const w=t.value.trim().toLowerCase();if(!w)return;const doc=cache[dpath(S.dmonth)],dd=t.dataset.feeladd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()}),F=x.feel||(x.feel=[]);if(!F.includes(w))F.push(w);S.dfeel=dd;save(dpath(S.dmonth));const y=scrollY;render();scrollTo(0,y);const n=document.querySelector(`[data-feeladd="${dd}"]`);n&&n.focus({preventScroll:true})});
@@ -4588,9 +4671,10 @@ function showSignIn(){
 }
 let starting=false;
 const THEMES=[['quiet','Quiet','#f7f5f0','#d6f85c','#f7f5f0'],['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
+function duskOn(){const h=new Date().getHours();document.documentElement.classList.toggle('dusk',h>=18||h<5)}duskOn();setInterval(duskOn,6e5);
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='quiet';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
 async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
@@ -4650,7 +4734,7 @@ async function start(session){
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet')}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();
+ S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
 async function exportData(){
@@ -4694,7 +4778,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
