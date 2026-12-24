@@ -875,11 +875,11 @@ dialog .fld{margin-bottom:12px}
 .tfichip:hover{border-color:var(--acc);background:color-mix(in srgb,var(--hl) 22%,var(--card))}
 .tfik{width:16px;height:16px;flex:none;color:var(--acc)}.tfik svg{width:16px;height:16px}.tfis{color:#a2742a;font-size:12px}.tfil{color:var(--mut);font-size:12px}
 .tmfi{margin-top:10px}.tfih1{flex:1 1 100%;font-size:12.5px;color:var(--mut)}
-.tdstrip{position:sticky;top:var(--minih,0px);z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 2px;margin:0 0 6px;background:var(--bg)}.tdstrip::-webkit-scrollbar{display:none}
+.tdstrip{position:sticky;top:calc(var(--minih,0px) + var(--tbarh,0px));z-index:3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 2px;margin:0 0 6px;background:var(--bg)}.tdstrip::-webkit-scrollbar{display:none}
 .tdsc{flex:none;display:flex;flex-direction:column;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px 12px;font:600 13px 'Figtree',sans-serif;color:var(--ink);cursor:pointer;line-height:1.2}
 .tdsc small{font-weight:400;font-size:11.5px;color:var(--mut)}.tdsc.past{opacity:.6}.tdsc:hover{border-color:var(--acc)}
 .tdsc.on{background:var(--hl);border-color:var(--hl);color:#1f3a2e;opacity:1}.tdsc.on small{color:#1f3a2e}
-.itin .tday{scroll-margin-top:calc(var(--minih,0px) + 70px)}
+.itin .tday{scroll-margin-top:calc(var(--minih,0px) + var(--tbarh,0px) + 70px)}
 .tied{border:0;background:none;width:30px;height:30px;border-radius:99px;display:grid;place-items:center;color:var(--mut);cursor:pointer;padding:0;flex:none;opacity:.55}.tied:hover{opacity:1;background:var(--chip);color:var(--ink)}.tied svg{width:15px;height:15px}
 
 .tisome{margin:12px 0 4px;padding:10px 0 2px;border-top:1px dashed var(--line)}.tisome .tfic{margin-top:6px}
@@ -948,7 +948,10 @@ html:not([data-view=month]) .brand>a,html:not([data-view=month]) .brand .for,htm
 .morelist b{font:500 21px var(--serif)}.morelist span{font-size:14px;color:var(--mut)}
 .moreacts{display:flex;gap:10px;flex-wrap:wrap}
 /* trip page: AI hand-off bar, tabs, essentials, paste sheet */
-.tbar{display:flex;flex-direction:column;gap:12px;margin:6px 0 18px}
+.tbar{display:flex;flex-direction:column;gap:12px;margin:6px 0 18px;position:sticky;top:var(--minih,0px);z-index:5;background:var(--bg);padding:6px 0 0}
+.tbk{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-width:0}.tbk button{all:unset;cursor:pointer;color:var(--acc);font-weight:600;white-space:nowrap}.tbk b{font:500 16px/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbar.stuck{box-shadow:0 1px 0 var(--line);gap:6px}.tbar.stuck .tai{display:none}.tbar.stuck .tbk{display:flex}.tbar.stuck .ttabs{border-bottom:0}
+.tbar.stuck+*,.tbar.stuck~*{scroll-margin-top:120px}
 .tai{display:flex;gap:10px;flex-wrap:wrap}.tai .btn{display:inline-flex;align-items:center;gap:8px;flex:0 1 auto}.tai .btn span{width:17px;height:17px;display:grid}.tai .btn svg{width:17px;height:17px}
 .tpaste{background:var(--pri,var(--acc))!important;color:#fff!important;border-color:var(--pri,var(--acc))!important;font-weight:700}
 .ttabs{display:flex;gap:4px;align-items:center;border-bottom:1px solid var(--line)}
@@ -1605,7 +1608,7 @@ function tmSave(f){const t=tripById(f.dataset.trip),d=t&&t.days.find(x=>x.id===f
 function tmPick(t,d,k,x){const sp=lsplit(x.t);d.meals=d.meals||{};d.meals[k]={nm:(sp.text.split(/\s*(?:[:,–—]|\s-\s)\s*/)[0]||sp.text).trim(),url:sp.links[0]?sp.links[0].href:'',ti:x.id};x.meal={day:d.id,k};S.tmEd=null;save('planner/trips');render()}
 const ideasOn=t=>t.ideasOn!=null?!!t.ideasOn:(t.saved||[]).some(x=>x.k!=='book');
 function tfiPool(t){if(!ideasOn(t))return [];const on=new Set();for(const d of t.days)for(const y of[...(d.am||[]),...(d.pm||[])])on.add(y.t);return (t.saved||[]).filter(x=>x.k!=='book'&&!tiPlan(t,x)&&!tiMeal(t,x)&&!on.has(x.t))}
-function tdGo(id,smooth){const el=document.getElementById('td-'+id);if(!el)return;const st=document.querySelector('.tdstrip'),off=st?(parseFloat(getComputedStyle(st).top)||0)+st.getBoundingClientRect().height+8:8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:smooth?'smooth':'auto'});const sc=st&&st.querySelector(`[data-day="${id}"]`);if(sc)st.scrollLeft=sc.offsetLeft-st.clientWidth/2+sc.offsetWidth/2}
+function tdGo(id,smooth){const el=document.getElementById('td-'+id);if(!el)return;const st=document.querySelector('.tdstrip'),tb=document.querySelector('.tbar');let tbh=0;if(tb){const was=tb.classList.contains('stuck');tb.classList.add('stuck');tbh=tb.offsetHeight;if(!was)tb.classList.remove('stuck')}const mh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--minih'))||0,off=mh+tbh+(st?st.getBoundingClientRect().height:0)+8;scrollTo({top:el.getBoundingClientRect().top+scrollY-off,behavior:smooth?'smooth':'auto'});const sc=st&&st.querySelector(`[data-day="${id}"]`);if(sc)st.scrollLeft=sc.offsetLeft-st.clientWidth/2+sc.offsetWidth/2}
 function tiMeal(t,x){if(!x.meal)return null;const d=t.days.find(y=>y.id===x.meal.day),m=d&&d.meals&&d.meals[x.meal.k];return m&&m.ti===x.id?{d,k:x.meal.k}:null}
 const tfiSort=(L,eat)=>[...L].sort((a,b)=>(eat?((b.k==='eat')-(a.k==='eat')):0)||((b.star?1:0)-(a.star?1:0)));
 const tfiChip=(x,act,extra)=>`<button type="button" class="tfichip k-${esc(x.k||'do')}${x.star?' star':''}" data-act="${act}" data-sid="${esc(x.id)}" ${extra}><span class="tfik" aria-hidden="true">${(TIK[x.k]||TIK.do).ic}</span>${x.star?'<span class="tfis" aria-label="Must do">★</span>':''}${ltxt(x.t)}${lsplit(x.t).links.length?'<span class="tfil" aria-hidden="true">↗</span>':''}</button>`;
@@ -2343,7 +2346,7 @@ ${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}`;
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}</div>`;
  const ideas=`${tideasHTML(t,'ideas')}<p class="ioff"><button class="lnk" data-act="ideas-off">Hide the Ideas tab</button></p>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
-<div class="tbar"><div class="tai"><button class="btn tcopy" data-act="ai-copy"><span aria-hidden="true">${ICOPY}</span>Copy for AI</button><button class="btn tpaste" data-act="pa-open"><span aria-hidden="true">${IPASTE}</span>Paste anything</button></div>
+<div class="tbar"><div class="tbk"><button type="button" data-act="trip-back" aria-label="All trips">‹ Trips</button><b>${esc(t.name||'Trip')}</b></div><div class="tai"><button class="btn tcopy" data-act="ai-copy"><span aria-hidden="true">${ICOPY}</span>Copy for AI</button><button class="btn tpaste" data-act="pa-open"><span aria-hidden="true">${IPASTE}</span>Paste anything</button></div>
 <div class="ttabs" role="tablist" aria-label="Trip sections">${tb('ess','Essentials')}${io?tb('ideas',`Ideas${(t.saved||[]).filter(x=>x.k!=='book').length?` <small>${(t.saved||[]).filter(x=>x.k!=='book').length}</small>`:''}`):''}${tb('plan','Plan')}${io?'':`<button class="ttadd" data-act="ideas-on">+ Ideas</button>`}</div></div>
 ${tab==='ess'?ess:tab==='ideas'&&io?ideas:plan}
 ${paHTML(t)}</div>`;
@@ -3629,6 +3632,8 @@ function renderMini(){const m=$('#mtabs');if(!m||!S.ready)return;const mm=$('#mm
  const cur=m.querySelector('[aria-current]');if(cur&&m.scrollWidth>m.clientWidth)m.scrollLeft=Math.max(0,cur.offsetLeft-m.clientWidth/2+cur.offsetWidth/2)}
 document.addEventListener('wheel',e=>{const m=e.target.closest&&e.target.closest('#mtabs');if(!m||m.scrollWidth<=m.clientWidth||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();m.scrollLeft+=e.deltaY},{passive:false});
 function miniCheck(){const mn=$('#mini');if(!mn||!S.ready){if(mn)mn.hidden=true;return}const t=$('#tabs').getBoundingClientRect();mn.hidden=t.bottom>0;document.documentElement.style.setProperty('--minih',mn.hidden?'0px':mn.offsetHeight+'px')}
+function tbarCheck(){const b=document.querySelector('.tbar');if(!b){document.documentElement.style.setProperty('--tbarh','0px');return}const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--minih'))||0,st=b.getBoundingClientRect().top<=top+1&&scrollY>40;if(st!==b.classList.contains('stuck'))b.classList.toggle('stuck',st);document.documentElement.style.setProperty('--tbarh',(st?b.offsetHeight:0)+'px')}
+window.addEventListener('scroll',tbarCheck,{passive:true});
 window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
 document.addEventListener('click',e=>{const a=e.target.closest('#mtabs a');if(!a)return;const h=a.getAttribute('href');if(h==='#month'&&location.hash==='#month'){toToday();return}
  if(h!=='#month')setTimeout(()=>scrollTo(0,0),0)});
