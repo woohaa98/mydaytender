@@ -373,6 +373,9 @@ body.carding{cursor:grabbing}
 .sub{margin:8px 0 0;color:var(--bsoft)}
 .hctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end}
 .mnav{display:flex;gap:6px}
+.mtitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mtitle h1{margin:0}.mtitle .myr{color:var(--bsoft);font-weight:300}
+.mstep{display:inline-flex;gap:4px}.mstep .nb{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:18px}
+.mback{font-size:14px}
 .tkcard{gap:6px}.lcard .tkline{display:block;font-size:15px;color:var(--ink);line-height:1.5}.lcard .tkline small{color:var(--mut);font-size:13px}.lcard .tkline .hl{display:inline}
 .tklog{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 18px}.tklog .fld{flex:0 1 220px}
 .tkin.tkdate{max-width:175px;min-width:150px;width:auto}
@@ -2072,8 +2075,8 @@ function renderMonth(){
  if(!cache[SHP]&&!S.shLoad){S.shLoad=true;load(SHP,{items:[]}).then(()=>S.view==='month'&&render())}
  const doc=cache[p],[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),cols=getCols();
  prjMaterialize(k,doc);mDiary(k);
- $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<h1>${MN[m-1]}</h1><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y}`:y} · ${wxLine()}</p></div>
-<div class="hctl"><div class="mnav"><button class="nb" data-act="mprev" aria-label="Previous month">‹</button><button class="nb" data-act="mtoday">Today</button><button class="nb" data-act="mnext" aria-label="Next month">›</button><span class="seg" role="group" aria-label="View"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'&&S.mview!=='refl'}">Day by day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Month</button><button type="button" data-act="mview" data-v="refl" aria-pressed="${S.mview==='refl'}">Reflections</button></span>${S.mview==='grid'||S.mview==='refl'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
+ $('#hero').innerHTML=`<div class="hero"><div>${k===today.slice(0,7)?`<p class="greet">${esc(greeting())}</p>`:''}<div class="mtitle"><h1>${MN[m-1]}${y!==+today.slice(0,4)?` <span class="myr">${y}</span>`:''}</h1><span class="mstep"><button class="nb" data-act="mprev" aria-label="Previous month" title="${MN[(m+10)%12]}">‹</button><button class="nb" data-act="mnext" aria-label="Next month" title="${MN[m%12]}">›</button></span>${k!==today.slice(0,7)?'<button class="nb mback" data-act="mtoday">Back to today</button>':''}</div><p class="sub">${k===today.slice(0,7)?`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date().getDay()]}, ${MN[m-1]} ${+today.slice(8)}, ${y} · `:''}${wxLine()}</p></div>
+<div class="hctl"><div class="mnav"><span class="seg" role="group" aria-label="How to see your days"><button type="button" data-act="mview" data-v="list" aria-pressed="${S.mview!=='grid'&&S.mview!=='refl'}">List</button><button type="button" data-act="mview" data-v="grid" aria-pressed="${S.mview==='grid'}">Calendar</button><button type="button" data-act="mview" data-v="refl" aria-pressed="${S.mview==='refl'}">Reflections</button></span>${S.mview==='grid'||S.mview==='refl'?'':'<button class="nb colsbtn" data-act="cols-open" aria-label="Edit day columns" title="Day columns">Columns</button>'}</div>${meter('m','this month')}</div></div>`;
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
  if(S.mview==='refl')return renderRefl(k,y,m);
