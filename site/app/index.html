@@ -196,6 +196,8 @@ body{padding-bottom:72px}
 .hcard .klab{display:block;margin:0}
 .hits{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
 .hits .hlt{background:var(--hl);color:var(--hlink,#1f3a2e);padding:1px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hits .hit{all:unset;cursor:pointer;border-radius:5px}.hits .hit:hover{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 40%,transparent);text-underline-offset:3px}.hits .hit:focus-visible{outline:2px solid var(--acc);outline-offset:2px}.hits .hit.on:hover{text-decoration:none}
+.hhint{font-size:12.5px;color:var(--mut)}
 .hits .sep{color:var(--mut);margin:0 6px}
 .hcard .hsee{margin-top:auto;padding-top:4px;font-size:14px;align-self:flex-start}
 .hcard p.hm{margin:0;color:var(--mut);font:italic 400 16px/1.4 var(--serif)}
@@ -2829,16 +2831,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#arrive'))closeA
 function maybeArrive(){const st=cache['planner/settings']||{},m=st.arrive||'day';if(m==='never'||needsWelcome()||$('#welcome'))return;const h=location.hash.slice(1);if(h&&h!=='month')return;
  let last='';try{last=localStorage.getItem('dt-arrived')||''}catch(_){}if(m==='day'&&last===today)return;try{localStorage.setItem('dt-arrived',today)}catch(_){}
  const go=()=>showArrive(false);if(!cache[WP()])load(WP(),{items:[]}).then(go,go);else go()}
+function hRefs(date){const k=date.slice(0,7),doc=cache[mpath(k)],out=[];if(doc){const day=doc.days[date.slice(8)]||{};getCols().forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.t&&!it.r)out.push({it,path:mpath(k)})}))}
+ trips().forEach(t=>(t.days||[]).forEach(d=>{if(d.date===date)['am','pm'].forEach(sl=>(d[sl]||[]).forEach(it=>{if(it.t&&!it.r)out.push({it,path:'planner/trips',trip:t})}))}));return out}
+function hTog(i){const r=(S.hRefs||[])[i];if(!r)return;const it=r.it,btn=document.querySelector(`li.it[data-id="${it.id}"] .txt[data-act="toggle"]`);
+ if(btn&&!r.trip)btn.click();else{it.d=!it.d;save(r.path);if(r.trip&&it.ti){const x=(r.trip.saved||[]).find(y=>y.id===it.ti);if(x)x.d=it.d}if(r.trip)refreshShare()}
+ render()}
 function hTxt(x){const o=lsplit(x.t);return (o.text||'').trim()||(o.links[0]&&o.links[0].host)||x.t}
-function hIts(L){return `<p class="hits">${L.map(x=>x.d?`<span class="hlt">${esc(hTxt(x))}</span>`:esc(hTxt(x))).join('<span class="sep" aria-hidden="true">·</span>')}</p>`}
+function hIts(L,tap){return `<p class="hits">${L.map(x=>{const r=tap?S.hRefs.findIndex(q=>q.it===x):-1;const inner=x.d?`<span class="hlt">${esc(hTxt(x))}</span>`:esc(hTxt(x));return r>=0?`<button type="button" class="hit${x.d?' on':''}" data-act="h-tog" data-i="${r}" aria-pressed="${!!x.d}" title="${x.d?'Tap to un-highlight':'Tap to highlight as done'}">${inner}</button>`:inner}).join('<span class="sep" aria-hidden="true">·</span>')}</p>`}
 function homeHTML(){if(S.month!==today.slice(0,7))return '';if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}
- const ev=new Date().getHours()>=18,g=groundLine(),t=tripNow(),its=rDayItems(today);
+ const ev=new Date().getHours()>=18,g=groundLine(),t=tripNow();S.hRefs=hRefs(today);const its=S.hRefs.map(r=>r.it);
  const line=`<button type="button" class="hline" data-act="h-breathe" aria-label="Take a breath"><span class="hdot" aria-hidden="true"><i></i></span><b>“${esc(g.t)}”</b><small>${g.by?esc(g.by)+' · ':''}Tap to take a breath</small></button>`;
  const trip=t?`<button type="button" class="htrip" data-act="h-trip"><small>Happening now</small><b>${esc(t.name||'Your trip')}, day ${tripDayN(t)}</b><span>See today's plan ›</span></button>`:'';
  let cards;
  if(ev){const lit=its.filter(x=>x.d),tom=rDayItems(addDays(today,1)).slice(0,6);
-  cards=`${lit.length?`<div class="hcard"><span class="klab">From today</span>${hIts(lit.slice(0,8))}</div>`:''}${tom.length?`<div class="hcard"><span class="klab">Tomorrow, when you're ready</span>${hIts(tom.map(x=>({t:x.t})))}</div>`:''}`}
- else cards=`<div class="hcard"><span class="klab">Today, gently</span>${its.length?hIts(its.slice(0,8)):`<p class="hm">Nothing planned. An open day.</p>`}<button class="lnk hsee" data-act="h-day">See the whole day ↓</button></div>`;
+  cards=`${its.length?`<div class="hcard"><span class="klab">From today</span>${hIts(its.slice(0,10),1)}<small class="hhint">Tap anything you did to light it up</small></div>`:''}${tom.length?`<div class="hcard"><span class="klab">Tomorrow, when you're ready</span>${hIts(tom.map(x=>({t:x.t})))}</div>`:''}`}
+ else cards=`<div class="hcard"><span class="klab">Today, gently</span>${its.length?hIts(its.slice(0,10),1):`<p class="hm">Nothing planned. An open day.</p>`}<button class="lnk hsee" data-act="h-day">See the whole day ↓</button></div>`;
  const row=trip+cards;
  return `<div class="wrap"><div class="homeb">${line}${row?`<div class="hrow">${row}</div>`:''}${ev?rNowHTML():''}</div></div>`}
 /* ---------- reflections ---------- */
@@ -4341,6 +4348,7 @@ document.addEventListener('click',e=>{
  case'h-breathe':showArrive(true);break;
  case'h-trip':{const t=tripNow();if(t)goTripToday(t);break}
  case'h-day':goDay(today);break;
+ case'h-tog':hTog(+b.dataset.i);break;
  case'r-word':{const on=!b.classList.contains('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);break}
  case'r-keep':{const box=b.closest('.rform');if(!box)break;const v=rRead(box);if(!rSave(v)){toast('One moment, still opening');break}const dl=b.closest('dialog');if(dl)dl.close();toast(rHas(v)?'Kept':'Cleared');render();break}
  case'r-del':{const box=b.closest('.rform');if(!box)break;const date=box.dataset.rdate,p=dpath(date.slice(0,7)),D=cache[p];if(!D)break;const old=(D.entries||{})[date.slice(8)];delete D.entries[date.slice(8)];save(p);const dl=b.closest('dialog');if(dl)dl.close();render();toast('Deleted',{label:'Undo',fn:()=>{D.entries[date.slice(8)]=old;save(p);render()}});break}
