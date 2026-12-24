@@ -192,7 +192,31 @@ body{padding-bottom:72px}
 #arrive .aacts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:46px}
 #arrive .aacts .btn.pri{padding:14px 30px;font-size:15px}
 #arrive .alt{font-size:14px;color:var(--mut)}
+#arrive{justify-content:space-between;padding:calc(40px + env(safe-area-inset-top)) 28px calc(34px + env(safe-area-inset-bottom));overflow-y:auto}
+#arrive .atop{margin-top:6vh}
+#arrive .astage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;max-width:440px;min-height:300px;padding:18px 0}
+#arrive.swap>*{animation:none}#arrive.swap .astage>*{animation:arise .7s ease both}
+#arrive .aq{text-wrap:balance}
+#arrive .aacts{margin-top:0;gap:14px}
+#arrive .aq.big{font-size:25px;line-height:1.35}
+#arrive .ab.soft{width:150px;height:150px;margin:0 0 28px}#arrive .ab.soft i.n{background:radial-gradient(circle,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--bg))}
+#arrive .ab.rh-long i{animation-name:abreathe2}#arrive .ab.rh-box i{animation-name:abox;animation-duration:16s}
+@keyframes abreathe2{0%,100%{transform:scale(.72)}40%{transform:scale(1)}}
+@keyframes abox{0%,100%{transform:scale(.72)}25%,50%{transform:scale(1)}75%{transform:scale(.72)}}
+#arrive .ab{margin:0 0 30px}
+#arrive .ab span{transition:opacity .3s}
+.arhy{display:flex;gap:4px;margin-top:16px}.arhy button{all:unset;cursor:pointer;font-size:12.5px;color:var(--mut);padding:4px 10px;border-radius:99px}.arhy button[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
+.amoms{display:flex;gap:5px;flex-wrap:nowrap;justify-content:center;max-width:100%}.amoms button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:7px 12px;font:13.5px 'Figtree',sans-serif;cursor:pointer;white-space:nowrap}@media(max-width:350px){.amoms button{padding:6px 9px;font-size:12.5px}}.amoms button[aria-selected=true]{background:var(--pri,var(--acc));border-color:var(--pri,var(--acc));color:var(--prink,#fff)}
+.anum{margin:0 0 10px;font:400 64px/1 var(--serif);color:var(--acc)}
+.adots{display:flex;gap:7px;margin:22px 0 0}.adots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s}.adots i.on{width:22px;background:var(--acc)}
+.anext{margin-top:20px;font-size:14px;font-weight:600;color:var(--acc)}
+.afig{color:var(--acc);opacity:.75;margin-bottom:20px}
+#asoft{transition:opacity .4s}
+.abar{margin-top:20px;width:160px;height:3px;border-radius:99px;background:var(--line);overflow:hidden}.abar i{display:block;height:100%;background:var(--acc);animation:abar 30s linear forwards}@keyframes abar{from{width:0}to{width:100%}}
+.arem{width:100%;background:var(--card);border-radius:24px;padding:22px 22px 18px;text-align:left;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 36px -28px rgba(0,0,0,.4)}.arem .rtx{font:400 17.5px/1.6 var(--serif);margin:0;max-height:40vh;overflow:auto}
+@media(max-height:700px){#arrive .atop{margin-top:0}#arrive h1{font-size:28px}#arrive .ab{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){#arrive>*,#arrive .ab i{animation:none}}
+@media(prefers-reduced-motion:reduce){.abar i{animation:none;width:100%}}
 .homeb{display:flex;flex-direction:column;gap:12px;margin:4px auto 20px}
 .hrow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch}
 .hline{position:relative;overflow:hidden;display:flex;align-items:center;text-align:left;font:inherit;color:var(--ink);border:0;border-radius:24px;padding:22px 120px 22px 26px;min-height:112px;cursor:pointer;width:100%;
@@ -2951,14 +2975,37 @@ function goHome(){S.day=today;S.mview=S.mview==='refl'||S.mview==='list'||S.mvie
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a[aria-current],#mtabs a[aria-current]');if(!a||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href');if(h==='#month')return;if(h==='#travel'&&S.trip&&S.view==='travel'){e.preventDefault();S.trip=null;if(S.tmode==='next')S.tmode='year';render();scrollTo({top:0,behavior:'smooth'});return}if(h==='#more'&&S.view!=='more')return;e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#brand a,#tabs a[href="#month"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();goHome()});
 function goTripToday(t){const a=$('#arrive');S.trip=t.id;S.tmode='next';S.ttab=S.ttab||{};S.ttab[t.id]='plan';if(location.hash!=='#travel')location.hash='#travel';else render();scrollTo(0,0)}
-function arriveHTML(back){const g=groundLine(),t=tripNow(),d=parse(today),k=dayKind();
- const main=back?`<button class="btn pri" data-arr="close">Back to my day</button>`:t?(k==='leave'?`<button class="btn pri" data-arr="trip">Show me the trip</button><button class="lnk alt" data-arr="day">or see my whole day</button>`:`<button class="btn pri" data-arr="trip">Show me today in ${esc(t.name||'your trip')}</button><button class="lnk alt" data-arr="day">or see my whole day</button>`):`<button class="btn pri" data-arr="day">Show me my day</button><span class="alt">Three slow breaths, or tap whenever you're ready</span>`;
- return `<p class="ad">${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]} · ${MN[d.getMonth()]} ${d.getDate()}${t&&k!=='leave'?` · ${esc(t.name||'')}`:''}</p><h1>${esc(greeting())}</h1>
-<div class="ab" aria-hidden="true"><i class="o"></i><i class="n"></i><span id="abt">breathe in</span></div>
-<p class="aq">“${esc(g.t)}”</p>${g.by?`<p class="aby">${esc(g.by)}</p>`:''}<div class="aacts">${main}</div>`}
-function showArrive(back){let a=$('#arrive');if(a)a.remove();a=document.createElement('div');a.id='arrive';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','A moment to arrive');a.innerHTML=arriveHTML(back);document.body.appendChild(a);
- let inn=true;S.abt=setInterval(()=>{const e=$('#abt');if(!e){clearInterval(S.abt);return}inn=!inn;e.style.opacity=0;setTimeout(()=>{e.textContent=inn?'breathe in':'breathe out';e.style.opacity=1},450)},5000)}
-function closeArrive(){const a=$('#arrive');if(!a)return;clearInterval(S.abt);a.classList.add('out');setTimeout(()=>a.remove(),700)}
+const RHY={even:{n:'Even',ph:[['breathe in',5],['breathe out',5]]},long:{n:'Longer exhale',ph:[['breathe in',4],['breathe out',6]]},box:{n:'Box',ph:[['breathe in',4],['hold',4],['breathe out',4],['hold',4]]}};
+const GROUND=[[5,'Name five things you can see.'],[4,'Notice four things you can feel.'],[3,'Listen for three things you can hear.'],[2,'Find two things you can smell.'],[1,'Notice one thing you can taste.']];
+const SOFTEN=['Let your shoulders drop.','Unclench your jaw.','Soften your hands.','Feel your feet on the ground.','Let one long breath out.'];
+function nothingNeeds(){const R=hRefs(today);return !tripNow()&&R.every(r=>r.it.d)}
+function rememberPick(skip){const out=[];Object.keys(cache).filter(k=>k.startsWith('diary/')).forEach(k=>{const D=cache[k],m=k.slice(6);Object.entries((D&&D.entries)||{}).forEach(([dd,e])=>{const d=`${m}-${dd}`;if(d<today&&e&&(e.t||'').trim())out.push({d,e})})});if(!out.length)return null;const pool=out.filter(x=>x.d!==skip);const L=pool.length?pool:out;return L[Math.floor(Math.random()*L.length)]}
+function aStage(m){const A=S.arr||{};
+ if(m==='nothing')return `<div class="ab soft" aria-hidden="true"><i class="o"></i><i class="n"></i></div><p class="aq big">Nothing needs you<br>right now.</p><p class="aby">Your day is held here. You're free to rest, or to put the phone down.</p>`;
+ if(m==='ground'){const st=A.g||0;if(st>=GROUND.length)return `<p class="anum">·</p><p class="aq big">You're here.</p><p class="aby">That's all this moment asks.</p><button class="lnk anext" data-am="ground" data-g="0">Begin again</button>`;const [n,q]=GROUND[st];return `<p class="anum">${n}</p><p class="aq big">${q}</p><p class="aby">Take your time. Say them quietly to yourself.</p><div class="adots" aria-hidden="true">${GROUND.map((_,i)=>`<i class="${i===st?'on':''}"></i>`).join('')}</div><button class="lnk anext" data-am="ground" data-g="${st+1}">${st<GROUND.length-1?`Next: ${GROUND[st+1][1].replace(/\.$/,'').toLowerCase()} ›`:'Done ›'}</button>`}
+ if(m==='soften')return `<svg class="afig" width="110" height="140" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="60" cy="68" r="28" stroke-width="10" opacity=".08"/><circle cx="60" cy="24" r="16"/><path d="M60 40v8M30 60c8-8 52-8 60 0M36 60v42M84 60v42M44 104h32M48 104v40M72 104v40"/></svg><p class="aq big" id="asoft">${SOFTEN[0]}</p><p class="aby">One gentle cue at a time.</p><div class="abar" aria-hidden="true"><i></i></div>`;
+ if(m==='remember'){const r=A.rem;if(!r)return `<p class="aq big">Your moments will come back to you here.</p><p class="aby">When you write in Reflections, a past day you kept will appear in this space.</p>`;const x=parse(r.d),w=rWords(r.e);return `<div class="arem"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${x.getFullYear()!==+today.slice(0,4)?' '+x.getFullYear():''}${rTripOn(r.d)?' · '+esc(rTripOn(r.d)):''}</small></span></span><p class="rtx">${esc(r.e.t.trim())}</p>${w.length?`<p class="rwd">${w.map(esc).join(' · ')}</p>`:''}</div><button class="lnk anext" data-am="remember" data-again="1">A moment you kept. Show me another ›</button>`}
+ const g=A.line||groundLine(),rk=A.rhy||((cache['planner/settings']||{}).rhy)||'even';A.line=g;
+ return `<div class="ab rh-${rk}" aria-hidden="true"><i class="o"></i><i class="n"></i><span id="abt">breathe in</span></div><p class="aq">“${esc(g.t)}”</p>${g.by?`<p class="aby">${esc(g.by)}</p>`:''}<div class="arhy" role="group" aria-label="Breathing rhythm">${Object.entries(RHY).map(([k,v])=>`<button type="button" data-rhy="${k}" aria-pressed="${k===rk}">${v.n}</button>`).join('')}</div>`}
+function arriveHTML(back){const t=tripNow(),d=parse(today),k=dayKind(),A=S.arr,m=A.m;
+ let main;if(back)main=`<button class="btn pri" data-arr="close">Back to my day</button>`;
+ else if(A.nothing&&m==='nothing')main=`<button class="btn pri" data-am="breathe">Rest here a moment</button><button class="lnk alt" data-arr="day">or see my day</button>`;
+ else if(t)main=`<button class="btn pri" data-arr="trip">${k==='leave'?'Show me the trip':`Show me today in ${esc(t.name||'your trip')}`}</button><button class="lnk alt" data-arr="day">or see my whole day</button>`;
+ else main=`<button class="btn pri" data-arr="day">${A.nothing?'See my day':'Show me my day'}</button><span class="alt">${m==='breathe'?"Three slow breaths, or tap whenever you're ready":'Whenever you\u2019re ready'}</span>`;
+ const chips=m==='nothing'?'':`<div class="amoms" role="tablist" aria-label="Moments">${[['breathe','Breathe'],['ground','Ground'],['soften','Soften'],['remember','Remember']].map(([k,n])=>`<button type="button" role="tab" data-am="${k}" aria-selected="${m===k}">${n}</button>`).join('')}</div>`;
+ return `<div class="atop"><p class="ad">${WDL[d.getDay()]} · ${MN[d.getMonth()]} ${d.getDate()}${t&&k!=='leave'?` · ${esc(t.name||'')}`:''}</p><h1>${esc(greeting())}</h1></div><div class="astage" aria-live="polite">${aStage(m)}</div><div class="aacts">${chips}${main}</div>`}
+function aTimers(){clearTimeout(S.abt);clearInterval(S.asf);const A=S.arr;if(!A)return;
+ if(A.m==='breathe'){const ph=RHY[A.rhy||((cache['planner/settings']||{}).rhy)||'even'].ph;let i=0;const step=()=>{const e=$('#abt');if(!e)return;e.style.opacity=0;setTimeout(()=>{e.textContent=ph[i][0];e.style.opacity=1},300);S.abt=setTimeout(()=>{i=(i+1)%ph.length;step()},ph[i][1]*1000)};const e=$('#abt');if(e){e.textContent=ph[0][0];S.abt=setTimeout(()=>{i=1;step()},ph[0][1]*1000)}}
+ if(A.m==='soften'){let i=0;S.asf=setInterval(()=>{const e=$('#asoft');if(!e){clearInterval(S.asf);return}i++;if(i>=SOFTEN.length){clearInterval(S.asf);e.textContent='You can come back to this any time.';return}e.style.opacity=0;setTimeout(()=>{e.textContent=SOFTEN[i];e.style.opacity=1},400)},6000)}}
+function aRender(){const a=$('#arrive');if(!a)return;a.innerHTML=arriveHTML(S.arr.back);a.classList.add('swap');aTimers()}
+function showArrive(back){let a=$('#arrive');if(a)a.remove();rDoc(today);rDoc(addDays(today.slice(0,7)+'-01',-1));const nothing=!back&&nothingNeeds();S.arr={back,m:nothing?'nothing':'breathe',nothing,g:0};
+ a=document.createElement('div');a.id='arrive';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','A moment to arrive');a.innerHTML=arriveHTML(back);document.body.appendChild(a);aTimers()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arrive [data-am],#arrive [data-rhy]');if(!b)return;const A=S.arr;if(!A)return;
+ if(b.dataset.rhy){A.rhy=b.dataset.rhy;const st=cache['planner/settings'];if(st&&st.rhy!==A.rhy){st.rhy=A.rhy;save('planner/settings')}aRender();return}
+ const m=b.dataset.am;if(m==='ground'&&b.dataset.g!==undefined)A.g=+b.dataset.g;else if(m==='ground'&&A.m!=='ground')A.g=0;
+ if(m==='remember'&&(b.dataset.again||!A.rem))A.rem=rememberPick(A.rem&&A.rem.d);
+ A.m=m;aRender()});
+function closeArrive(){const a=$('#arrive');if(!a)return;clearTimeout(S.abt);clearInterval(S.asf);a.classList.add('out');setTimeout(()=>a.remove(),700)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arrive [data-arr]');if(!b)return;const k=b.dataset.arr;closeArrive();if(k==='close')return;
  if(k==='trip'){const t=tripNow();if(t)goTripToday(t)}else if(k==='day'){S.day=today;S.mview=S.mview==='refl'?dayFirst():S.mview;if(S.month!==today.slice(0,7)){goMonth(today.slice(0,7))}else if(location.hash!=='#month'&&location.hash!==''){location.hash='#month'}else render();scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#arrive'))closeArrive()});
