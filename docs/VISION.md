@@ -138,6 +138,18 @@ Users should retain ownership and control of their personal information.
 
 AI, if introduced later, should support the user's intentions rather than dictate priorities, evaluate performance, or make decisions on their behalf.
 
+## Public launch positioning
+
+**My DayTender is where your life comes together.** Think things through anywhere: with your own AI, in your email, in your head. Then bring it home to one calm place that shows your days, trips, money and projects the way you want to see them. No guilt, no scores. Just you, in charge of your own life.
+
+- **The feeling:** calm control. Empowered and in charge of designing your own life, without pressure or guilt.
+- **First audience:** busy, thoughtful adults holding work, family and their own growth at once, who already use AI to think and are tired of productivity culture.
+- **Core at launch:** Days (the daily and monthly calendar), Travel, Finance and Projects, connected by Copy for AI and Paste anything. Other areas stay available but are not part of the launch story.
+- **A space earns its place** only if someone would choose My DayTender for it alone.
+- **Bring your own AI.** The app never needs its own AI to be useful. A later step is letting a person's AI write into My DayTender directly, always through a review the person approves.
+- **Never:** auto-scheduling, AI scoring or judging a day, AI choosing priorities. The person designs their life; the app holds it.
+- **Signature moments:** lit up, not crossed out; paste anything; the month at a glance; letting go of what didn't happen.
+
 ## Your AI plans, Daytender remembers
 
 Most people now think things through with their favorite AI: researching before a trip, rearranging a day on the spot, comparing options. Daytender should not compete with that. It is the calm place that holds what you have decided, a picture of your own mind space.
