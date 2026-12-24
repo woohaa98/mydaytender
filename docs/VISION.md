@@ -148,6 +148,7 @@ AI, if introduced later, should support the user's intentions rather than dictat
 - **A space earns its place** only if someone would choose My DayTender for it alone.
 - **Bring your own AI.** The app never needs its own AI to be useful. A later step is letting a person's AI write into My DayTender directly, always through a review the person approves.
 - **Never:** auto-scheduling, AI scoring or judging a day, AI choosing priorities. The person designs their life; the app holds it.
+- **Not a productivity app.** Never count what someone did or didn't do: no tallies of things done, no "3 of 5", no percentages of a day. Describe a day or a month in plain, kind words instead.
 - **Signature moments:** lit up, not crossed out; paste anything; the month at a glance; letting go of what didn't happen.
 
 ## Your AI plans, Daytender remembers
