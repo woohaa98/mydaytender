@@ -417,6 +417,8 @@ body.carding{cursor:grabbing}
 .mtitle{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mtitle h1{margin:0}.mtitle .myr{color:var(--bsoft);font-weight:300}
 .mstep{display:inline-flex;gap:4px}.mstep .nb{width:38px;height:38px;padding:0;display:grid;place-items:center;font-size:18px}
 .mback{font-size:14px}
+.tshare{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}.tshare>summary{cursor:pointer;font-size:15px;color:var(--acc);font-weight:600;list-style:none}.tshare>summary::-webkit-details-marker{display:none}.tshare>summary::after{content:' ›'}.tshare[open]>summary::after{content:' ⌄'}.tshare[open]>summary{margin-bottom:12px}
+.fhead{font-size:17px}.fhead b{font:500 22px/1 var(--serif);color:var(--ink)}
 .tkcard{gap:6px}.lcard .tkline{display:block;font-size:15px;color:var(--ink);line-height:1.5}.lcard .tkline small{color:var(--mut);font-size:13px}.lcard .tkline .hl{display:inline}
 .tklog{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 18px}.tklog .fld{flex:0 1 220px}
 .tkin.tkdate{max-width:175px;min-width:150px;width:auto}
@@ -598,7 +600,7 @@ textarea.editin{resize:vertical;min-height:80px}
 .tcard:hover{border-color:var(--acc)}
 .tcard .tcimg{display:block;width:calc(100% + 28px);margin:-10px -14px 8px;height:110px;border-radius:11px 11px 0 0;overflow:hidden;background:var(--line)}.tcard .tcimg img{width:100%;height:100%;object-fit:cover;display:block}.tcard.hasimg{min-width:220px}
 .tnm{display:flex;gap:12px;align-items:center;min-width:0}.tnm>span{min-width:0}.tthumb{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;align-self:center}
-.tcov{margin:22px 0 4px}.tcov img{width:100%;height:min(340px,46vw);object-fit:cover;border-radius:20px;display:block}.tcov figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:6px}.tcov figcaption a{color:var(--mut)}
+.tcov{margin:14px 0 4px}.tcov img{width:100%;height:min(190px,40vw);object-fit:cover;border-radius:20px;display:block}.tcov figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut);margin-top:6px}.tcov figcaption a{color:var(--mut)}.tcov figcaption{opacity:.55;transition:opacity .2s}.tcov:hover figcaption,.tcov:focus-within figcaption{opacity:1}
 .tcovb{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .tcov.empty{border:1.5px dashed var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}.tcovq{color:var(--mut);font:italic 400 18px/1.3 var(--serif)}
 .tcard .dest{font:18px/1.3 var(--serif)}
@@ -1141,7 +1143,7 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .tisug{margin:0 0 8px;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--hl) 40%,var(--card));border-radius:10px;padding:6px 12px;display:inline-block}.tisug .lnk{font-size:14px;margin-left:4px}
 .timove{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 6px}.timove .tkc{padding:2px 9px;font-size:12.5px}
 .tigrp{margin:10px 0 0;padding:8px 10px 4px;border-radius:14px;background:color-mix(in srgb,var(--line) 22%,transparent)}.tigrp h3{font-size:12px;margin:2px 2px 4px}
-.tigrp.k-book{background:color-mix(in srgb,var(--hl) 12%,var(--card))}
+.tigrp.k-book{background:color-mix(in srgb,var(--acc) 5%,var(--card))}
 .tibar{display:flex;align-items:baseline;gap:12px;width:100%;margin:26px 0 4px;padding:12px 16px;border:1px dashed var(--line);border-radius:14px;background:none;font:inherit;color:var(--ink);cursor:pointer;text-align:left}.tibar:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line));background:var(--card)}
 .tib1{font-weight:600;font-size:15px;color:var(--acc);white-space:nowrap}.tib2{flex:1;min-width:0;color:var(--mut);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tibar i{font-style:normal;color:var(--mut)}
 .tideas{margin:26px 0 6px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:10px 14px 12px}
@@ -2378,7 +2380,7 @@ const pkKey=x=>(x.g||'')+'|'+x.t.trim().toLowerCase();
 function pkRelevant(t){if(t.pack)return true;const e=t.end||t.start||(t.month?t.month+'-28':'');return !e||e>=today}
 function pkHTML(t){if(!pkRelevant(t))return '';if(!cache[PKP]){load(PKP,{lists:[]}).then(()=>S.view==='travel'&&render());return ''}
  const K=t.pack,open=(S.pkShow||{})[t.id],L=K?K.items:[],n=L.filter(x=>x.d).length,src=K&&K.lid&&pkLib().find(x=>x.id===K.lid);
- const cnt=K?(L.length?`${n} of ${L.length} packed`:'Nothing on it yet'):'';
+ const cnt=K?(L.length?'':'Nothing on it yet'):'';
  if(!open)return `<button type="button" class="tibar pkbar" data-act="pk-show" aria-expanded="false"><span class="tib1">${K?'':'+ '}Packing list</span><span class="tib2">${K?`${cnt}${src?` · from ${esc(src.name)}`:''}`:pkLib().length?`Start from one of your lists (${pkLib().map(x=>esc(x.name)).join(', ')}) or a new one`:'What to bring, checked off as it goes in the bag'}</span>${K&&L.length?`<span class="pkmeter" aria-hidden="true"><i style="width:${Math.round(n/L.length*100)}%"></i></span>`:''}<i aria-hidden="true">›</i></button>`;
  const lib=pkLib(),chips=(act,skip)=>[...lib.filter(x=>x.id!==skip),...(lib.length?[]:[PKSTART])].map(l=>`<button type="button" class="chip pkchip" data-act="${act}" data-lid="${esc(l.id)}">${esc(l.name)} <small>${l.id==='_start'?pkParse(l.items).length:l.items.length}</small></button>`).join('');
  const head=`<div class="tih"><button type="button" class="tihb" data-act="pk-show" aria-expanded="true">Packing list<i aria-hidden="true">⌃</i></button>${K?`<span class="tic">${cnt}${src?` · from ${esc(src.name)}`:''}</span>`:''}</div>`;
@@ -2420,8 +2422,8 @@ ${tideasHTML(t,'book')}
 ${t.pack||(S.pkShow||{})[t.id]?pkHTML(t):''}
 ${t.days.some(d=>(d.am||[]).length||(d.pm||[]).length)?'':`<button class="enext" data-act="ttab" data-k="plan"><span><b>Next: plan your days</b><small>Paste a plan from your AI, or add days yourself</small></span><i aria-hidden="true">›</i></button>`}
 ${io?'':`<div class="eideas"><b>Like to research first?</b><span>Turn on Ideas to collect places, food and things to do, then move them onto your days.</span><button class="lnk" data-act="ideas-on">Turn on Ideas</button></div>`}
-<div class="tacts"><button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>
-${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}`;
+
+<details class="tshare"><summary>Share or plan together</summary>${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}</details><div class="tacts"><button class="btn ghost" data-act="trip-del">${(()=>{const r=shRowOf(t.id);return r&&S.user&&r.owner!==S.user.id?'Remove from my trips':'Delete trip'})()}</button></div>`;
  const plan=`${!t.days.length?`<div class="pempty"><p>No days yet. Paste a plan from your AI or an email, or add days yourself.</p></div>`:''}${t.days.length>1?`<nav class="tdstrip" aria-label="Jump to a day">${t.days.map((d,i)=>{const x=d.date?parse(d.date):null,on=d.date===today;return `<button type="button" class="tdsc${on?' on':''}${d.date&&d.date<today?' past':''}" data-act="td-go" data-day="${esc(d.id)}">${on?'Today':`Day ${i+1}`}${x?`<small>${MS[x.getMonth()]} ${x.getDate()}</small>`:''}</button>`}).join('')}</nav>`:''}${t.days.length?`<div class="itin">${days}</div>`:''}${t.days.some(d=>d.date&&d.date<=today&&rOf(d.date))?`<button type="button" class="tjc" data-act="tj-open"><span><b>Your ${esc(t.name||'trip')} journal</b><small>Each day's plan with how it felt, start to finish.</small></span><span aria-hidden="true">›</span></button>`:''}
 <div class="tacts"><button class="btn" data-act="day-add">+ Add a day</button>${!t.days.length&&t.start&&t.end?`<button class="btn" data-act="days-fill">Make a day for each date</button>`:''}</div>`;
  const ideas=`${tideasHTML(t,'ideas')}<p class="ioff"><button class="lnk" data-act="ideas-off">Hide the Ideas tab</button></p>`;
@@ -2616,9 +2618,9 @@ function finHero(f){
  const k=S.fmonth,[y,m]=k.split('-').map(Number),st=finStats(f),left=st.target-st.spent;
  const isNow=k===today.slice(0,7),dim=new Date(y,m,0).getDate(),daysLeft=isNow?dim-(+today.slice(8))+1:0;
  const pct=st.target?Math.min(st.spent/st.target,1)*100:0;
- return `<div class="hero"><div><h1>${MN[m-1]} budget</h1><p class="sub">${y}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p></div>
-<div class="hctl">${finSeg()}${finShareBtn()}<div class="mnav"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="ftoday">This month</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></div>
-<div class="meter"><div class="mt"><b>${fmt(st.spent)}</b> of ${fmt(st.target)}${st.target?` · ${left>=0?fmt(left)+' left':fmt(-left)+' past plan'}`:''}</div><div class="track"><i class="${barClass(st.spent,st.target)}" style="width:${pct}%"></i></div></div></div></div>`;
+ const head=st.target?(left>=0?`<b>${fmt(left)}</b> left to spend`:`<b>${fmt(-left)}</b> past your plan`):`<b>${fmt(st.spent)}</b> spent`;
+ return `<div class="hero"><div><div class="mtitle"><h1>${MN[m-1]} budget${y!==+today.slice(0,4)?` <span class="myr">${y}</span>`:''}</h1><span class="mstep"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></span>${isNow?'':'<button class="nb mback" data-act="ftoday">Back to this month</button>'}</div><p class="sub fhead">${head}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p></div>
+<div class="hctl">${finSeg()}${finShareBtn()}</div></div>`;
 }
 function finHint(f,st){const u=st.target-st.alloc;return `Categories add up to <b>${fmt(st.alloc)}</b>${f.total!=null?` · ${u>=0?`${fmt(u)} not assigned yet`:`${fmt(-u)} more than the target`}`:' · leave the target blank to use this sum'}`}
 function finLeft(c,st){const s=st.by[c.id]||0,t=+c.target||0,l=t-s;return{cls:t&&l<0?'neg':'',html:`<span>${t&&l<0?'Past plan':'Left'}</span>${t?fmt(Math.abs(l)):'–'}`,bar:barClass(s,t),w:t?Math.min(s/t,1)*100:0}}
@@ -3013,7 +3015,7 @@ ${key==='projects'?scopeHTML(it):L.check?`<h2>${esc(L.check)}</h2>
  if(L.timeline)open=open.map((x,i)=>[x,i]).sort((a,b)=>((PRI[a[0].pri]??3)-(PRI[b[0].pri]??3))||a[1]-b[1]).map(a=>a[0]);
  if(L.cats){const groups=BCATS.map(([k,n])=>[k,n,open.filter(x=>(x.cat||bcGuess(x.title))===k)]).filter(g=>g[2].length);
   $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${bucketAddHTML()}${!items.length?`<p class="sdhint">Places you want to go, things to learn and experience, people you want to meet. Add a few, and when you do one, mark it Did it and write down how it felt.</p>`:''}${groups.map(([k,n,g])=>`<h2 class="ldone bkh">${esc(n)} <small>${g.length}</small></h2><div class="lgrid bkg">${g.map(card).join('')}</div>`).join('')}${fin.length?`<h2 class="ldone">${esc(L.mark)} <small>${fin.length}</small></h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;return}
- $('#view').innerHTML=`<div class="wrap">${L.someday&&!items.length?`<p class="sdhint">Things you want to get to at some point, like clearing out the garage or learning a piano piece. Drag to put them in the order you care about, then pick a day when one feels right.</p>`:''}<div class="lgrid">${open.map(card).join('')}<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button></div>${fin.length?`<h2 class="ldone">${esc(L.mark)} <small>${fin.length}</small></h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;
+ $('#view').innerHTML=`<div class="wrap">${L.someday&&!items.length?`<p class="sdhint">Things you want to get to at some point, like clearing out the garage or learning a piano piece. Drag to put them in the order you care about, then pick a day when one feels right.</p>`:''}<div class="lgrid">${open.map(card).join('')}${open.length?'':`<button class="lcard add" data-act="l-new">+ New ${esc(L.one)}</button>`}</div>${fin.length?`<h2 class="ldone">${esc(L.mark)}</h2><div class="lgrid lgdone">${fin.map(card).join('')}</div>`:''}</div>`;
 }
 const fmtLong=d=>{if(!d)return'';const x=parse(d);return `${WD[x.getDay()]}, ${MN[x.getMonth()].slice(0,3)} ${x.getDate()}${d.slice(0,4)!==today.slice(0,4)?', '+d.slice(0,4):''}`};
 function markHTML(it,L){
