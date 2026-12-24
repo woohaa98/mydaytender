@@ -275,9 +275,21 @@ body{padding-bottom:72px}
 .rnow h3{margin:0 0 4px;font:400 26px/1.15 var(--serif)}
 dialog#rdlg{width:min(560px,94vw)}dialog#rdlg h3{margin:0 0 10px;font:400 24px/1.2 var(--serif)}
 dialog#rjd{width:min(640px,94vw);max-height:88vh}
-.rlist{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto}
-.rcard{display:flex;flex-direction:column;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 20px;cursor:pointer}
-.rcard:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.rlist{display:flex;flex-direction:column;gap:14px;max-width:680px;margin:0 auto}
+.rcard{display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-radius:22px;padding:22px 24px 20px;cursor:pointer;box-shadow:0 1px 0 color-mix(in srgb,var(--line) 80%,transparent),0 14px 30px -26px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease;-webkit-tap-highlight-color:transparent}
+.rcard:focus{outline:none}.rcard:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(hover:hover){.rcard:hover{transform:translateY(-1px);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 80%,transparent),0 18px 34px -24px rgba(0,0,0,.35)}}
+.rch{display:flex;align-items:center;gap:14px}
+.rdn{font:400 38px/1 var(--serif);color:var(--acc);min-width:1.3em;letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.rdm{display:flex;flex-direction:column;gap:3px;padding-left:14px;border-left:1px solid var(--line)}.rdm b{font:500 15px/1.2 'Figtree',sans-serif;color:var(--ink);letter-spacing:.01em}.rdm small{font-size:13px;color:var(--mut)}
+.rcard .rtx{font:400 18px/1.65 var(--serif);color:var(--ink);margin:2px 0 0;text-wrap:pretty}
+.rwd{margin:0;font:italic 400 15px/1.4 var(--serif);color:color-mix(in srgb,var(--acc) 80%,var(--mut))}
+.rcard .rg{font-size:14.5px;color:var(--mut);padding-top:10px;border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.rcard.brief{flex-direction:row;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px}.rcard.brief .rwd{text-align:right}.rcard.brief .rdn{font-size:30px}
+.rcard.brief .rg{display:none}
+.rcard.rask{background:none;box-shadow:none;border:1px dashed color-mix(in srgb,var(--acc) 30%,var(--line));gap:4px;padding:18px 24px}.rcard.rask span{font:italic 400 21px/1.3 var(--serif);color:var(--ink)}.rcard.rask small{font-size:13.5px;color:var(--mut)}
+@media(max-width:700px){.rcard{padding:18px 18px 16px;border-radius:20px}.rcard .rtx{font-size:17px}.rdn{font-size:34px}.rcard.brief{padding:14px 18px}}
+
 .rcard .rd{font-size:13px;color:var(--mut)}
 .rago{border:1px dashed var(--line);border-radius:20px;padding:14px 20px;position:relative;display:flex;flex-direction:column;gap:4px}
 .rago .mhide{position:absolute;top:8px;right:8px}
@@ -2974,8 +2986,9 @@ function rTripOn(date){const t=trips().find(t=>t.start&&t.start<=date&&date<=(t.
 function renderRefl(k,y,m){const D=mDiary(k);if(!D){$('#view').innerHTML='<p class="loading">Opening…</p>';return}
  const en=D.entries||{},cur=k===today.slice(0,7),days=Object.keys(en).filter(dd=>rHas(en[dd])).sort().reverse();
  let ago='';if(cur&&mvOn('ago')){const ly=`${y-1}-${pad(m)}`,L=mDiary(ly),e=L&&(L.entries||{})[today.slice(8)];if(e&&rHas(e)&&(e.t||'').trim())ago=`<div class="rago"><button type="button" class="mhide" data-act="mv-hide" data-k="ago" aria-label="Hide this" title="Hide this">${I.del}</button><span class="rd" style="font-size:13px;color:var(--mut)">A year ago today</span><p class="rtx">${esc(e.t.trim())}</p></div>`}
- const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date);return `<button type="button" class="rcard" data-act="r-open" data-date="${date}"><span class="drh"><span class="rd">${esc(rLab(date))}${tn?` · ${esc(tn)}`:''}</span>${rWords(en[dd]).length?`<span class="rws">${rWords(en[dd]).map(x=>`<span class="rw">${esc(x)}</span>`).join('')}</span>`:''}</span>${(en[dd].t||'').trim()?`<p class="rtx">${esc(en[dd].t.trim())}</p>`:''}${(en[dd].g||'').trim()?`<p class="rg">${ILEAF}<span>${esc(en[dd].g.trim())}</span></p>`:''}</button>`};
- const last=new Date(y,m,0).getDate(),ask=cur&&!rHas(en[today.slice(8)])?`<button type="button" class="rcard" data-act="r-open" data-date="${today}" style="font:italic 400 18px/1.3 var(--serif);color:var(--mut)">How was today?</button>`:'';
+ const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date),e=en[dd],x=parse(date),w=rWords(e),tx=(e.t||'').trim(),gr=(e.g||'').trim();
+  return `<button type="button" class="rcard${tx?'':' brief'}" data-act="r-open" data-date="${date}" aria-label="${esc(rLab(date))}, open to read or edit"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${tn?` · ${esc(tn)}`:''}</small></span></span>${tx?`<p class="rtx">${esc(tx)}</p>`:''}${w.length?`<p class="rwd">${w.map(esc).join('<span aria-hidden="true"> · </span>')}</p>`:''}${gr?`<p class="rg">${ILEAF}<span>${esc(gr)}</span></p>`:''}</button>`};
+ const last=new Date(y,m,0).getDate(),ask=cur&&!rHas(en[today.slice(8)])?`<button type="button" class="rcard rask" data-act="r-open" data-date="${today}"><span>How was today?</span><small>A sentence, a word, or nothing at all</small></button>`:'';
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="rtop"><p class="mut" style="margin:0">How your days felt, in your own words. Only you can see these.</p><label class="fld"><span>Write for another day</span><input type="date" id="rpick" min="${k}-01" max="${cur?today:`${k}-${pad(last)}`}"></label></div>
 <div class="rlist">${ask}${days.map(card).join('')}${!days.length&&!ask?`<p class="rempty">Nothing written this month. When you write how a day felt, it gathers here like a journal.</p>`:''}${ago}${days.length?`<p style="text-align:center;margin:10px 0 0"><button class="btn ghost" data-act="r-ai">Copy this month for your AI</button></p>`:''}</div></div>`}
 function rMonthText(k){const D=cache[dpath(k)]||{},en=D.entries||{},[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),L=[`My ${MN[m-1]} ${y}: what I did and how it felt`,''];
