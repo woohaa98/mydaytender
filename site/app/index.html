@@ -100,6 +100,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .pgrip{flex:none;width:22px;height:30px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}.pgrip svg{width:16px;height:16px}
 .pgl li.lifting{box-shadow:0 10px 24px rgba(20,30,20,.16);border-color:var(--acc);background:var(--bg);position:relative;z-index:2}
 .pgnew{display:flex;gap:10px;align-items:flex-end;margin-top:14px}
+dialog .dlgx{position:sticky;top:-8px;float:right;margin:-10px -10px 0 8px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+dialog .dlgx:hover{border-color:var(--acc)}
 dialog#pgd{width:min(460px,94vw)}
 dialog#thd{width:min(480px,94vw)}
 dialog#qad{width:min(520px,94vw)}
@@ -798,7 +800,7 @@ span.fname{display:flex;align-items:center}
 .signin input{flex:1 1 220px;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:0 18px;font-size:16px;background:var(--bg)}
 .signin .btn{min-height:48px}
 /* dialog + toast */
-dialog{border:0;border-radius:16px;padding:22px;width:min(400px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog{border:0;border-radius:16px;padding:22px;position:relative;width:min(400px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(10,20,14,.45)}
 dialog h3{font:400 22px var(--serif);margin:0 0 6px}
 .mvt{color:var(--mut);margin:0 0 12px;overflow-wrap:anywhere}
@@ -3669,6 +3671,8 @@ document.addEventListener('submit',e=>{if(e.target.id!=='qsf')return;e.preventDe
  if(!c){t.costs=t.costs||[];c=t.costs.find(x=>/^other spending$/i.test(x.t||''));if(!c){c={id:uid(),t:'Other spending'};t.costs.push(c)}}
  const en={id:uid(),amt:a,note:f.note.value.trim(),date:f.date.value||today};(c.spent=c.spent||[]).push(en);save('planner/trips');$('#qsd').close();render();
  toast(`${m2(a)} added to ${c.t}`,{label:'Undo',fn:()=>{const i=c.spent.indexOf(en);if(i>=0)c.spent.splice(i,1);save('planner/trips');render()}})});
+(()=>{const sm=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){if(!this.querySelector(':scope > .dlgx')){const x=document.createElement('button');x.type='button';x.className='dlgx';x.setAttribute('aria-label','Close');x.title='Close';x.textContent='×';this.prepend(x)}return sm.apply(this,arguments)}})();
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('dialog > .dlgx');if(x)x.closest('dialog').close()});
 function tbarCheck(){const b=document.querySelector('.tbar');if(!b){document.documentElement.style.setProperty('--tbarh','0px');return}const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--minih'))||0,st=b.getBoundingClientRect().top<=top+1&&scrollY>40;if(st!==b.classList.contains('stuck'))b.classList.toggle('stuck',st);document.documentElement.style.setProperty('--tbarh',(st?b.offsetHeight:0)+'px')}
 window.addEventListener('scroll',tbarCheck,{passive:true});
 window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
