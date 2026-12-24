@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My DayTender</title>
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light">
@@ -72,22 +72,24 @@ button,input,select,textarea{font:inherit;color:inherit}
  .tools{flex:none}.bar #status{min-width:4.5em;flex:none}}
 @media(min-width:701px){.bar.two{flex-wrap:wrap;row-gap:0}.bar.two .brand{margin-right:auto}.bar.two .tabs{order:3;flex:1 1 100%;margin-left:-10px;flex-wrap:wrap;overflow:visible}.bar.two .tabs+.tools{margin-left:0}}
 @media(min-width:701px) and (max-width:1180px){.brand{font-size:26px}.brand .for{font-size:18px}.tabs a{font-size:14px;padding:10px 8px}}
+a .tdm{display:none}
+/* phones: a slim top header (brand + photo) and a fixed bottom bar for the main pages */
 @media(max-width:700px){
- .bar{gap:4px 10px;padding-top:12px}
- .brand{font-size:26px;order:1;flex:1 1 0;min-width:0}
- .brand .mark{width:32px;height:32px}.brand .for{font-size:18px}
-}
-@media(max-width:480px){.brand .for,.brand input{display:none}
-}
-@media(max-width:700px){
- .tools{order:2;margin-left:0}.tabs+.tools{margin-left:0}
- .tabs{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * max(3vw,14px));padding:0 max(3vw,14px);gap:0}
- .tabs::-webkit-scrollbar{display:none}
- .tabs a{flex:0 0 auto;white-space:nowrap;padding:10px 11px;font-size:15px}
- .tabs a:first-child{padding-left:0}
- .tabs::after{content:'';flex:0 0 max(3vw,14px)}
- .bar #status{order:4;flex:1 1 100%;min-width:0;text-align:left;font-size:12px;margin-top:-2px}.bar #status:empty{display:none}
- .brand{flex-wrap:nowrap;white-space:nowrap}
+ :root{--nbh:58px}
+ .bar{flex-wrap:nowrap;gap:10px;min-height:52px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+ .brand{flex:1 1 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap;gap:8px;margin-right:0;font-size:22px}
+ .brand a{min-width:0;gap:8px}.brand .mark{width:30px;height:30px}
+ .brand .bword{display:inline!important;overflow:hidden;text-overflow:ellipsis}
+ .brand .for,.brand input,.brand .motto{display:none!important}
+ .brand .av{margin-left:auto;width:32px;height:32px}
+ .tools{display:none}
+ .bar #status{display:none}
+ .bar #status.warn{display:block;position:fixed;left:50%;transform:translateX(-50%);top:calc(60px + env(safe-area-inset-top));z-index:40;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;box-shadow:0 6px 18px -10px rgba(0,0,0,.4)}
+ .hero{padding-top:14px;padding-bottom:16px;gap:12px 20px;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+ .wrap{padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
+ .hero h1{font-size:clamp(28px,8.6vw,36px)}
+ .hero .hctl{width:100%;min-width:0}
+ .hero .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.hero .seg::-webkit-scrollbar{display:none}.hero .seg button{white-space:nowrap}
 }
 .tabadd{width:34px;height:34px;margin-left:6px;border-radius:50%;border:1px solid rgba(244,240,230,.3);background:transparent;color:var(--bink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .tabadd:hover{background:rgba(244,240,230,.1)}
@@ -977,16 +979,22 @@ html:not([data-view=month]) .brand .bword,html:not([data-view=month]) .brand .fo
 /* main navigation: core pages + More; on phones a bottom bar */
 .tabs a.tmore{display:inline-flex;align-items:center;gap:4px}
 @media(max-width:700px){
- body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
- .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid!important;grid-template-columns:repeat(var(--nn,5),minmax(0,1fr));gap:0;margin:0;padding:8px 4px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px -16px rgba(0,0,0,.4);overflow:visible;order:9}
- .top .tabs a{color:var(--mut)!important;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px;border:0;font-size:11.5px;white-space:nowrap;min-height:0}
- .top .tabs a svg{width:22px;height:22px}
- .top .tabs a[aria-current=page]{border:0;color:var(--acc)!important;font-weight:600}.top .tabs a::after{display:none!important}
- .qab{bottom:calc(86px + env(safe-area-inset-bottom))}
- .mini .mtabs{display:none}
+ body{padding-bottom:calc(var(--nbh) + env(safe-area-inset-bottom) + 76px)}
+ .top .tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid!important;grid-template-columns:repeat(var(--nn,5),minmax(0,1fr));gap:0;margin:0;min-height:var(--nbh);padding:4px max(4px,env(safe-area-inset-left)) calc(4px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right));background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 20px -16px rgba(0,0,0,.4);overflow:visible;flex-wrap:nowrap}
+ .top .tabs::after{display:none}
+ .top .tabs a{color:var(--mut)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:50px;padding:4px 2px!important;border:0;font-size:11px;line-height:1.1;white-space:nowrap;overflow:hidden}
+ .top .tabs a span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .top .tabs a svg{width:22px;height:22px;flex:none}
+ .top .tabs a[aria-current=page]{border:0;color:var(--acc)!important;font-weight:600}
+ .qab{right:max(14px,env(safe-area-inset-right));bottom:calc(var(--nbh) + env(safe-area-inset-bottom) + 12px)}
+ .mini{display:none!important}
+ .tabs a .tdl{display:none}.tabs a .tdm{display:inline}
+ .tbar.stuck{padding-top:calc(6px + env(safe-area-inset-top))}
+ .qab{width:52px;height:52px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0}.qab::before{content:'+';font:400 28px/1 'Figtree',sans-serif}
 }
 .nvi{display:none}
 @media(max-width:700px){.top .tabs a .nvi{display:block}}
+@media(max-width:700px){.pbar{top:0}}
 .morelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:8px 0 22px}
 .morelist a{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}.morelist a:hover{border-color:var(--acc)}
 .morelist b{font:500 21px var(--serif)}.morelist span{font-size:14px;color:var(--mut)}
@@ -3691,7 +3699,7 @@ function renderMore(){const M=getMenu(),rest=M.filter(k=>!navCore(M).includes(k)
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;setTimeout(tabsFit,0);
  const M=getMenu(),core=navCore(M),rest=M.filter(k=>!core.includes(k));const onMore=v==='more'||rest.includes(v);
- t.innerHTML=core.map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${NAVI[k]||NAVI.list}<span>${esc(pageInfo(k).name)}</span></a>`).join('')+(rest.length?`<a href="#more" class="tmore"${onMore?' aria-current="page"':''}>${NAVI.more}<span>More</span></a>`:'');t.style.setProperty('--nn',core.length+(rest.length?1:0));$('#tools').innerHTML=(S.ready&&!S.user&&!S.localOnly?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
+ t.innerHTML=core.map(k=>`<a href="#${esc(k)}"${k===v?' aria-current="page"':''}>${NAVI[k]||NAVI.list}<span>${k==='month'?`<span class="tdl">${esc(pageInfo(k).name)}</span><span class="tdm">Day</span>`:esc(pageInfo(k).name)}</span></a>`).join('')+(rest.length?`<a href="#more" class="tmore"${onMore?' aria-current="page"':''}>${NAVI.more}<span>More</span></a>`:'');t.style.setProperty('--nn',core.length+(rest.length?1:0));$('#tools').innerHTML=(S.ready&&!S.user&&!S.localOnly?`<button type="button" class="tabadd" id="tabadd" aria-label="Add or remove pages" title="Add or remove pages">+</button><button type="button" class="tabadd tabset" id="tabset" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>`:'');
  const ad=$('#tabadd');if(ad)ad.onclick=openPages;const cur=t.querySelector('[aria-current]');if(cur&&t.scrollWidth>t.clientWidth){const l=cur.offsetLeft-t.clientWidth/2+cur.offsetWidth/2;t.scrollLeft=Math.max(0,l)}const st=$('#tabset');if(st)st.onclick=openSettings;
 }
 function gridHTML(k,doc,y,m,n,cols){const first=new Date(y,m-1,1).getDay();let cells='';const st=cache['planner/settings']||{},mc=(cols.find(c=>c.id===st.mcol)||cols[0]).id;
