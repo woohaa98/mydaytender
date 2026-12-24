@@ -955,6 +955,11 @@ html:not([data-view=month]) .brand>a,html:not([data-view=month]) .brand .for,htm
 .pbar .pbt::before{content:'↑';font:14px 'Figtree',sans-serif;color:var(--mut);margin-right:8px}
 .pbar .seg{flex:none;margin-left:auto;transform:scale(.92);transform-origin:right center}
 @media(max-width:700px){.pbar{flex-wrap:wrap;gap:6px 10px;padding-top:calc(8px + env(safe-area-inset-top))}.pbar .seg{margin-left:0;transform:none;max-width:100%;overflow-x:auto}}
+.ttspend{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--acc);font:600 14px 'Figtree',sans-serif;border-radius:99px;padding:6px 14px;cursor:pointer;white-space:nowrap}.ttspend:hover{border-color:var(--acc)}
+dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 var(--serif)}
+#qsd form{display:flex;flex-direction:column;gap:12px;margin-top:10px}#qsd .qam{display:flex;align-items:center;gap:6px;font:400 30px/1 var(--serif);border-bottom:1px solid var(--line);padding-bottom:6px}#qsd .qam input{border:0;background:none;font:inherit;width:100%;outline:none;color:var(--ink)}
+#qsd .qline{display:flex;flex-wrap:wrap;gap:6px}#qsd .qline button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font:14px 'Figtree',sans-serif;cursor:pointer;color:var(--ink)}#qsd .qline button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#qsd .qft{display:flex;justify-content:flex-end;gap:12px;align-items:center}
 .tbk{display:none;align-items:center;gap:8px;font-size:14px;color:var(--mut);min-width:0}.tbk button{all:unset;cursor:pointer;color:var(--acc);font-weight:600;white-space:nowrap}.tbk b{font:500 16px/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tbar.stuck{box-shadow:0 1px 0 var(--line);gap:6px}.tbar.stuck .tai{display:none}.tbar.stuck .tbk{display:flex}.tbar.stuck .ttabs{border-bottom:0}
 .tbar.stuck+*,.tbar.stuck~*{scroll-margin-top:120px}
@@ -2353,7 +2358,7 @@ ${shareHTML('Email a copy of this plan')}${planTogetherHTML(t)}`;
  const ideas=`${tideasHTML(t,'ideas')}<p class="ioff"><button class="lnk" data-act="ideas-off">Hide the Ideas tab</button></p>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 <div class="tbar"><div class="tbk"><button type="button" data-act="trip-back" aria-label="All trips">‹ Trips</button><b>${esc(t.name||'Trip')}</b></div><div class="tai"><button class="btn tcopy" data-act="ai-copy"><span aria-hidden="true">${ICOPY}</span>Copy for AI</button><button class="btn tpaste" data-act="pa-open"><span aria-hidden="true">${IPASTE}</span>Paste anything</button></div>
-<div class="ttabs" role="tablist" aria-label="Trip sections">${tb('ess','Essentials')}${io?tb('ideas',`Ideas${(t.saved||[]).filter(x=>x.k!=='book').length?` <small>${(t.saved||[]).filter(x=>x.k!=='book').length}</small>`:''}`):''}${tb('plan','Plan')}${io?'':`<button class="ttadd" data-act="ideas-on">+ Ideas</button>`}</div></div>
+<div class="ttabs" role="tablist" aria-label="Trip sections">${tb('ess','Essentials')}${io?tb('ideas',`Ideas${(t.saved||[]).filter(x=>x.k!=='book').length?` <small>${(t.saved||[]).filter(x=>x.k!=='book').length}</small>`:''}`):''}${tb('plan','Plan')}${io?'':`<button class="ttadd" data-act="ideas-on">+ Ideas</button>`}<button type="button" class="ttspend" data-act="qs-open" title="Log something you spent">+ Spent</button></div></div>
 ${tab==='ess'?ess:tab==='ideas'&&io?ideas:plan}
 ${paHTML(t)}</div>`;
  updateProgress();
@@ -3648,6 +3653,21 @@ function pbarCheck(){let pb=$('#pbar');const hero=document.querySelector('#hero 
  if(!pb.classList.contains('on'))pb.classList.add('on');document.documentElement.style.setProperty('--pbarh',pb.offsetHeight+'px')}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-pbtop]')){scrollTo({top:0,behavior:'smooth'})}});
 window.addEventListener('scroll',pbarCheck,{passive:true});
+function qsOpen(){const t=tripById(S.trip);if(!t)return;let d=$('#qsd');if(!d){d=document.createElement('dialog');d.id='qsd';document.body.appendChild(d)}
+ const L=(t.costs||[]).filter(c=>c.t),inTrip=t.start&&today>=t.start&&today<=(t.end||t.start),dd=inTrip?today:(t.start||today);
+ d.innerHTML=`<h3>Log spending</h3><p class="mut" style="margin:0;font-size:14px">${esc(t.name||'Trip')}</p><form id="qsf" autocomplete="off"><label class="qam">$<input name="amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" aria-label="Amount" required></label>
+<label class="fld"><span>What for (optional)</span><input name="note" placeholder="Shave ice, parking, souvenirs"></label>
+<div class="fld"><span>Count it toward</span><div class="qline" role="group" aria-label="Budget line">${L.map((c,i)=>`<button type="button" data-cid="${esc(c.id)}" aria-pressed="${i===0&&!L.some(x=>/other|misc|food|meal/i.test(x.t))}">${esc(c.t)}</button>`).join('')}<button type="button" data-cid="" aria-pressed="false">Something else</button></div></div>
+<label class="fld"><span>Date</span><input type="date" name="date" value="${dd}"${t.start?` min="${t.start}"`:''}${t.end?` max="${t.end}"`:''}></label>
+<div class="qft"><button type="button" class="lnk" data-qs="x">Cancel</button><button class="btn pri">Add</button></div></form>`;
+ const pre=L.find(x=>/food|meal|eat|dining/i.test(x.t))||L.find(x=>/other|misc/i.test(x.t));d.querySelectorAll('.qline button').forEach(b=>b.setAttribute('aria-pressed',pre?b.dataset.cid===pre.id:b.dataset.cid===(L[0]?L[0].id:'')));
+ d.showModal();setTimeout(()=>d.querySelector('[name=amt]').focus(),50)}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#qsd .qline button,#qsd [data-qs]');if(!b)return;if(b.dataset.qs==='x'){$('#qsd').close();return}b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+document.addEventListener('submit',e=>{if(e.target.id!=='qsf')return;e.preventDefault();const f=e.target,t=tripById(S.trip);if(!t)return;const a=Number(f.amt.value);if(!(a>0)){f.amt.focus();return}
+ const sel=f.querySelector('.qline button[aria-pressed=true]');let c=sel&&sel.dataset.cid?(t.costs||[]).find(x=>x.id===sel.dataset.cid):null;
+ if(!c){t.costs=t.costs||[];c=t.costs.find(x=>/^other spending$/i.test(x.t||''));if(!c){c={id:uid(),t:'Other spending'};t.costs.push(c)}}
+ const en={id:uid(),amt:a,note:f.note.value.trim(),date:f.date.value||today};(c.spent=c.spent||[]).push(en);save('planner/trips');$('#qsd').close();render();
+ toast(`${m2(a)} added to ${c.t}`,{label:'Undo',fn:()=>{const i=c.spent.indexOf(en);if(i>=0)c.spent.splice(i,1);save('planner/trips');render()}})});
 function tbarCheck(){const b=document.querySelector('.tbar');if(!b){document.documentElement.style.setProperty('--tbarh','0px');return}const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--minih'))||0,st=b.getBoundingClientRect().top<=top+1&&scrollY>40;if(st!==b.classList.contains('stuck'))b.classList.toggle('stuck',st);document.documentElement.style.setProperty('--tbarh',(st?b.offsetHeight:0)+'px')}
 window.addEventListener('scroll',tbarCheck,{passive:true});
 window.addEventListener('scroll',miniCheck,{passive:true});window.addEventListener('resize',miniCheck);
@@ -4369,6 +4389,7 @@ document.addEventListener('click',e=>{
  case'more-pages':openPages();break;
  case'more-set':openSettings();break;
  case'r-open':rOpen(b.dataset.date);break;
+ case'qs-open':qsOpen();break;
  case'h-breathe':showArrive(true);break;
  case'h-trip':{const t=tripNow();if(t)goTripToday(t);break}
  case'h-day':goDay(today);break;
