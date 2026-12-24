@@ -845,6 +845,8 @@ dialog .fld{margin-bottom:12px}
 :root[data-palette=quiet] .tpaste{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
 :root[data-palette=quiet] :is(.dhint,.hero .tabtip){background:#fff;border-color:var(--line)}
 :root[data-palette=quiet] .tabtip button,:root[data-palette=quiet] .dhint .btn{background:var(--acc);color:#fff}
+/* the name and logo live on Days; other pages start with their own title */
+html:not([data-view=month]) .brand>a,html:not([data-view=month]) .brand .for,html:not([data-view=month]) .brand .motto{display:none}
 /* main navigation: core pages + More; on phones a bottom bar */
 .tabs a.tmore{display:inline-flex;align-items:center;gap:4px}
 @media(max-width:700px){
