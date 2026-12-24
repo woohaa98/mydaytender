@@ -26,10 +26,10 @@
    COLOUR and TYPE: white paper, deep moss band, lime highlighter accent; Fraunces + Figtree, with Noto Serif KR and IBM Plex Sans KR for Korean
    LAYOUT: moss header band with month and progress, then the full-width day ledger; stacks to day cards on phones */
 :root{color-scheme:light;
---bg:light-dark(#f7f3ea,#121612);--ink:light-dark(#1d2621,#ece8de);--mut:light-dark(#66695e,#a3a596);
---line:light-dark(#e4ddcf,#2a2f28);--sage:light-dark(#f0ebdf,#181d17);--acc:light-dark(#2f5d46,#9fd0b2);
+--bg:light-dark(#f8f7f3,#121612);--ink:light-dark(#1d2621,#ece8de);--mut:light-dark(#66695e,#a3a596);
+--line:light-dark(#e5e2db,#2a2f28);--sage:light-dark(#f1efe9,#181d17);--acc:light-dark(#2f5d46,#9fd0b2);
 --band:light-dark(#2b4a3a,#14241b);--bink:#f4f0e6;--hl:light-dark(#dcf36a,#c8e84a);--hlink:#17200c;
---pri:light-dark(#1b3327,#d9e8db);--prink:light-dark(#f4f0e6,#13211a);--chip:light-dark(#e9e4d6,#1f271f);
+--pri:light-dark(#1b3327,#d9e8db);--prink:light-dark(#f4f0e6,#13211a);--chip:light-dark(#eae7e0,#1f271f);
 --serif:'Fraunces','Noto Serif KR',Georgia,serif;--bsoft:rgba(244,240,230,.78)}
 :root[data-palette=sage]{--bg:#f6f5ef;--sage:#edf0e5;--line:#dfe2d4;--chip:#e5e9db;--acc:#4a6b55;--band:#5b7864;--pri:#3d5a47;--hl:#e6f68e;--bsoft:rgba(246,244,236,.85)}
 :root[data-palette=clay]{--bg:#f8f2ea;--sage:#f2e8dc;--line:#e8dbcb;--chip:#ecdfcf;--acc:#8a4f3a;--band:#7a4a38;--pri:#5e3628;--hl:#ffdc8a;--hlink:#2a1a0c}
@@ -207,7 +207,7 @@ body{padding-bottom:72px}
 .htrip small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.htrip b{font:400 21px/1.2 var(--serif)}.htrip span{font-size:14px;opacity:.85;margin-top:auto}
 .homeb .rnow{margin:0;padding:16px 20px}.homeb .rnow h3{font-size:23px}.homeb .rform textarea.rt{min-height:56px}.homeb .rform{gap:10px}
 @media(max-width:760px){.hctl .colsbtn{display:none!important}.homeb{margin:0 0 14px}.hline small{display:none}.hline{padding:12px 16px}.hline b{font-size:16.5px}}
-:root[data-palette=quiet].dusk{--bg:#f3eee6}
+:root[data-palette=quiet].dusk{--bg:#f4f2ed}
 /* reflections: how your days felt */
 .drefl{grid-column:1/-1;flex:1 1 100%;border-top:1px solid var(--line);padding:12px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit;border-left:0;border-right:0;border-bottom:0;width:100%}
 .drefl:hover{background:color-mix(in srgb,var(--acc) 3%,var(--card))}
@@ -905,7 +905,7 @@ dialog .fld{margin-bottom:12px}
 
 
 /* Quiet: light, calm header; forest as ink; lime only for what is done */
-:root[data-palette=quiet]{--bg:#f7f5f0;--sage:#f1eee7;--line:#e7e2d8;--chip:#efece4;--acc:#1f3a2e;--pri:#1f3a2e;--band:#f7f5f0;--bink:#1d211e;--bsoft:#5f665f;--hl:#d6f85c;--card:#ffffff;--tint:#f1efe8}
+:root[data-palette=quiet]{--bg:#f8f7f3;--sage:#f2f0eb;--line:#e6e3dc;--chip:#eeece6;--acc:#1f3a2e;--pri:#1f3a2e;--band:#f8f7f3;--bink:#1d211e;--bsoft:#5f665f;--hl:#d6f85c;--card:#ffffff;--tint:#f1efe8}
 :root[data-palette=quiet] .top{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 :root[data-palette=quiet] .top .tabs a{color:#5f665f}:root[data-palette=quiet] .top .tabs a:hover{color:var(--ink)}
 :root[data-palette=quiet] .top .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
@@ -953,6 +953,7 @@ html:not([data-view=month]) .brand .bword,html:not([data-view=month]) .brand .fo
 .tbar{display:flex;flex-direction:column;gap:12px;margin:6px 0 18px;position:sticky;top:var(--minih,0px);z-index:5;background:var(--bg);padding:6px 0 0}
 .pbar{position:fixed;left:0;right:0;top:var(--minih,0px);z-index:24;background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line);padding:8px max(3vw,14px);display:flex;align-items:center;gap:14px;transform:translateY(-110%);opacity:0;transition:transform .25s ease,opacity .25s ease;pointer-events:none}
 .pbar.on{transform:none;opacity:1;pointer-events:auto}
+.pbar .seg{background:#fff;border:1px solid var(--line)}.pbar .seg button{color:#5f665f}.pbar .seg button[aria-pressed=true]{background:var(--acc);color:#fff}
 .pbar .pbt{all:unset;cursor:pointer;font:500 17px/1.2 var(--serif);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 .pbar .pbt::before{content:'↑';font:14px 'Figtree',sans-serif;color:var(--mut);margin-right:8px}
 .pbar .seg{flex:none;margin-left:auto;transform:scale(.92);transform-origin:right center}
@@ -1276,7 +1277,7 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .ledger .day .dw{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--mut)}
 .ledger .day>.cell{border-left:0;padding:10px 12px}
 .ledger .day>.cell+.cell{border-left:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
-.ledger .day>.cell:nth-child(3n+2){background:color-mix(in srgb,#e9c46a 9%,var(--card))}
+.ledger .day>.cell:nth-child(3n+2){background:color-mix(in srgb,#e9c46a 5%,var(--card))}
 .ledger .day>.cell:nth-child(3n+3){background:color-mix(in srgb,var(--acc) 6%,var(--card))}
 .ledger .day>.cell:nth-child(3n+4){background:color-mix(in srgb,#6f7fb0 9%,var(--card))}
 .ledger .day.today{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 28%,transparent),0 16px 30px -22px rgba(20,40,30,.45)}
@@ -4736,7 +4737,7 @@ function showSignIn(){
  });
 }
 let starting=false;
-const THEMES=[['quiet','Quiet','#f7f5f0','#d6f85c','#f7f5f0'],['forest','Forest','#2b4a3a','#dcf36a','#f7f3ea'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
+const THEMES=[['quiet','Quiet','#f8f7f3','#d6f85c','#f8f7f3'],['forest','Forest','#2b4a3a','#dcf36a','#f8f7f3'],['sage','Sage','#5b7864','#e6f68e','#f6f5ef'],['clay','Clay','#7a4a38','#ffdc8a','#f8f2ea'],['dusk','Dusk','#2f4858','#c5ebf4','#f4f4ef'],['plum','Plum','#4d3755','#f6d3e6','#f7f3f1'],['night','Night','#14241b','#c8e84a','#121612']];
 function duskOn(){const h=new Date().getHours();document.documentElement.classList.toggle('dusk',h>=18||h<5)}duskOn();setInterval(duskOn,6e5);
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='quiet';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2]}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
