@@ -195,14 +195,22 @@ body{padding-bottom:72px}
 @media(prefers-reduced-motion:reduce){#arrive>*,#arrive .ab i{animation:none}}
 .homeb{display:flex;flex-direction:column;gap:12px;margin:4px auto 20px}
 .hrow{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));align-items:stretch}
-.hline{display:flex;gap:14px;align-items:center;text-align:left;font:inherit;color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));border-radius:20px;padding:14px 20px;background:linear-gradient(105deg,color-mix(in srgb,var(--acc) 13%,var(--card)) 0%,color-mix(in srgb,var(--acc) 8%,var(--card)) 55%,color-mix(in srgb,var(--hl) 12%,var(--card)) 100%);cursor:pointer;width:100%;box-shadow:0 6px 18px -14px rgba(0,0,0,.35)}
-.hline:hover{border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
-.hline small{color:var(--mut)!important}
-@keyframes hbr{0%,100%{transform:scale(.7);opacity:.65}50%{transform:scale(1);opacity:1}}
-.hline .hdot{background:var(--card);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))!important}.hline .hdot i{animation:hbr 10s ease-in-out infinite;background:var(--acc)}
-@media(prefers-reduced-motion:reduce){.hline .hdot i{animation:none}}
-.hline .hdot{width:30px;height:30px;flex:none;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);display:grid;place-items:center}.hline .hdot i{width:12px;height:12px;border-radius:50%;background:var(--acc);opacity:.8}
-.hline b{font:400 18px/1.4 var(--serif);white-space:pre-line}.hline small{font-size:12.5px;color:var(--mut);margin-left:auto;white-space:nowrap;padding-left:12px}
+.hline{position:relative;overflow:hidden;display:flex;align-items:center;text-align:left;font:inherit;color:var(--ink);border:0;border-radius:24px;padding:22px 120px 22px 26px;min-height:112px;cursor:pointer;width:100%;
+ background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--hl) 22%,transparent) 0%,transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--acc) 9%,var(--card)) 0%,color-mix(in srgb,var(--acc) 4%,var(--card)) 60%,var(--card) 100%);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 12%,transparent),0 18px 36px -30px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;transition:box-shadow .25s ease}
+.hline:hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent),0 20px 40px -28px rgba(0,0,0,.45)}
+.hline:focus{outline:none}.hline:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.hlx{position:relative;z-index:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.hlx small{font:600 11px/1.2 'Figtree',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 70%,var(--mut))}
+.hlx b{font:italic 400 21px/1.4 var(--serif);color:var(--ink);white-space:pre-line;text-wrap:balance}
+.hlx em{font-style:normal;font-size:12.5px;color:var(--mut);opacity:.85}
+.hrings{position:absolute;right:-34px;top:50%;width:150px;height:150px;transform:translateY(-50%);pointer-events:none}
+.hrings i{position:absolute;inset:0;border-radius:50%;border:1px solid color-mix(in srgb,var(--acc) 22%,transparent);animation:hbr 10s ease-in-out infinite}
+.hrings i:nth-child(2){inset:22px;border-color:color-mix(in srgb,var(--acc) 30%,transparent);animation-delay:.25s}
+.hrings i:nth-child(3){inset:46px;border:0;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 30%,var(--card)) 0%,color-mix(in srgb,var(--acc) 10%,transparent) 70%);animation-delay:.5s}
+@keyframes hbr{0%,100%{transform:scale(.82);opacity:.7}50%{transform:scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.hrings i{animation:none}}
+@media(max-width:700px){.hline{padding:18px 96px 18px 20px;min-height:96px;border-radius:22px}.hlx b{font-size:19px}.hrings{width:124px;height:124px;right:-30px}.hlx em{display:none}}
 .hcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .hcard .klab{display:block;margin:0}
 .hits{margin:0;font-size:15.5px;line-height:1.75;color:var(--ink);overflow-wrap:anywhere}
@@ -215,7 +223,7 @@ body{padding-bottom:72px}
 .htrip{display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;border:0;border-radius:20px;padding:14px 18px;background:var(--pri,var(--acc));color:var(--prink,#fff);cursor:pointer;width:100%}
 .htrip small{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.7}.htrip b{font:400 21px/1.2 var(--serif)}.htrip span{font-size:14px;opacity:.85;margin-top:auto}
 .homeb .rnow{margin:0;padding:16px 20px}.homeb .rnow h3{font-size:23px}.homeb .rform textarea.rt{min-height:56px}.homeb .rform{gap:10px}
-@media(max-width:760px){.hctl .colsbtn{display:none!important}.homeb{margin:0 0 14px}.hline small{display:none}.hline{padding:12px 16px}.hline b{font-size:16.5px}}
+@media(max-width:760px){.hctl .colsbtn{display:none!important}.homeb{margin:0 0 14px}}
 :root[data-palette=quiet].dusk{--bg:#f4f2ed}
 /* day view */
 .dayv{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;padding-bottom:70px}
@@ -2183,7 +2191,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
  $('#hero').innerHTML=`<div class="hero dhero"><div><p class="sub dsub">${sub}</p><div class="mtitle"><h1>${MN[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==+today.slice(0,4)?` <span class="myr">${x.getFullYear()}</span>`:''}</h1><span class="mstep"><button class="nb" data-act="d-prev" aria-label="Previous day">‹</button><button class="nb" data-act="d-next" aria-label="Next day">›</button></span>${D!==today?'<button class="nb mback" data-act="d-today">Back to today</button>':''}</div>${D===today&&wxLine()?`<p class="sub">${wxLine()}</p>`:''}</div>
 <div class="hctl"><div class="mnav"><span class="seg" role="group" aria-label="How to see your days"><button type="button" data-act="mview" data-v="day" aria-pressed="true">Day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="false">Calendar</button><button type="button" data-act="mview" data-v="refl" aria-pressed="false">Reflections</button></span></div></div></div>`;
  const isT=D===today,ev=new Date().getHours()>=18,g=isT?groundLine():null;S.hRefs=hRefs(D);
- const line=isT?`<button type="button" class="hline dline" data-act="h-breathe" aria-label="Take a breath"><span class="hdot" aria-hidden="true"><i></i></span><b>“${esc(g.t)}”</b><small>${g.by?esc(g.by)+' · ':''}Tap to take a breath</small></button>`:'';
+ const line=isT?`<button type="button" class="hline dline" data-act="h-breathe" aria-label="Take a breath"><span class="hlx"><small>${g.by?esc(g.by):'A line for today'}</small><b>${esc(g.t)}</b><em>Tap to take a breath</em></span><span class="hrings" aria-hidden="true"><i></i><i></i><i></i></span></button>`:'';
  const ks=isT?keepStrip():'';
  $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}<div class="dday"><div class="ledger one" style="--cols:${colVar(cols)}">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${ks?`<div class="dkeep">${ks}</div>`:''}${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
  if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}}
@@ -2966,7 +2974,7 @@ function hTxt(x){const o=lsplit(x.t);return (o.text||'').trim()||(o.links[0]&&o.
 function hIts(L,tap){return `<p class="hits">${L.map(x=>{const r=tap?S.hRefs.findIndex(q=>q.it===x):-1;const inner=x.d?`<span class="hlt">${esc(hTxt(x))}</span>`:esc(hTxt(x));return r>=0?`<button type="button" class="hit${x.d?' on':''}" data-act="h-tog" data-i="${r}" aria-pressed="${!!x.d}" title="${x.d?'Tap to un-highlight':'Tap to highlight as done'}">${inner}</button>`:inner}).join('<span class="sep" aria-hidden="true">·</span>')}</p>`}
 function homeHTML(){if(S.month!==today.slice(0,7))return '';if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ev=new Date().getHours()>=18,g=groundLine(),t=tripNow();S.hRefs=hRefs(today);const its=S.hRefs.map(r=>r.it);
- const line=`<button type="button" class="hline" data-act="h-breathe" aria-label="Take a breath"><span class="hdot" aria-hidden="true"><i></i></span><b>“${esc(g.t)}”</b><small>${g.by?esc(g.by)+' · ':''}Tap to take a breath</small></button>`;
+ const line=`<button type="button" class="hline" data-act="h-breathe" aria-label="Take a breath"><span class="hlx"><small>${g.by?esc(g.by):'A line for today'}</small><b>${esc(g.t)}</b><em>Tap to take a breath</em></span><span class="hrings" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
  const trip=t?`<button type="button" class="htrip" data-act="h-trip"><small>Happening now</small><b>${esc(t.name||'Your trip')}, day ${tripDayN(t)}</b><span>See today's plan ›</span></button>`:'';
  let cards;
  if(ev){const lit=its.filter(x=>x.d),tom=rDayItems(addDays(today,1)).slice(0,6);
