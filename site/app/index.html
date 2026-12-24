@@ -227,13 +227,19 @@ body{padding-bottom:72px}
 .dmk{display:flex;gap:3px;height:6px;align-items:center}.dmk i{display:block;border-radius:50%}.dmk .l{width:5px;height:5px;background:#b8d63a}.dmk .r{width:3px;height:3px;border:1.3px solid var(--acc)}
 .dwd.on .dmk .l{background:#d6f85c}.dwd.on .dmk .r{border-color:#fff}
 .dtrip{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.dtrip .dth{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px}
+.dtrip .dth{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;gap:3px;padding:14px 18px}.dtrip .dtp{font-size:14px;opacity:.85;line-height:1.35}.dtrip .dto{margin-top:4px}
 .dtrip .dth small{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}.dtrip .dth b{display:block;font:400 19px/1.25 var(--serif)}.dtrip .dto{font-size:13.5px;color:var(--acc);white-space:nowrap}
 .dtrip.now .dth{background:var(--acc);color:#f7f5f0}.dtrip.now .dth small{color:#b9c6bd}.dtrip.now .dto{color:#f7f5f0}
 .dtrip ul{list-style:none;margin:0;padding:4px 18px 10px}.dtrip li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);font-size:15.5px}.dtrip li:last-child{border-bottom:0}
 .dtrip .dtt{width:62px;flex:none;font-size:13px;color:var(--mut);padding-top:2px}.dtrip .hlt{background:var(--hl);color:var(--hlink,#1f3a2e);padding:1px 5px;border-radius:5px}
 .ledger.one>.lhead,.ledger.one>.day{grid-template-columns:var(--cols,repeat(3,minmax(0,1fr)))}
-.ledger.one .ch0,.ledger.one .day>.dl{display:none}
+.ledger.one .ch0,.ledger.one .day>.dl,.ledger.one>.lhead{display:none}
+.ledger.one .day>.cell{background:var(--card)!important;padding-top:14px}
+.ledger.one .day>.cell::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);padding:0 0 6px}
+.ledger.one .day>.cell:nth-child(3n+2)::before{color:#a2742a}.ledger.one .day>.cell:nth-child(3n+4)::before{color:#56659a}
+.dcols{margin:-4px 0 0;text-align:right;font-size:13px}.dcols button{all:unset;cursor:pointer;color:var(--mut)}.dcols button:hover{color:var(--acc)}
+/* the grounding line lives in the banner, not the header */
+.brand .motto{display:none!important}
 .ledger.one{margin:0}.ledger.one .day{border-radius:20px}
 .dswipe{margin:4px 0 0;text-align:center;font-size:13px;color:var(--mut)}
 .dhero .dsub{margin:0 0 4px}
@@ -481,6 +487,7 @@ body.carding{cursor:grabbing}
 .loading{padding:60px max(3vw,14px);color:var(--mut)}
 /* ledger */
 .ledger{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 60px}
+.ledger.one{max-width:none;width:100%;padding:0;margin:0}.ilink.ionly{padding-left:7px;padding-right:7px}
 .lhead,.day{display:grid;grid-template-columns:96px repeat(3,minmax(0,1fr))}
 .ledger>.lhead,.ledger>.day{grid-template-columns:96px var(--cols,repeat(3,minmax(0,1fr)))}
 .itin .lhead,.itin .day{grid-template-columns:118px 150px repeat(2,minmax(0,1fr))}
@@ -1628,7 +1635,7 @@ const tm12=v=>{if(!v)return'';let[h,m]=v.split(':').map(Number);const ap=h>=12?'
 const URLRE=/(?<![@\w.])((?:https?:\/\/)[^\s<>()]+|(?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|net|org|co|io|app|me|kr|jp|us|ca|uk|au|nz|fr|de|it|es|travel|info|biz|gov|edu|tv|ly|gl|gg|ai|link|page|site)(?:\/[^\s<>()]*)?)(?![\w@])/gi;
 function lsplit(t){t=String(t||'');const links=[];const rest=t.replace(URLRE,(m0,_,off)=>{const tail=(m0.match(/[.,;:!?)\]]+$/)||[''])[0],u=m0.slice(0,m0.length-tail.length);const href=/^https?:/i.test(u)?u:'https://'+u;let host=href.replace(/^https?:\/\/(www\.)?/i,'').split(/[/?#]/)[0];if((/(^|\.)google\.[a-z.]+$/i.test(host)&&/\/maps/i.test(href))||/maps\.app\.goo\.gl|goo\.gl\/maps|maps\.apple\.com/i.test(href))host='Map';const nz=x=>x.replace(/^https?:\/\/(www\.)?/i,'').replace(/\/+$/,'').toLowerCase();if(!links.some(l=>nz(l.href)===nz(href)))links.push({href,host});const atEnd=!t.slice(off+m0.length).trim();return atEnd?' ':host+tail}).replace(/\s+/g,' ').replace(/[\s:–\-|,·]+$/,'').trim();return {text:rest||(links[0]?links[0].host:t),links}}
 const ltxt=t=>esc(lsplit(t).text);
-const llinks=t=>lsplit(t).links.map(l=>`<a class="ilink" href="${esc(l.href)}" target="_blank" rel="noopener" title="${esc(l.href)}">${esc(l.host)}<span aria-hidden="true">↗</span></a>`).join('');
+const llinks=t=>{const o=lsplit(t),only=o.links.length===1&&o.text===o.links[0].host;return o.links.map(l=>`<a class="ilink${only?' ionly':''}" href="${esc(l.href)}" target="_blank" rel="noopener" title="Open ${esc(l.href)}" aria-label="Open ${esc(l.host)}">${only?'':esc(l.host)}<span aria-hidden="true">↗</span></a>`).join('')};
 const LKIND={stay:{n:'Stay',ic:'home'},flight:{n:'Flight',ic:'plane'},car:{n:'Car',ic:'car'},do:{n:'Tickets',ic:'tag'},link:{n:'Link',ic:'list'}};
 function lkGuess(u){const h=u.toLowerCase();if(/airbnb|vrbo|booking\.com|hotels?\.com|marriott|hilton|hyatt|ihg|expedia\.com\/.*hotel|agoda|hostel|resort|inn\b|lodg|stay/.test(h))return'stay';if(/air(line|ways|lines)?\.|alaskaair|delta|united|aa\.com|southwest|jetblue|hawaiianairlines|koreanair|flyasiana|ana\.co|jal\.co|flight|kayak.*flight|google\.com\/travel\/flights/.test(h))return'flight';if(/hertz|avis|enterprise|budgetcar|budget\.com|nationalcar|alamo|sixt|turo|thrifty|dollar\.com|rental-?car|carrental|discounthawaiicarrental/.test(h))return'car';if(/ticket|tix|eventbrite|recreation\.gov|reserv|tour|klook|viator|getyourguide/.test(h))return'do';return'link'}
 const lkHost=u=>u.replace(/^https?:\/\/(www\.)?/,'').split(/[/?#]/)[0];
@@ -2128,7 +2135,7 @@ function dayFirst(){return mvOn('dayv')?'day':'list'}
 function tripDayOf(date){for(const t of trips()){if(!(t.start&&t.start<=date&&date<=(t.end||t.start)))continue;const i=(t.days||[]).findIndex(d=>d.date===date);return {t,d:i>=0?t.days[i]:null,n:Math.round((parse(date)-parse(t.start))/864e5)+1}}return null}
 function dayTripHTML(date){const r=tripDayOf(date);if(!r)return '';const {t,d,n}=r,its=d?[...(d.am||[]),...(d.pm||[])].filter(x=>x.t):[];
  const li=its.map(x=>`<li>${x.tm?`<span class="dtt">${esc(tm12(x.tm))}</span>`:''}<span class="${x.d?'hlt':''}">${esc(hTxt(x))}</span></li>`).join('');
- return `<div class="dtrip${date===today?' now':''}"><button type="button" class="dth" data-act="d-trip" data-date="${date}"><span><small>${date===today?'Happening now':'Trip day'}</small><b>${esc(t.name||'Trip')}, day ${n}${d&&d.place?` · ${esc(d.place)}`:''}</b></span><span class="dto">${date===today?"Today's plan":'Open trip'} ›</span></button>${li?`<ul>${li}</ul>`:''}</div>`}
+ return `<div class="dtrip${date===today?' now':''}"><button type="button" class="dth" data-act="d-trip" data-date="${date}"><small>${date===today?'Happening now':'Trip day'}</small><b>${esc(t.name||'Trip')}, day ${n}</b>${d&&d.place?`<span class="dtp">${esc(d.place)}</span>`:''}<span class="dto">${date===today?"See today's plan":'Open this day'} ›</span></button>${li?`<ul>${li}</ul>`:''}</div>`}
 function weekHTML(D){return `<nav class="dwk" aria-label="This week">${weekOf(D).map(d=>{const x=parse(d),on=d===D,td=d===today,lit=hRefs(d).some(r=>r.it.d),rf=rOf(d);return `<button type="button" class="dwd${on?' on':''}${td?' td':''}" data-act="d-go" data-date="${d}" aria-pressed="${on}" aria-label="${WDL[x.getDay()]}, ${MN[x.getMonth()]} ${x.getDate()}">${td?'<small class="tdl">Today</small>':`<small>${'SMTWTFS'[x.getDay()]}</small>`}<b>${x.getDate()}</b><span class="dmk">${lit?'<i class="l"></i>':''}${rf?'<i class="r"></i>':''}</span></button>`}).join('')}</nav>`}
 function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=parse(D);
  [-1,1].forEach(o=>{const w=weekOf(D)[o<0?0:6].slice(0,7);if(w!==k&&!cache[mpath(w)])load(mpath(w),{days:{}}).then(()=>S.view==='month'&&render())});
@@ -2138,7 +2145,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
  const isT=D===today,ev=new Date().getHours()>=18,g=isT?groundLine():null;S.hRefs=hRefs(D);
  const line=isT?`<button type="button" class="hline dline" data-act="h-breathe" aria-label="Take a breath"><span class="hdot" aria-hidden="true"><i></i></span><b>“${esc(g.t)}”</b><small>${g.by?esc(g.by)+' · ':''}Tap to take a breath</small></button>`:'';
  const ks=isT?keepStrip():'';
- $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}${ks?`<div class="dkeep">${ks}</div>`:''}</aside><div class="dmain">${line}<div class="dday"><div class="ledger one" style="--cols:${colVar(cols)}">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div>${isT&&ev?rNowHTML():''}</div>${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
+ $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}<div class="dday"><div class="ledger one" style="--cols:${colVar(cols)}">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${ks?`<div class="dkeep">${ks}</div>`:''}${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
  if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}}
 function renderMonth(){
  const k=S.month,p=mpath(k);
