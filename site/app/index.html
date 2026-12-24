@@ -97,6 +97,8 @@ a .tdm{display:none}
 .pgl li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .pgl label{display:flex;align-items:center;gap:10px;flex:1;cursor:pointer;min-height:36px}
 .pgl input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+.pgpin{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:99px;padding:5px 11px;font:600 12.5px 'Figtree',sans-serif;cursor:pointer;white-space:nowrap}.pgpin[aria-pressed=true]{background:var(--pri,var(--acc));border-color:var(--pri,var(--acc));color:var(--prink,#fff)}
+@media(max-width:700px){.pgl li{flex-wrap:wrap;row-gap:6px}.pgl label{flex:1 1 calc(100% - 36px);min-width:0}.pgl .pgpin{margin-left:32px}.pgl small{font-size:12.5px}}
 .pgl b{font-weight:600}.pgl small{display:block;color:var(--mut);font-size:13px}
 .pgl .ic{width:30px;height:30px}
 .pgrip{flex:none;width:22px;height:30px;display:grid;place-items:center;color:var(--mut);cursor:grab;touch-action:none}.pgrip svg{width:16px;height:16px}
@@ -1601,7 +1603,7 @@ html[data-view=words] body{background:#fbf4ea}
  <label class="fld"><span>Column</span><select id="mvc"><option value="ev">Events &amp; meetings</option><option value="wk">Work to do</option><option value="er">Personal errand</option></select></label>
  <div class="btns"><button type="button" class="btn ghost" id="mvx">Cancel</button><button class="btn pri">Move</button></div>
 </form></dialog>
-<dialog id="pgd"><div><h3>Your pages</h3><p class="mvt">Choose what shows in your menu. To change the order, drag the dots here or drag a tab in the menu itself (press and hold on a phone). Turning a page off hides it, and nothing is erased.</p>
+<dialog id="pgd"><div><h3>Your pages</h3><p class="mvt">Choose your pages. Day is always first in the main menu. Pick up to three more to sit beside it with <b>In menu</b>; the rest live under More. Drag the dots to change the order. Turning a page off hides it, and nothing is erased.</p>
  <ul class="pgl" id="pgl"></ul>
  <form id="pgf" class="pgnew"><label class="fld" style="flex:1"><span>Make your own list page</span><input id="pgn" placeholder="Books to read" maxlength="40" autocomplete="off"></label><button class="btn">Add</button></form>
  <div class="btns" style="margin-top:14px"><button type="button" class="btn pri" id="pgx">Done</button></div></div></dialog>
@@ -3627,11 +3629,12 @@ $('#qaf').addEventListener('submit',async e=>{e.preventDefault();if(!Q.p||$('#qa
 function renderPages(){
  const menu=getMenu(),all=[...Object.keys(PAGES).filter(k=>!PAGES[k].hidden&&(k!=='media'||menu.includes('media'))),...customPages().map(c=>'p-'+c.id)];
  const order=[...menu,...all.filter(k=>!menu.includes(k))];
- $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span class="pgi">${picon(k)}</span><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
+ $('#pgl').innerHTML=order.map(k=>{const i=pageInfo(k),on=menu.includes(k),mi=menu.indexOf(k);return `<li${on?` data-pk="${esc(k)}"`:''}>${on?`<span class="pgrip pgh" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:'<span class="pgrip"></span>'}<label><input type="checkbox" data-pg="${esc(k)}"${on?' checked':''}${k==='month'?' disabled':''}><span class="pgi">${picon(k)}</span><span><b>${esc(i.name)}</b><small>${esc(i.about)}${k==='month'?' · always on':''}</small></span></label>${on&&k!=='month'?(()=>{const pin=navPins(menu).includes(k);return `<button type="button" class="pgpin" data-pgpin="${esc(k)}" aria-pressed="${pin}" title="${pin?'Shown in the main menu. Tap to move it under More':'Tap to show it in the main menu'}">${pin?'In menu':'Under More'}</button>`})():''}${on&&mi>0?`<button type="button" class="ic" data-pgup="${esc(k)}" aria-label="Move ${esc(i.name)} earlier">↑</button>`:''}${i.custom?`<button type="button" class="ic" data-pgdel="${esc(k)}" aria-label="Delete ${esc(i.name)}">${I.del}</button>`:''}</li>`}).join('');
 }
 function setMenu(m){const s=cache['planner/settings'];s.menu=[...new Set(m)];save('planner/settings');renderPages();renderTabs()}
 function openPages(){renderPages();$('#pgn').value='';$('#pgd').showModal()}
 $('#pgx').addEventListener('click',()=>{$('#pgd').close();if(!getMenu().includes(S.view)){location.hash='#month'}else render()});
+$('#pgl').addEventListener('click',e=>{const b=e.target.closest('[data-pgpin]');if(!b)return;e.preventDefault();const k=b.dataset.pgpin,st=cache['planner/settings'],M=getMenu();let P=navPins(M);if(P.includes(k))P=P.filter(x=>x!==k);else{if(P.length>=3){toast('The menu holds three pages next to Day. Move one under More first.');return}P.push(k)}st.navPins=M.filter(x=>P.includes(x));save('planner/settings');renderPages();renderTabs()});
 $('#pgl').addEventListener('change',e=>{const k=e.target.dataset.pg;if(!k)return;const m=getMenu().slice();if(e.target.checked){if(!m.includes(k))m.push(k)}else{const i=m.indexOf(k);if(i>0)m.splice(i,1)}setMenu(m)});
 $('#pgl').addEventListener('click',e=>{const up=e.target.closest('[data-pgup]'),del=e.target.closest('[data-pgdel]');
  if(up){const m=getMenu().slice(),i=m.indexOf(up.dataset.pgup);if(i>0){[m[i-1],m[i]]=[m[i],m[i-1]];setMenu(m)}}
@@ -3723,11 +3726,12 @@ addEventListener('resize',()=>{clearTimeout(S.fitT);S.fitT=setTimeout(tabsFit,80
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tabsFit());
 const NAVI=(()=>{const w=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;return {month:w('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'),travel:w('<path d="M2 16h20M5 16l-2-5h3l2 2h4L9 5h3l6 8h3a1 1 0 0 1 0 3"/>'),finance:w('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'),projects:w('<path d="M4 6h16M4 12h10M4 18h13"/>'),recipes:w('<path d="M5 11h14a7 7 0 0 1-14 0zM9 4v3M12 3v4M15 4v3"/>'),keep:w('<path d="M6 4h12v16l-6-4-6 4z"/>'),trackers:w('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),list:w('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),more:w('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>')}})();
 const NAVCORE=['month','travel','finance','projects'];
-function navCore(M){if(M.length<=5)return M;const c=NAVCORE.filter(k=>M.includes(k));for(const k of M){if(c.length>=4)break;if(!c.includes(k))c.push(k)}return M.filter(k=>c.includes(k))}
+function navPins(M){const st=cache['planner/settings']||{};if(Array.isArray(st.navPins))return st.navPins.filter(k=>k!=='month'&&M.includes(k)).slice(0,3);const c=NAVCORE.filter(k=>k!=='month'&&M.includes(k));for(const k of M){if(c.length>=3)break;if(k!=='month'&&!c.includes(k))c.push(k)}return c.slice(0,3)}
+function navCore(M){const st=cache['planner/settings']||{};if(Array.isArray(st.navPins)){const c=['month',...navPins(M)];return M.filter(k=>c.includes(k))}if(M.length<=5)return M;const c=NAVCORE.filter(k=>M.includes(k));for(const k of M){if(c.length>=4)break;if(!c.includes(k))c.push(k)}return M.filter(k=>c.includes(k))}
 function renderMore(){const M=getMenu(),rest=M.filter(k=>!navCore(M).includes(k));
  $('#hero').innerHTML=`<div class="hero"><div><p class="eyebrow" style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">More</p><h1>Your spaces</h1><p class="sub">Everything else you\u2019ve turned on. Choose pages to add or hide any of them.</p></div></div>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="morelist">${rest.map(k=>{const P=pageInfo(k);return `<a href="#${esc(k)}"><b>${esc(P.name)}</b><span>${esc(P.about||'')}</span></a>`}).join('')||'<p class="mut">Everything you use is already in the menu.</p>'}</div>
-<div class="moreacts"><button class="btn" data-act="more-pages">Choose pages</button><button class="btn ghost" data-act="more-set">Settings</button><a class="btn ghost" href="/#feedback" target="_blank" rel="noopener">Share feedback</a></div></div>`}
+<div class="moreacts"><button class="btn" data-act="more-pages">Choose pages and menu</button><button class="btn ghost" data-act="more-set">Settings</button><a class="btn ghost" href="/#feedback" target="_blank" rel="noopener">Share feedback</a></div></div>`}
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;setTimeout(tabsFit,0);
  const M=getMenu(),core=navCore(M),rest=M.filter(k=>!core.includes(k));const onMore=v==='more'||rest.includes(v);
