@@ -4230,6 +4230,9 @@ const PICONS={
 const picon=k=>PICONS[k]||(String(k).startsWith('p-')?PICONS.custom:'');
 const customPages=()=>((cache['planner/settings']||{}).custom||[]);
 function pageInfo(k){if(PAGES[k])return PAGES[k];const c=customPages().find(x=>'p-'+x.id===k);return c?{name:c.name,about:'Your own list',list:{one:'item',body:'Notes',check:'Checklist',mark:'Did it',felt:true},custom:true}:null}
+function newPages(){const st=cache['planner/settings'];if(!st)return;const seen=Array.isArray(st.seenNew)?st.seenNew:[];if(seen.includes('shelf'))return;
+ const had=getMenu().includes('media');if(!had)st.menu=[...getMenu(),'media'];st.seenNew=[...seen,'shelf'];save('planner/settings');
+ if(!had)setTimeout(()=>toast('New: Shelf, for the books, films and music that shape you. You\u2019ll find it under More.'),1800)}
 const getMenu=()=>{const m=(cache['planner/settings']||{}).menu;const base=Array.isArray(m)&&m.length?m:['month','keep','travel','words'];return [...new Set(base)].filter(k=>k!=='diary'&&pageInfo(k))};
 function tabsFit(){const bar=document.querySelector('.bar'),t=$('#tabs');if(!bar||!t)return;if(innerWidth<=700){bar.classList.remove('two');return}
  bar.classList.remove('two');if(t.scrollWidth>t.clientWidth+1)bar.classList.add('two');if(typeof miniCheck==='function')miniCheck()}
@@ -5451,7 +5454,7 @@ async function start(session){
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet')}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();
+ S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();maybeArrive();
  if(offOK()&&offPend().length&&navigator.onLine)offSync();
  loadTripWx();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
@@ -5508,7 +5511,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();maybeArrive();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
