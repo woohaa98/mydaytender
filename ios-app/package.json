@@ -22,6 +22,8 @@
     "@capacitor/splash-screen": "^9.0.0",
     "@capacitor/status-bar": "^9.0.0",
     "@capgo/capacitor-native-biometric": "^9.0.2",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource-variable/fraunces": "^6.0.0",
     "@supabase/supabase-js": "2.119.2"
   },
   "devDependencies": {

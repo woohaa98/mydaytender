@@ -36,6 +36,26 @@ swap('<link rel="apple-touch-icon" href="/icon-180.png">', '');
 html = html.replace(/href="\/(?!app\/)([^"]*)"/g, 'href="https://mydaytender.com/$1"');
 html = html.replace(/href="\/app\/"/g, 'href="index.html"');
 
+// Bundle the fonts so the app looks right offline and opens fast.
+html = html.replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">\n?/, '')
+  .replace(/<link rel="preconnect" href="https:\/\/fonts\.gstatic\.com" crossorigin>\n?/, '')
+  .replace(/<link id="gfonts" [^>]*>/, '<link rel="stylesheet" href="fonts/fonts.css">');
+if (!html.includes('fonts/fonts.css')) throw new Error('build-web: font link not found');
+mkdirSync(join(www, 'fonts'), { recursive: true });
+const fv = join(root, 'node_modules', '@fontsource-variable');
+const fontFiles = [
+  ['fraunces', 'fraunces-latin-opsz-normal.woff2', 'Fraunces', 'normal', '100 900'],
+  ['fraunces', 'fraunces-latin-opsz-italic.woff2', 'Fraunces', 'italic', '100 900'],
+  ['dm-sans', 'dm-sans-latin-opsz-normal.woff2', 'DM Sans', 'normal', '100 1000'],
+  ['dm-sans', 'dm-sans-latin-opsz-italic.woff2', 'DM Sans', 'italic', '100 1000'],
+];
+let fcss = '';
+for (const [pkg, file, fam, style, wt] of fontFiles) {
+  copyFileSync(join(fv, pkg, 'files', file), join(www, 'fonts', file));
+  fcss += `@font-face{font-family:'${fam}';font-style:${style};font-weight:${wt};font-display:swap;src:url(${file}) format('woff2')}\n`;
+}
+writeFileSync(join(www, 'fonts', 'fonts.css'), fcss);
+
 writeFileSync(join(www, 'index.html'), html);
 copyFileSync(join(root, 'node_modules', '@supabase', 'supabase-js', 'dist', 'umd', 'supabase.js'), join(www, 'supabase.js'));
 copyFileSync(join(site, 'favicon.svg'), join(www, 'favicon.svg'));
