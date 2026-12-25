@@ -79,7 +79,7 @@ a .tdm{display:none}
  .bar{flex-wrap:nowrap;gap:10px;min-height:52px;padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px;padding-inline:max(14px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-right))}
  .brand{flex:1 1 auto;min-width:0;flex-wrap:nowrap;white-space:nowrap;gap:8px;margin-right:0;font-size:22px}
  .brand a{min-width:0;gap:8px}.brand .mark{width:30px;height:30px}
- .brand .bword{display:inline!important;overflow:hidden;text-overflow:ellipsis}
+ .brand .bword{display:inline!important;overflow:hidden;text-overflow:ellipsis;line-height:1.3;padding-bottom:2px}
  .brand .for,.brand input,.brand .motto{display:none!important}
  .brand .av{margin-left:auto;width:32px;height:32px}
  .tools{display:none}
@@ -1056,8 +1056,11 @@ html:not([data-view=month]) .brand .bword,html:not([data-view=month]) .brand .fo
 @media(max-width:700px){.top .tabs a .nvi{display:block}}
 @media(max-width:700px){.pbar{top:0}}
 .morelist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:8px 0 22px}
-.morelist a{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}.morelist a:hover{border-color:var(--acc)}
-.morelist b{font:500 21px var(--serif)}.morelist span{font-size:14px;color:var(--mut)}
+.morelist a{display:flex;flex-direction:row;align-items:flex-start;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink)}.morelist a:hover{border-color:var(--acc)}
+.morelist b{font:500 21px var(--serif)}.morelist .mtx{display:flex;flex-direction:column;gap:4px;min-width:0}.morelist .mtx>span{font-size:14px;color:var(--mut)}
+.morelist .mic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--pri) 9%,transparent);color:var(--pri);margin-top:1px}.morelist .mic svg{width:22px;height:22px;display:block}
+.rlockc{max-width:420px;margin:30px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 24px}.rlockc svg{width:30px;height:30px;color:var(--pri)}.rlockc h3{font:500 24px var(--serif);margin:10px 0 6px}.rlockc p{color:var(--mut);margin:0 0 18px}
+#offnote{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:45;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:7px 16px;font-size:13px;line-height:1.35;box-shadow:0 6px 18px -10px rgba(0,0,0,.4);width:max-content;max-width:calc(100% - 28px);text-align:center}#offnote[hidden]{display:none}
 .moreacts{display:flex;gap:10px;flex-wrap:wrap}
 /* trip page: AI hand-off bar, tabs, essentials, paste sheet */
 .tbar{display:flex;flex-direction:column;gap:12px;margin:6px 0 18px;position:sticky;top:var(--minih,0px);z-index:5;background:var(--bg);padding:6px 0 0}
@@ -1656,10 +1659,16 @@ html[data-view=words] body{background:#fbf4ea}
  <div class="mvopts" id="mvopts"></div>
  <div id="setadm" hidden><h4 class="seth">Who can sign up</h4><label class="tkauto" style="margin:4px 0 14px"><input type="checkbox" id="opensu"><span>Anyone can create an account<small>On for the App Store and a public launch. Off keeps it to people you approve below.</small></span></label><p class="mvt" id="opensum" aria-live="polite"></p><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
  <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
- <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in without waiting for an email code.</p>
+ <div id="setnat" hidden><h4 class="seth">On this iPhone</h4>
+ <label class="tkauto"><input type="checkbox" id="remon"><span>A gentle evening reminder<small>One quiet note a day asking how today was. Off unless you turn it on.</small></span></label>
+ <label class="fld" id="remtw" style="margin:8px 0 12px 28px;max-width:180px"><span>At</span><input type="time" id="remt" value="21:00"></label>
+ <label class="tkauto"><input type="checkbox" id="rlock"><span>Lock Reflections with Face ID<small>Your reflections open only after Face ID or your passcode.</small></span></label>
+ <p class="mvt" id="natm" aria-live="polite" style="margin-top:8px"></p></div>
+<div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in without waiting for an email code.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p>
  <h4 class="seth">Your account</h4><div class="sacct"><span>Signed in as <b id="sacem"></b></span><button type="button" class="btn ghost" id="sacso">Sign out</button></div><p class="mvt" style="margin-top:6px">Signing out keeps everything saved. Sign back in with your email or password.</p><h4 class="seth">Delete my account</h4><p class="mvt">This removes your account and everything in it for good: days, trips, reflections, money, projects and photos.</p><div class="btns" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn ghost" id="delopen">Delete my account</button></div></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
+<div id="offnote" role="status" hidden>You're offline. Changes are saved on this phone and will sync when you're back.</div>
 <dialog id="deld"><div><h3>Delete your account?</h3>
  <p>Everything you've kept in My DayTender goes away for good: your days, trips, reflections, money, projects, photos and the trips you've shared. People you planned trips with lose those trips too. This can't be undone.</p>
  <p class="mvt">Want a copy first? <button type="button" class="linkbtn" id="delxp">Download your data</button></p>
@@ -2045,6 +2054,38 @@ function tap(st){const H=nPlug('Haptics');if(H)H.impact({style:st||'LIGHT'}).cat
 if(NATIVE){document.documentElement.classList.add('native');
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
   if(!/^https?:/i.test(h))return;e.preventDefault();const B=nPlug('Browser');B?B.open({url:h}).catch(()=>{}):window.open(h,'_blank')},true)}
+const OFFLINE_ON=NATIVE;
+const offOK=()=>OFFLINE_ON&&typeof S!=='undefined'&&S.user&&!S.localOnly;
+const offKey=p=>'dt-off:'+S.user.id+':'+p,pendKey=()=>'dt-pend:'+S.user.id;
+function offPut(p,v){if(!offOK())return;try{localStorage.setItem(offKey(p),JSON.stringify(v===undefined?null:v))}catch(_){}}
+function offGet(p){if(!offOK())return undefined;try{const v=localStorage.getItem(offKey(p));return v===null?undefined:JSON.parse(v)}catch(_){return undefined}}
+function offPend(){if(!offOK())return[];try{return JSON.parse(localStorage.getItem(pendKey())||'[]')}catch(_){return[]}}
+function offSetPend(a){try{a.length?localStorage.setItem(pendKey(),JSON.stringify([...new Set(a)])):localStorage.removeItem(pendKey())}catch(_){}}
+const netErr=e=>!navigator.onLine||/fetch|network|load failed|offline|timed out|internet/i.test(String(e&&(e.message||e)));
+function offline(on){if(typeof S==='undefined')return;S.offline=!!on;const n=document.getElementById('offnote');if(n)n.hidden=!on}
+async function offSync(){if(!offOK())return;const P=offPend();for(const p of P){try{const v=offGet(p);await backend.set(p,v===undefined?cache[p]:v);offSetPend(offPend().filter(x=>x!==p))}catch(e){if(netErr(e))return;offSetPend(offPend().filter(x=>x!==p))}}
+ offline(false);if(P.length)status('Saved')}
+function storedUser(){try{const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x));const v=k&&JSON.parse(localStorage.getItem(k));return v&&v.user||null}catch(_){return null}}
+window.addEventListener('online',()=>offSync());
+const rLockOn=()=>{try{return NATIVE&&localStorage.getItem('dt-rlock')==='1'}catch(_){return false}};
+const rLocked=()=>rLockOn()&&!S.runlock;
+async function rUnlock(){const B=nPlug('NativeBiometric');if(!B){S.runlock=true;return true}
+ try{await B.verifyIdentity({reason:'Open your reflections',title:'Your reflections',useFallback:true,fallbackTitle:'Use passcode'});S.runlock=true;tap();return true}catch(_){return false}}
+const remGet=()=>{try{return localStorage.getItem('dt-remind')||''}catch(_){return''}};
+async function remSchedule(t){const L=nPlug('LocalNotifications');if(!L)return false;
+ try{await L.cancel({notifications:[{id:21}]})}catch(_){}
+ if(!t)return true;
+ let pm=await L.checkPermissions().catch(()=>({display:'prompt'}));if(pm.display!=='granted')pm=await L.requestPermissions().catch(()=>({display:'denied'}));
+ if(pm.display!=='granted')return false;
+ const[h,m]=t.split(':').map(Number);
+ await L.schedule({notifications:[{id:21,title:'How was today?',body:'A few words is enough. Or just a feeling.',schedule:{on:{hour:h,minute:m},allowWhileIdle:true},extra:{go:'refl'}}]});return true}
+if(NATIVE){
+ {const K=nPlug('Keyboard');if(K)K.setAccessoryBarVisible({isVisible:false}).catch(()=>{})}
+ {const A=nPlug('App');if(A)A.addListener('appStateChange',({isActive})=>{if(isActive){if(navigator.onLine)offSync();return}
+   if(rLockOn()&&S.runlock){S.runlock=false;['rdlg','rjd'].forEach(id=>{const d=document.getElementById(id);if(d&&d.open)d.close()});if(S.ready&&(S.mview==='refl'||S.view==='month'))render()}})}
+ {const L=nPlug('LocalNotifications');if(L)L.addListener('localNotificationActionPerformed',()=>{const go=()=>S.ready?rOpen(today):setTimeout(go,400);go()})}
+ {const N=nPlug('Network');if(N)N.addListener('networkStatusChange',st=>{if(st.connected)offSync();else offline(true)})}
+}
 function nBar(t){const B=nPlug('StatusBar');if(B)B.setStyle({style:t==='quiet'?'LIGHT':'DARK'}).catch(()=>{})}
 async function nSaveFile(name,text){const F=nPlug('Filesystem'),Sh=nPlug('Share');if(!F||!Sh)return false;
  try{const r=await F.writeFile({path:name,data:text,directory:'CACHE',encoding:'utf8'});await Sh.share({title:name,url:r.uri,dialogTitle:'Save your My DayTender data'});return true}catch(e){return !/cancel/i.test(String(e&&e.message||e))?false:true}}
@@ -2061,7 +2102,9 @@ async function load(p,def){
  if(cache[p])return cache[p];
  if(isFin(p)&&FSH.row){const d=FSH.row.data,v=p===LVP?d.plan:d.months[p.slice(8)];if(v||finMember()){cache[p]=clone(v||def);return cache[p]}}
  let v=null;
- try{v=await backend.get(p)}catch(e){
+ if(offOK()&&offPend().includes(p)){const o=offGet(p);if(o!==undefined){cache[p]=o||JSON.parse(JSON.stringify(def));return cache[p]}}
+ try{v=await backend.get(p);offPut(p,v)}catch(e){
+  if(offOK()&&netErr(e)){const o=offGet(p);offline(true);if(o!==undefined){cache[p]=o||JSON.parse(JSON.stringify(def));return cache[p]}}
   try{await sleep(400+Math.random()*600);v=await backend.get(p)}catch(e2){failed[p]=true;console.error('MyDayTender load failed',p,e2);status(`Couldn't load (${(e2&&(e2.code||e2.message))||'unknown'}). Edits won't be saved`,1)}}
  cache[p]=v||JSON.parse(JSON.stringify(def));if(p==='finance/plan'&&typeof finAttach==='function')finAttach();return cache[p];
 }
@@ -2071,9 +2114,10 @@ async function flush(p){
  delete timers[p];
  if(writing[p]){dirty[p]=true;return}
  writing[p]=true;
- try{await backend.set(p,cache[p]);status(S.localOnly?'Saved in this browser':'Saved')}
+ try{await backend.set(p,cache[p]);offPut(p,cache[p]);if(offOK()&&offPend().includes(p))offSetPend(offPend().filter(x=>x!==p));status(S.localOnly?'Saved in this browser':'Saved')}
  catch(e){
-  if(e&&e.code==='unavailable'){try{await sleep(500+Math.random()*800);await backend.set(p,cache[p]);status('Saved')}catch(_){status("Couldn't save",1)}}
+  if(offOK()&&netErr(e)){offPut(p,cache[p]);offSetPend([...offPend(),p]);offline(true);status('Saved on this phone')}
+  else if(e&&e.code==='unavailable'){try{await sleep(500+Math.random()*800);await backend.set(p,cache[p]);status('Saved')}catch(_){status("Couldn't save",1)}}
   else if(e&&e.code==='quota_exceeded')status('Storage is full',1);
   else status("Couldn't save",1)}
  writing[p]=false;
@@ -3065,16 +3109,17 @@ function rForm(date,e,mode){e=e||{};const fe=e.feel||[],all=[...RW,...fe.filter(
 <div class="rfoot"><span class="rlab">${ILOCK}Only you can see this</span><span class="rbtns">${mode==='now'?'<button type="button" class="lnk" data-act="r-skip">Not tonight</button>':rHas(e)?'<button type="button" class="lnk" data-act="r-del">Delete</button>':''}${mode==='dlg'?'<button type="button" class="lnk" data-act="r-close">Close</button>':''}<button type="button" class="btn pri" data-act="r-keep">Keep it</button></span></div></div>`}
 function rRead(box){const date=box.dataset.rdate,words=[...box.querySelectorAll('.rchip.on')].map(b=>b.dataset.w);return {date,t:box.querySelector('.rt').value,feel:words,g:box.querySelector('.rgi').value}}
 function rSave(v){const p=dpath(v.date.slice(0,7)),D=cache[p];if(!D)return false;D.entries=D.entries||{};const dd=v.date.slice(8),x=D.entries[dd]||{};x.t=v.t;x.feel=v.feel;x.g=v.g.trim();x.at=Date.now();if(!x.feel.length)delete x.mood;if(rHas(x))D.entries[dd]=x;else delete D.entries[dd];save(p);return true}
-function rOpen(date){rDoc(date);let d=$('#rdlg');if(!d){d=document.createElement('dialog');d.id='rdlg';document.body.appendChild(d)}
+async function rOpen(date){if(rLocked()&&!(await rUnlock()))return;rOpen0(date)}
+function rOpen0(date){rDoc(date);let d=$('#rdlg');if(!d){d=document.createElement('dialog');d.id='rdlg';document.body.appendChild(d)}
  const go=()=>{const D=cache[dpath(date.slice(0,7))];if(!D){setTimeout(go,120);return}d.innerHTML=`<h3>${esc(rLab(date))}</h3>${rForm(date,(D.entries||{})[date.slice(8)],'dlg')}`;if(!d.open)d.showModal();const t=d.querySelector('.rt');if(t&&!t.value)t.focus()};go()}
 function rEvening(){const st=cache['planner/settings']||{};return new Date().getHours()>=18&&st.rskip!==today&&!rOf(today)}
-function rStrip(date,trip){if(date>today)return '';const e=rOf(date);if(e)return `<button type="button" class="drefl" data-act="r-open" data-date="${date}" aria-label="How ${esc(rLab(date))} felt">${rShow(e,true)}</button>`;
+function rStrip(date,trip){if(date>today)return '';const e=rOf(date);if(e&&rLocked())return `<button type="button" class="drefl" data-act="r-open" data-date="${date}" aria-label="Open this reflection with Face ID"><span class="mut" style="font-size:14px">A reflection, kept private. Tap to open.</span></button>`;if(e)return `<button type="button" class="drefl" data-act="r-open" data-date="${date}" aria-label="How ${esc(rLab(date))} felt">${rShow(e,true)}</button>`;
  if(date===today&&(trip||!rEvening()))return `<button type="button" class="drefl ask" data-act="r-open" data-date="${date}">How was today?</button>`;return ''}
-function rNowHTML(){if(S.month!==today.slice(0,7)||!rEvening())return '';const D=rDoc(today);if(!D)return '';return `<section class="rnow"><p class="klab" style="margin:0 0 2px">This evening</p><h3>How was today?</h3>${rForm(today,(D.entries||{})[today.slice(8)],'now')}</section>`}
+function rNowHTML(){if(rLocked())return '';if(S.month!==today.slice(0,7)||!rEvening())return '';const D=rDoc(today);if(!D)return '';return `<section class="rnow"><p class="klab" style="margin:0 0 2px">This evening</p><h3>How was today?</h3>${rForm(today,(D.entries||{})[today.slice(8)],'now')}</section>`}
 function rDayItems(date){const k=date.slice(0,7),doc=cache[mpath(k)];const out=[];if(doc){const day=doc.days[date.slice(8)]||{};getCols().forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.t)out.push(it)}))}
  trips().forEach(t=>(t.days||[]).forEach(d=>{if(d.date===date)['am','pm'].forEach(sl=>(d[sl]||[]).forEach(it=>{if(it.t)out.push(it)}))}));return out}
 function rTripOn(date){const t=trips().find(t=>t.start&&t.start<=date&&date<=(t.end||t.start));return t?t.name:''}
-function renderRefl(k,y,m){const D=mDiary(k);if(!D){$('#view').innerHTML='<p class="loading">Opening…</p>';return}
+function renderRefl(k,y,m){if(rLocked()){$('#view').innerHTML=`<div class="wrap"><div class="rlockc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><h3>Your reflections are resting</h3><p>They open with Face ID, just for you.</p><button type="button" class="btn pri" data-act="r-unlock">Open with Face ID</button></div></div>`;return}const D=mDiary(k);if(!D){$('#view').innerHTML='<p class="loading">Opening…</p>';return}
  const en=D.entries||{},cur=k===today.slice(0,7),days=Object.keys(en).filter(dd=>rHas(en[dd])).sort().reverse();
  let ago='';if(cur&&mvOn('ago')){const ly=`${y-1}-${pad(m)}`,L=mDiary(ly),e=L&&(L.entries||{})[today.slice(8)];if(e&&rHas(e)&&(e.t||'').trim())ago=`<div class="rago"><button type="button" class="mhide" data-act="mv-hide" data-k="ago" aria-label="Hide this" title="Hide this">${I.del}</button><span class="rd" style="font-size:13px;color:var(--mut)">A year ago today</span><p class="rtx">${esc(e.t.trim())}</p></div>`}
  const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date),e=en[dd],x=parse(date),w=rWords(e),tx=(e.t||'').trim(),gr=(e.g||'').trim();
@@ -3086,7 +3131,7 @@ function rMonthText(k){const D=cache[dpath(k)]||{},en=D.entries||{},[y,m]=k.spli
  for(let d=1;d<=n;d++){const date=`${k}-${pad(d)}`;if(date>today)break;const e=en[pad(d)],its=rDayItems(date),tn=rTripOn(date);if(!its.length&&!(e&&rHas(e)))continue;
   L.push(`${dayLabel(date)}${tn?` (${tn})`:''}`);if(its.length)L.push('  Did or planned: '+its.map(x=>x.t+(x.d?'':' (planned)')).join('; '));if(e&&rHas(e)){const w=rWords(e);if(w.length)L.push('  Felt: '+w.join(', '));if((e.t||'').trim())L.push('  '+e.t.trim().replace(/\n+/g,' '));if((e.g||'').trim())L.push('  Grateful for: '+e.g.trim())}L.push('')}
  L.push('Please help me reflect on this gently. What gave me energy, what felt heavy, and what I might want more of. No scores or judgments, please.');return L.join('\n')}
-function tJournal(t){const ds=(t.days||[]).filter(d=>d.date&&d.date<=today);let d=$('#rjd');if(!d){d=document.createElement('dialog');d.id='rjd';document.body.appendChild(d)}
+async function tJournal(t){if(rLocked()&&!(await rUnlock()))return;const ds=(t.days||[]).filter(d=>d.date&&d.date<=today);let d=$('#rjd');if(!d){d=document.createElement('dialog');d.id='rjd';document.body.appendChild(d)}
  d.innerHTML=`<h3 style="margin:0 0 4px;font:400 26px/1.2 var(--serif)">Your ${esc(t.name||'trip')} journal</h3><p class="mut" style="margin:0 0 6px">Each day's plan with how it felt. Only you can see your words.</p>${ds.map((x,i)=>{const its=[...(x.am||[]),...(x.pm||[])].filter(q=>q.t),e=rOf(x.date);return `<div class="rjday"><h4>Day ${t.days.indexOf(x)+1} · ${esc(rLab(x.date))}${x.place?` · ${esc(x.place)}`:''}</h4>${its.length?`<p class="rjit" style="margin:0">${its.map(q=>q.d?`<span class="hl">${esc(q.t)}</span>`:esc(q.t)).join(' · ')}</p>`:''}${e?rShow(e,false):''}</div>`}).join('')}<p style="text-align:right;margin:12px 0 0"><button class="btn" data-act="rj-close">Close</button></p>`;d.showModal()}
 function renderDiary(){
  S.dmonth=S.dmonth||today.slice(0,7);const k=S.dmonth,p=dpath(k);
@@ -3798,13 +3843,13 @@ function tabsFit(){const bar=document.querySelector('.bar'),t=$('#tabs');if(!bar
  bar.classList.remove('two');if(t.scrollWidth>t.clientWidth+1)bar.classList.add('two');if(typeof miniCheck==='function')miniCheck()}
 addEventListener('resize',()=>{clearTimeout(S.fitT);S.fitT=setTimeout(tabsFit,80)});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>tabsFit());
-const NAVI=(()=>{const w=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;return {month:w('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'),travel:w('<path d="M2 16h20M5 16l-2-5h3l2 2h4L9 5h3l6 8h3a1 1 0 0 1 0 3"/>'),finance:w('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'),projects:w('<path d="M4 6h16M4 12h10M4 18h13"/>'),recipes:w('<path d="M5 11h14a7 7 0 0 1-14 0zM9 4v3M12 3v4M15 4v3"/>'),keep:w('<path d="M6 4h12v16l-6-4-6 4z"/>'),trackers:w('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),list:w('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),more:w('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>')}})();
+const NAVI=(()=>{const w=p=>`<svg class="nvi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;return {month:w('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>'),travel:w('<path d="M2 16h20M5 16l-2-5h3l2 2h4L9 5h3l6 8h3a1 1 0 0 1 0 3"/>'),finance:w('<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/>'),projects:w('<path d="M4 6h16M4 12h10M4 18h13"/>'),recipes:w('<path d="M5 11h14a7 7 0 0 1-14 0zM9 4v3M12 3v4M15 4v3"/>'),keep:w('<path d="M6 4h12v16l-6-4-6 4z"/>'),trackers:w('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),list:w('<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>'),media:w('<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M10 8.5v5l4-2.5z"/><path d="M9 21h6"/>'),shopping:w('<path d="M5 8h14l-1.2 11.5a1.5 1.5 0 0 1-1.5 1.5H7.7a1.5 1.5 0 0 1-1.5-1.5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>'),bucket:w('<path d="M3 20l6.5-11 4 6.5 2.5-4L21 20z"/><circle cx="17" cy="5.5" r="1.8"/>'),words:w('<path d="M5 17c0-4 1.5-7 5-8.5M5 17h4.5v-4H5M13.5 17c0-4 1.5-7 5-8.5M13.5 17H18v-4h-4.5"/>'),more:w('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>')}})();
 const NAVCORE=['month','travel','finance','projects'];
 function navPins(M){const st=cache['planner/settings']||{};if(Array.isArray(st.navPins))return st.navPins.filter(k=>k!=='month'&&M.includes(k)).slice(0,3);const c=NAVCORE.filter(k=>k!=='month'&&M.includes(k));for(const k of M){if(c.length>=3)break;if(k!=='month'&&!c.includes(k))c.push(k)}return c.slice(0,3)}
 function navCore(M){const st=cache['planner/settings']||{};if(Array.isArray(st.navPins)){const c=['month',...navPins(M)];return M.filter(k=>c.includes(k))}if(M.length<=5)return M;const c=NAVCORE.filter(k=>M.includes(k));for(const k of M){if(c.length>=4)break;if(!c.includes(k))c.push(k)}return M.filter(k=>c.includes(k))}
 function renderMore(){const M=getMenu(),rest=M.filter(k=>!navCore(M).includes(k));
  $('#hero').innerHTML=`<div class="hero"><div><p class="eyebrow" style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)">More</p><h1>Your spaces</h1><p class="sub">Everything else you\u2019ve turned on. Choose pages to add or hide any of them.</p></div></div>`;
- $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="morelist">${rest.map(k=>{const P=pageInfo(k);return `<a href="#${esc(k)}"><b>${esc(P.name)}</b><span>${esc(P.about||'')}</span></a>`}).join('')||'<p class="mut">Everything you use is already in the menu.</p>'}</div>
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px"><div class="morelist">${rest.map(k=>{const P=pageInfo(k);return `<a href="#${esc(k)}"><span class="mic">${NAVI[k]||NAVI.list}</span><span class="mtx"><b>${esc(P.name)}</b><span>${esc(P.about||'')}</span></span></a>`}).join('')||'<p class="mut">Everything you use is already in the menu.</p>'}</div>
 <div class="moreacts"><button class="btn" data-act="more-pages">Choose pages and menu</button><button class="btn ghost" data-act="more-set">Settings</button><a class="btn ghost" href="/#feedback" target="_blank" rel="noopener">Share feedback</a></div></div>`}
 function renderTabs(){
  const t=$('#tabs');if(!t)return;const v=S.view;setTimeout(tabsFit,0);
@@ -4584,6 +4629,7 @@ document.addEventListener('click',e=>{
  case'more-pages':openPages();break;
  case'more-set':openSettings();break;
  case'r-open':rOpen(b.dataset.date);break;
+ case'r-unlock':rUnlock().then(ok=>{if(ok)render()});break;
  case'x-open':S.xopen=true;render();setTimeout(()=>{const a=$('#xa');if(a)a.focus()},30);break;
  case'x-close':S.xopen=false;render();break;
  case'qs-open':qsOpen();break;
@@ -4939,7 +4985,7 @@ const THEMES=[['quiet','Quiet','#f8f7f3','#d6f85c','#f8f7f3'],['forest','Forest'
 function duskOn(){const h=new Date().getHours();document.documentElement.classList.toggle('dusk',h>=18||h<5)}duskOn();setInterval(duskOn,6e5);
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='quiet';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2];nBar(t)}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
+function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#setnat').hidden=!NATIVE;if(NATIVE){const r=remGet();$('#remon').checked=!!r;$('#remt').value=r||'21:00';$('#remtw').hidden=!r;$('#rlock').checked=rLockOn();$('#natm').textContent=''}if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
 async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;$('#opensum').textContent='';signupOpen().then(v=>{S.open=v;$('#opensu').checked=v});const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
@@ -5001,6 +5047,7 @@ async function start(session){
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet')}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
  S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();
+ if(offOK()&&offPend().length&&navigator.onLine)offSync();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
 async function photoPaths(dir){const out=[];try{const{data,error}=await S.sb.storage.from('photos').list(dir,{limit:1000});if(error)return out;
@@ -5059,7 +5106,7 @@ async function boot(){
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
- if(session)start(session);else showSignIn();
+ if(session)start(session);else if(NATIVE&&!navigator.onLine&&storedUser()){offline(true);start({user:storedUser()})}else showSignIn();
  $('#xp').addEventListener('click',exportData);
  $('#imf').addEventListener('change',e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''});
  $('#so').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});$('#sacso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});
@@ -5068,6 +5115,20 @@ async function boot(){
  $('#delno').addEventListener('click',()=>$('#deld').close());
  $('#delxp').addEventListener('click',()=>exportData());
  $('#delyes').addEventListener('click',deleteAccount);
+ if(NATIVE){const nm=$('#natm');
+  const remApply=async()=>{const on=$('#remon').checked,t=$('#remt').value||'21:00';$('#remtw').hidden=!on;
+   const ok=await remSchedule(on?t:'');
+   if(on&&!ok){$('#remon').checked=false;$('#remtw').hidden=true;try{localStorage.removeItem('dt-remind')}catch(_){}nm.textContent='Notifications are off for My DayTender. You can allow them in iPhone Settings, then try again.';return}
+   try{on?localStorage.setItem('dt-remind',t):localStorage.removeItem('dt-remind')}catch(_){}
+   nm.textContent=on?`A gentle note will come each evening at ${t}.`:'No evening reminder.'};
+  $('#remon').addEventListener('change',remApply);$('#remt').addEventListener('change',()=>{if($('#remon').checked)remApply()});
+  $('#rlock').addEventListener('change',async e=>{const on=e.target.checked;
+   if(on){const B=nPlug('NativeBiometric');let av=null;try{av=B&&await B.isAvailable({useFallback:true})}catch(_){}
+    if(!B||!av||!(av.isAvailable||av.deviceIsSecure)){e.target.checked=false;nm.textContent='Face ID or a passcode needs to be set up on this iPhone first.';return}
+    S.runlock=false;if(!(await rUnlock())){e.target.checked=false;nm.textContent='Face ID didn\u2019t go through, so nothing changed.';return}
+    try{localStorage.setItem('dt-rlock','1')}catch(_){}nm.textContent='Reflections now open with Face ID.'}
+   else{S.runlock=false;if(rLockOn()&&!(await rUnlock())){e.target.checked=true;return}try{localStorage.removeItem('dt-rlock')}catch(_){}nm.textContent='Reflections open without Face ID.'}
+   if(S.ready)render()})}
  $('#opensu').addEventListener('change',async e=>{const on=e.target.checked,m=$('#opensum');m.textContent='Saving…';
   const{data,error}=await S.sb.from('app_config').update({value:on}).eq('key','open_signup').select('key');
   if(error||!data||!data.length){e.target.checked=!on;m.textContent='That didn\u2019t save. In Supabase, open SQL Editor, paste docs/launch.sql and run it, then try again.';return}

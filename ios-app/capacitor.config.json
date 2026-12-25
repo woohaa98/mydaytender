@@ -17,6 +17,9 @@
     },
     "LocalNotifications": {
       "iconColor": "#1f3a2e"
+    },
+    "Keyboard": {
+      "resizeOnFullScreen": true
     }
   }
 }
