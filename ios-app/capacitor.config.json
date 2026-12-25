@@ -1,0 +1,22 @@
+{
+  "appId": "com.jwee.mydaytender",
+  "appName": "My DayTender",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f8f7f3",
+    "scheme": "My DayTender",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "launchAutoHide": true,
+      "backgroundColor": "#1f3a2e",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "iconColor": "#1f3a2e"
+    }
+  }
+}
