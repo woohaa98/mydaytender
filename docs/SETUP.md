@@ -32,3 +32,12 @@ Run `docs/access.sql` once in Supabase > SQL Editor. It adds an `access` list, a
 - In the app, the owner (woohaa98@gmail.com) sees "People who asked to join" in Settings. Approve sends that person a sign-in link (needs the Resend email sender and "Allow new users to sign up" on).
 - The app's own sign-in screen only sends links to existing accounts, so strangers can't get in by typing an email there.
 - To change the owner email, edit it in `docs/access.sql` (rerun it) and `OWNER` in `site/app/index.html`.
+
+## Getting ready for public sign-up and the App Store
+
+1. **Run `docs/launch.sql`** in Supabase (SQL Editor, New query, paste, Run). It adds the sign-up switch and account deletion. Safe to run again.
+2. **Put the code in the sign-in email.** In Supabase, open Authentication, then Emails, then the **Magic Link** template, and make sure it shows the code, for example:
+   `Your My DayTender code is {{ .Token }}`. Keep the link too if you like; the code is what works inside the iPhone app. Do the same for the **Confirm signup** template.
+3. **Allow new users to sign up** in Supabase under Authentication, then Sign In / Providers, then Email.
+4. **Finish the email sender (Resend SMTP)** so codes come from hello@mydaytender.com and aren't held back by Supabase's small built-in email limit.
+5. When you're ready, open Settings in the app and turn on **Anyone can create an account**. Turn it off any time to go back to approving people.

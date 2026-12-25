@@ -896,6 +896,7 @@ span.fname{display:flex;align-items:center}
 .signin h1{font:400 clamp(36px,6vw,48px)/1.1 var(--serif);margin:0 0 12px}
 .signin p{color:var(--mut);margin:0 0 22px}
 .linkbtn{background:none;border:0;padding:8px 0;color:var(--acc);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.signin a{color:#2d6a4c}body.gone .tabs,body.gone #mini,body.gone #pbar{display:none!important}
 .sacct{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.sacct b{font-weight:600;word-break:break-all}
 .pwrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pwrow input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:0 16px;font-size:16px;background:var(--bg);color:var(--ink)}
 .signin form{display:flex;flex-wrap:wrap;gap:10px}
@@ -1626,7 +1627,7 @@ html[data-view=words] body{background:#fbf4ea}
  <div id="hero"></div>
 </header>
 <main id="view"><p class="loading">Opening My DayTender…</p></main>
-<footer class="acct" id="acct" hidden><span id="who"></span><a href="/" target="_blank" rel="noopener" class="sitel">About My DayTender</a><a href="/#feedback" target="_blank" rel="noopener" class="sitel">Share feedback</a><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
+<footer class="acct" id="acct" hidden><span id="who"></span><a href="/" target="_blank" rel="noopener" class="sitel">About My DayTender</a><a href="/#feedback" target="_blank" rel="noopener" class="sitel">Share feedback</a><a href="/support.html" target="_blank" rel="noopener" class="sitel">Support</a><a href="/privacy.html" target="_blank" rel="noopener" class="sitel">Privacy</a><button type="button" id="xp">Download my data</button><label for="imf" class="imlab">Import data</label><input type="file" id="imf" accept="application/json,.json" hidden><button type="button" id="so">Sign out</button></footer>
 
 <dialog id="mv"><form id="mvf">
  <h3 id="mvh">Move to another day</h3><p class="mvt" id="mvt"></p>
@@ -1652,12 +1653,18 @@ html[data-view=words] body{background:#fbf4ea}
  <label class="fld" style="max-width:260px"><span class="sr">When to show it</span><select id="arrsel"><option value="day">The first time each day</option><option value="every">Every time I open it</option><option value="never">Never</option></select></label>
  <h4 class="seth">Month view</h4><p class="mvt">Optional touches for the Month view. Turn off anything you’d rather not see.</p>
  <div class="mvopts" id="mvopts"></div>
- <div id="setadm" hidden><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
+ <div id="setadm" hidden><h4 class="seth">Who can sign up</h4><label class="tkauto" style="margin:4px 0 14px"><input type="checkbox" id="opensu"><span>Anyone can create an account<small>On for the App Store and a public launch. Off keeps it to people you approve below.</small></span></label><p class="mvt" id="opensum" aria-live="polite"></p><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
  <form class="pwrow" id="admf"><label for="adme" class="sr">Email</label><input id="adme" type="email" placeholder="Add someone by email" autocomplete="off"><button class="btn">Approve and invite</button></form><p class="mvt" id="admm" aria-live="polite" style="margin-top:6px"></p></div>
- <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in on your phone's home screen app without the email link.</p>
+ <div id="setacct" hidden><h4 class="seth">Sign-in password</h4><p class="mvt">Optional. Lets you sign in without waiting for an email code.</p>
  <form class="pwrow" id="pwf"><label for="pwn" class="sr">New password</label><input id="pwn" type="password" minlength="8" required placeholder="At least 8 characters" autocomplete="new-password"><button class="btn">Save password</button></form><p class="mvt" id="pwm" aria-live="polite" style="margin-top:6px"></p>
- <h4 class="seth">Your account</h4><div class="sacct"><span>Signed in as <b id="sacem"></b></span><button type="button" class="btn ghost" id="sacso">Sign out</button></div><p class="mvt" style="margin-top:6px">Signing out keeps everything saved. Sign back in with your email or password.</p></div>
+ <h4 class="seth">Your account</h4><div class="sacct"><span>Signed in as <b id="sacem"></b></span><button type="button" class="btn ghost" id="sacso">Sign out</button></div><p class="mvt" style="margin-top:6px">Signing out keeps everything saved. Sign back in with your email or password.</p><h4 class="seth">Delete my account</h4><p class="mvt">This removes your account and everything in it for good: days, trips, reflections, money, projects and photos.</p><div class="btns" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn ghost" id="delopen">Delete my account</button></div></div>
  <div class="btns" style="margin-top:16px"><button type="button" class="btn pri" id="thx">Done</button></div></div></dialog>
+<dialog id="deld"><div><h3>Delete your account?</h3>
+ <p>Everything you've kept in My DayTender goes away for good: your days, trips, reflections, money, projects, photos and the trips you've shared. People you planned trips with lose those trips too. This can't be undone.</p>
+ <p class="mvt">Want a copy first? <button type="button" class="linkbtn" id="delxp">Download your data</button></p>
+ <label class="tkauto" style="margin:16px 0 0"><input type="checkbox" id="delok"><span>I understand, delete everything</span></label>
+ <p class="mvt" id="delm" aria-live="polite" style="margin-top:10px"></p>
+ <div class="btns" style="margin-top:16px"><button type="button" class="btn ghost" id="delno">Keep my account</button><button type="button" class="btn pri" id="delyes" disabled>Delete my account</button></div></div></dialog>
 <button type="button" class="qab" id="qab" hidden aria-label="Add">+ Add</button>
 <nav class="mini" id="mini" aria-label="Pages" hidden><button type="button" class="mmon" id="mmon" hidden title="Back to today"></button><button type="button" class="mmv" id="mmv" hidden>Month<span class="mmvx"> view</span></button><div class="mtabs" id="mtabs"></div><button type="button" class="tabadd tabset" id="mset" aria-label="Settings" title="Settings"></button></nav>
 <dialog id="qad"><form id="qaf" autocomplete="off"><h3>Add</h3>
@@ -4885,19 +4892,21 @@ function showWaiting(em,st){$('#hero').innerHTML='';$('#tabs').innerHTML='';
  $('#view').innerHTML=`<div class="signin"><h1>${st==='declined'?'Not open just yet.':'Almost there.'}</h1><p>${st==='declined'?`My DayTender is in a small, private trial for now. Thank you for your interest, and we'll reach out to ${esc(em)} if more spots open.`:`Thanks for signing up with ${esc(em)}. My DayTender is in a small trial, and your request is waiting for approval. You'll get an email as soon as you're in.`}</p>
 <p><button type="button" class="linkbtn" id="wso">Use a different email</button></p></div>`;
  $('#wso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()})}
-function showSignIn(){
+async function signupOpen(){try{const{data,error}=await S.sb.rpc('signup_open');return !error&&data===true}catch(_){return false}}
+async function showSignIn(){
  $('#hero').innerHTML='';$('#tabs').innerHTML='';
- $('#view').innerHTML=`<div class="signin"><h1>Welcome back.</h1><p>Enter your email and you'll get a link to sign in. No password needed.</p>
-<form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send sign-in link</button></form><p class="hint" id="smsg" aria-live="polite"></p>
-<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Or type the code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
+ S.open=await signupOpen();const op=S.open;
+ $('#view').innerHTML=`<div class="signin"><h1>${op?'Welcome.':'Welcome back.'}</h1><p>${op?"Enter your email and we'll send you a 6-digit code. New here? The same code makes your account. No password needed.":"Enter your email and we'll send you a 6-digit code to sign in. No password needed."}</p>
+<form id="sf"><label for="se" class="sr">Email address</label><input id="se" type="email" required placeholder="you@example.com" autocomplete="email"><button class="btn pri">Send my code</button></form><p class="hint" id="smsg" aria-live="polite"></p>
+<form id="cf" hidden><label for="ce" class="fld" style="flex:1 1 100%;margin:4px 0 0"><span>Type the code from the email</span></label><input id="ce" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="8" placeholder="123456"><button class="btn pri">Sign in</button></form><p class="hint" id="cmsg" aria-live="polite"></p>
 <p style="margin-top:26px"><button type="button" class="linkbtn" id="pwt">Sign in with a password instead</button></p>
-<form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p><p class="hint" style="margin-top:30px">New to My DayTender? <a href="/">See how it works</a></p></div>`;
+<form id="pf" hidden><label for="pe" class="sr">Email address</label><input id="pe" type="email" required placeholder="you@example.com" autocomplete="username"><label for="pp" class="sr">Password</label><input id="pp" type="password" required placeholder="Password" autocomplete="current-password"><button class="btn pri">Sign in</button></form><p class="hint" id="pmsg" aria-live="polite"></p><p class="hint" style="margin-top:30px">${op?'By continuing you agree to the <a href="/terms.html">terms</a> and <a href="/privacy.html">privacy policy</a>.':'New to My DayTender? <a href="/">See how it works</a>'}</p></div>`;
  $('#sf').addEventListener('submit',async e=>{
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
-  const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:false}});
+  const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+'/app/',shouldCreateUser:op}});
   b.disabled=false;
-  m.innerHTML=error?(/not found|signups not allowed|not allowed/i.test(error.message)?`That email isn't on the list yet. <a href="/#join">Ask to join on the homepage</a>, and you'll get an email once you're approved.`:`That didn't go through. Please try again in a moment.`):`Check ${esc(email)} for a sign-in link.`;
-  if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email}
+  m.innerHTML=error?(!op&&/not found|signups not allowed|not allowed/i.test(error.message)?`That email isn't on the list yet. <a href="/#join">Ask to join on the homepage</a>, and you'll get an email once you're approved.`:/security purposes|after \d+ seconds/i.test(error.message)?'A code was just sent. Wait a minute, then try again.':`That didn't go through. Please try again in a moment.`):`We sent a code to ${esc(email)}. It may take a minute, and sometimes lands in junk.`;
+  if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email;$('#ce').focus()}
  });
  $('#pwt').addEventListener('click',()=>{$('#pf').hidden=false;$('#pwt').hidden=true;$('#pe').value=$('#se').value;($('#pe').value?$('#pp'):$('#pe')).focus()});
  $('#pf').addEventListener('submit',async e=>{
@@ -4921,7 +4930,7 @@ function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest
 function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
-async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
+async function renderAdmin(){const box=$('#setadm');box.hidden=!isOwner();if(box.hidden)return;$('#opensum').textContent='';signupOpen().then(v=>{S.open=v;$('#opensu').checked=v});const L=$('#admlist');L.innerHTML='<li class="mvt">Loading…</li>';
  const{data,error}=await S.sb.from('access').select('*').order('created_at',{ascending:false});
  if(error){L.innerHTML=`<li class="mvt">Run docs/access.sql in Supabase to turn this on.</li>`;return}
  const pend=data.filter(x=>x.status==='pending'),appr=data.filter(x=>x.status==='approved'),dec=data.filter(x=>x.status==='declined');
@@ -4973,7 +4982,8 @@ async function start(session){
  $('#view').innerHTML='<p class="loading">Opening My DayTender…</p>';
  const em=(session.user.email||'').toLowerCase();
  try{const{data,error}=await S.sb.from('access').select('status').eq('email',em).maybeSingle();
-  if(!error&&(!data||data.status!=='approved')){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
+  if(S.open===undefined)S.open=await signupOpen();
+  if(!error&&(!data||data.status!=='approved')&&!(S.open&&!(data&&data.status==='declined'))){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
  await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),loadShared(),loadFinShare()]);
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
@@ -4981,6 +4991,16 @@ async function start(session){
  S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;route();maybeArrive();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
 }
+async function photoPaths(dir){const out=[];try{const{data,error}=await S.sb.storage.from('photos').list(dir,{limit:1000});if(error)return out;
+ for(const f of data||[]){const fp=dir+'/'+f.name;if(f.id)out.push(fp);else out.push(...await photoPaths(fp))}}catch(_){}return out}
+async function deleteAccount(){const m=$('#delm'),b=$('#delyes');if(!$('#delok').checked||!S.user)return;b.disabled=true;$('#delno').disabled=true;m.textContent='Deleting…';
+ try{const ps=await photoPaths(S.user.id);for(let i=0;i<ps.length;i+=100)await S.sb.storage.from('photos').remove(ps.slice(i,i+100))}catch(_){}
+ const{error}=await S.sb.rpc('delete_my_account');
+ if(error){b.disabled=false;$('#delno').disabled=false;m.textContent=/function|schema cache|not find/i.test(error.message)?'Account deletion isn\u2019t switched on yet. In Supabase, run docs/launch.sql, then try again.':'That didn\u2019t go through, so nothing was deleted. Please try again in a moment.';return}
+ try{await S.sb.auth.signOut({scope:'local'})}catch(_){}
+ try{Object.keys(localStorage).filter(k=>/^(dt-|daytender|sb-)/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(_){}
+ $('#deld').close();try{closeArrive()}catch(_){}{const a=$('#arrive');if(a)a.remove()}S.ready=false;$('#qab').hidden=true;$('#acct').hidden=true;$('#hero').innerHTML='';$('#tabs').innerHTML='';document.querySelectorAll('[data-avset]').forEach(x=>x.hidden=true);document.body.classList.add('gone');
+ $('#view').innerHTML='<div class="signin"><h1>Your account is gone.</h1><p>Everything you kept here has been deleted. Thank you for spending some of your days with My DayTender. Take good care.</p><p><a href="/">Back to the homepage</a></p></div>'}
 async function exportData(){
  const{data,error}=await S.sb.from('docs').select('path,data,updated_at');
  if(error){toast("Couldn't export right now. Try again in a moment.");return}
@@ -5030,6 +5050,15 @@ async function boot(){
  $('#xp').addEventListener('click',exportData);
  $('#imf').addEventListener('change',e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''});
  $('#so').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});$('#sacso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});
+ $('#delopen').addEventListener('click',()=>{$('#thd').close();$('#delok').checked=false;$('#delyes').disabled=true;$('#delm').textContent='';$('#deld').showModal()});
+ $('#delok').addEventListener('change',e=>{$('#delyes').disabled=!e.target.checked});
+ $('#delno').addEventListener('click',()=>$('#deld').close());
+ $('#delxp').addEventListener('click',()=>exportData());
+ $('#delyes').addEventListener('click',deleteAccount);
+ $('#opensu').addEventListener('change',async e=>{const on=e.target.checked,m=$('#opensum');m.textContent='Saving…';
+  const{data,error}=await S.sb.from('app_config').update({value:on}).eq('key','open_signup').select('key');
+  if(error||!data||!data.length){e.target.checked=!on;m.textContent='That didn\u2019t save. In Supabase, open SQL Editor, paste docs/launch.sql and run it, then try again.';return}
+  S.open=on;m.textContent=on?'Anyone can now make an account with their email.':'Sign-up is back to people you approve.'});
 }
 boot();
 }
