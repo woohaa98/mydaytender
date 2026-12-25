@@ -1784,6 +1784,20 @@ h2{font-weight:400}
 .slinfo p{margin:0 0 6px;font:400 14.5px/1.45 var(--sans)}
 .slinfo a{font:500 14px var(--sans);color:var(--acc);text-decoration:none}
 .shlab{margin:2px 0 -4px;font:600 13px var(--sans);color:var(--mut)}
+
+.shprow{display:flex;align-items:baseline;gap:8px;margin:2px 2px 12px;font:400 13px var(--sans);color:var(--mut)}.shprow .lnk{font:500 14px var(--sans);color:var(--acc);min-height:32px}
+.shpl{align-self:center;font:500 14px var(--sans);color:var(--acc);min-height:40px}
+#spt{font:400 15px/1.45 var(--sans)!important;font-style:normal!important;border-left:0!important;min-height:120px}
+.shpi{margin:-4px 0 0;font:400 14px/1.45 var(--sans);color:var(--mut)}
+.sppre .sppn{margin:2px 0 6px;font:500 12.5px var(--sans);color:var(--mut)}
+.sppre ul{list-style:none;margin:0;padding:0;max-height:34vh;overflow:auto;background:var(--card);border-radius:14px;box-shadow:var(--shadow-soft)}
+.sppre li+li{border-top:.5px solid var(--hair)}
+.sppre li button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:center;padding:9px 14px;min-height:48px}
+.sppre .ck{flex:none;width:20px;height:20px;border-radius:50%;box-sizing:border-box;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);display:grid;place-items:center}
+.sppre button[aria-pressed=true] .ck{background:var(--pri,var(--acc));border-color:var(--pri,var(--acc))}
+.sppre button[aria-pressed=true] .ck::after{content:"";width:9px;height:5px;border:2px solid var(--prink,#fff);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.sppre button[aria-pressed=false] .spt{opacity:.5}
+.spt{display:flex;flex-direction:column;min-width:0}.spt b{font:400 16px/1.25 var(--serif)}.spt small{font:400 12.5px var(--sans);color:var(--mut)}
 .shdh{padding-right:44px}
 .slkinds{display:flex;gap:8px;flex-wrap:wrap}
 .slkinds button{all:unset;cursor:pointer;height:36px;padding:0 14px;border-radius:99px;font:500 13.5px var(--sans);background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -1872,7 +1886,13 @@ h2{font-weight:400}
 <ul class="shres-l" id="slr" aria-live="polite"></ul>
 <div class="slinfo" id="slinfo" hidden></div>
 <p class="shlab">Where is it for you?</p><div class="seg shsts" id="slsts" role="group" aria-label="Where is it for you"></div>
-<button class="btn pri shgo" id="slgo">Add to shelf</button></form></dialog>
+<button class="btn pri shgo" id="slgo">Add to shelf</button><button type="button" class="lnk shpl" id="slpaste">Have a whole list? Paste it instead</button></form></dialog>
+<dialog id="spd" class="shsheet" aria-labelledby="spdt"><form id="spf" autocomplete="off"><div class="shdh"><h3 id="spdt">Paste a list</h3></div>
+<p class="shpi">Paste recommendations from your AI, a friend's text, anywhere. One per line is perfect.</p>
+<div class="slkinds" id="spkinds" role="group" aria-label="What kind are they"></div>
+<label class="sr" for="spt">Your list</label><textarea id="spt" class="shline" rows="6" placeholder="Pachinko by Min Jin Lee&#10;Past Lives (2023 film)&#10;Kind of Blue, Miles Davis"></textarea>
+<div id="spr" class="sppre" aria-live="polite"></div>
+<button class="btn pri shgo" id="spgo" disabled>Add to Want to</button></form></dialog>
 <dialog id="deld"><div><h3>Delete your account?</h3>
  <p>Everything you've kept in My DayTender goes away for good: your days, trips, reflections, money, projects, photos and the trips you've shared. People you planned trips with lose those trips too. This can't be undone.</p>
  <p class="mvt">Want a copy first? <button type="button" class="linkbtn" id="delxp">Download your data</button></p>
@@ -3567,7 +3587,8 @@ function renderMedia(){
   if(T.tab==='now'){const G=['book','film','music','other'].map(g=>[g,L.filter(x=>shGrp(x.kind)===g)]).filter(([,a])=>a.length);
    body=G.length?G.map(([g,a])=>`<h3 class="shg3">${SHVERB[g]}</h3><div class="shlist">${a.map(shCard).join('')}</div>`).join('')+'<p class="shnote">When you finish something, it moves to Kept and waits for your words.</p>':'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
   else{const s=T.tab==='kept'?[...L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):L;
-   body=s.length?`<div class="shlist">${s.map(shCard).join('')}</div>`:T.tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}
+   if(T.tab==='want')body+=`<div class="shprow"><button type="button" class="lnk" data-act="sh-paste">Paste a list</button><span>from your AI or anywhere</span></div>`;
+   body+=s.length?`<div class="shlist">${s.map(shCard).join('')}</div>`:T.tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}
  $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><span class="seg shseg" role="group" aria-label="Shelf">${tabs.map(([k,n])=>`<button type="button" data-act="sh-tab" data-k="${k}" aria-pressed="${T.tab===k&&f!=='people'}">${n}</button>`).join('')}</span><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
 }
 function renderShelfItem(x){
@@ -3615,6 +3636,7 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-open':T.open=b.dataset.id;render();scrollTo(0,0);return true;
   case'sh-close':T.open=null;render();return true;
   case'sh-add':shAddOpen();return true;
+  case'sh-paste':shPasteOpen();return true;
   case'sh-love':{const x=shFind();if(!x)return true;x.close=!x.close;if(x.close&&x.st!=='kept'){x.st='kept';x.d=true;if(!x.date)x.date=today}save(SHLP());tap();render();if(x.close)toast('Kept close. It\u2019s in your favorites now.');return true}
   case'sh-st':{const x=shFind();if(!x)return true;const k=b.dataset.k;x.st=k;x.d=k==='kept';if(k==='now'&&!x.from)x.from=today;if(k==='kept'&&!x.date){x.date=today;x.doneAt=Date.now()}save(SHLP());render();if(k==='kept')toast('Kept. Add a few words while it\u2019s fresh.');return true}
   case'sh-feel':{const x=shFind();if(!x)return true;const k=b.dataset.k,i=x.feel.indexOf(k);i<0?x.feel.push(k):x.feel.splice(i,1);save(SHLP());b.setAttribute('aria-pressed',i<0);return true}
@@ -3661,6 +3683,49 @@ $('#slf').addEventListener('submit',e=>{e.preventDefault();const q=$('#slq').val
  cache[SHLP()].items.unshift(x);save(SHLP());$('#sld').close();$('#sltitle').value='';
  S.sh.person=null;if(x.kind==='person'){S.sh.f='people'}else{S.sh.tab=SHA.st;if(S.sh.f==='people')S.sh.f=''}
  if(SHA.st==='kept'){S.sh.open=x.id;toast('Kept. Add a few words while it\u2019s fresh.')}else toast(`Added to ${SHA.st==='now'?'With me now':'Want to'}`);render();scrollTo(0,0)});
+
+/* ---- Shelf: paste a list ---- */
+const SHPL={kind:'auto',rows:[]};
+const SHKW=[['book',/\b(book|novel|memoir|essays?|poems?|poetry|nonfiction|fiction)\b/i],['show',/\b(tv|series|show|miniseries|docuseries|season)\b/i],['film',/\b(film|movie|documentary|doc)\b/i],['music',/\b(album|song|single|ep|record|playlist|band|singer|composer)\b/i],['podcast',/\bpodcast\b/i]];
+function shParseLine(raw,fallback){let l=String(raw).replace(/\*+|__|`/g,'').replace(/^\s*(?:[-*•·▪◦]|\(?\d{1,3}[.):]|[a-z][.)])\s+/i,'').trim();
+ if(!l||l.length>220||/:\s*$/.test(l)||/^(here are|here's|sure|these|i (?:recommend|think)|happy|enjoy|let me know|if you)/i.test(l))return null;
+ let desc='';const dm=l.match(/^(.+?)\s+[—–-]\s+(.+)$/)||l.match(/^(.+?):\s+(.{25,})$/);if(dm){l=dm[1].trim();desc=dm[2].trim()}
+ let paren='';l=l.replace(/\s*\(([^)]*)\)\s*$/,(m,g)=>{paren=g;return ''}).trim();
+ let by='';const bm=l.match(/^(.+?)\s+by\s+(.+)$/i);if(bm){l=bm[1].trim();by=bm[2].trim()}
+ else{const cm=l.match(/^(.+?),\s+([A-Z][^,]{2,40})$/);if(cm&&!/\d/.test(cm[2])){l=cm[1].trim();by=cm[2].trim()}}
+ const title=l.replace(/^["“'‘]+|["”'’]+$/g,'').trim();if(!title||title.length<2)return null;
+ const ym=(paren+' '+desc).match(/\b(1[89]\d{2}|20\d{2})\b/),hint=paren+' '+desc;
+ let kind=fallback==='auto'?'':fallback;if(!kind){const k=SHKW.find(([,r])=>r.test(hint));kind=k?k[0]:by?'book':'other'}
+ if(fallback==='film'&&/\b(tv|series|show|season)\b/i.test(hint))kind='show';
+ return {t:title,by:by.replace(/\s*[,.;]\s*$/,''),year:ym?ym[1]:'',kind,desc:desc.slice(0,240),on:true}}
+function shPasteOpen(){const sd=$('#sld');if(sd.open)sd.close();SHPL.kind=S.sh.f&&S.sh.f!=='people'?S.sh.f:'auto';SHPL.rows=[];$('#spt').value='';shPasteDraw();$('#spd').showModal();setTimeout(()=>$('#spt').focus(),60)}
+function shPasteParse(){const f=SHPL.kind;const old=new Map(SHPL.rows.map(r=>[r.t.toLowerCase(),r.on]));
+ const have=new Set(shItems().map(x=>x.t.toLowerCase()));const seen=new Set();
+ SHPL.rows=$('#spt').value.split(/\r?\n/).map(l=>shParseLine(l,f)).filter(r=>{if(!r)return false;const k=r.t.toLowerCase();if(seen.has(k))return false;seen.add(k);r.dup=have.has(k);if(old.has(k))r.on=old.get(k);else if(r.dup)r.on=false;return true})}
+function shPasteDraw(){$('#spkinds').innerHTML=[['auto','Mixed'],['book','Books'],['film','Films & shows'],['music','Music']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${SHPL.kind===k}">${n}</button>`).join('');
+ const R=SHPL.rows,n=R.filter(r=>r.on).length;
+ $('#spr').innerHTML=R.length?`<p class="sppn">${R.length===1?'1 found':R.length+' found'}. Tap to leave any out.</p><ul>${R.map((r,i)=>`<li><button type="button" data-i="${i}" aria-pressed="${r.on}"><span class="ck" aria-hidden="true"></span><span class="spt"><b>${esc(r.t)}</b><small>${esc([SHK[r.kind],r.by,r.year].filter(Boolean).join(' · '))}${r.dup?' · already on your shelf':''}</small></span></button></li>`).join('')}</ul>`:'';
+ $('#spgo').disabled=!n;$('#spgo').textContent=n?`Add ${n} to Want to`:'Add to Want to'}
+let spT=0;$('#spt').addEventListener('input',()=>{clearTimeout(spT);spT=setTimeout(()=>{shPasteParse();shPasteDraw()},220)});
+$('#spkinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SHPL.kind=b.dataset.k;shPasteParse();shPasteDraw()});
+$('#spr').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const r=SHPL.rows[+b.dataset.i];r.on=!r.on;shPasteDraw()});
+$('#slpaste').addEventListener('click',()=>{const q=$('#slq').value;shPasteOpen();if(q){$('#spt').value=q;shPasteParse();shPasteDraw()}});
+$('#spf').addEventListener('submit',e=>{e.preventDefault();const add=SHPL.rows.filter(r=>r.on);if(!add.length)return;
+ const C=cache[SHLP()],now=Date.now(),made=add.map((r,i)=>({id:uid(),t:r.t,by:r.by,year:r.year,kind:r.kind,desc:r.desc,st:'want',d:false,feel:[],at:now-i}));
+ C.items.unshift(...made);save(SHLP());$('#spd').close();S.sh.tab='want';S.sh.open=null;S.sh.person=null;if(S.sh.f==='people')S.sh.f='';render();scrollTo(0,0);
+ toast(made.length===1?'Added to Want to':`Added ${made.length} to Want to`,{label:'Undo',fn:()=>{const ids=new Set(made.map(x=>x.id));C.items=C.items.filter(x=>!ids.has(x.id));save(SHLP());render()}});
+ shEnrich(made)});
+async function shLook(x){const q=x.t+(x.by?' '+x.by:'');
+ try{if(shGrp(x.kind)==='book'||x.kind==='other'&&x.by){const j=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=1&fields=key,title,author_name,first_publish_year,cover_i`).then(r=>r.json());const d=(j.docs||[])[0];if(!d)return null;
+   return {by:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year?String(d.first_publish_year):'',img:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:'',url:d.key?'https://openlibrary.org'+d.key:'',kind:x.kind==='other'?'book':x.kind}}
+  const sfx={film:' film',show:' TV series',music:' album',podcast:' podcast'}[x.kind]||'';
+  const j=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(x.t+sfx)}&gsrlimit=1&prop=pageimages|description&piprop=thumbnail&pithumbsize=240`).then(r=>r.json());
+  const pg=Object.values((j.query&&j.query.pages)||{})[0];if(!pg)return null;const d=pg.description||'',ym=d.match(/\b(1[89]\d{2}|20\d{2})\b/),bm=d.match(/\bby ([^,;]+)/i);
+  return {by:bm?bm[1].trim():'',year:ym?ym[1]:'',img:pg.thumbnail?pg.thumbnail.source:'',url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(pg.title.replace(/ /g,'_')),desc:d}}catch(_){return null}}
+async function shEnrich(L){if(!navigator.onLine)return;let ch=false;
+ for(const x of L.slice(0,25)){const f=await shLook(x);if(!f)continue;const live=shItems().find(y=>y.id===x.id);if(!live)continue;
+  for(const k of ['by','year','img','url','desc'])if(!live[k]&&f[k]){live[k]=f[k];ch=true}if(f.kind&&live.kind==='other')live.kind=f.kind}
+ if(ch){save(SHLP());if(S.view==='media')render()}}
 function shDayNote(date){const C=cache[SHLP()];if(!C)return '';const L=shItems().filter(x=>x.st==='kept'&&x.date===date&&x.kind!=='person');if(!L.length)return '';
  return `<div class="shday">${L.map(x=>`<button type="button" data-act="sh-go" data-id="${esc(x.id)}">${shCover(x,'xs')}<span>Finished <b>${esc(x.t)}</b></span></button>`).join('')}</div>`}
 
