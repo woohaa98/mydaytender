@@ -1798,6 +1798,43 @@ h2{font-weight:400}
 .sppre button[aria-pressed=true] .ck::after{content:"";width:9px;height:5px;border:2px solid var(--prink,#fff);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .sppre button[aria-pressed=false] .spt{opacity:.5}
 .spt{display:flex;flex-direction:column;min-width:0}.spt b{font:400 16px/1.25 var(--serif)}.spt small{font:400 12.5px var(--sans);color:var(--mut)}
+
+/* grounding */
+.acheck{width:100%;max-width:380px;text-align:left}.acheck .aby{text-align:left;margin:8px 0 18px}
+.aqh{margin:0;font:400 30px/1.15 var(--serif);color:var(--ink);text-wrap:balance}
+.acw{display:flex;flex-direction:column;gap:10px}
+.acw button{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-soft);box-sizing:border-box}
+.acw button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.acw b{font:400 20px var(--serif);color:var(--ink)}.acw small{font:400 13px var(--sans);color:var(--mut)}
+.acown{display:flex;gap:8px;margin-top:14px}.acown input{flex:1;min-width:0;height:44px;border-radius:12px;border:0;background:var(--card);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent);padding:0 14px;font:400 15px var(--sans);color:var(--ink)}
+.acown .lnk{font:500 15px var(--sans);color:var(--acc)}
+.asup{margin-top:14px;font:500 14px var(--sans);color:var(--acc)}
+.asupp{max-width:380px}.asupp .aby{margin:12px 0}.asbt{display:flex;gap:10px;justify-content:center;margin:6px 0 10px}.asbt .btn{text-decoration:none}
+.awd{margin:0 0 6px;font:500 13px var(--sans);color:var(--mut)}
+.ab .abph{position:absolute;inset:44px;border-radius:50%;overflow:hidden;margin:0;opacity:.92}
+.ab .abph img{width:100%;height:100%;object-fit:cover;display:block}.ab .abph figcaption{display:none}
+.ab .abph+span{position:relative;z-index:1;background:color-mix(in srgb,var(--card) 82%,transparent);padding:6px 12px;border-radius:99px}
+#abt b{display:block;font:italic 400 20px var(--serif);color:var(--acc)}#abt small{display:block;font:400 12.5px var(--sans);color:var(--mut)}
+.rh-sigh .n{animation:none!important}
+.aphoto{position:relative;width:100%;max-width:360px;aspect-ratio:4/3;border-radius:20px;overflow:hidden;margin:16px 0 0;background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.aphoto img{width:100%;height:100%;object-fit:cover;display:block;animation:aphin 1.6s ease both}
+.aphoto figcaption{position:absolute;left:12px;bottom:10px;font:500 12.5px var(--sans);color:#fff;background:rgba(0,0,0,.28);padding:4px 10px;border-radius:99px}
+@keyframes aphin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.avoice{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;max-width:360px;box-sizing:border-box;margin-top:12px;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:var(--shadow-soft);text-align:left}
+.avpl{width:40px;height:40px;border-radius:50%;background:var(--pri,var(--acc));color:var(--prink,#fff);display:grid;place-items:center;flex:none}
+.avtx{display:flex;flex-direction:column}.avtx b{font:500 14.5px var(--sans)}.avtx small{font:400 12.5px var(--sans);color:var(--mut)}
+.asmall{font-size:13px!important}
+.agood{display:flex;flex-direction:column;gap:6px;width:100%;max-width:360px;margin-top:16px;text-align:left}.agood label{font:500 13px var(--sans);color:var(--mut)}
+.agood input{height:46px;border-radius:12px;border:0;background:var(--card);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent);padding:0 14px;font:400 15px var(--sans);color:var(--ink)}.agood .lnk{align-self:flex-end;font:500 14px var(--sans);color:var(--acc)}
+.grdlg{max-width:520px}
+.grph{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:8px}
+.grp{display:flex;flex-direction:column;gap:4px}.grpi{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--acc) 10%,var(--card))}
+.grpi img{width:100%;height:100%;object-fit:cover;display:block}
+.grpx{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.grp input{border:0;background:none;font:400 12.5px var(--sans);color:var(--ink);padding:2px 2px;min-width:0}
+.grpadd{aspect-ratio:1;border-radius:14px;border:1.5px dashed color-mix(in srgb,var(--acc) 40%,transparent);background:none;color:var(--acc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font:400 24px var(--sans)}.grpadd small{font:500 12px var(--sans)}
+.grvo{display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:8px}.grv{display:flex;align-items:center;gap:10px;width:100%}.grv .avoice{margin:0;flex:1}
+.grrt{font:500 13px var(--sans);color:var(--acc)}
 .shdh{padding-right:44px}
 .slkinds{display:flex;gap:8px;flex-wrap:wrap}
 .slkinds button{all:unset;cursor:pointer;height:36px;padding:0 14px;border-radius:99px;font:500 13.5px var(--sans);background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -1865,6 +1902,7 @@ h2{font-weight:400}
  <div class="setl"><button type="button" class="btn ghost" id="setpg">Choose pages</button><button type="button" class="btn ghost" id="setcol">Day columns</button><button type="button" class="btn ghost" id="setwx">Local weather</button></div>
  <h4 class="seth">Arriving</h4><p class="mvt">A quiet moment with a breath and a grounding line when you open My DayTender.</p>
  <label class="fld" style="max-width:260px"><span class="sr">When to show it</span><select id="arrsel"><option value="day">The first time each day</option><option value="every">Every time I open it</option><option value="never">Never</option></select></label>
+ <div class="setl" style="margin-top:10px"><button type="button" class="btn ghost" id="setgr">Your grounding</button></div>
  <h4 class="seth">Month view</h4><p class="mvt">Optional touches for the Month view. Turn off anything you’d rather not see.</p>
  <div class="mvopts" id="mvopts"></div>
  <div id="setadm" hidden><h4 class="seth">Who can sign up</h4><label class="tkauto" style="margin:4px 0 14px"><input type="checkbox" id="opensu"><span>Anyone can create an account<small>On for the App Store and a public launch. Off keeps it to people you approve below.</small></span></label><p class="mvt" id="opensum" aria-live="polite"></p><h4 class="seth">People who asked to join</h4><p class="mvt">Approve someone and they'll get an email with their sign-in link.</p><ul class="admlist" id="admlist"></ul>
@@ -1887,6 +1925,20 @@ h2{font-weight:400}
 <div class="slinfo" id="slinfo" hidden></div>
 <p class="shlab">Where is it for you?</p><div class="seg shsts" id="slsts" role="group" aria-label="Where is it for you"></div>
 <button class="btn pri shgo" id="slgo">Add to shelf</button><button type="button" class="lnk shpl" id="slpaste">Have a whole list? Paste it instead</button></form></dialog>
+<dialog id="grd" class="grdlg" aria-labelledby="grdt"><div>
+ <h3 id="grdt">Your grounding</h3><p class="mvt">The things that bring you back to yourself. They show up when you arrive.</p>
+ <h4 class="seth">Photos</h4><p class="mvt">A pet, a place, a face you love. Up to 12, kept private in your account.</p>
+ <div id="grph" class="grph"></div><input type="file" id="grpf" accept="image/*" multiple hidden>
+ <h4 class="seth">A note in your voice</h4><p class="mvt">Say something kind to yourself for the harder mornings. Up to a minute.</p>
+ <div id="grvo" class="grvo"></div>
+ <h4 class="seth">Gentle touches</h4>
+ <label class="tkauto"><input type="checkbox" id="grck"><span>Ask how I’m arriving<small>One word when the arriving moment shows, then a practice that fits.</small></span></label>
+ <label class="tkauto"><input type="checkbox" id="grrf"><span>Add my word to that day’s reflection<small>Only words, never numbers.</small></span></label>
+ <label class="tkauto"><input type="checkbox" id="grbw"><span>Singing bowl tone<small>A soft tone at the start and end of a practice.</small></span></label>
+ <label class="tkauto" id="grtpw"><input type="checkbox" id="grtp"><span>Soft taps while breathing<small>In the iPhone app.</small></span></label>
+ <p class="mvt" id="grm" aria-live="polite" style="margin-top:10px"></p>
+ <div class="btns" style="margin-top:14px"><button type="button" class="btn ghost" id="grtest">Try it now</button><button type="button" class="btn pri" id="grdone">Done</button></div>
+</div></dialog>
 <dialog id="spd" class="shsheet" aria-labelledby="spdt"><form id="spf" autocomplete="off"><div class="shdh"><h3 id="spdt">Paste a list</h3></div>
 <p class="shpi">Paste recommendations from your AI, a friend's text, anywhere. One per line is perfect.</p>
 <div class="slkinds" id="spkinds" role="group" aria-label="What kind are they"></div>
@@ -2274,7 +2326,7 @@ const I={
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const SITE=NATIVE?'https://mydaytender.com':location.origin;
 const nPlug=n=>NATIVE&&window.Capacitor.Plugins?window.Capacitor.Plugins[n]:null;
-function tap(st){const H=nPlug('Haptics');if(H)H.impact({style:st||'LIGHT'}).catch(()=>{})}
+function tap(st){if(typeof S!=='undefined'&&cache['planner/settings']&&((cache['planner/settings'].ground||{}).taps===false))return;const H=nPlug('Haptics');if(H)H.impact({style:st||'LIGHT'}).catch(()=>{})}
 if(NATIVE){document.documentElement.classList.add('native');
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href')||'';
   if(!/^https?:/i.test(h))return;e.preventDefault();const B=nPlug('Browser');B?B.open({url:h}).catch(()=>{}):window.open(h,'_blank')},true)}
@@ -3269,32 +3321,65 @@ const GROUND=[[5,'Name five things you can see.'],[4,'Notice four things you can
 const SOFTEN=['Let your shoulders drop.','Unclench your jaw.','Soften your hands.','Feel your feet on the ground.','Let one long breath out.'];
 function nothingNeeds(){const R=hRefs(today);return !tripNow()&&R.every(r=>r.it.d)}
 function rememberPick(skip){const out=[];Object.keys(cache).filter(k=>k.startsWith('diary/')).forEach(k=>{const D=cache[k],m=k.slice(6);Object.entries((D&&D.entries)||{}).forEach(([dd,e])=>{const d=`${m}-${dd}`;if(d<today&&e&&(e.t||'').trim())out.push({d,e})})});if(!out.length)return null;const pool=out.filter(x=>x.d!==skip);const L=pool.length?pool:out;return L[Math.floor(Math.random()*L.length)]}
+const CHECK=[['scattered','a lot going on'],['heavy','carrying something'],['tired','low on energy'],['okay','just here'],['bright','good energy']];
+const GRDEF={ck:true,rf:true,bowl:true,taps:true,photos:[]};
+function gset(){const st=cache['planner/settings']||{};return Object.assign({},GRDEF,st.ground||{})}
+function gPhotos(){return (gset().photos||[]).filter(x=>x&&x.img&&x.img.p)}
+function gPick(seed){const P=gPhotos();if(!P.length)return null;return P[(seed===undefined?Math.floor(Math.random()*P.length):seed)%P.length]}
+function gPhotoHTML(ph,cls){if(!ph)return '';const src=imgSrc(ph.img.p);return `<figure class="${cls||'aph'}">${src?`<img src="${esc(src)}" alt="${esc(ph.cap||'Your photo')}">`:'<span class="aphw"></span>'}${ph.cap?`<figcaption>${esc(ph.cap)}</figcaption>`:''}</figure>`}
+const VP='planner/voice';
+function gVoice(){const V=cache[VP];return V&&V.notes&&V.notes.length?V.notes[V.notes.length-1]:null}
+function gVoiceHTML(){const v=gVoice();if(!v)return '';const dt=new Date(v.at||Date.now());return `<button type="button" class="avoice" data-gplay="${esc(v.id)}"><span class="avpl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="avtx"><b>A note from you</b><small>${MS[dt.getMonth()]} ${dt.getDate()} · ${Math.max(1,Math.round(v.dur||0))}s</small></span></button>`}
+let AC=null;
+function bowl(vol){if(!gset().bowl)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.02,base=196,out=AC.createGain();out.gain.value=vol||.16;out.connect(AC.destination);
+ [[1,1,7.5],[2.76,.42,4.8],[5.4,.2,3.2],[8.93,.08,2.2]].forEach(([r,a,d])=>[0,1.3].forEach(dt=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=base*r+dt*r;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(a/2,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.2)}))}catch(_){}}
+async function gAddWord(w){if(!gset().rf||!w)return;const p=dpath(today.slice(0,7));const D=cache[p]||await load(p,{entries:{}});if(!D)return;D.entries=D.entries||{};const dd=today.slice(8),x=D.entries[dd]||{t:'',feel:[],g:''};x.feel=Array.isArray(x.feel)?x.feel:[];if(x.ck&&x.ck!==w)x.feel=x.feel.filter(f=>f!==x.ck);if(!x.feel.includes(w))x.feel.push(w);x.ck=w;x.at=Date.now();D.entries[dd]=x;save(p)}
+async function gAddGood(t){t=(t||'').trim();if(!t)return;const p=dpath(today.slice(0,7));const D=cache[p]||await load(p,{entries:{}});if(!D)return;D.entries=D.entries||{};const dd=today.slice(8),x=D.entries[dd]||{t:'',feel:[],g:''};x.g=x.g&&x.g.trim()?x.g.trim()+'\n'+t:t;x.at=Date.now();D.entries[dd]=x;save(p)}
+const SIGH=[['in, and in again','two short breaths in',2.2],['long, slow out','let it all go',6],['rest','',2.2]];
 function aStage(m){const A=S.arr||{};
+ if(m==='check')return `<div class="acheck"><p class="aqh">How are you arriving?</p><p class="aby">One word is enough. There\u2019s no right answer.</p><div class="acw" role="group" aria-label="How are you arriving">${CHECK.map(([w,d])=>`<button type="button" data-cw="${w}"><b>${w}</b><small>${d}</small></button>`).join('')}</div>
+  <form class="acown" id="acown"><label class="sr" for="acowi">Your own word</label><input id="acowi" maxlength="30" placeholder="Or your own word" autocomplete="off"><button class="lnk" aria-label="Use my word">Go</button></form>
+  <button type="button" class="lnk asup" data-am="support">Really struggling? Find support now</button></div>`;
+ if(m==='support')return `<div class="asupp"><p class="aqh">You don\u2019t have to carry this alone.</p><p class="aby">If you\u2019re in the US, you can call or text <b>988</b> any time, day or night, to talk with someone who cares.</p><div class="asbt"><a class="btn pri" href="tel:988">Call 988</a><a class="btn ghost" href="sms:988">Text 988</a></div><p class="aby">Outside the US, <a href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a> lists free, confidential support near you. If you\u2019re in danger right now, call your local emergency number.</p><button type="button" class="lnk anext" data-am="${A.word?'heart':'check'}">Take a gentle moment here instead</button></div>`;
+ if(m==='sigh'){const r=Math.min(3,(A.sr||0)+1);return `<p class="awd">You said ${esc(A.word||'scattered')}</p><p class="aqh">Let\u2019s settle your breath</p><p class="aby">Two short breaths in through the nose, then one long, slow breath out.</p><div class="ab rh-sigh" aria-hidden="true"><i class="o"></i><i class="n"></i>${gPhotoHTML(gPick(dayNum(today)),'abph')}<span id="abt"><b>in, and in again</b><small>two short breaths in</small></span></div><p class="aby" id="asr">${A.sdone?'You\u2019re here. That\u2019s all this moment asks.':`Round ${r} of 3`}</p><button type="button" class="lnk anext" data-am="ground">Try 5-4-3-2-1 instead</button>`}
+ if(m==='heart'){const ph=A.ph||(A.ph=gPick());return `<p class="awd">You said ${esc(A.word||'heavy')}</p><p class="aqh">Hand on your heart</p>${ph?gPhotoHTML(ph,'aphoto'):'<div class="ab soft" aria-hidden="true"><i class="o"></i><i class="n"></i></div>'}${gVoiceHTML()}<p class="aq">\u201c${esc((A.line||(A.line=groundLine())).t)}\u201d</p><p class="aby">Feel the warmth of your hand. Breathe slowly. Stay as long as you like.</p>${gPhotos().length?'':'<p class="aby asmall">Add a photo that brings you comfort in Settings \u203a Your grounding.</p>'}`}
+ if(m==='tired'){const ph=A.ph||(A.ph=gPick());return `<p class="awd">You said ${esc(A.word||'tired')}</p><p class="aqh">One thing is enough today</p>${ph?gPhotoHTML(ph,'aphoto'):''}<p class="aq">You don\u2019t have to do it all. Choose one kind thing, and let the rest wait.</p>${gVoiceHTML()}`}
+ if(m==='bright'){const ph=A.ph||(A.ph=gPick());return `<p class="awd">You said ${esc(A.word||'bright')}</p><p class="aqh">Hold onto this</p>${ph?gPhotoHTML(ph,'aphoto'):''}<form class="agood" id="agood"><label for="agoodi">One good thing, if you\u2019d like</label><input id="agoodi" maxlength="160" placeholder="The light this morning" autocomplete="off"><button class="lnk">${A.gsaved?'Kept':'Keep it'}</button></form>${A.gsaved?'<p class="aby">Kept in today\u2019s reflection.</p>':''}`}
+
  if(m==='nothing')return `<div class="ab soft" aria-hidden="true"><i class="o"></i><i class="n"></i></div><p class="aq big">Nothing needs you<br>right now.</p><p class="aby">Your day is held here. You're free to rest, or to put the phone down.</p>`;
  if(m==='ground'){const st=A.g||0;if(st>=GROUND.length)return `<p class="anum">·</p><p class="aq big">You're here.</p><p class="aby">That's all this moment asks.</p><button class="lnk anext" data-am="ground" data-g="0">Begin again</button>`;const [n,q]=GROUND[st];return `<p class="anum">${n}</p><p class="aq big">${q}</p><p class="aby">Take your time. Say them quietly to yourself.</p><div class="adots" aria-hidden="true">${GROUND.map((_,i)=>`<i class="${i===st?'on':''}"></i>`).join('')}</div><button class="lnk anext" data-am="ground" data-g="${st+1}">${st<GROUND.length-1?`Next: ${GROUND[st+1][1].replace(/\.$/,'').toLowerCase()} ›`:'Done ›'}</button>`}
  if(m==='soften')return `<svg class="afig" width="110" height="140" viewBox="0 0 120 150" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="60" cy="68" r="28" stroke-width="10" opacity=".08"/><circle cx="60" cy="24" r="16"/><path d="M60 40v8M30 60c8-8 52-8 60 0M36 60v42M84 60v42M44 104h32M48 104v40M72 104v40"/></svg><p class="aq big" id="asoft">${SOFTEN[0]}</p><p class="aby">One gentle cue at a time.</p><div class="abar" aria-hidden="true"><i></i></div>`;
  if(m==='remember'){const r=A.rem;if(!r)return `<p class="aq big">Your moments will come back to you here.</p><p class="aby">When you write in Reflections, a past day you kept will appear in this space.</p>`;const x=parse(r.d),w=rWords(r.e);return `<div class="arem"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${x.getFullYear()!==+today.slice(0,4)?' '+x.getFullYear():''}${rTripOn(r.d)?' · '+esc(rTripOn(r.d)):''}</small></span></span><p class="rtx">${esc(r.e.t.trim())}</p>${w.length?`<p class="rwd">${w.map(esc).join(' · ')}</p>`:''}</div><button class="lnk anext" data-am="remember" data-again="1">A moment you kept. Show me another ›</button>`}
  const g=A.line||groundLine(),rk=A.rhy||((cache['planner/settings']||{}).rhy)||'even';A.line=g;
- return `<div class="ab rh-${rk}" aria-hidden="true"><i class="o"></i><i class="n"></i><span id="abt">breathe in</span></div><p class="aq">“${esc(g.t)}”</p>${g.by?`<p class="aby">${esc(g.by)}</p>`:''}<div class="arhy" role="group" aria-label="Breathing rhythm">${Object.entries(RHY).map(([k,v])=>`<button type="button" data-rhy="${k}" aria-pressed="${k===rk}">${v.n}</button>`).join('')}</div>`}
+ return `<div class="ab rh-${rk}" aria-hidden="true"><i class="o"></i><i class="n"></i>${gPhotoHTML(gPick(dayNum(today)),'abph')}<span id="abt">breathe in</span></div><p class="aq">“${esc(g.t)}”</p>${g.by?`<p class="aby">${esc(g.by)}</p>`:''}<div class="arhy" role="group" aria-label="Breathing rhythm">${Object.entries(RHY).map(([k,v])=>`<button type="button" data-rhy="${k}" aria-pressed="${k===rk}">${v.n}</button>`).join('')}</div>`}
 function arriveHTML(back){const t=tripNow(),d=parse(today),k=dayKind(),A=S.arr,m=A.m;
  let main;if(back)main=`<button class="btn pri" data-arr="close">Back to my day</button>`;
  else if(A.nothing&&m==='nothing')main=`<button class="btn pri" data-am="breathe">Rest here a moment</button><button class="lnk alt" data-arr="day">or see my day</button>`;
  else if(t)main=`<button class="btn pri" data-arr="trip">${k==='leave'?'Show me the trip':`Show me today in ${esc(t.name||'your trip')}`}</button><button class="lnk alt" data-arr="day">or see my whole day</button>`;
- else main=`<button class="btn pri" data-arr="day">${A.nothing?'See my day':'Show me my day'}</button><span class="alt">${m==='breathe'?"Three slow breaths, or tap whenever you're ready":'Whenever you\u2019re ready'}</span>`;
- const chips=m==='nothing'?'':`<div class="amoms" role="tablist" aria-label="Moments">${[['breathe','Breathe'],['ground','Ground'],['soften','Soften'],['remember','Remember']].map(([k,n])=>`<button type="button" role="tab" data-am="${k}" aria-selected="${m===k}">${n}</button>`).join('')}</div>`;
+ else main=`<button class="btn pri" data-arr="day">${m==='heart'||m==='tired'?'I\u2019m ready for today':m==='sigh'?'I\u2019m here now':A.nothing?'See my day':'Show me my day'}</button><span class="alt">${m==='breathe'?"Three slow breaths, or tap whenever you're ready":'Whenever you\u2019re ready'}</span>`;
+ if(m==='check'&&!back)main=`<button class="lnk alt" data-am="${A.nothing?'nothing':'breathe'}">Skip for now</button>`;
+ if(m==='support')main=`<button class="lnk alt" data-arr="day">Go to my day</button>`;
+ const chips=m==='nothing'||m==='check'||m==='support'?'':`<div class="amoms" role="tablist" aria-label="Moments">${[['breathe','Breathe'],['ground','Ground'],['soften','Soften'],['remember','Remember']].map(([k,n])=>`<button type="button" role="tab" data-am="${k}" aria-selected="${m===k}">${n}</button>`).join('')}</div>`;
  return `<div class="atop"><p class="ad">${WDL[d.getDay()]} · ${MN[d.getMonth()]} ${d.getDate()}${t&&k!=='leave'?` · ${esc(t.name||'')}`:''}</p><h1>${esc(greeting())}</h1></div><div class="astage" aria-live="polite">${aStage(m)}</div><div class="aacts">${chips}${main}</div>`}
 function aTimers(){clearTimeout(S.abt);clearInterval(S.asf);const A=S.arr;if(!A)return;
  if(A.m==='breathe'){const ph=RHY[A.rhy||((cache['planner/settings']||{}).rhy)||'even'].ph;let i=0;const step=()=>{const e=$('#abt');if(!e)return;e.style.opacity=0;setTimeout(()=>{e.textContent=ph[i][0];e.style.opacity=1;tap()},300);S.abt=setTimeout(()=>{i=(i+1)%ph.length;step()},ph[i][1]*1000)};const e=$('#abt');if(e){e.textContent=ph[0][0];tap();S.abt=setTimeout(()=>{i=1;step()},ph[0][1]*1000)}}
+ if(A.m==='sigh'&&!A.sdone){let i=0;A.sr=A.sr||0;const run=()=>{const e=$('#abt');if(!e)return;const [a,b,dur]=SIGH[i];const ring=document.querySelector('#arrive .rh-sigh .n');if(ring){ring.style.transition=`transform ${i===0?2:i===1?6:1.5}s ease-in-out`;ring.style.transform=i===0?'scale(1.14)':'scale(.9)'}e.style.opacity=0;setTimeout(()=>{e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`;e.style.opacity=1;if(i<2)tap(i===0?'LIGHT':'MEDIUM')},250);S.abt=setTimeout(()=>{i++;if(i>=SIGH.length){i=0;A.sr++;const r=$('#asr');if(A.sr>=3){A.sdone=1;if(r)r.textContent='You\u2019re here. That\u2019s all this moment asks.';bowl(.12);return}if(r)r.textContent=`Round ${A.sr+1} of 3`}run()},dur*1000)};run()}
  if(A.m==='soften'){let i=0;S.asf=setInterval(()=>{const e=$('#asoft');if(!e){clearInterval(S.asf);return}i++;if(i>=SOFTEN.length){clearInterval(S.asf);e.textContent='You can come back to this any time.';return}e.style.opacity=0;setTimeout(()=>{e.textContent=SOFTEN[i];e.style.opacity=1},400)},6000)}}
 function aRender(){const a=$('#arrive');if(!a)return;a.innerHTML=arriveHTML(S.arr.back);a.classList.add('swap');aTimers()}
-function showArrive(back){let a=$('#arrive');if(a)a.remove();rDoc(today);rDoc(addDays(today.slice(0,7)+'-01',-1));const nothing=!back&&nothingNeeds();S.arr={back,m:nothing?'nothing':'breathe',nothing,g:0};
+function showArrive(back){let a=$('#arrive');if(a)a.remove();rDoc(today);rDoc(addDays(today.slice(0,7)+'-01',-1));const nothing=!back&&nothingNeeds(),ck=!back&&gset().ck;S.arr={back,m:ck?'check':nothing?'nothing':'breathe',nothing,g:0};if(!cache[VP]&&S.ready)load(VP,{notes:[]}).then(()=>{if(S.arr&&['heart','tired'].includes(S.arr.m))aRender()});
  a=document.createElement('div');a.id='arrive';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','A moment to arrive');a.innerHTML=arriveHTML(back);document.body.appendChild(a);aTimers()}
+const CWMAP={scattered:'sigh',heavy:'heart',tired:'tired',bright:'bright'};
+function gChoose(w){const A=S.arr;if(!A)return;w=String(w||'').trim().toLowerCase().slice(0,30);if(!w)return;A.word=w;A.m=CWMAP[w]||(A.nothing?'nothing':'breathe');A.ph=null;A.sr=0;A.sdone=0;bowl();gAddWord(w);aRender()}
+let GAUD=null;
+async function gPlay(id){const V=cache[VP],v=V&&V.notes.find(x=>x.id===id);if(!v)return;try{if(GAUD){GAUD.pause();GAUD=null}let src=v.data||'';if(!src&&v.path&&S.sb){const{data}=await S.sb.storage.from('photos').createSignedUrl(v.path,3600);src=data&&data.signedUrl}if(!src)return;GAUD=new Audio(src);GAUD.play().catch(()=>{})}catch(_){}}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#arrive [data-cw],#arrive [data-gplay]');if(!c)return;if(c.dataset.cw)gChoose(c.dataset.cw);else gPlay(c.dataset.gplay)});
+document.addEventListener('submit',e=>{if(e.target.id==='acown'){e.preventDefault();gChoose($('#acowi').value)}else if(e.target.id==='agood'){e.preventDefault();const v=$('#agoodi').value;if(v.trim()){gAddGood(v);S.arr.gsaved=1;aRender()}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arrive [data-am],#arrive [data-rhy]');if(!b)return;const A=S.arr;if(!A)return;
  if(b.dataset.rhy){A.rhy=b.dataset.rhy;const st=cache['planner/settings'];if(st&&st.rhy!==A.rhy){st.rhy=A.rhy;save('planner/settings')}aRender();return}
  const m=b.dataset.am;if(m==='ground'&&b.dataset.g!==undefined)A.g=+b.dataset.g;else if(m==='ground'&&A.m!=='ground')A.g=0;
  if(m==='remember'&&(b.dataset.again||!A.rem))A.rem=rememberPick(A.rem&&A.rem.d);
  A.m=m;aRender()});
-function closeArrive(){const a=$('#arrive');if(!a)return;clearTimeout(S.abt);clearInterval(S.asf);a.classList.add('out');setTimeout(()=>a.remove(),700)}
+function closeArrive(){const a=$('#arrive');if(!a)return;if(S.arr&&S.arr.word&&S.arr.m!=='support')bowl(.1);if(GAUD){GAUD.pause();GAUD=null}clearTimeout(S.abt);clearInterval(S.asf);a.classList.add('out');setTimeout(()=>a.remove(),700)}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#arrive [data-arr]');if(!b)return;const k=b.dataset.arr;closeArrive();if(k==='close')return;
  if(k==='trip'){const t=tripNow();if(t)goTripToday(t)}else if(k==='day'){S.day=today;S.mview=S.mview==='refl'?dayFirst():S.mview;if(S.month!==today.slice(0,7)){goMonth(today.slice(0,7))}else if(location.hash!=='#month'&&location.hash!==''){location.hash='#month'}else render();scrollTo(0,0)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#arrive'))closeArrive()});
@@ -3425,7 +3510,7 @@ function bucketCatHTML(it){const c=it.cat||bcGuess(it.title);return `<div class=
 const IMG={url:{},want:new Set(),t:null};
 function imgSrc(path){if(!path)return'';if(path.startsWith('data:'))return path;if(IMG.url[path])return IMG.url[path];IMG.want.add(path);clearTimeout(IMG.t);IMG.t=setTimeout(imgFetch,30);return''}
 async function imgFetch(){const want=[...IMG.want].filter(p=>!IMG.url[p]);IMG.want.clear();if(!want.length||!S.sb)return;
- try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}});if(got){render();renderAvSet()}}catch(e){console.warn('MyDayTender photos',e)}}
+ try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}});if(got){render();renderAvSet();if($('#arrive')&&S.arr)aRender();if($('#grd')&&$('#grd').open)grDraw()}}catch(e){console.warn('MyDayTender photos',e)}}
 async function imgShrink(file,max){const bmp=await createImageBitmap(file).catch(()=>null);let w,h,src;
  if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{const u=URL.createObjectURL(file);src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});w=src.naturalWidth;h=src.naturalHeight}
  const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
@@ -5393,6 +5478,40 @@ const THEMES=[['quiet','Quiet','#f8f7f3','#d6f85c','#f8f7f3'],['forest','Forest'
 function duskOn(){const h=new Date().getHours();document.documentElement.classList.toggle('dusk',h>=18||h<5)}duskOn();setInterval(duskOn,6e5);
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='quiet';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2];nBar(t)}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
+function grDraw(){const G=gset(),P=G.photos||[];
+ $('#grph').innerHTML=P.map((x,i)=>{const src=x.img&&x.img.p?imgSrc(x.img.p):'';return `<div class="grp"><span class="grpi">${src?`<img src="${esc(src)}" alt="">`:''}<button type="button" class="grpx" data-grdel="${i}" aria-label="Remove this photo">\u00d7</button></span><input data-grcap="${i}" value="${esc(x.cap||'')}" placeholder="A caption" maxlength="40" aria-label="Caption"></div>`}).join('')+(P.length<12?`<button type="button" class="grpadd" id="grpadd" aria-label="Add photos"><span aria-hidden="true">+</span><small>Add</small></button>`:'');
+ const V=cache[VP]||{notes:[]},N=V.notes||[];
+ $('#grvo').innerHTML=(N.map(v=>`<div class="grv"><button type="button" class="avoice" data-gplay="${esc(v.id)}"><span class="avpl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="avtx"><b>A note from you</b><small>${(d=>`${MS[d.getMonth()]} ${d.getDate()}`)(new Date(v.at))} · ${Math.max(1,Math.round(v.dur||0))}s</small></span></button><button type="button" class="lnk" data-grvdel="${esc(v.id)}">Remove</button></div>`).join(''))+(N.length<3?`<button type="button" class="btn ghost" id="grrec">${GREC.on?'Stop and keep it':'Record a note'}</button>${GREC.on?`<span class="grrt" id="grrt">Recording\u2026 0s</span>`:''}`:'');
+ $('#grck').checked=G.ck;$('#grrf').checked=G.rf;$('#grbw').checked=G.bowl;$('#grtp').checked=G.taps;$('#grtpw').hidden=!NATIVE}
+function grSet(k,v){const st=cache['planner/settings'];st.ground=Object.assign({},GRDEF,st.ground||{},{[k]:v});save('planner/settings')}
+async function grOpen(){$('#grm').textContent='';if(!cache[VP])await load(VP,{notes:[]});grDraw();$('#grd').showModal()}
+const GREC={on:false,mr:null,chunks:[],t0:0,iv:0};
+async function grRec(){const m=$('#grm');if(GREC.on){GREC.mr&&GREC.mr.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){m.textContent='Recording isn\u2019t available in this browser.';return}
+ let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(_){m.textContent='My DayTender needs your microphone to record. You can allow it in your settings.';return}
+ const type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+ const mr=new MediaRecorder(stream,type?{mimeType:type,audioBitsPerSecond:40000}:{audioBitsPerSecond:40000});GREC.mr=mr;GREC.chunks=[];GREC.on=true;GREC.t0=Date.now();
+ mr.ondataavailable=e=>{if(e.data&&e.data.size)GREC.chunks.push(e.data)};
+ mr.onstop=async()=>{clearInterval(GREC.iv);stream.getTracks().forEach(t=>t.stop());GREC.on=false;const dur=(Date.now()-GREC.t0)/1000,blob=new Blob(GREC.chunks,{type:mr.mimeType||type||'audio/mp4'});grDraw();if(dur<1){m.textContent='That was very short, so it wasn\u2019t kept.';return}m.textContent='Keeping your note\u2026';await grKeep(blob,dur);grDraw()};
+ mr.start();grDraw();GREC.iv=setInterval(()=>{const s=Math.round((Date.now()-GREC.t0)/1000),e=$('#grrt');if(e)e.textContent=`Recording\u2026 ${s}s`;if(s>=60)mr.stop()},500)}
+async function grKeep(blob,dur){const m=$('#grm'),V=cache[VP]||(cache[VP]={notes:[]}),id=uid(),ext=/mp4|m4a|aac/.test(blob.type)?'m4a':'webm',note={id,dur,at:Date.now(),type:blob.type};
+ let ok=false;if(S.sb&&!S.localOnly){try{const path=`${S.user.id}/voice/${id}.${ext}`;const{error}=await S.sb.storage.from('photos').upload(path,blob,{contentType:blob.type||'audio/mp4',upsert:true});if(!error){note.path=path;ok=true}}catch(_){}}
+ if(!ok){if(blob.size>900000){m.textContent='That note is a little long to keep. Try one under a minute.';return}note.data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)})}
+ V.notes=[...(V.notes||[]),note].slice(-3);save(VP);m.textContent='Kept. It\u2019ll be there on the harder mornings.'}
+$('#setgr').addEventListener('click',()=>{$('#thd').close();grOpen()});
+$('#grdone').addEventListener('click',()=>{if(GREC.on&&GREC.mr)GREC.mr.stop();$('#grd').close()});
+$('#grtest').addEventListener('click',()=>{$('#grd').close();showArrive(false)});
+['ck','rf','bw','tp'].forEach(k=>$('#gr'+k).addEventListener('change',e=>{grSet({ck:'ck',rf:'rf',bw:'bowl',tp:'taps'}[k],e.target.checked);if(k==='bw'&&e.target.checked)bowl()}));
+$('#grd').addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('#grpadd')){$('#grpf').click();return}
+ if(t.closest('#grrec')){grRec();return}
+ const pl=t.closest('[data-gplay]');if(pl){gPlay(pl.dataset.gplay);return}
+ const d=t.closest('[data-grdel]');if(d){const st=cache['planner/settings'],G=Object.assign({},GRDEF,st.ground||{}),P=[...(G.photos||[])],x=P.splice(+d.dataset.grdel,1)[0];if(x)await imgDel(x,'p');grSet('photos',P);grDraw();return}
+ const vd=t.closest('[data-grvdel]');if(vd){const V=cache[VP],v=V.notes.find(x=>x.id===vd.dataset.grvdel);V.notes=V.notes.filter(x=>x!==v);if(v&&v.path&&S.sb)S.sb.storage.from('photos').remove([v.path]).catch(()=>{});save(VP);grDraw()}});
+$('#grd').addEventListener('change',e=>{const c=e.target.closest('[data-grcap]');if(!c)return;const st=cache['planner/settings'],G=Object.assign({},GRDEF,st.ground||{}),P=[...(G.photos||[])],x=P[+c.dataset.grcap];if(!x)return;x.cap=c.value.trim();grSet('photos',P)});
+$('#grpf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const m=$('#grm'),st=cache['planner/settings'];let P=[...(gset().photos||[])];const room=12-P.length;let n=0;m.textContent='Adding your photos\u2026';
+ for(const f of fs.slice(0,room)){const x={id:uid(),img:{},cap:''};try{await imgPut(x,'p',f,'grounding');P.push(x);n++;grSet('photos',P);grDraw()}catch(_){}}
+ m.textContent=n?(n===1?'Photo added.':`${n} photos added.`)+(fs.length>room?' You can keep up to 12.':''):'That photo couldn\u2019t be added. Try another.'});
 function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#setnat').hidden=!NATIVE;if(NATIVE){const r=remGet();$('#remon').checked=!!r;$('#remt').value=r||'21:00';$('#remtw').hidden=!r;$('#rlock').checked=rLockOn();$('#natm').textContent=''}if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;

@@ -37,6 +37,12 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Record a kind note to yourself for your grounding moments. It stays private in your account.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos that help you feel grounded, like a pet or a place you love.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to keep in your grounding moments or your trips.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Face ID keeps your reflections private, so only you can open them.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
