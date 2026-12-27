@@ -3814,9 +3814,9 @@ document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||e
  status('Saving the photo…');try{const tmp={id:x.id,img:{}};await imgPut(tmp,'p',f,'shelf');const old=x.pic;x.pic=tmp.img.p;if(old&&!/^data:|^https:/.test(old)&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});save(SHLP());render();status(S.localOnly?'Saved in this browser':'Saved')}catch(err){console.error(err);status("Couldn't save the photo",1)}});
 function shDateTxt(d){if(!d)return'';const[y,m,dd]=d.split('-');if(!m)return y;const M=MS[+m-1];if(!dd)return `${M} ${y}`;return `${M} ${+dd}${+y!==+today.slice(0,4)?', '+y:''}`}
 function shDatePick(d){const[y,m,dd]=(d||'').split('-'),Y=+today.slice(0,4),o=(v,n,on)=>`<option value="${v}"${on?' selected':''}>${n}</option>`;
- return `<span class="shdsel"><select data-shd="m" aria-label="Month">${o('','Month',!m)}${MS.map((n,i)=>o(String(i+1).padStart(2,'0'),n,+m===i+1)).join('')}</select><select data-shd="d" aria-label="Day"${m?'':' disabled'}>${o('','Day',!dd)}${[...Array(31)].map((_,i)=>o(String(i+1).padStart(2,'0'),i+1,+dd===i+1)).join('')}</select><select data-shd="y" aria-label="Year">${o('','Year',!y)}${[...Array(Y-1939)].map((_,i)=>o(Y-i,Y-i,+y===Y-i)).join('')}</select>${d?`<button type="button" class="lnk sm" data-act="sh-dclr">Not sure</button>`:`<button type="button" class="lnk sm" data-act="sh-dtoday">Today</button>`}</span>`}
-document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.shd||S.view!=='media')return;const x=shFind();if(!x)return;const w=el.closest('.shdsel'),g=k=>w.querySelector(`[data-shd=${k}]`).value;let y=g('y'),m=g('m'),d=g('d');
- if(!y&&(m||d))y=today.slice(0,4);if(!m)d='';x.date=y?[y,m,d].filter(Boolean).join('-'):'';save(SHLP());render()});
+ return `<span class="shdsel"><select data-shd="m" aria-label="Month">${o('','Month',!m)}${MS.map((n,i)=>o(String(i+1).padStart(2,'0'),n,+m===i+1)).join('')}</select><select data-shd="y" aria-label="Year">${o('','Year',!y)}${[...Array(Y-1939)].map((_,i)=>o(Y-i,Y-i,+y===Y-i)).join('')}</select>${d?`<button type="button" class="lnk sm" data-act="sh-dclr">Not sure</button>`:`<button type="button" class="lnk sm" data-act="sh-dtoday">This month</button>`}</span>`}
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.shd||S.view!=='media')return;const x=shFind();if(!x)return;const w=el.closest('.shdsel'),g=k=>w.querySelector(`[data-shd=${k}]`).value;let y=g('y'),m=g('m');
+ if(!y&&m)y=today.slice(0,4);x.date=y?[y,m].filter(Boolean).join('-'):'';save(SHLP());render()});
 function renderShelfItem(x){
  const st=[['want','Want to'],['now','With me now'],['kept','Kept']];
  const fs=[...new Set([...SHFEEL,...x.feel])];
@@ -3863,8 +3863,8 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-close':T.open=null;render();return true;
   case'sh-add':shAddOpen();return true;
   case'sh-paste':shPasteOpen();return true;
-  case'sh-love':{const x=shFind();if(!x)return true;x.close=!x.close;if(x.close&&x.st!=='kept'){x.st='kept';x.d=true;if(!x.date)x.date=today}save(SHLP());tap();render();if(x.close)toast('Kept close. It\u2019s in your favorites now.');return true}
-  case'sh-st':{const x=shFind();if(!x)return true;const k=b.dataset.k;x.st=k;x.d=k==='kept';if(k==='now'&&!x.from)x.from=today;if(k==='kept'&&!x.date){x.date=today;x.doneAt=Date.now()}save(SHLP());render();if(k==='kept')toast('Kept. Add a few words while it\u2019s fresh.');return true}
+  case'sh-love':{const x=shFind();if(!x)return true;x.close=!x.close;if(x.close&&x.st!=='kept'){x.st='kept';x.d=true;if(!x.date){x.date=today.slice(0,7);x.doneOn=today}}save(SHLP());tap();render();if(x.close)toast('Kept close. It\u2019s in your favorites now.');return true}
+  case'sh-st':{const x=shFind();if(!x)return true;const k=b.dataset.k;x.st=k;x.d=k==='kept';if(k==='now'&&!x.from)x.from=today;if(k==='kept'&&!x.date){x.date=today.slice(0,7);x.doneOn=today;x.doneAt=Date.now()}save(SHLP());render();if(k==='kept')toast('Kept. Add a few words while it\u2019s fresh.');return true}
   case'sh-feel':{const x=shFind();if(!x)return true;const k=b.dataset.k,i=x.feel.indexOf(k);i<0?x.feel.push(k):x.feel.splice(i,1);save(SHLP());b.setAttribute('aria-pressed',i<0);return true}
   case'sh-words':{const x=shFind();if(!x||!x.line)return true;const go=()=>{const W=cache[WP()];if(W.items.some(w=>w.text===x.line)){toast('Already in your Words');return}W.items.unshift({id:uid(),text:x.line,by:[x.by,x.t].filter(Boolean).join(', '),cats:[],fav:false,at:Date.now()});save(WP());toast('Saved to Words');render()};cache[WP()]?go():load(WP(),{items:[]}).then(go);return true}
   case'sh-del':{const arr=C.items,i=arr.findIndex(y=>y.id===T.open);if(i<0)return true;const[x]=arr.splice(i,1);T.open=null;save(SHLP());render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(SHLP());render()}});return true}
@@ -3905,7 +3905,7 @@ $('#slr').addEventListener('click',e=>{const b=e.target.closest('.shres');if(!b)
 $('#slf').addEventListener('submit',e=>{e.preventDefault();const q=$('#slq').value.trim();if(!q)return;const isUrl=/^https?:\/\//i.test(q);
  const R=[...SHA.res,{own:1}],p=R[SHA.pick<0?R.length-1:SHA.pick]||{own:1};
  let x;if(p.own){x={t:isUrl?($('#sltitle').value.trim()||q.replace(/^https?:\/\/(www\.)?/,'').split('/')[0]):q,link:isUrl?q:'',kind:SHA.kind}}else x={t:p.t,by:p.by,year:p.year,img:p.img,url:p.url,desc:p.desc,kind:p.kind};
- Object.assign(x,{id:uid(),st:SHA.st,d:SHA.st==='kept',feel:[],at:Date.now()});if(SHA.st==='now')x.from=today;if(SHA.st==='kept')x.date=today;
+ Object.assign(x,{id:uid(),st:SHA.st,d:SHA.st==='kept',feel:[],at:Date.now()});if(SHA.st==='now')x.from=today;if(SHA.st==='kept'){x.date=today.slice(0,7);x.doneOn=today}
  cache[SHLP()].items.unshift(x);save(SHLP());$('#sld').close();$('#sltitle').value='';
  S.sh.person=null;if(x.kind==='person'){S.sh.f='people'}else{S.sh.tab=SHA.st;if(S.sh.f==='people')S.sh.f=''}
  if(SHA.st==='kept'){S.sh.open=x.id;toast('Kept. Add a few words while it\u2019s fresh.')}else toast(`Added to ${SHA.st==='now'?'With me now':'Want to'}`);render();scrollTo(0,0)});
@@ -3952,7 +3952,7 @@ async function shEnrich(L){if(!navigator.onLine)return;let ch=false;
  for(const x of L.slice(0,25)){const f=await shLook(x);if(!f)continue;const live=shItems().find(y=>y.id===x.id);if(!live)continue;
   for(const k of ['by','year','img','url','desc'])if(!live[k]&&f[k]){live[k]=f[k];ch=true}if(f.kind&&live.kind==='other')live.kind=f.kind}
  if(ch){save(SHLP());if(S.view==='media')render()}}
-function shDayNote(date){const C=cache[SHLP()];if(!C)return '';const L=shItems().filter(x=>x.st==='kept'&&x.date===date&&x.kind!=='person');if(!L.length)return '';
+function shDayNote(date){const C=cache[SHLP()];if(!C)return '';const L=shItems().filter(x=>x.st==='kept'&&(x.date===date||x.doneOn===date)&&x.kind!=='person');if(!L.length)return '';
  return `<div class="shday">${L.map(x=>`<button type="button" data-act="sh-go" data-id="${esc(x.id)}">${shCover(x,'xs')}<span>Finished <b>${esc(x.t)}</b></span></button>`).join('')}</div>`}
 
 
@@ -5180,7 +5180,7 @@ document.addEventListener('click',e=>{
  case'ml-move':{const li=b.closest('[data-mid]');if(li)mlMoveOpen({mid:li.dataset.mid});break}
  case'sh-picdel':{const id=(b.closest('[data-id]')||{}).dataset.id,x=(cache[SHLP()].items||[]).find(y=>y.id===id);if(!x||!x.pic)return;const old=x.pic;delete x.pic;laterRm(old,()=>x.pic!==old);save(SHLP());render();toast('Photo removed',{label:'Undo',fn:()=>{x.pic=old;save(SHLP());render()}});break}
  case'sh-dclr':{const x=shFind();if(!x)return;x.date='';save(SHLP());render();break}
- case'sh-dtoday':{const x=shFind();if(!x)return;x.date=today;save(SHLP());render();break}
+ case'sh-dtoday':{const x=shFind();if(!x)return;x.date=today.slice(0,7);save(SHLP());render();break}
  case'sh-col':{const c=S.shCol||(S.shCol={}),k=b.dataset.k;c[k]=!c[k];render();break}
  case'ml-box':{const o=!mlBoxOpen();try{localStorage.setItem('dt-mlbox',o?'1':'0')}catch(_){S.mlBoxO=o}render();break}
  case'ml-addopen':{mlAddOpen(b.dataset.d);break}
