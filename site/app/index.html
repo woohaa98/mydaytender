@@ -1538,6 +1538,8 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .lbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
 .lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
+#view>.wrap.shelf,#view>.shelf,#view>.wrap.ldet,#view>.ldet,.mlwrap{max-width:1240px!important}
+.ldet p,.ldet .lbody{max-width:72ch}.wrap.shitem>*{max-width:760px}.shrow .shtxt{flex:1 1 auto;min-width:0;text-align:left}
 .hline.dline{background:#1f3a2e!important;border:0!important;box-shadow:0 18px 36px -26px rgba(20,40,30,.55)!important;color:#f4f2ec}
 [data-palette=night] .hline.dline{background:#2a4a3a!important}
 .hline.dline:hover{background:#244535!important}
@@ -2958,7 +2960,7 @@ ${S.shEdit===x.id?`<div class="shedit"><label class="fld"><span>Item</span><inpu
 <label class="fld"><span>Where</span><select data-sh="where"><option value="">Either</option><option value="online"${x.where==='online'?' selected':''}>Online</option><option value="store"${x.where==='store'?' selected':''}>In store</option></select></label>
 <label class="fld"><span>Buy on (shows on Days)</span><input type="date" data-sh="date" value="${esc(x.date||'')}"></label></div>`:''}</li>`;
  const sec=(k,title,empty)=>G[k].length||k==='now'?`<h2 class="sec" style="font-size:24px">${title}</h2>${G[k].length?`<ul class="shlist">${G[k].map(row).join('')}</ul>`:`<p class="empty">${empty}</p>`}`:'';
- $('#view').innerHTML=`<div class="wrap" style="max-width:860px;padding-bottom:60px">
+ $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">
 <form id="shf" class="ideaf" autocomplete="off"><label class="fld" style="flex:2 1 200px"><span>Item</span><input id="sht" required placeholder="Rain boots"></label><label class="fld" style="flex:1 1 100px"><span>For</span><input id="shfor" placeholder="Euan"></label><label class="fld" style="flex:1 1 90px"><span>About ($)</span><input id="shp" type="number" min="0" step="0.01" inputmode="decimal"></label>
 <label class="fld" style="flex:1 1 110px"><span>Where</span><select id="shwh">${[['','Either'],['online','Online'],['store','In store']].map(([k,n])=>`<option value="${k}"${(S.shwh??flt)===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="fld" style="flex:1 1 120px"><span>When</span><select id="shw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><button class="btn pri">Add</button></form>
 <div class="mchips" role="group" aria-label="Show only">${[['','All'],['online','Online'],['store','In store']].map(([k,n])=>`<button type="button" data-act="shop-filter" data-k="${k}" aria-pressed="${flt===k}">${n}</button>`).join('')}</div>
@@ -2990,7 +2992,7 @@ function renderGroc(){
  const isU=x=>U.some(u=>u.t.toLowerCase()===x.t.toLowerCase());
  const row=x=>`<li class="grow${x.got?' got':''}" data-gid="${esc(x.id)}"><button type="button" class="gtap" data-act="g-got" aria-pressed="${!!x.got}"><span class="gbox" aria-hidden="true">${x.got?'✓':''}</span><span class="hl">${esc(x.t)}</span></button><button type="button" class="gstar${isU(x)?' on':''}" data-act="g-usual" aria-pressed="${isU(x)}" title="${isU(x)?'One of your usuals':'Keep as a usual'}" aria-label="${isU(x)?'Remove from usuals':'Keep as a usual'}">${isU(x)?'★':'☆'}</button><select class="gsec" data-g="sec" title="Move to another section" aria-label="Section for ${esc(x.t)}">${GSECS.map(([k,n])=>`<option value="${k}"${x.sec===k?' selected':''}>${n}</option>`).join('')}</select><button class="ic" data-act="g-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></li>`;
  const groups=GSECS.map(([k,n])=>[k,n,L.filter(x=>x.sec===k).sort((a,b)=>(a.got?1:0)-(b.got?1:0))]).filter(g=>g[2].length);
- $('#view').innerHTML=`<div class="wrap groc" style="max-width:860px;padding-bottom:60px">
+ $('#view').innerHTML=`<div class="wrap groc" style="padding-bottom:60px">
 <form id="gf" class="gform" autocomplete="off"><label class="sr" for="gt">Add groceries</label><input id="gt" placeholder="Milk, eggs, spinach, rice…" autocomplete="off"><button class="btn pri">Add</button><p class="ghint">Add a few at once with commas. Each one finds its section on its own.</p></form>
 ${usual.length?`<section class="gusual"><h2 class="gh">Your usuals</h2><div class="gchips">${usual.map(u=>`<button type="button" class="gchip" data-act="g-from" data-t="${esc(u.t)}">+ ${esc(u.t)}</button>`).join('')}</div></section>`:''}
 ${groups.length?`<div class="ggrid">${groups.map(([k,n,g])=>`<section class="gcard gs-${k}"><h3>${esc(n)} <small>${g.filter(x=>!x.got).length||''}</small></h3><ul>${g.map(row).join('')}</ul></section>`).join('')}</div>`:`<p class="empty">Nothing on the list yet. Type what you need above, or tap one of your usuals.</p>`}
@@ -4608,7 +4610,7 @@ function pAdd(raw,loc){const D=mlDoc();let n=0;String(raw).split(/[,\n、，]+/)
 function renderPantry(){const D=mlDoc(),P=D.pantry;
  $('#hero').innerHTML=`<div class="hero"><div><h1>Meals</h1><p class="sub">${P.length?`${P.length} thing${P.length===1?'':'s'} at home`:'What you already have at home'}</p></div><div class="hctl">${mlSeg()}</div></div>`;
  const row=x=>`<li class="prow" data-pid="${esc(x.id)}"><span class="hl">${esc(x.t)}</span><select class="gsec" data-ploc aria-label="Where ${esc(x.t)} is">${PLOC.map(([k,n])=>`<option value="${k}"${x.loc===k?' selected':''}>${n}</option>`).join('')}</select><button type="button" class="mlr" data-act="p-used" aria-label="Remove ${esc(x.t)}">Remove</button></li>`;
- $('#view').innerHTML=`<div class="wrap groc" style="max-width:860px;padding-bottom:60px">
+ $('#view').innerHTML=`<div class="wrap groc" style="padding-bottom:60px">
 <form id="pf" class="gform" autocomplete="off"><label class="sr" for="pt">Add to your pantry</label><input id="pt" placeholder="Eggs, rice, frozen dumplings, kimchi…" autocomplete="off"><button class="btn pri">Add</button><p class="ghint">Add a few at once with commas. Each one finds its place: fridge, freezer or pantry.</p></form>
 ${P.length?`<p class="pclr"><button type="button" class="lnk sm" data-act="p-clear">Clear everything</button></p><div class="ggrid">${PLOC.map(([k,n])=>{const L=P.filter(x=>x.loc===k);return L.length?`<section class="gcard pl-${k}"><h3>${n} <small>${L.length}</small></h3><ul>${L.map(row).join('')}</ul></section>`:''}).join('')}</div>`:`<p class="empty">Nothing here yet. List what you have, and dishes on This week will show what you still need.</p>`}
 <p class="mvt" style="margin-top:18px">No counting needed, just what’s at home. Remove things as they run out, or clear it all and start fresh after a shop.</p></div>`}
