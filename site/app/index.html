@@ -5760,7 +5760,7 @@ async function showSignIn(){
   e.preventDefault();const email=$('#se').value.trim(),m=$('#smsg'),b=$('#sf button');b.disabled=true;m.textContent='Sending…';
   const{error}=await S.sb.auth.signInWithOtp({email,options:{emailRedirectTo:SITE+'/app/',shouldCreateUser:op}});
   b.disabled=false;
-  m.innerHTML=error?(!op&&/not found|signups not allowed|not allowed/i.test(error.message)?`That email isn't on the list yet. <a href="/#join">Ask to join on the homepage</a>, and you'll get an email once you're approved.`:/security purposes|after \d+ seconds/i.test(error.message)?'A code was just sent. Wait a minute, then try again.':`That didn't go through. Please try again in a moment.`):`We sent a code to ${esc(email)}. It may take a minute, and sometimes lands in junk.`;
+  m.innerHTML=error?(!op&&/not found|signups not allowed|not allowed/i.test(error.message)?(NATIVE?`There isn't an account with that email yet. Check for a typo, or use the email you signed up with.`:`That email isn't on the list yet. <a href="/#join">Ask to join on the homepage</a>, and you'll get an email once you're approved.`):/security purposes|after \d+ seconds/i.test(error.message)?'A code was just sent. Wait a minute, then try again.':`That didn't go through. Please try again in a moment.`):`We sent a code to ${esc(email)}. It may take a minute, and sometimes lands in junk.`;
   if(!error){$('#cf').hidden=false;$('#cf').dataset.email=email;$('#ce').focus()}
  });
  $('#pwt').addEventListener('click',()=>{$('#pf').hidden=false;$('#pwt').hidden=true;$('#pe').value=$('#se').value;($('#pe').value?$('#pp'):$('#pe')).focus()});
@@ -5915,17 +5915,17 @@ function mergeMonth(cur,add){
 }
 async function importData(file){
  let j;try{j=JSON.parse(await file.text())}catch(e){toast("That file isn't a My DayTender export.");return}
- const docs=j&&j.docs?j.docs:j;const paths=Object.keys(docs||{}).filter(p=>/^(planner|months|finance)\/[\w.-]+$/.test(p));
+ const docs=j&&j.docs?j.docs:j;const paths=Object.keys(docs||{}).filter(p=>/^(planner|months|finance|lists|diary)\/[\w.-]+$/.test(p));
  if(!paths.length){toast("Nothing to import in that file.");return}
- const months=paths.filter(p=>p.startsWith('months/')).length,others=paths.length-months;
- if(!confirm(`Import ${paths.length} page${paths.length===1?'':'s'}?${months?` Plans for ${months} month${months===1?'':'s'} will be added to what's already there.`:''}${others?` ${others} other page${others===1?'':'s'} (trips, notes, settings or budget) will be replaced.`:''}`))return;
+ const months=paths.filter(p=>/^(months|diary)\//.test(p)).length,others=paths.length-months;
+ if(!confirm(`Import ${paths.length} page${paths.length===1?'':'s'}?${months?' Your plans and reflections will be added to what you already have.':''}${others?` ${others} other page${others===1?'':'s'} (like trips, lists, settings or budget) will be replaced.`:''}`))return;
  const rows=[];
  for(const p of paths){
   let d=docs[p];
-  if(p.startsWith('months/')){
+  if(/^(months|diary)\//.test(p)){
    const{data:ex,error:e1}=await S.sb.from('docs').select('data').eq('path',p).maybeSingle();
    if(e1){toast("Import didn't finish: "+e1.message);return}
-   if(ex&&ex.data)d=mergeMonth(ex.data,d);
+   if(ex&&ex.data)d=p.startsWith('diary/')?{...d,...ex.data,entries:{...((d&&d.entries)||{}),...(ex.data.entries||{})}}:mergeMonth(ex.data,d);
   }
   rows.push({user_id:S.user.id,path:p,data:d,updated_at:new Date().toISOString()});
  }
