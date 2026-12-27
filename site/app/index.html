@@ -2968,7 +2968,7 @@ ${saveBox}
 function pkManageHTML(){return `<ul class="pkman">${pkLib().map(l=>`<li><input data-pkl="${esc(l.id)}" value="${esc(l.name)}" aria-label="List name"><small>${l.items.length} items</small><button class="ic" data-act="pk-ldel" data-lid="${esc(l.id)}" aria-label="Delete ${esc(l.name)}">${I.del}</button></li>`).join('')}</ul>`}
 function pkAdd(tid){const t=tripById(tid),n=$('#pknew');if(!t||!n||!t.pack)return;const rows=pkParse(n.value);if(!rows.length){n.focus();return}const have=new Set(t.pack.items.map(pkKey));rows.forEach(r=>{if(!have.has(pkKey(r)))t.pack.items.push(r)});save('planner/trips');render();if(rows.length>1)toast(`Added ${rows.length}`);const m=$('#pknew');m&&m.focus({preventScroll:true})}
 const ICOPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',IPASTE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9zM8 5H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>';
-function ttabOf(t){S.ttab=S.ttab||{};let k=S.ttab[t.id];if(k==='ideas'&&!ideasOn(t))k=null;if(k)return k;const live=t.start&&t.start<=today&&(t.end||t.start)>=today,has=t.days.some(d=>(d.am||[]).length||(d.pm||[]).length);return live||has?'plan':'ess'}
+function ttabOf(t){S.ttab=S.ttab||{};let k=S.ttab[t.id];if(k==='ideas'&&!ideasOn(t))k=null;if(k)return k;const live=t.start&&t.start<=today&&(t.end||t.start)>=today;return live?'plan':'ess'}
 function renderTrip(t){
  t.days=t.days||[];
  const isNext=S.tmode==='next';
@@ -5136,7 +5136,7 @@ document.addEventListener('click',e=>{
  case'mtoday':goMonth(today.slice(0,7),today);break;
  case'yprev':S.year--;render();break;
  case'ynext':S.year++;render();break;
- case'trip-open':S.trip=b.dataset.id;if(S.tmode==='next')S.tmode='list';render();scrollTo(0,0);break;
+ case'trip-open':S.trip=b.dataset.id;if(S.ttab)delete S.ttab[S.trip];if(S.tmode==='next')S.tmode='list';render();scrollTo(0,0);break;
  case'chip-trip':S.trip=b.dataset.id;S.tmode='year';if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
  case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='list';render();break;
  case'wx-open':openWx();break;
