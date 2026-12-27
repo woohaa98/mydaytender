@@ -671,7 +671,10 @@ textarea.editin{resize:vertical;min-height:80px}
 .ayear{margin:0 0 34px}.ayh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 4px 14px}.ayh h2{margin:0;font:400 34px/1.1 var(--serif);letter-spacing:-.01em}.ayh span{color:var(--mut);font-size:15px}
 .alist{display:grid;gap:12px}
 .atrip{display:grid;grid-template-columns:64px auto minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:14px 20px 14px 14px;box-shadow:var(--csh);cursor:pointer;transition:transform .15s}
-.atrip:hover{transform:translateY(-1px)}.atrip.past{opacity:.62}
+.atrip:hover{transform:translateY(-1px)}.atrip.past{background:color-mix(in srgb,#c9b99a 16%,var(--bg));border-color:transparent;box-shadow:none}
+.atrip.past .dest,.atrip.past .abud{color:color-mix(in srgb,var(--ink) 72%,var(--bg))}.atrip.past .who,.atrip.past .tm{opacity:.85}
+.atrip.past .adate{background:color-mix(in srgb,#c9b99a 30%,var(--bg))}.atrip.past .adate .am{color:#8a7656}.atrip.past .adate .ad{color:color-mix(in srgb,var(--ink) 70%,var(--bg))}
+.abeen{display:inline-block;vertical-align:middle;margin-left:10px;font:500 12px/1 var(--sans);color:#7d6a4c;background:color-mix(in srgb,#c9b99a 34%,var(--bg));border-radius:99px;padding:5px 10px;letter-spacing:.01em}
 .adate{display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 9%,var(--card));border-radius:14px;height:64px}.adate .am{font-size:13px;font-weight:600;text-transform:none;color:var(--acc)}.adate .ad{font:400 28px/1 var(--serif);margin-top:2px}
 .adate .aic svg{width:22px;height:22px;color:var(--acc)}.athumb{width:56px;height:56px;border-radius:14px;object-fit:cover}
 .atrip:not(:has(.athumb)){grid-template-columns:64px minmax(0,1fr) auto}
@@ -2784,7 +2787,7 @@ function renderAllTrips(next,until){
  const ahead=all.filter(t=>!isPast(t)),upTotal=ahead.reduce((x,t)=>x+(Number(t.budget)||0),0);
  const sumOf=ts=>ts.reduce((x,t)=>x+(Number(t.budget)||0),0);
  const card=t=>{const mo=tripMonth(t),d=t.start?+t.start.slice(8):null,th=t.cover&&coverSrc(t);
-  return `<button class="atrip${isPast(t)?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="adate">${mo?`<span class="am">${MS[+mo.slice(5)-1]}</span>${d?`<span class="ad">${d}</span>`:''}`:`<span class="aic" aria-label="Dates to decide">${I.cal}</span>`}</span>${th?`<img class="athumb" src="${esc(th)}" alt="" loading="lazy">`:''}<span class="amain"><span class="dest"><span class="hl">${esc(t.name||'Trip')}</span></span><span class="who">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</span>${tripTimes(t)?`<span class="tm">${esc(tripTimes(t))}</span>`:''}</span>${t.budget!=null&&t.budget!==''?`<span class="abud">${money(t.budget)}</span>`:''}</button>`};
+  return `<button class="atrip${isPast(t)?' past':''}" data-act="trip-open" data-id="${esc(t.id)}"><span class="adate">${mo?`<span class="am">${MS[+mo.slice(5)-1]}</span>${d?`<span class="ad">${d}</span>`:''}`:`<span class="aic" aria-label="Dates to decide">${I.cal}</span>`}</span>${th?`<img class="athumb" src="${esc(th)}" alt="" loading="lazy">`:''}<span class="amain"><span class="dest"><span class="hl">${esc(t.name||'Trip')}</span>${isPast(t)?'<span class="abeen">Been there</span>':''}</span><span class="who">${esc([t.who,rangeText(t)].filter(Boolean).join(' · '))}</span>${tripTimes(t)?`<span class="tm">${esc(tripTimes(t))}</span>`:''}</span>${t.budget!=null&&t.budget!==''?`<span class="abud">${money(t.budget)}</span>`:''}</button>`};
  const yearSec=(y,ts,label)=>`<section class="ayear"><div class="ayh"><h2>${esc(label||y)}</h2><span>${ts.length} trip${ts.length===1?'':'s'}${sumOf(ts)?` · ${money(sumOf(ts))}`:''}</span></div><div class="alist">${ts.map(card).join('')}</div></section>`;
  const byYear={};all.forEach(t=>{const y=(tripMonth(t)||'').slice(0,4)||'none';(byYear[y]=byYear[y]||[]).push(t)});
  const yrs=Object.keys(byYear).filter(y=>y!=='none').sort();
