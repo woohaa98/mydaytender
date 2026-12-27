@@ -1539,7 +1539,7 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
 #view>.wrap.shelf,#view>.shelf,#view>.wrap.ldet,#view>.ldet,.mlwrap{max-width:1240px!important}
-.ldet p,.ldet .lbody{max-width:72ch}.wrap.shitem>*{max-width:760px}
+.ldet p,.ldet .lbody{max-width:72ch}.wrap.shitem>*{max-width:760px}.shcvw{display:flex;flex-direction:column;align-items:center;gap:8px;flex:none}.shpicb{display:flex;gap:12px;font-size:13px}.shpicb .lnk{font-size:13px}
 .shsec{margin-top:18px;border-top:1px solid var(--hair)}.shsec:first-of-type{margin-top:6px}
 .shsech{display:flex;align-items:baseline;justify-content:space-between;width:100%;border:0;background:none;padding:16px 0 10px;cursor:pointer;color:var(--ink);text-align:left}
 .shsech h2{margin:0;font:400 24px var(--serif)}.shsech span{font-size:13px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
@@ -3762,7 +3762,7 @@ const shGrp=k=>k==='book'?'book':k==='film'||k==='show'?'film':k==='music'||k===
 const SHVERB={book:'Reading',film:'Watching',music:'Listening',other:'Also with me'};
 const shTint=t=>{const P=[['#7a5a3a','#c79a63'],['#27445f','#6f93ad'],['#3c3b5e','#9a8fc2'],['#2f5d50','#8cc3a7'],['#5a3550','#c48fb2'],['#b06a4f','#e7b48e'],['#6b5b2e','#d2bf7a'],['#3f4f39','#a7b98e']];let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return P[h%P.length]};
 function shCover(x,cls){const sq=shGrp(x.kind)==='music'||x.kind==='person';const[a,b]=shTint(x.t);
- return `<span class="shcv ${cls||''}${sq?' sq':''}${x.kind==='person'?' pp':''}" style="--a:${a};--b:${b}" aria-hidden="true">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<b>${esc(x.t)}</b></span>`}
+ return `<span class="shcv ${cls||''}${sq?' sq':''}${x.kind==='person'?' pp':''}" style="--a:${a};--b:${b}" aria-hidden="true">${(()=>{const u=x.pic?imgSrc(x.pic):x.img;return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''})()}<b>${esc(x.t)}</b></span>`}
 function shMeta(x){const s=[SHK[x.kind]];if(x.year)s.push(x.year);if(x.st==='now'){if(x.from)s.push('started '+MS[parse(x.from).getMonth()]+' '+parse(x.from).getDate());if(x.prog)s.push(x.prog)}else if(x.st==='kept'&&x.date)s.push(MS[parse(x.date).getMonth()]+' '+parse(x.date).getDate()+(parse(x.date).getFullYear()!==+today.slice(0,4)?', '+parse(x.date).getFullYear():''));if(x.with)s.push('with '+x.with);return s.join(' · ')}
 function shCard(x){return `<button type="button" class="shcard" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x)}<span class="shct"><span class="shtt"><b>${esc(x.t)}</b>${x.close?`<i class="shheart" aria-label="Kept close">${I.heart||'♥'}</i>`:''}</span>${x.by?`<span class="shby">${esc(x.by)}</span>`:''}<small>${esc(shMeta(x))}</small>${x.feel.length?`<span class="shfeels">${x.feel.slice(0,3).map(f=>`<i>${esc(f)}</i>`).join('')}</span>`:''}</span></button>`}
 function shPeople(L){const m=new Map();L.forEach(x=>{const names=x.kind==='person'?[x.t]:String(x.by||'').split(/\s*(?:,|&| and )\s*/).filter(Boolean).slice(0,2);names.forEach(n=>{const k=n.toLowerCase();if(!m.has(k))m.set(k,{n,items:[],close:0});const o=m.get(k);if(x.kind!=='person')o.items.push(x);if(x.close)o.close++})});return [...m.values()].sort((a,b)=>b.close-a.close||b.items.length-a.items.length||a.n.localeCompare(b.n))}
@@ -3794,6 +3794,8 @@ else{const L=all.filter(x=>x.st===tab&&inF(x)&&x.kind!=='person');
   body=tabs.map(([k,n])=>{const c=!!col[k];return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2><span>${c?'Show':'Hide'}</span></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
  $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
 }
+document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||el.dataset.shpic===undefined)return;const f=el.files&&el.files[0];if(!f)return;const x=(cache[SHLP()].items||[]).find(y=>y.id===el.dataset.shpic);if(!x)return;
+ status('Saving the photo…');try{const tmp={id:x.id,img:{}};await imgPut(tmp,'p',f,'shelf');const old=x.pic;x.pic=tmp.img.p;if(old&&!/^data:|^https:/.test(old)&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});save(SHLP());render();status(S.localOnly?'Saved in this browser':'Saved')}catch(err){console.error(err);status("Couldn't save the photo",1)}});
 function renderShelfItem(x){
  const st=[['want','Want to'],['now','With me now'],['kept','Kept']];
  const fs=[...new Set([...SHFEEL,...x.feel])];
@@ -3801,7 +3803,7 @@ function renderShelfItem(x){
  $('#hero').innerHTML='';
  $('#view').innerHTML=`<div class="wrap shelf shitem" data-id="${esc(x.id)}">
 <button type="button" class="shback" data-act="sh-close">‹ Shelf</button>
-<div class="shhd">${shCover(x,'hero')}<div><small class="shk">${esc([SHK[x.kind],x.year,x.st==='kept'?'Kept':x.st==='now'?'With me now':'Want to'].filter(Boolean).join(' · '))}</small><h1>${esc(x.t)}</h1>${x.by?`<p class="shby">${esc(x.by)}</p>`:''}
+<div class="shhd"><div class="shcvw">${shCover(x,'hero')}<div class="shpicb"><label class="lnk">${x.pic?'Change photo':'Use my own photo'}<input type="file" accept="image/*" data-shpic="${esc(x.id)}" hidden></label>${x.pic?`<button type="button" class="lnk" data-act="sh-picdel">Remove</button>`:''}</div></div><div><small class="shk">${esc([SHK[x.kind],x.year,x.st==='kept'?'Kept':x.st==='now'?'With me now':'Want to'].filter(Boolean).join(' · '))}</small><h1>${esc(x.t)}</h1>${x.by?`<p class="shby">${esc(x.by)}</p>`:''}
 <button type="button" class="shlove${x.close?' on':''}" data-act="sh-love" aria-pressed="${!!x.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${x.close?'Kept close':'Keep close'}</button></div></div>
 <span class="seg shst" role="group" aria-label="Where is it for you">${st.map(([k,n])=>`<button type="button" data-act="sh-st" data-k="${k}" aria-pressed="${x.st===k}">${n}</button>`).join('')}</span>
 <div class="shrows">
@@ -5146,6 +5148,7 @@ document.addEventListener('click',e=>{
  case'p-used':{const D=mlDoc(),i=D.pantry.findIndex(q=>q.id===b.closest('li').dataset.pid);if(i<0)return;const[x]=D.pantry.splice(i,1);save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{D.pantry.splice(i,0,x);save(MLP);render()}});break}
  case'p-clear':{const D=mlDoc(),old=D.pantry.slice();D.pantry=[];save(MLP);render();toast('Pantry cleared',{label:'Undo',fn:()=>{mlDoc().pantry=old;save(MLP);render()}});break}
  case'ml-move':{const li=b.closest('[data-mid]');if(li)mlMoveOpen({mid:li.dataset.mid});break}
+ case'sh-picdel':{const id=(b.closest('[data-id]')||{}).dataset.id,x=(cache[SHLP()].items||[]).find(y=>y.id===id);if(!x||!x.pic)return;const old=x.pic;delete x.pic;laterRm(old,()=>x.pic!==old);save(SHLP());render();toast('Photo removed',{label:'Undo',fn:()=>{x.pic=old;save(SHLP());render()}});break}
  case'sh-col':{const c=S.shCol||(S.shCol={}),k=b.dataset.k;c[k]=!c[k];render();break}
  case'ml-box':{const o=!mlBoxOpen();try{localStorage.setItem('dt-mlbox',o?'1':'0')}catch(_){S.mlBoxO=o}render();break}
  case'ml-addopen':{mlAddOpen(b.dataset.d);break}
