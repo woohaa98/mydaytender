@@ -3381,7 +3381,7 @@ function aTimers(){clearTimeout(S.abt);clearInterval(S.asf);const A=S.arr;if(!A)
  if(A.m==='sigh'&&!A.sdone){let i=0;A.sr=A.sr||0;const run=()=>{const e=$('#abt');if(!e)return;const [a,b,dur]=SIGH[i];const ring=document.querySelector('#arrive .rh-sigh .n');if(ring){ring.style.transition=`transform ${i===0?2:i===1?6:1.5}s ease-in-out`;ring.style.transform=i===0?'scale(1.14)':'scale(.9)'}e.style.opacity=0;setTimeout(()=>{e.innerHTML=`<b>${a}</b>${b?`<small>${b}</small>`:''}`;e.style.opacity=1;if(i<2)tap(i===0?'LIGHT':'MEDIUM')},250);S.abt=setTimeout(()=>{i++;if(i>=SIGH.length){i=0;A.sr++;const r=$('#asr');if(A.sr>=3){A.sdone=1;if(r)r.textContent='You\u2019re here. That\u2019s all this moment asks.';bowl(.12);return}}run()},dur*1000)};run()}
  if(A.m==='soften'){let i=0;S.asf=setInterval(()=>{const e=$('#asoft');if(!e){clearInterval(S.asf);return}i++;if(i>=SOFTEN.length){clearInterval(S.asf);e.textContent='You can come back to this any time.';return}e.style.opacity=0;setTimeout(()=>{e.textContent=SOFTEN[i];e.style.opacity=1},400)},6000)}}
 function aRender(){const a=$('#arrive');if(!a)return;a.innerHTML=arriveHTML(S.arr.back);a.classList.add('swap');aTimers()}
-function showArrive(back){let a=$('#arrive');if(a)a.remove();rDoc(today);rDoc(addDays(today.slice(0,7)+'-01',-1));const nothing=!back&&nothingNeeds(),ck=!back&&gset().ck;S.arr={back,m:ck?'check':nothing?'nothing':'breathe',nothing,g:0};if(S.ready)refreshDocs();if(!cache[VP]&&S.ready)load(VP,{notes:[]}).then(()=>{if(S.arr&&['heart','tired'].includes(S.arr.m))aRender()});
+function showArrive(back){let a=$('#arrive');if(a)a.remove();rDoc(today);rDoc(addDays(today.slice(0,7)+'-01',-1));const nothing=!back&&nothingNeeds(),ck=!back&&gset().ck;S.arr={back,m:ck?'check':nothing?'nothing':'breathe',nothing,g:0};if(S.ready)refreshDocs(true);if(!cache[VP]&&S.ready)load(VP,{notes:[]}).then(()=>{if(S.arr&&['heart','tired'].includes(S.arr.m))aRender()});
  a=document.createElement('div');a.id='arrive';a.setAttribute('role','dialog');a.setAttribute('aria-modal','true');a.setAttribute('aria-label','A moment to arrive');a.innerHTML=arriveHTML(back);document.body.appendChild(a);aTimers()}
 const CWMAP={scattered:'sigh',heavy:'heart',tired:'tired',bright:'bright'};
 function gChoose(w){const A=S.arr;if(!A)return;w=String(w||'').trim().toLowerCase().slice(0,30);if(!w)return;A.word=w;A.m=CWMAP[w]||(A.nothing?'nothing':'breathe');A.ph=null;A.sr=0;A.sdone=0;bowl();gAddWord(w);aRender()}
@@ -4750,13 +4750,22 @@ document.addEventListener('keydown',e=>{if(e.target.id==='wnewcat'&&e.key==='Ent
  if(S.view==='words'&&S.wedit==null&&(S.wmode||'read')==='read'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')wStep(1);if(e.key==='ArrowLeft')wStep(-1)}});
 function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.querySelector('#hero h1');if(h){if(!h.querySelector('.hpi'))h.insertAdjacentHTML('afterbegin',`<span class="hpi">${ic}</span>`);return}
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
-function route(){{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
+function route(){refreshDocs();{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7)||S.mview==='day')return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip,.ledger .dhint')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
-async function refreshDocs(){if(!S.ready||S.localOnly||!navigator.onLine)return;let ch=false;
- for(const p of ['planner/settings',VP]){if(timers[p]||!(p in cache))continue;try{const v=await backend.get(p);if(v&&JSON.stringify(v)!==JSON.stringify(cache[p])&&!timers[p]){cache[p]=v;ch=true}}catch(_){}}
- if(ch){if($('#arrive')&&S.arr)aRender();else if(!document.querySelector('dialog[open]'))render()}}
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.hidAt&&Date.now()-S.hidAt>20e3)refreshDocs()});
+/* pull in changes made on another device (phone, tablet, another tab) */
+let RSYNC=new Date(Date.now()-5*60e3).toISOString(),RBUSY=false,RLAST=0;
+async function refreshDocs(force){if(!S.ready||S.localOnly||!navigator.onLine||!backend||!backend.since||RBUSY)return;if(!force&&Date.now()-RLAST<8e3)return;
+ RBUSY=true;RLAST=Date.now();const start=new Date(Date.now()-5*60e3).toISOString();let ch=false;
+ try{const rows=await backend.since(RSYNC);const pend=new Set((typeof offPend==='function'?offPend():[]).map(x=>x.p||x.path||x));
+  for(const r of rows){const p=r.path;if(!(p in cache)||timers[p]||failed[p]||pend.has(p))continue;if(isFin(p)&&FSH.row)continue;
+   if(JSON.stringify(r.data)!==JSON.stringify(cache[p])){cache[p]=r.data;ch=true;try{typeof offPut==='function'&&offPut(p,r.data)}catch(_){}}}
+  RSYNC=start}catch(_){}finally{RBUSY=false}
+ if(!ch)return;const a=document.activeElement,typing=a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a&&a.isContentEditable;
+ if($('#arrive')&&S.arr)aRender();else if(!typing&&!document.querySelector('dialog[open]'))render()}
+window.addEventListener('focus',()=>refreshDocs());
+setInterval(()=>{if(document.visibilityState==='visible')refreshDocs()},90e3);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshDocs()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){S.hidAt=Date.now();return}if(S.hidAt&&Date.now()-S.hidAt>10*60e3&&S.view==='travel'){S.tJump=null;S.ready&&render()}});
 document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||ymd(new Date())===today)return;
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
@@ -5458,6 +5467,7 @@ const SUPA_URL='https://kehdzrogtkdjerhremjk.supabase.co';
 const SUPA_KEY='sb_publishable_cizs8JhLPsnUcNIf4LuU4g_M9RGSNQc';
 const supaBackend=(sb,uid)=>({
  async get(p){const{data,error}=await sb.from('docs').select('data').eq('path',p).maybeSingle();if(error)throw error;return data?data.data:null},
+ async since(t){const{data,error}=await sb.from('docs').select('path,data,updated_at').gt('updated_at',t).limit(200);if(error)throw error;return data||[]},
  async set(p,v){const{error}=await sb.from('docs').upsert({user_id:uid,path:p,data:JSON.parse(JSON.stringify(v)),updated_at:new Date().toISOString()});if(error)throw error}
 });
 function showWaiting(em,st){$('#hero').innerHTML='';$('#tabs').innerHTML='';
