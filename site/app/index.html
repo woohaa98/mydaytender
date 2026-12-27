@@ -1538,6 +1538,16 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .lbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px}
 .lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
+.lback{padding:26px 30px 24px}.lback h2{margin:0 0 4px}.lbint{margin:0 0 18px}
+.lback .lbg{display:block;margin:0;border-top:1px solid var(--hair)}
+.lback .lbr{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.lback dt{font-size:13px;color:var(--mut);letter-spacing:.01em;padding-top:2px}
+.lback dd{margin:0;font-size:15.5px;line-height:1.6;color:var(--ink)}
+.lbit{white-space:nowrap}@media(max-width:380px){.lbit{white-space:normal}}.lbsep{font-style:normal;color:var(--mut);opacity:.7;margin:0 9px}
+.lback .lbq{margin:20px 0 0;padding:0 0 0 18px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.lback .lbq blockquote{margin:0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:62ch}
+.lback .lbq figcaption{margin-top:6px;font-size:13px;color:var(--mut)}
+@media(max-width:700px){.lback{padding:20px 18px}.lback .lbr{grid-template-columns:1fr;gap:2px}.lback .lbq blockquote{font-size:17px}}
 @media(max-width:760px){.mtopc{grid-template-columns:1fr}.mint input{font-size:20px}.mrib{height:24px;gap:2px}.gmood{top:6px;right:6px;width:8px;height:8px}.lback{padding:16px}.lback h2{font-size:22px}}
 .mint,.mfelt,.lback{position:relative}
 .mhide{position:absolute;top:8px;right:8px;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s}
@@ -4639,19 +4649,21 @@ ${any?`<div class="mrib" role="img" aria-label="Moods from your diary, day by da
  const showI=mvOn('int')&&!back,showF=false;if(!back&&!showI&&!showF)return '';
  return `<div class="wrap mtop">${back}${showI||showF?`<div class="mtopc${showI&&showF?'':' one'}">${showI?intent:''}${showF?ribbon:''}</div>`:''}</div>`}
 function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
- const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit)];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);const picks=[...new Set(pick)];
+ const lbClean=t=>t.replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\b\d{1,2}(:\d\d)?\s?(am|pm|a\.m\.|p\.m\.)/gi,' ').replace(/\b\d{1,2}:\d\d\b/g,' ').replace(/\s+([,.])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,·:-]+|[\s,·:-]+$/g,'').trim();
+ const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit.map(lbClean).filter(t=>t.length>1))];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);if(pick.length<Math.min(4,L.length))L.forEach(t=>pick.length<4&&!pick.includes(t)&&pick.push(t));const picks=[...new Set(pick)];
  const ts=trips().filter(t=>t.start&&t.start.slice(0,7)<=k&&(t.end||t.start).slice(0,7)>=k).map(t=>t.name);
  const B=cache[lpath('bucket')];if(!B&&!S.lbB){S.lbB=1;load(lpath('bucket'),{items:[]}).then(()=>S.view==='month'&&render())}const did=((B&&B.items)||[]).filter(x=>x.did&&x.did.slice(0,7)===k).map(x=>x.title);
  const KP_=cache[KP()],kept=((KP_&&KP_.items)||[]).filter(x=>x.done&&(x.doneAt||'').slice(0,7)===k&&x.kind!=='remind').map(x=>x.t);
  const dl=Object.entries(ents).filter(([,e])=>e.t&&e.t.trim()).sort((a,b)=>((b[1].mood||0)>=4?1000:0)+b[1].t.length-(((a[1].mood||0)>=4?1000:0)+a[1].t.length))[0];
- const line=dl?dl[1].t.trim().split(/(?<=[.!?])\s+/)[0].slice(0,160):'';
- const rows=[picks.length?`<div class="lbr"><span class="klab">A few things you lit up</span><p>${picks.map(t=>`<span class="hl">${esc(t)}</span>`).join(' ')}</p></div>`:'',
-  ts.length?`<div class="lbr"><span class="klab">Where you went</span><p>${ts.map(esc).join(', ')}</p></div>`:'',
-  did.length?`<div class="lbr"><span class="klab">From your bucket list</span><p>${did.map(esc).join(', ')}</p></div>`:'',
-  kept.length?`<div class="lbr"><span class="klab">Taken care of</span><p>${kept.slice(0,4).map(esc).join(', ')}</p></div>`:'',
-  line?`<div class="lbr lbq"><span class="klab">You wrote, on ${MS[m-1]} ${+dl[0]}</span><p>“${esc(line)}”</p></div>`:''].filter(Boolean);
- if(!rows.length&&!doc.intent)return '';
- return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent)}</b>.</p>`:''}<div class="lbg">${rows.join('')}</div></section>`}
+ let line=dl?dl[1].t.trim().split(/(?<=[.!?])\s+/)[0]:'';if(line.length>170){line=line.slice(0,170);line=line.slice(0,line.lastIndexOf(' ')).replace(/[\s,;:]+$/,'')+'…'}
+ const dot=a=>a.map(t=>`<span class="lbit">${esc(t)}</span>`).join('<i class="lbsep">·</i>');
+ const rows=[picks.length?`<div class="lbr"><dt>Moments you lit up</dt><dd>${dot(picks)}</dd></div>`:'',
+  ts.length?`<div class="lbr"><dt>Where you went</dt><dd>${dot(ts)}</dd></div>`:'',
+  did.length?`<div class="lbr"><dt>From your bucket list</dt><dd>${dot(did)}</dd></div>`:'',
+  kept.length?`<div class="lbr"><dt>Taken care of</dt><dd>${dot(kept.slice(0,4))}</dd></div>`:''].filter(Boolean);
+ const quote=line?`<figure class="lbq"><blockquote>${esc(line)}</blockquote><figcaption>You wrote this on ${MS[m-1]} ${+dl[0]}</figcaption></figure>`:'';
+ if(!rows.length&&!quote&&!doc.intent)return '';
+ return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent.replace(/[.\s]+$/,''))}</b>.</p>`:''}${rows.length?`<dl class="lbg">${rows.join('')}</dl>`:''}${quote}</section>`}
 document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p=mpath(e.target.dataset.k);if(!cache[p])return;cache[p].intent=e.target.value.trim();save(p);toast(cache[p].intent?'Intention kept for this month':'Intention cleared')});
 /* ---------- first open: a gentle welcome ---------- */
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
