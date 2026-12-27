@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My DayTender: a calm life planner for your days, trips, budget and to-dos</title>
-<meta name="description" content="A gentle, paper-inspired life planner. Your days, trips, meals, projects, budget and long-term money picture, diary and bucket list come together in one calm view. Say it with + Add, plan trips with family, and keep everything private.">
-<meta name="keywords" content="life planner, monthly planner, daily planner, digital planner, personal planner app, to-do list, travel planner, budget tracker, shopping list, reminder app, habit-free planner, calm productivity, 플래너, 일정 관리, 가계부, 여행 계획">
+<title>My DayTender: a mindful space for the life you're living</title>
+<meta name="description" content="A mindful space for people who like to keep their life in order, without trying to control it. Your days, trips, money and projects in one calm place, with how your days feel, a pause when you need one, and your own AI to help. You decide.">
+<meta name="keywords" content="mindful planner, mindful life app, calm planner, life organizer, reflection journal, grounding, daily reflection, travel planner, budget, meal planner, book journal, bring your own AI, 마음챙김 플래너, 일정 관리, 여행 계획">
 <link rel="canonical" href="https://mydaytender.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My DayTender">
-<meta property="og:title" content="My DayTender: tend your days, gently">
-<meta property="og:description" content="One calm place for everything you're keeping track of: days, trips, meals, projects, money and little things to remember.">
+<meta property="og:title" content="My DayTender: a mindful space for the life you're living">
+<meta property="og:description" content="Organize gently. Live on purpose. Your days, how they feel, and a pause when you need one. Your AI helps, you decide.">
 <meta property="og:url" content="https://mydaytender.com/">
 <meta property="og:image" content="https://mydaytender.com/og.png?v=2">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -19,7 +19,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"WebSite","name":"My DayTender","url":"https://mydaytender.com/"},
- {"@type":"WebApplication","name":"My DayTender","url":"https://mydaytender.com/","publisher":{"@type":"Organization","name":"JWEE COMPANY LLC","address":{"@type":"PostalAddress","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"}},"applicationCategory":"LifestyleApplication","operatingSystem":"Web, iPhone, Android","description":"A calm, paper-inspired life planner that brings your to-dos, monthly plans, travel, budget, shopping and reminders into one view.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ko"],"creator":{"@type":"Person","name":"Elise Kwak"}}
+ {"@type":"WebApplication","name":"My DayTender","url":"https://mydaytender.com/","publisher":{"@type":"Organization","name":"JWEE COMPANY LLC","address":{"@type":"PostalAddress","addressLocality":"Seattle","addressRegion":"WA","addressCountry":"US"}},"applicationCategory":"LifestyleApplication","operatingSystem":"Web, iPhone, Android","description":"A mindful life space: days, trips, money and projects in one calm place, with reflections, grounding moments and your own AI to help. You decide.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ko"],"creator":{"@type":"Person","name":"Elise Kwak"}}
 ]}
 </script>
 <meta name="theme-color" content="#1f3a2e">
@@ -216,6 +216,12 @@ footer span{margin-right:auto}
  .lt .hero{padding-top:6px;gap:30px}.lt h1{font-size:44px}.lt .eyebrow{font-size:13px}.lt .lede{font-size:17px}
  .lit{right:0;bottom:-6%;min-width:0;padding:10px 14px 9px}.lit .li{font-size:14px}.lit .lk{font-size:10px}
  .promise{grid-template-columns:1fr;padding:8px 4px;top:24px;margin-top:48px}.promise li{border-left:0;border-top:1px solid rgba(31,58,46,.08);padding:14px 16px}.promise li:first-child{border-top:0}}
+
+.verbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.verb{background:#fffdf8;border:1px solid rgba(31,58,46,.1);border-radius:22px;padding:24px 22px;box-shadow:0 10px 30px -22px rgba(31,58,46,.4)}
+.verb .vk{display:block;font:400 30px/1.1 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--acc,#1f3a2e);margin-bottom:10px}
+.verb p{margin:0;font-size:16.5px;line-height:1.55;color:var(--mut,#5b665f)}
+@media(max-width:900px){.verbs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.verbs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -223,50 +229,40 @@ footer span{margin-right:auto}
  <div class="wrap">
   <nav aria-label="Main">
    <a class="brand disp" href="/"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#24402f" stroke="rgba(244,240,230,.25)"/><path d="M35.64 20.29 L34.71 19.88 L33.75 19.53 L32.76 19.24 L31.75 19.01 L30.73 18.84 L29.70 18.73 L28.65 18.69 L27.60 18.72 L26.56 18.81 L25.51 18.97 L24.48 19.19 L23.46 19.48 L22.45 19.83 L21.47 20.25 L20.51 20.73 L19.58 21.27 L18.68 21.87 L17.82 22.53 L17.00 23.24 L16.23 24.01 L15.50 24.82 L14.83 25.69 L14.21 26.59 L13.64 27.54 L13.14 28.52 L12.70 29.53 L12.32 30.57 L12.01 31.64 L11.76 32.73 L11.59 33.83 L11.49 34.94 L11.45 36.06 L11.49 37.18 L11.60 38.30 L11.78 39.41 L12.03 40.51 L12.35 41.59 L12.74 42.65 L13.20 43.69 L13.72 44.69 L14.31 45.66 L14.95 46.60 L15.66 47.48 L16.42 48.33 L17.23 49.12 L18.10 49.86 L19.01 50.55 L19.96 51.17 L20.95 51.74 L21.97 52.23 L23.03 52.66 L24.11 53.02 L25.21 53.31 L26.32 53.53 L27.45 53.68 L28.58 53.76 L29.71 53.77 L30.84 53.70 L31.97 53.57 L33.08 53.37 L34.18 53.09 L35.25 52.75 L36.31 52.35 L37.33 51.88 L38.32 51.34 L39.28 50.75 L40.19 50.10 L41.07 49.39 L41.89 48.64 L42.67 47.83 L43.39 46.98 L44.06 46.08 L44.67 45.15 L45.22 44.18 L45.71 43.18 L46.14 42.15 L46.50 41.10 L46.79 40.03 L47.02 38.94 L47.18 37.84 L47.27 36.74 L47.29 35.64 L47.24 34.54 L47.12 33.44 L46.94 32.36 L46.69 31.29 L46.37 30.24 L45.99 29.21 L45.54 28.21 L45.04 27.24 L41.51 29.12 L41.86 29.88 L42.16 30.67 L42.41 31.47 L42.62 32.28 L42.77 33.11 L42.87 33.94 L42.92 34.77 L42.91 35.60 L42.86 36.43 L42.75 37.26 L42.60 38.07 L42.39 38.87 L42.14 39.66 L41.83 40.43 L41.49 41.17 L41.09 41.90 L40.66 42.59 L40.18 43.26 L39.66 43.89 L39.11 44.49 L38.52 45.06 L37.89 45.58 L37.24 46.07 L36.56 46.51 L35.86 46.91 L35.13 47.27 L34.38 47.58 L33.62 47.84 L32.84 48.06 L32.05 48.23 L31.25 48.34 L30.45 48.41 L29.65 48.43 L28.85 48.40 L28.05 48.32 L27.26 48.20 L26.48 48.02 L25.71 47.80 L24.96 47.53 L24.23 47.22 L23.51 46.87 L22.82 46.48 L22.15 46.05 L21.50 45.57 L20.89 45.06 L20.30 44.52 L19.75 43.94 L19.24 43.33 L18.76 42.68 L18.32 42.01 L17.92 41.32 L17.56 40.59 L17.25 39.85 L16.98 39.09 L16.75 38.31 L16.58 37.52 L16.45 36.72 L16.36 35.91 L16.33 35.09 L16.35 34.27 L16.41 33.45 L16.53 32.64 L16.69 31.83 L16.90 31.03 L17.17 30.24 L17.48 29.46 L17.84 28.70 L18.24 27.97 L18.69 27.26 L19.19 26.57 L19.72 25.91 L20.30 25.28 L20.92 24.69 L21.58 24.14 L22.27 23.62 L22.99 23.15 L23.75 22.72 L24.53 22.33 L25.34 21.99 L26.17 21.70 L27.03 21.47 L27.89 21.28 L28.78 21.15 L29.67 21.07 L30.57 21.05 L31.47 21.08 L32.37 21.17 L33.27 21.32 L34.16 21.52 L35.04 21.78Z" fill="#f6f1e4"/><circle cx="35.34" cy="21.04" r="0.80" fill="#f6f1e4"/><circle cx="43.27" cy="28.18" r="2.00" fill="#f6f1e4"/><path d="M41.37 28.78 C40.07 21.68 44.87 15.28 49.47 12.68 C51.67 18.88 47.87 24.78 45.27 29.08Z" fill="#d6f85c"/></svg>My DayTender</a>
-   <a class="l" href="#oneview">How it helps</a>
-   <a class="l" href="#tour">Tour</a>
+   <a class="l" href="#four">What it holds</a>
+   <a class="l" href="#ai">Your AI, your call</a>
    <a class="l" href="#story">Why I built it</a>
    <a class="l si" href="/app/">Sign in</a>
    <a class="pill" href="#join">Try it free</a>
   </nav>
   <div class="hero">
    <div class="copy">
-    <p class="eyebrow"><i></i>A life companion, not a productivity app</p>
-    <h1 class="disp">Your life is <span class="sweep mk">more than</span> a to-do list.</h1>
-    <p class="author">In a world of apps that plan for you, you stay the author of your life.</p>
-    <p class="lede">My DayTender gathers your days, plans, trips, money and the little things you carry into one calm place. Less to hold in your head, more room to feel grounded in your own life.</p>
+    <p class="eyebrow"><i></i>A mindful life space. Not a productivity app.</p>
+    <h1 class="disp">A mindful space for the life <span class="sweep mk">you're living.</span></h1>
+    <p class="author">Organize gently. Live on purpose. Your AI helps, you decide.</p>
+    <p class="lede">My DayTender is for people who like to keep their life in order without trying to control it. Your days, trips, money and projects sit in one calm place, alongside how your days actually feel, with a pause built in for when you need one.</p>
     <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
      <button type="submit">Try it free</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
-    <div class="sub2"><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two minute tour</a><span class="note">Free during early access. You'll get a sign-in link by email once you're in.</span></div>
+    <div class="sub2"><span class="note">Free during early access, on the web and your phone. Coming soon to the App Store.</span></div>
    </div>
    <div class="shot" aria-label="My DayTender on a laptop and a phone">
-    <div class="lap"><div class="bar"><i></i><i></i><i></i><span>mydaytender.com</span></div><img src="/img/hero-desk.jpg" width="1600" height="1000" alt="The month view, with finished things highlighted and how the month felt"></div>
-    <div class="ph"><img src="/img/hero-phone.jpg" width="600" height="1169" alt="My DayTender on a phone, with a Keep in mind list"></div>
+    <div class="lap"><div class="bar"><i></i><i></i><i></i><span>mydaytender.com</span></div><img src="/img/hero-desk.jpg?v=3" width="1600" height="1000" alt="A day in My DayTender, with a line to breathe with, tonight's meal and finished things lit up"></div>
+    <div class="ph"><img src="/img/hero-phone.jpg?v=3" width="600" height="1169" alt="My DayTender on a phone, showing today"></div>
     <div class="lit" aria-hidden="true"><span class="lk">Not crossed out. Lit up.</span><span class="li"><span class="sweep loop">Call the dentist</span></span><span class="li"><span class="sweep loop l2">Walk with the dog</span></span></div>
    </div>
   </div>
   <ul class="promise">
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><b>No guilt, ever</b><span>No red warnings, streaks or scores. Finished things light up.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Your whole life</b><span>Days, trips, money, projects and the little things to remember.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg><b>You stay the author</b><span>Nothing plans for you. Every page is yours to shape.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg><b>Calmer, not busier</b><span>Made by a counselor in training to lighten what you carry.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><b>Not a productivity app</b><span>No streaks, scores or red warnings. Done things light up.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg><b>Not just a calendar</b><span>It holds how your days felt, not only what was on them.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><b>A pause, built in</b><span>A breath, your own photos, a gentle bowl. Whenever you need it.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg><b>Not run by AI</b><span>Bring your own AI to think. Everything comes back to you to keep.</span></li>
   </ul>
  </div>
 </header>
-
-<section class="tourwrap" id="tour">
- <div class="wrap">
-  <h2 class="disp">See it in two minutes</h2>
-  <figure class="tour">
-   <video id="tourv" src="/intro.mp4?v=2" poster="/intro-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="A two minute tour of My DayTender, with narration"></video>
-   <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button></figcaption>
-  </figure>
- </div>
-</section>
 
 <main>
 <section style="padding-top:96px">
@@ -284,37 +280,15 @@ footer span{margin-right:auto}
  </div>
 </section>
 
-<section id="oneview">
- <div class="wrap split">
-  <div>
-   <h2 class="disp">Less to hold in your head</h2>
-   <p class="measure" style="margin-bottom:14px">A busy life is spread across a dozen places: a calendar, a notes app, a budget sheet, reminders, receipts, a list of restaurants someone mentioned. Keeping it all in mind is its own quiet weight.</p>
-   <p class="measure" style="margin-bottom:14px">My DayTender gathers it into one place and brings each thing into your day when it matters. The refill to order, the trial to cancel, the gift to buy, the trip you're on. You see what's next, decide what comes first, and let the rest wait without worry.</p>
-   <p class="measure mut">And it's yours to shape. Keep the pages you need, name things your way, and leave out everything else.</p>
-  </div>
-  <div class="flow" aria-label="Things kept in different places, arriving on one day">
-   <p class="flab">Kept where it belongs</p>
-   <div class="srcs">
-    <div><b>Trackers</b>Refill every 90 days</div>
-    <div><b>Trackers</b>Trial renews Jan 10</div>
-    <div><b>Shopping</b>Gift for Mom</div>
-    <div><b>Travel</b>Seoul, Jan 4 to 14</div>
-    <div><b>Projects</b>Write a short book, Mon and Thu</div>
-    <div><b>+ Add</b>"Coffee with Mina Monday at 11"</div>
-   </div>
-   <p class="flab arr" aria-hidden="true">Comes to you on the day it matters</p>
-   <div class="today">
-    <div class="head"><b>Monday, Jan 4</b><span class="small" style="margin:0">Your day</span></div>
-    <ul class="tl">
-     <li><span class="hlt">School drop off</span></li>
-     <li>Coffee with Mina, 11 am</li>
-     <li>Order your refill</li>
-     <li>Cancel the trial before it renews</li>
-     <li>Buy a gift for Mom</li>
-     <li>Work on: Write a short book</li>
-     <li>Seoul trip begins</li>
-    </ul>
-   </div>
+<section id="four">
+ <div class="wrap">
+  <h2 class="disp" style="margin-bottom:10px">Four quiet things it does</h2>
+  <p class="measure mut">Most apps want you to do more. My DayTender helps you hold what's already there, notice how it feels, and come back to yourself.</p>
+  <div class="verbs">
+   <div class="verb"><span class="vk">Hold</span><p>Days, trips, money, projects, meals and the little things to remember, in one calm place, each arriving on the day it matters.</p></div>
+   <div class="verb"><span class="vk">Notice</span><p>A line or a word each evening. The words you came back to. Your month, written back to you as a story.</p></div>
+   <div class="verb"><span class="vk">Pause</span><p>"How are you arriving?" A breath to match how you feel, with your own photos, your own voice and a singing bowl.</p></div>
+   <div class="verb"><span class="vk">Keep</span><p>The books, films and music that shape you. Lines that hold you. Dreams you want to see.</p></div>
   </div>
  </div>
 </section>
@@ -340,66 +314,65 @@ footer span{margin-right:auto}
 
 <section id="whole">
  <div class="wrap">
-  <h2 class="disp" style="margin-bottom:10px">One notebook for your whole life</h2>
-  <p class="mut measure">Start with Days, Travel and Notes. Add the pages your life needs, put them in the order you like, and leave out the rest.</p>
+  <h2 class="disp" style="margin-bottom:10px">A closer look</h2>
+  <p class="mut measure">Start with Days, Travel, Finance and Projects. Add the pages your life needs, in the order you like, and leave out the rest.</p>
   <div class="spots">
-   <article class="spot"><figure><img src="/img/month.jpg" alt="Days, with each day as its own card and columns for events, work and errands" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Days</p><h3>Each day in one place, and your month at a glance</h3><p>Every day is its own card, with columns you name, like family, work or errands. Highlight what you finish, and switch to Month to see your events by name across the whole month.</p></div></article>
-   <article class="spot"><figure><img src="/img/trip.jpg" alt="A Hawaii trip with tiles for who is going, dates, times and budget, and a card for each day" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Travel</p><h3>Trips that feel like trips</h3><p>Your next trip opens first, with a photo of where you're going and your dates, flights and budget at a glance. Gather ideas and what still needs booking, paste a plan from anywhere, and pack from a list you can use again. Share it with family and plan it together.</p></div></article>
-   <article class="spot"><figure><img src="/img/meals.jpg" alt="Meals for the week, with breakfast, lunch and dinner for each day" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Meals</p><h3>What's for dinner, sorted</h3><p>Plan breakfast, lunch and dinner for the week, or only the meals you want. Link a dish to its recipe, see what's already in your pantry, and send what's missing to your grocery list. Stuck? Get ideas from what you have.</p></div></article>
-   <article class="spot"><figure><img src="/img/finance.jpg" alt="The long view of your money, with net worth and what you own and owe" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Finance</p><h3>Your money, kept calm</h3><p>A monthly budget, with spending as it happens. Then the long view: what you own and owe, goals that count real equity, a gentle retirement sketch, and the months ahead with paychecks, payments and plans you already know about.</p></div></article>
-   <article class="spot"><figure><img src="/img/projects.jpg" alt="A project with areas of work and tasks inside each" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Projects</p><h3>Big projects, in calm pieces</h3><p>Give a project lasting areas of work, like drafting or research, and add tasks as they come. Put any task on a day, in the column where it belongs.</p></div></article>
-   <article class="spot"><figure><img src="/img/diary.jpg" alt="The Diary check-in with mood dots and feeling words" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Diary</p><h3>A gentle check-in</h3><p>Tap how you feel, pick a few words, write a line if you like. Your month gathers as soft color dots, never scores.</p></div></article>
-   <article class="spot"><figure><img src="/img/bucket.jpg" alt="A bucket list with a northern lights photo" loading="lazy" width="1400" height="875"></figure>
-    <div><p class="eb">Bucket list</p><h3>Dreams you can see</h3><p>Keep places to go, things to learn and moments to experience in view, with a photo for inspiration. When you do one, mark it Did it and note how it felt.</p></div></article>
+   <article class="spot"><figure><img src="/img/ground.jpg?v=3" alt="The grounding screen: Hand on your heart, with a photo of a lake at home" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Pause</p><h3>Arrive before you plan</h3><p>The first time you open it each day, it asks one gentle question: how are you arriving? Scattered gets a slow breath. Heavy gets a hand on your heart, with a photo you love or a voice note you recorded for yourself. Tired gets permission to do one thing. Tap the line at the top of your day for a breath any time.</p></div></article>
+   <article class="spot"><figure><img src="/img/story.jpg?v=3" alt="Looking back on December, written as a short story" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Notice</p><h3>Your month, read back to you</h3><p>Each evening, a word or a line about how the day felt. At the end of the month, copy it for your own AI and keep the short story it writes: how your feelings moved, the harder days and the good ones, in your own words. Prefer a simple list? Switch the story off.</p></div></article>
+   <article class="spot"><figure><img src="/img/month.jpg?v=3" alt="The month at a glance, with lit up days glowing a little warmer" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Hold</p><h3>Each day in one place, your month at a glance</h3><p>Every day is its own card, with columns you name. Highlight what you finish, move what can wait, let go of what doesn't fit. Refills, renewals, trips and project sessions arrive on the day they matter, so you don't have to hold them in your head.</p></div></article>
+   <article class="spot"><figure><img src="/img/trip.jpg?v=3" alt="A Portland weekend trip with a card for each day" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Travel</p><h3>Trips that feel like trips</h3><p>Your trips open on one page. Gather ideas, paste a plan from your AI or a booking email, pack from a list you can use again, and plan it together with family.</p></div></article>
+   <article class="spot"><figure><img src="/img/meals.jpg?v=3" alt="Meals for next week, with an Idea box of dishes" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Meals</p><h3>What's for dinner, without the fuss</h3><p>Paste what you just bought, ask your AI for ideas, and keep them in an Idea box. Put a dish on any day with + add, move it when plans change, and light it up when you've made it.</p></div></article>
+   <article class="spot"><figure><img src="/img/shelf.jpg?v=3" alt="Shelf, with films, music and books kept with words about them" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Keep</p><h3>A shelf for what shapes you</h3><p>The book you're in the middle of, the film you want to see, the album that got you through. When you finish something, keep a few words about how it stayed with you, and the ones you love most gather in Kept close.</p></div></article>
+   <article class="spot"><figure><img src="/img/finance.jpg?v=3" alt="The December budget, with what is left in each category" loading="lazy" width="1600" height="1000"></figure>
+    <div><p class="eb">Finance</p><h3>Your money, kept calm</h3><p>A monthly budget, with spending as it happens, and a gentle long view: what you own and owe, goals and the months ahead. No red, no shame.</p></div></article>
   </div>
   <h3 class="morehd">And more, when you need it</h3>
   <ul class="more">
-   <li><b>Trackers</b>Study hours, reading or practice, with a plan that adjusts. Refills and renewals too.</li>
-   <li><b>Someday</b>To-dos with no date yet. Pick a day when one feels right.</li>
+   <li><b>Projects</b>Big things in calm pieces. Put any task on one day or several.</li>
+   <li><b>Trackers</b>Hours toward a goal, refills before you run out, renewals before they're due.</li>
+   <li><b>Words</b>Quotes, poems and lines that hold you, sorted by feeling.</li>
+   <li><b>Bucket list</b>Dreams with a photo, and how it felt when you did them.</li>
    <li><b>Shopping</b>What to buy this month or later, and a grocery list that knows your pantry.</li>
-   <li><b>Notes</b>Little things to remember, placed on a day when it's time.</li>
-   <li><b>Your own pages</b>Make a list for anything, choose your colors, add your photo.</li>
   </ul>
   <p class="small" style="margin-top:18px">Screens show sample content.</p>
  </div>
 </section>
 
-<section id="author">
+<section id="ai">
  <div class="wrap">
-  <h2 class="disp" style="margin-bottom:10px">You stay the author of your life</h2>
-  <p class="measure mut" style="margin-bottom:26px">Many new planners hand your day to an AI that schedules, reshuffles and optimizes for you. That can be useful. My DayTender takes a gentler path: it remembers and gathers, so you can choose.</p>
+  <h2 class="disp" style="margin-bottom:10px">Your AI, your call</h2>
+  <p class="measure mut" style="margin-bottom:26px">You probably already think things through with an AI. Good. My DayTender doesn't compete with that, and it never decides for you. It's the calm place that holds what you've chosen.</p>
   <div class="vs">
    <div class="vrow vh" aria-hidden="true"><p class="v1">Often in AI planners</p><p class="v2">In My DayTender</p></div>
-   <div class="vrow"><p class="v1">An assistant decides what goes where and moves things around for you</p><p class="v2"><b>You decide.</b> Nothing moves unless you move it.</p></div>
-   <div class="vrow"><p class="v1">Every hour is filled and optimized for output</p><p class="v2"><b>Room to breathe.</b> No time blocks required, and empty days are welcome.</p></div>
-   <div class="vrow"><p class="v1">Scores, streaks and nudges to keep you on track</p><p class="v2"><b>Quiet recognition.</b> You highlight what you did. Nothing turns red.</p></div>
-   <div class="vrow"><p class="v1">Your life becomes data for a system to learn from</p><p class="v2"><b>Private and yours.</b> Your plans aren't used to train anything, and you can download them any time.</p></div>
-   <div class="vrow"><p class="v1">Smart features that act on your behalf</p><p class="v2"><b>Helpful, never pushy.</b> + Add reads what you say and suggests where it goes. You see it first, then you tap Add.</p></div>
+   <div class="vrow"><p class="v1">An assistant schedules, reshuffles and optimizes your day</p><p class="v2"><b>You decide.</b> Nothing moves unless you move it.</p></div>
+   <div class="vrow"><p class="v1">A built-in AI reads everything you write</p><p class="v2"><b>Bring your own.</b> Copy for AI sends only what you choose, to the AI you already use. Paste anything brings the answer home.</p></div>
+   <div class="vrow"><p class="v1">Scores, streaks and nudges to keep you on track</p><p class="v2"><b>Quiet recognition.</b> You light up what you did. Nothing turns red.</p></div>
+   <div class="vrow"><p class="v1">Your life becomes data for a system to learn from</p><p class="v2"><b>Private and yours.</b> Your plans and reflections aren't used to train anything, and you can download them any time.</p></div>
+   <div class="vrow"><p class="v1">AI tells you how your month went</p><p class="v2"><b>Your story, your words.</b> Your AI can write your month as a story, from what you shared. You keep it, change it, or switch it off.</p></div>
   </div>
-  <p class="small" style="margin-top:18px;max-width:60ch">If smarter help comes later, it will be here to support your intentions, not to set them.</p>
  </div>
 </section>
 
 <section>
  <div class="wrap princ">
-  <div><h3>Simple from the first tap</h3><p>Adding something feels like writing on paper. A 30 second tour shows the rest.</p></div>
+  <div><h3>Simple from the first tap</h3><p>Adding something feels like writing on paper. Say it with + Add and it finds its place.</p></div>
   <div><h3>Shaped like your life</h3><p>Name your columns, choose your pages, keep only what you use. No system to build or maintain.</p></div>
   <div><h3>Nothing required</h3><p>No tags, priorities or deadlines unless you want them.</p></div>
   <div><h3>A private space</h3><p>Your plans are yours. Write in English, 한국어, or both.</p></div>
-  <div><h3>Made for your phone too</h3><p>Add it to your home screen and it opens like an app, right at today.</p></div>
+  <div><h3>On your phone too</h3><p>Use it on the web today, and soon as an iPhone app, with Face ID for your reflections.</p></div>
   <div><h3>Better together</h3><p>Share a trip with family and plan it in one place. Each person keeps the rest of their planner private.</p></div>
  </div>
 </section>
 
 <div class="creed">
  <div class="wrap split">
-  <p>Build a planner that makes life easier to live, not another system that needs to be managed.</p>
+  <p>A mindful space that makes life easier to live, not another system that needs to be managed.</p>
   <p class="lines">Simplicity over sophistication.<br>Flexibility over structure.<br>Recognition over achievement.<br>Intention over optimization.<br>Living over doing.</p>
  </div>
 </div>
@@ -408,7 +381,7 @@ footer span{margin-right:auto}
  <div class="wrap">
   <h2 class="disp" style="font-size:40px;margin-bottom:22px">Why I built My DayTender</h2>
   <p>For years I ran my life from a notebook template I rebuilt by hand every month: three columns for each day, a yearly travel table, and a green highlighter for everything I finished. I loved how it felt. I didn't love maintaining it.</p>
-  <p>After almost twenty years building products, and now training as a counselor, I wanted something that keeps the calm of paper and drops the upkeep. A planner that helps me notice what I did, make room for rest, and let go of what doesn't fit.</p>
+  <p>After almost twenty years building products, and now training as a counselor, I wanted something that keeps the calm of paper and drops the upkeep. A space that helps me notice what I did and how it felt, pause when I need to, and let go of what doesn't fit.</p>
   <p>I'm its first user, and I use it every day. Now my family and a few friends use it too, and I'm slowly opening it to more people who might love it.</p>
   <div class="byline"><img src="/img/elise.jpg" width="440" height="440" alt="Elise, the maker of My DayTender" loading="lazy"><div><p class="sig">Elise</p><p class="small" style="margin:0">Maker of My DayTender, Seattle</p></div></div>
  </div>
@@ -417,7 +390,7 @@ footer span{margin-right:auto}
 <div class="end" id="join">
  <div class="wrap split">
   <div>
-   <h2 class="disp" style="margin-bottom:12px">Start tending your days.</h2>
+   <h2 class="disp" style="margin-bottom:12px">Start tending your days, gently.</h2>
    <p class="mut" style="max-width:44ch">Leave your email to join the trial. Once you're approved, you'll get a link to sign in, no password needed.</p>
   </div>
   <form class="join" data-signup>
