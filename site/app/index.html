@@ -1663,6 +1663,11 @@ html:not([data-palette=night]) .lnk{color:var(--forest)}
 .lback .lbq{margin:20px 0 0;padding:0 0 0 18px;border-left:2px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .lback .lbq blockquote{margin:0;font:italic 400 19px/1.5 var(--serif);color:var(--ink);max-width:62ch}
 .lback .lbq figcaption{margin-top:6px;font-size:13px;color:var(--mut)}
+.lbstory{margin:2px 0 0;max-width:68ch}.lbstory p{margin:0 0 14px;font:400 18px/1.65 var(--serif);color:var(--ink)}.lbstory p:first-child::first-letter{font-size:1.05em}
+.lbfoot{margin:6px 0 0;font-size:13px;color:var(--mut)}.lbfoot .lnk{font-size:13px}
+.lbask{margin-top:18px;padding-top:14px;border-top:1px solid var(--hair)}.lbask p{margin:0 0 10px;font-size:14.5px;color:var(--mut)}.lbask p b{color:var(--ink);font-weight:500}
+.lbask textarea{width:100%;box-sizing:border-box;margin-bottom:8px}.lbask .fpb{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.lbr2{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
 @media(max-width:700px){.lback{padding:20px 18px}.lback .lbr{grid-template-columns:1fr;gap:2px}.lback .lbq blockquote{font-size:17px}}
 @media(max-width:760px){.mtopc{grid-template-columns:1fr}.mint input{font-size:20px}.mrib{height:24px;gap:2px}.gmood{top:6px;right:6px;width:8px;height:8px}.lback{padding:16px}.lback h2{font-size:22px}}
 .mint,.mfelt,.lback{position:relative}
@@ -4833,7 +4838,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.clas
 function mDiary(k){const p=dpath(k);if(!cache[p]&&!S['dl'+k]){S['dl'+k]=1;load(p,{entries:{}}).then(()=>S.view==='month'&&render())}return cache[p]}
 function mMood(k,dd){const D=cache[dpath(k)],x=D&&D.entries&&D.entries[dd];if(!x||!x.mood)return null;return MOODS.find(m=>m[0]===x.mood)||null}
 
-const MVOPTS=[['int','A month intention','One line for how you’d like the month to feel'],['ago','A year ago today','In Reflections, what you wrote on this day last year'],['dayv','One day at a time','Turn this off to see the whole month as one long list'],['glow','A warmer glow on lit-up days','Days where you lit things up glow a little'],['back','Looking back','A small look back when you open a past month']];
+const MVOPTS=[['int','A month intention','One line for how you’d like the month to feel'],['ago','A year ago today','In Reflections, what you wrote on this day last year'],['dayv','One day at a time','Turn this off to see the whole month as one long list'],['glow','A warmer glow on lit-up days','Days where you lit things up glow a little'],['back','Looking back','A small look back when you open a past month'],['story','Looking back as a story','Ask your own AI to write your month as a short story you can keep. Off shows a simple list instead']];
 const mvOn=k=>!((cache['planner/settings']||{}).mhide||{})[k];
 function mvOptsRender(){const el=$('#mvopts');if(!el)return;el.innerHTML=MVOPTS.map(([k,n,d])=>`<label class="mvopt"><input type="checkbox" data-mvopt="${k}"${mvOn(k)?' checked':''}><span><b>${n}</b><small>${d}</small></span></label>`).join('')}
 function mvSet(k,on){const st=cache['planner/settings'];const h=st.mhide||(st.mhide={});if(on)delete h[k];else h[k]=1;save('planner/settings');if(S.view==='month')render();mvOptsRender()}
@@ -4847,6 +4852,10 @@ ${any?`<div class="mrib" role="img" aria-label="Moods from your diary, day by da
  const back=mvOn('back')&&(past||(cur&&+today.slice(8)>=25))?lookBack(k,doc,y,m,n,ents):'';
  const showI=mvOn('int')&&!back,showF=false;if(!back&&!showI&&!showF)return '';
  return `<div class="wrap mtop">${back}${showI||showF?`<div class="mtopc${showI&&showF?'':' one'}">${showI?intent:''}${showF?ribbon:''}</div>`:''}</div>`}
+function lbPrompt(k,doc,m,picksAll,ts,did,kept,ents,withR){const L=[`This is my ${MN[m-1]} ${k.slice(0,4)}, from my planner.`];
+ if(doc.intent)L.push(`I wanted the month to feel: ${doc.intent}.`);if(picksAll.length)L.push(`Things I did and lit up: ${picksAll.join('; ')}.`);if(ts.length)L.push(`Where I went: ${ts.join(', ')}.`);if(did.length)L.push(`From my bucket list: ${did.join(', ')}.`);if(kept.length)L.push(`Taken care of: ${kept.join(', ')}.`);
+ if(withR){const R=Object.entries(ents).sort().map(([dd,e])=>{const w=[...(e.feel||[])];const mo=e.mood&&MOODS.find(x=>x[0]===e.mood);if(mo)w.unshift(mo[1].toLowerCase());const bits=[w.length?`felt ${w.join(', ')}`:'',e.t&&e.t.trim()?`wrote "${e.t.trim().replace(/\s+/g,' ').slice(0,280)}"`:'',e.g?`grateful for ${e.g}`:''].filter(Boolean);return bits.length?`${MS[m-1]} ${+dd}: ${bits.join('; ')}`:''}).filter(Boolean);if(R.length)L.push('From my reflections:\n'+R.join('\n'))}
+ L.push('',`Write my ${MN[m-1]} as a short story I can keep: two or three gentle paragraphs, in the second person ("you"), warm and plain. Notice threads and small moments. Only use what is here, don't invent anything. No lists, no advice, no judging, no numbers or scores. No title.`);return L.join('\n')}
 function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
  const lbClean=t=>t.replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\b\d{1,2}(:\d\d)?\s?(am|pm|a\.m\.|p\.m\.)/gi,' ').replace(/\b\d{1,2}:\d\d\b/g,' ').replace(/\s+([,.])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,·:-]+|[\s,·:-]+$/g,'').trim();
  const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit.map(lbClean).filter(t=>t.length>1))];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);if(pick.length<Math.min(4,L.length))L.forEach(t=>pick.length<4&&!pick.includes(t)&&pick.push(t));const picks=[...new Set(pick)];
@@ -4861,8 +4870,14 @@ function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n
   did.length?`<div class="lbr"><dt>From your bucket list</dt><dd>${dot(did)}</dd></div>`:'',
   kept.length?`<div class="lbr"><dt>Taken care of</dt><dd>${dot(kept.slice(0,4))}</dd></div>`:''].filter(Boolean);
  const quote=line?`<figure class="lbq"><blockquote>${esc(line)}</blockquote><figcaption>You wrote this on ${MS[m-1]} ${+dl[0]}</figcaption></figure>`:'';
- if(!rows.length&&!quote&&!doc.intent)return '';
- return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent.replace(/[.\s]+$/,''))}</b>.</p>`:''}${rows.length?`<dl class="lbg">${rows.join('')}</dl>`:''}${quote}</section>`}
+ if(!rows.length&&!quote&&!doc.intent&&!doc.story)return '';
+ const sOn=mvOn('story'),sv=doc.story&&sOn&&!(S.lbList||{})[k];S.lbData=S.lbData||{};S.lbData[k]=()=>{const all=[...new Set(lit.map(lbClean).filter(t=>t.length>1))].slice(0,60);return lbPrompt(k,doc,m,all,ts,did,kept,ents,S.lbR!==false)};
+ const sbody=sv?`<div class="lbstory">${doc.story.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('')}</div>`:'';
+ const tools=!sOn?'':S.lbEdit===k?`<div class="lbask"><textarea id="lbst" rows="6" placeholder="Paste the story your AI wrote">${esc(doc.story||'')}</textarea><div class="fpb"><button type="button" class="btn sm pri" data-act="lb-save" data-k="${k}">Keep this story</button><button type="button" class="lnk sm" data-act="lb-edit" data-k="">Not now</button></div></div>`
+  :doc.story?`<p class="lbfoot">Written with your AI · <button type="button" class="lnk sm" data-act="lb-edit" data-k="${k}">Edit</button> · <button type="button" class="lnk sm" data-act="lb-copy" data-k="${k}">Write a new one</button> · <button type="button" class="lnk sm" data-act="lb-list" data-k="${k}">${sv?'See the list':'See the story'}</button></p>`
+  :`<div class="lbask"><p><b>Read it as a story?</b> Copy your month for your AI, then paste the story it writes back here.</p><div class="fpb"><button type="button" class="btn sm pri" data-act="lb-copy" data-k="${k}">Copy for AI</button><button type="button" class="lnk sm" data-act="lb-edit" data-k="${k}">Paste a story</button><label class="lbr2"><input type="checkbox" id="lbr"${S.lbR!==false?' checked':''}> Include what I wrote in Reflections</label></div></div>`;
+ return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent.replace(/[.\s]+$/,''))}</b>.</p>`:''}${sv?sbody:`${rows.length?`<dl class="lbg">${rows.join('')}</dl>`:''}${quote}`}${tools}</section>`}
+document.addEventListener('change',e=>{if(e.target.id==='lbr')S.lbR=e.target.checked});
 document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p=mpath(e.target.dataset.k);if(!cache[p])return;cache[p].intent=e.target.value.trim();save(p);toast(cache[p].intent?'Intention kept for this month':'Intention cleared')});
 /* ---------- first open: a gentle welcome ---------- */
 function needsWelcome(){const st=cache['planner/settings'];if(!st||st.onb)return false;
@@ -5195,6 +5210,10 @@ document.addEventListener('click',e=>{
  case'sh-col':{const c=S.shCol||(S.shCol={}),k=b.dataset.k;c[k]=!c[k];render();break}
  case'dm-made':{const D=mlDoc(),L=(D.days[b.dataset.d]||{}).m||[],x=L.find(y=>y.id===b.dataset.id);if(!x)return;x.d=!x.d;save(MLP);tap();render();break}
  case'dm-go':{S.mlmode='week';S.mlweek=mlWeekStart(b.dataset.d||today);S.lsel=S.lsel||{};S.lsel.recipes=null;S.mlOpen=null;S.mlScrolled=0;if(location.hash!=='#recipes')location.hash='#recipes';else render();break}
+ case'lb-copy':{const f=(S.lbData||{})[b.dataset.k];if(!f)return;const txt=f();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied. Paste it into your AI chat, then bring the story back here.')).catch(()=>toast('Copy did not work here. Try again.'));S.lbEdit=b.dataset.k;render();break}
+ case'lb-edit':{S.lbEdit=b.dataset.k||null;render();const t=$('#lbst');t&&t.focus();break}
+ case'lb-save':{const k=b.dataset.k,p=mpath(k),d=cache[p],v=($('#lbst')||{}).value||'';if(!d)return;const old=d.story;d.story=v.trim().replace(/^#+\s*.*\n+/,'');if(!d.story)delete d.story;S.lbEdit=null;(S.lbList||(S.lbList={}))[k]=false;save(p);render();toast(d.story?'Your story is kept with this month':'Story removed',{label:'Undo',fn:()=>{if(old)d.story=old;else delete d.story;save(p);render()}});break}
+ case'lb-list':{const L=S.lbList||(S.lbList={});L[b.dataset.k]=!L[b.dataset.k];render();break}
  case'ml-box':{const o=!mlBoxOpen();try{localStorage.setItem('dt-mlbox',o?'1':'0')}catch(_){S.mlBoxO=o}render();break}
  case'ml-addopen':{mlAddOpen(b.dataset.d);break}
  case'ml-idel':{const D=mlDoc(),i=+b.dataset.i,[x]=D.aiIdeas.splice(i,1);if(!x)return;save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{mlDoc().aiIdeas.splice(i,0,x);save(MLP);render()}});break}
