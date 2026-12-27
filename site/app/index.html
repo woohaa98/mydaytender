@@ -2018,6 +2018,7 @@ h2{font-weight:400}
 .vdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--vc);margin-left:8px;flex:none;align-self:center}
 .lbvals{margin:18px 0 4px}.lbvals p{margin:0 0 8px;font:400 16.5px/1.5 var(--serif);color:var(--ink)}.vbar{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;max-width:520px}.vbar i{display:block;background:var(--vc)}
 .lbvals .vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font:13px var(--sans);color:var(--mut);margin:8px 0 0}.vleg span{display:inline-flex;align-items:center;gap:6px}.vleg i{width:7px;height:7px;border-radius:50%;background:var(--vc)}
+.grbad{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--mut);text-align:center;padding:6px}
 </style>
 </head>
 <body>
@@ -3479,9 +3480,13 @@ const SOFTEN=['Let your shoulders drop.','Unclench your jaw.','Soften your hands
 function nothingNeeds(){const R=hRefs(today);return !tripNow()&&R.every(r=>r.it.d)}
 function rememberPick(skip){const out=[];Object.keys(cache).filter(k=>k.startsWith('diary/')).forEach(k=>{const D=cache[k],m=k.slice(6);Object.entries((D&&D.entries)||{}).forEach(([dd,e])=>{const d=`${m}-${dd}`;if(d<today&&e&&(e.t||'').trim())out.push({d,e})})});if(!out.length)return null;const pool=out.filter(x=>x.d!==skip);const L=pool.length?pool:out;return L[Math.floor(Math.random()*L.length)]}
 const CHECK=[['scattered','a lot going on'],['heavy','carrying something'],['tired','low on energy'],['okay','just here'],['bright','good energy']];
-const GRDEF={ck:true,rf:true,bowl:true,taps:true,photos:[]};
+const GRDEF={ck:true,rf:true,bowl:true,taps:true};
 function gset(){const st=cache['planner/settings']||{};return Object.assign({},GRDEF,st.ground||{})}
-function gPhotos(){return (gset().photos||[]).filter(x=>x&&x.img&&x.img.p)}
+const GP='planner/ground';
+function gpAll(){return ((cache[GP]||{}).photos)||[]}
+function gPhotos(){return gpAll().filter(x=>x&&x.img&&x.img.p)}
+function gpSet(P){const D=cache[GP]||(cache[GP]={photos:[]});D.photos=P;save(GP)}
+function gpMigrate(){const st=cache['planner/settings'],D=cache[GP];if(!st||!D||D.mig)return;const old=(st.ground&&st.ground.photos)||[],have=new Set((D.photos||[]).map(x=>x.id));D.photos=[...(D.photos||[]),...old.filter(x=>x&&x.id&&!have.has(x.id))];D.mig=1;save(GP);if(st.ground&&'photos' in st.ground){delete st.ground.photos;save('planner/settings')}}
 function gPick(seed){const P=gPhotos();if(!P.length)return null;return P[(seed===undefined?Math.floor(Math.random()*P.length):seed)%P.length]}
 function gPhotoHTML(ph,cls){if(!ph)return '';const src=imgSrc(ph.img.p);return `<figure class="${cls||'aph'}">${src?`<img src="${esc(src)}" alt="${esc(ph.cap||'Your photo')}">`:'<span class="aphw"></span>'}${ph.cap?`<figcaption>${esc(ph.cap)}</figcaption>`:''}</figure>`}
 const VP='planner/voice';
@@ -3664,14 +3669,15 @@ function bcGuess(t){t=(t||'').toLowerCase();
  return'do'}
 function bucketAddHTML(){const c=S.bcat||'';return `<form id="bkf" class="bkf" autocomplete="off"><label class="fld" style="flex:3 1 260px"><span>Add to your bucket list</span><input id="bkt" required placeholder="See the northern lights"></label><label class="fld" style="flex:1 1 180px"><span>Kind</span><select id="bkc"><option value="">Suggest for me</option>${BCATS.map(([k,n])=>`<option value="${k}"${c===k?' selected':''}>${n}</option>`).join('')}</select></label><button class="btn pri">Add</button></form>`}
 function bucketCatHTML(it){const c=it.cat||bcGuess(it.title);return `<div class="fld bkcat"><span>Kind</span><div class="mchips" role="group" aria-label="Kind">${BCATS.map(([k,n])=>`<button type="button" data-act="bk-cat" data-k="${k}" aria-pressed="${c===k}">${n}</button>`).join('')}</div></div>`}
-const IMG={url:{},want:new Set(),t:null};
+const IMG={url:{},want:new Set(),t:null,bad:new Set()};
+function imgWhy(e){const t=String((e&&(e.message||e.error||e.statusCode))||e||'');if(/shrink|decode|read/i.test(t))return 'This picture\u2019s format couldn\u2019t be read. Try another, or a screenshot of it.';if(/mime|type/i.test(t))return 'That file type isn\u2019t supported. Try a JPEG or PNG.';if(/size|large|payload/i.test(t))return 'That photo is too large.';if(/jwt|auth|401|403|policy|row-level/i.test(t))return 'Your sign-in needs a refresh. Sign out and back in, then try again.';if(/network|fetch|offline|load failed/i.test(t))return 'Check your connection and try again.';return t?`(${t.slice(0,80)})`:'Try another.'}
 function imgSrc(path){if(!path)return'';if(path.startsWith('data:')||path.startsWith('https:'))return path;if(IMG.url[path])return IMG.url[path];IMG.want.add(path);clearTimeout(IMG.t);IMG.t=setTimeout(imgFetch,30);return''}
 async function imgFetch(){const want=[...IMG.want].filter(p=>!IMG.url[p]);IMG.want.clear();if(!want.length||!S.sb)return;
- try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}});if(got){render();renderAvSet();if($('#arrive')&&S.arr)aRender();if($('#grd')&&$('#grd').open)grDraw()}}catch(e){console.warn('MyDayTender photos',e)}}
+ try{const{data,error}=await S.sb.storage.from('photos').createSignedUrls(want,60*60*6);if(error)throw error;let got=0;(data||[]).forEach(d=>{if(d.signedUrl){IMG.url[d.path]=d.signedUrl;got++}else if(d.path){IMG.bad.add(d.path);got++}});if(got){render();renderAvSet();if($('#arrive')&&S.arr)aRender();if($('#grd')&&$('#grd').open)grDraw()}}catch(e){console.warn('MyDayTender photos',e)}}
 async function imgShrink(file,max){const bmp=await createImageBitmap(file).catch(()=>null);let w,h,src;
- if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{const u=URL.createObjectURL(file);src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});w=src.naturalWidth;h=src.naturalHeight}
+ if(bmp){w=bmp.width;h=bmp.height;src=bmp}else{const u=URL.createObjectURL(file);src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('decode'));i.src=u});w=src.naturalWidth;h=src.naturalHeight}
  const k=Math.min(1,max/Math.max(w,h)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);
- return await new Promise(r=>c.toBlob(r,'image/jpeg',.82))}
+ const out=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));if(!out)throw new Error('shrink');return out}
 async function imgPut(it,slot,file,key){const old=(it.img||{})[slot];
  if(S.localOnly||!S.sb){const b=await imgShrink(file,700);const d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});(it.img||(it.img={}))[slot]=d;return}
  const b=await imgShrink(file,1400),path=`${S.user.id}/${key}/${it.id}-${slot}-${Date.now().toString(36)}.jpg`;
@@ -5811,13 +5817,16 @@ const THEMES=[['quiet','Quiet','#f8f7f3','#d6f85c','#f8f7f3'],['forest','Forest'
 function duskOn(){const h=new Date().getHours();document.documentElement.classList.toggle('dusk',h>=18||h<5)}duskOn();setInterval(duskOn,6e5);
 function applyTheme(t){if(!THEMES.some(x=>x[0]===t))t='quiet';if(t==='forest')delete document.documentElement.dataset.palette;else document.documentElement.dataset.palette=t;try{localStorage.setItem('dt-theme',t)}catch(e){}const m=document.getElementById('tcol');if(m)m.content=(THEMES.find(x=>x[0]===t)||THEMES[0])[2];nBar(t)}
 function renderThemes(){const cur=(cache['planner/settings']||{}).theme||'forest';$('#thl').innerHTML=THEMES.map(([k,n,b,h,p])=>`<li><button type="button" data-th="${k}" aria-pressed="${k===cur}"><span class="sw" style="background:${b}"><u style="background:${p}"></u><i style="background:${h}"></i></span>${n}</button></li>`).join('')}
-function grDraw(){const G=gset(),P=G.photos||[];
- $('#grph').innerHTML=P.map((x,i)=>{const src=x.img&&x.img.p?imgSrc(x.img.p):'';return `<div class="grp"><span class="grpi">${src?`<img src="${esc(src)}" alt="">`:''}<button type="button" class="grpx" data-grdel="${i}" aria-label="Remove this photo">\u00d7</button></span><input data-grcap="${i}" value="${esc(x.cap||'')}" placeholder="A caption" maxlength="40" aria-label="Caption"></div>`}).join('')+(P.length<12?`<button type="button" class="grpadd" id="grpadd" aria-label="Add photos"><span aria-hidden="true">+</span><small>Add</small></button>`:'');
+function grDraw(){const G=gset(),P=gpAll();
+ $('#grph').innerHTML=P.map((x,i)=>{const src=x.img&&x.img.p?imgSrc(x.img.p):'';return `<div class="grp"><span class="grpi">${src?`<img src="${esc(src)}" alt="">`:x.img&&IMG.bad.has(x.img.p)?'<small class="grbad">Couldn\u2019t load</small>':''}<button type="button" class="grpx" data-grdel="${i}" aria-label="Remove this photo">\u00d7</button></span><input data-grcap="${i}" value="${esc(x.cap||'')}" placeholder="A caption" maxlength="40" aria-label="Caption"></div>`}).join('')+(P.length<12?`<button type="button" class="grpadd" id="grpadd" aria-label="Add photos"><span aria-hidden="true">+</span><small>Add</small></button>`:'');
  const V=cache[VP]||{notes:[]},N=V.notes||[];
  $('#grvo').innerHTML=(N.map(v=>`<div class="grv"><button type="button" class="avoice" data-gplay="${esc(v.id)}"><span class="avpl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="avtx"><b>A note from you</b><small>${(d=>`${MS[d.getMonth()]} ${d.getDate()}`)(new Date(v.at))} · ${Math.max(1,Math.round(v.dur||0))}s</small></span></button><button type="button" class="lnk" data-grvdel="${esc(v.id)}">Remove</button></div>`).join(''))+(N.length<3?`<button type="button" class="btn ghost" id="grrec">${GREC.on?'Stop and keep it':'Record a note'}</button>${GREC.on?`<span class="grrt" id="grrt">Recording\u2026 0s</span>`:''}`:'');
  $('#grrh').value=(cache['planner/settings']||{}).rhy||'even';$('#grck').checked=G.ck;$('#grrf').checked=G.rf;$('#grbw').checked=G.bowl;$('#grtp').checked=G.taps;$('#grtpw').hidden=!NATIVE}
 function grSet(k,v){const st=cache['planner/settings'];st.ground=Object.assign({},GRDEF,st.ground||{},{[k]:v});save('planner/settings')}
-async function grOpen(){$('#grm').textContent='';if(!cache[VP])await load(VP,{notes:[]});grDraw();$('#grd').showModal()}
+async function grOpen(){$('#grm').textContent='';if(!cache[VP])await load(VP,{notes:[]});if(!cache[GP])await load(GP,{photos:[]});grDraw();$('#grd').showModal();grFindLost()}
+async function grFindLost(){S.grLost=[];if(S.localOnly||!S.sb||!S.user)return;try{const dir=`${S.user.id}/grounding`,{data,error}=await S.sb.storage.from('photos').list(dir,{limit:100,sortBy:{column:'created_at',order:'desc'}});if(error||!data)return;
+ const have=new Set(gpAll().map(x=>x.img&&x.img.p).filter(Boolean)),room=12-gpAll().length;S.grLost=data.filter(f=>f.id&&/\.jpe?g$/i.test(f.name)).map(f=>`${dir}/${f.name}`).filter(p=>!have.has(p)).slice(0,Math.max(0,room));
+ if(S.grLost.length&&$('#grd').open)$('#grm').innerHTML=`We found ${S.grLost.length} photo${S.grLost.length===1?'':'s'} you added before. <button type="button" class="lnk" id="grback">Bring ${S.grLost.length===1?'it':'them'} back</button>`}catch(e){console.warn('MyDayTender grounding list',e)}}
 const GREC={on:false,mr:null,chunks:[],t0:0,iv:0};
 async function grRec(){const m=$('#grm');if(GREC.on){GREC.mr&&GREC.mr.stop();return}
  if(!navigator.mediaDevices||!window.MediaRecorder){m.textContent='Recording isn\u2019t available in this browser.';return}
@@ -5837,15 +5846,16 @@ $('#grrh').addEventListener('change',e=>{const st=cache['planner/settings'];st.r
 $('#grtest').addEventListener('click',()=>{$('#grd').close();showArrive(false)});
 ['ck','rf','bw','tp'].forEach(k=>$('#gr'+k).addEventListener('change',e=>{grSet({ck:'ck',rf:'rf',bw:'bowl',tp:'taps'}[k],e.target.checked);if(k==='bw'&&e.target.checked)bowl()}));
 $('#grd').addEventListener('click',async e=>{const t=e.target;
+ if(t.closest('#grback')){const P=[...gpAll()];(S.grLost||[]).forEach(p=>P.push({id:uid(),img:{p},cap:''}));S.grLost=[];gpSet(P);grDraw();$('#grm').textContent='Your photos are back.';return}
  if(t.closest('#grpadd')){$('#grpf').click();return}
  if(t.closest('#grrec')){grRec();return}
  const pl=t.closest('[data-gplay]');if(pl){gPlay(pl.dataset.gplay);return}
- const d=t.closest('[data-grdel]');if(d){const st=cache['planner/settings'],G=Object.assign({},GRDEF,st.ground||{}),P=[...(G.photos||[])],x=P.splice(+d.dataset.grdel,1)[0];if(x)await imgDel(x,'p');grSet('photos',P);grDraw();return}
+ const d=t.closest('[data-grdel]');if(d){const P=[...gpAll()],x=P.splice(+d.dataset.grdel,1)[0];if(x)await imgDel(x,'p');gpSet(P);grDraw();return}
  const vd=t.closest('[data-grvdel]');if(vd){const V=cache[VP],v=V.notes.find(x=>x.id===vd.dataset.grvdel);V.notes=V.notes.filter(x=>x!==v);if(v&&v.path&&S.sb)S.sb.storage.from('photos').remove([v.path]).catch(()=>{});save(VP);grDraw()}});
-$('#grd').addEventListener('change',e=>{const c=e.target.closest('[data-grcap]');if(!c)return;const st=cache['planner/settings'],G=Object.assign({},GRDEF,st.ground||{}),P=[...(G.photos||[])],x=P[+c.dataset.grcap];if(!x)return;x.cap=c.value.trim();grSet('photos',P)});
-$('#grpf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const m=$('#grm'),st=cache['planner/settings'];let P=[...(gset().photos||[])];const room=12-P.length;let n=0;m.textContent='Adding your photos\u2026';
- for(const f of fs.slice(0,room)){const x={id:uid(),img:{},cap:''};try{await imgPut(x,'p',f,'grounding');P.push(x);n++;grSet('photos',P);grDraw()}catch(_){}}
- m.textContent=n?(n===1?'Photo added.':`${n} photos added.`)+(fs.length>room?' You can keep up to 12.':''):'That photo couldn\u2019t be added. Try another.'});
+$('#grd').addEventListener('change',e=>{const c=e.target.closest('[data-grcap]');if(!c)return;const P=[...gpAll()],x=P[+c.dataset.grcap];if(!x)return;x.cap=c.value.trim();gpSet(P)});
+$('#grpf').addEventListener('change',async e=>{const fs=[...e.target.files];e.target.value='';if(!fs.length)return;const m=$('#grm');if(!cache[GP])await load(GP,{photos:[]});let P=[...gpAll()];const room=12-P.length;let n=0,why='';if(room<=0){m.textContent='You have 12 photos. Remove one to add another.';return}m.textContent='Adding your photos\u2026';
+ for(const f of fs.slice(0,room)){const x={id:uid(),img:{},cap:''};try{await imgPut(x,'p',f,'grounding');P.push(x);n++;gpSet(P);grDraw()}catch(err){why=imgWhy(err);console.warn('MyDayTender grounding photo',err)}}
+ m.textContent=n?(n===1?'Photo added.':`${n} photos added.`)+(fs.length>room?' You can keep up to 12.':''):`That photo couldn\u2019t be added. ${why}`});
 function openSettings(){{const a=$('#arrsel');if(a)a.value=(cache['planner/settings']||{}).arrive||'day'}renderThemes();renderAdmin();renderAvSet();$('#mottof').value=mottoOf();mvOptsRender();$('#setacct').hidden=!(S.user&&!S.localOnly);$('#setnat').hidden=!NATIVE;if(NATIVE){const r=remGet();$('#remon').checked=!!r;$('#remt').value=r||'21:00';$('#remtw').hidden=!r;$('#rlock').checked=rLockOn();$('#natm').textContent=''}if(S.user)$('#sacem').textContent=S.user.email||'';$('#pwm').textContent='';$('#pwn').value='';$('#thd').showModal()}
 const OWNER='woohaa98@gmail.com';
 const isOwner=()=>S.user&&!S.localOnly&&(S.user.email||'').toLowerCase()===OWNER;
@@ -5903,7 +5913,7 @@ async function start(session){
  try{const{data,error}=await S.sb.from('access').select('status').eq('email',em).maybeSingle();
   if(S.open===undefined)S.open=await signupOpen();
   if(!error&&(!data||data.status!=='approved')&&!(S.open&&!(data&&data.status==='declined'))){if(!data){try{await S.sb.from('access').insert({email:em})}catch(_){}}starting=false;return showWaiting(em,data&&data.status)}}catch(_){}
- await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),loadShared(),loadFinShare()]);
+ await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),load(GP,{photos:[]}),loadShared(),loadFinShare()]);gpMigrate();
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet')}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
@@ -5964,7 +5974,7 @@ async function importData(file){
 }
 async function boot(){
  render();
- if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}})]);keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();maybeArrive();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
+ if(!window.supabase||SUPA_KEY.indexOf('PASTE')===0){backend=local;S.localOnly=true;await Promise.all([load('planner/settings',{partner:''}),load('planner/trips',{list:[]}),load('planner/notes',{list:[]}),load(mpath(S.month),{days:{}}),load(GP,{photos:[]})]);gpMigrate();keepMigrate();status('Saving in this browser only',1);setTimeout(maybeWelcome,0);S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();maybeArrive();loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});return}
  S.sb=supabase.createClient(SUPA_URL,SUPA_KEY);
  S.sb.auth.onAuthStateChange((ev,session)=>{if(session&&!S.ready)setTimeout(()=>start(session),0)});
  const{data:{session}}=await S.sb.auth.getSession();
