@@ -1587,12 +1587,15 @@ html:not([data-palette=night]) .lnk{color:var(--forest)}
 .ltg.on{background:var(--acc);border-color:var(--acc);color:#fff}.ltg.on em{color:rgba(255,255,255,.8)}
 .ltfar{display:flex;flex-wrap:wrap;gap:6px}
 .ltmrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.dhwk{display:none}.dmeal{order:3}
+.dhwk{display:none}@media(max-width:760px){.dmeal{order:3}}
 .dmeal{display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .dmeal .dmic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 8%,var(--card));color:var(--acc);flex:none}.dmeal .dmic svg{width:17px;height:17px}
 .dmeal>span:nth-child(2){flex:1;min-width:0}.dmeal small{display:block;font-size:12.5px;color:var(--mut)}
 .dmeal b{font:400 16px var(--sans)}.dmeal b i{font-style:normal;color:var(--mut);margin:0 8px}.dmeal b .hl{background:var(--hl);border-radius:4px;padding:0 3px}
-.dmeal em{font:normal 13px var(--sans);color:var(--mut)}.dmeal:hover em{color:var(--acc)}
+.dmgo{border:0;background:none;font:13px var(--sans);color:var(--mut);cursor:pointer;flex:none}.dmgo:hover{color:var(--acc)}
+.dmd{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}.dmd .hl{background:var(--hl);border-radius:4px;padding:0 3px}
+.mlck{flex:none;border:0;background:none;padding:6px 8px 6px 0;cursor:pointer;display:grid;place-items:center}.mlcb{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 28%,transparent);box-sizing:border-box}.mlck{width:30px;align-self:center}
+.mlit.done .mlcb{background:var(--pri,var(--acc));border-color:var(--pri,var(--acc))}.mlit.done .mlcb::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 @media(min-width:1101px){
  .dhero{flex-wrap:wrap;align-items:flex-end}
  .dhero>div:first-child{flex:1 1 auto;min-width:0}
@@ -2692,7 +2695,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
 function dayMealHTML(D){const st=cache['planner/settings']||{},mn=Array.isArray(st.menu)?st.menu:null;if(mn&&!mn.includes('recipes'))return '';
  if(!cache[MLP]){if(!S.dmL){S.dmL=1;load(MLP,{days:{},ideas:[],hide:{},pantry:[]}).then(()=>S.view==='month'&&render()).catch(()=>{})}return ''}
  const dy=mlDoc().days[D]||{},L=dy.m||[];if(!L.length)return '';
- return `<a class="dmeal" href="#recipes"><span class="dmic" aria-hidden="true">${PIC('<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9.5 8.5c0-1.2 1-1.6 1-2.8M13.5 8.5c0-1.2 1-1.6 1-2.8"/>')}</span><span><small>${D===today?'On the menu today':'On the menu'}</small><b>${L.map(x=>`<span class="${x.d?'hl':''}">${esc(x.t)}</span>`).join('<i>·</i>')}</b></span><em>Meals ›</em></a>`}
+ return `<div class="dmeal"><span class="dmic" aria-hidden="true">${PIC('<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9.5 8.5c0-1.2 1-1.6 1-2.8M13.5 8.5c0-1.2 1-1.6 1-2.8"/>')}</span><span><small>${D===today?'On the menu today':'On the menu'}</small><b>${L.map(x=>`<button type="button" class="dmd${x.d?' on':''}" data-act="dm-made" data-d="${D}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it':'Tap when you made it'}"><span class="${x.d?'hl':''}">${esc(x.t)}</span></button>`).join('<i>·</i>')}</b></span><button type="button" class="dmgo" data-act="dm-go" data-d="${D}">This week ›</button></div>`}
 function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
@@ -4603,7 +4606,7 @@ function renderMeals(){
 ${I2.fromRecipe?'':`<input class="mlingin" data-mling="${esc(x.id)}" placeholder="Add ingredients, with commas: salmon, rice, cucumber" aria-label="Add ingredients">`}
 ${(cache[MLP].pics||{})[x.t.toLowerCase().trim()]?`<div class="mlprow"><span class="mlpl">Picture</span><button type="button" class="lnk sm" data-act="ml-nopic">Remove the picture</button></div>`:''}<div class="mlpacts">${need.length?`<button type="button" class="btn pri sm" data-act="ml-need">Add ${need.length} to Groceries</button>`:st.length?'<span class="mut sm">You have everything for this.</span>':''}<button type="button" class="btn sm" data-act="ml-made" aria-pressed="${!!x.d}">${x.d?'Made ✓':'Made it'}</button><button type="button" class="lnk sm" data-act="ml-del">Remove</button><button type="button" class="lnk sm" data-act="ml-close">Close</button></div></div>`};
  const item=x=>{const I2=dishIng(x),open=S.mlOpen===x.id,nn=I2.list.filter(n=>ingState(n)==='need').length;
-  return `<li class="mlit${x.d?' done':''}${open?' open':''}" data-mid="${esc(x.id)}" draggable="true"><button type="button" class="txt" data-act="ml-tap" aria-expanded="${open}">${mlThumb(x.t,'mlth')}<span class="hl">${ltxt(x.t)}</span>${I2.r?'<small class="mlhas">recipe</small>':''}${nn&&!x.d?`<small class="mlneed">${nn} to get</small>`:''}</button>${llinks(x.t)}<button type="button" class="mlmvb" data-act="ml-move" aria-label="Move ${esc(x.t)}">Move</button>${open?panel(x):''}</li>`};
+  return `<li class="mlit${x.d?' done':''}${open?' open':''}" data-mid="${esc(x.id)}" draggable="true"><button type="button" class="mlck" data-act="ml-made" aria-pressed="${!!x.d}" aria-label="${x.d?'Made it. Tap to undo':'Mark '+esc(x.t)+' as made'}"><span class="mlcb" aria-hidden="true"></span></button><button type="button" class="txt" data-act="ml-tap" aria-expanded="${open}">${mlThumb(x.t,'mlth')}<span class="hl">${ltxt(x.t)}</span>${I2.r?'<small class="mlhas">recipe</small>':''}${nn&&!x.d?`<small class="mlneed">${nn} to get</small>`:''}</button>${llinks(x.t)}<button type="button" class="mlmvb" data-act="ml-move" aria-label="Move ${esc(x.t)}">Move</button>${open?panel(x):''}</li>`};
  const slot=(d,k,n)=>{const L=(D.days[d]||{})[k]||[];return `<div class="mlslot ms-${k}${L.length?'':' empty'}" data-day="${d}" data-k="${k}"><ul>${L.map(item).join('')}</ul><button type="button" class="mladdb" data-act="ml-addopen" data-d="${d}" aria-label="Add a meal on ${esc(fmtLong(d))}">+ add</button></div>`};
  const dayCard=d=>{const x=parse(d),past=d<today,isT=d===today,em=shown.filter(([k])=>!((D.days[d]||{})[k]||[]).length);return `<section class="mlday${isT?' today':''}${past?' past':''}" id="ml-${d}" style="--mlc:${shown.length}"><div class="mldate"><b>${x.getDate()}</b><span><em>${WD[x.getDay()]}</em>${isT?'Today':MN[x.getMonth()].slice(0,3)}</span>${em.length?`<span class="mlquick">${em.map(([k,n])=>`<button type="button" data-act="ml-addopen" data-d="${d}">+ add</button>`).join('')}</span>`:''}</div>${shown.map(([k,n])=>slot(d,k,n)).join('')}</section>`};
  const we=addDays(ws,6),tw=mlWeekStart(today),lab=ws===tw?'This week':ws===addDays(tw,7)?'Next week':ws===addDays(tw,-7)?'Last week':'';
@@ -5190,6 +5193,8 @@ document.addEventListener('click',e=>{
  case'sh-dclr':{const x=shFind();if(!x)return;x.date='';save(SHLP());render();break}
  case'sh-dtoday':{const x=shFind();if(!x)return;x.date=today.slice(0,7);save(SHLP());render();break}
  case'sh-col':{const c=S.shCol||(S.shCol={}),k=b.dataset.k;c[k]=!c[k];render();break}
+ case'dm-made':{const D=mlDoc(),L=(D.days[b.dataset.d]||{}).m||[],x=L.find(y=>y.id===b.dataset.id);if(!x)return;x.d=!x.d;save(MLP);tap();render();break}
+ case'dm-go':{S.mlmode='week';S.mlweek=mlWeekStart(b.dataset.d||today);S.lsel=S.lsel||{};S.lsel.recipes=null;S.mlOpen=null;S.mlScrolled=0;if(location.hash!=='#recipes')location.hash='#recipes';else render();break}
  case'ml-box':{const o=!mlBoxOpen();try{localStorage.setItem('dt-mlbox',o?'1':'0')}catch(_){S.mlBoxO=o}render();break}
  case'ml-addopen':{mlAddOpen(b.dataset.d);break}
  case'ml-idel':{const D=mlDoc(),i=+b.dataset.i,[x]=D.aiIdeas.splice(i,1);if(!x)return;save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{mlDoc().aiIdeas.splice(i,0,x);save(MLP);render()}});break}
