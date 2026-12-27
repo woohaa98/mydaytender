@@ -4668,7 +4668,7 @@ ${(cache[MLP].pics||{})[x.t.toLowerCase().trim()]?`<div class="mlprow"><span cla
  const we=addDays(ws,6),tw=mlWeekStart(today),lab=ws===tw?'This week':ws===addDays(tw,7)?'Next week':ws===addDays(tw,-7)?'Last week':'';
  const W=we>=today?mlWeekNeeds(ws):{all:[],need:[]};const G=(cache[SHP]&&cache[SHP].groc||[]).filter(g=>!g.got).length;
  const insp=`<button class="btn sm mlinspb" data-act="ml-insp" aria-expanded="${!!S.mlInsp}">✦ More ideas from your recipes</button>`;
- const sum=W.all.length?`<div class="mlsum">${W.need.length?`<span>This week needs <b>${W.need.length}</b> thing${W.need.length===1?'':'s'} you don’t have: ${esc(W.need.slice(0,6).join(', '))}${W.need.length>6?'…':''}</span><button class="btn pri sm" data-act="ml-weekneed">Add ${W.need.length===1?'it':'them'} to Groceries</button>`:`<span>You have everything for this week’s dishes, or it’s on your list.</span>`}${G?`<button class="lnk sm" data-act="ml-togroc">Groceries: ${G} to get ›</button>`:''}${insp}</div>`:`<div class="mlsum quiet">${insp}</div>`;
+ const sum=`<div class="mlsum quiet">${G?`<button class="lnk sm" data-act="ml-togroc">Groceries: ${G} to get ›</button>`:''}${insp}</div>`;
  $('#view').innerHTML=`<div class="wrap mlwrap"><datalist id="mlopts">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
 <div class="mlnav"><button class="mlnb" data-act="ml-wk" data-n="-7" aria-label="Previous week">‹</button><div><b>${lab||'Week of'}</b><span>${esc(fmtLong(ws))} – ${esc(fmtLong(we))}</span></div><button class="mlnb" data-act="ml-wk" data-n="7" aria-label="Next week">›</button>${lab==='This week'?'':`<button class="lnk" data-act="ml-wk" data-n="0">This week</button>`}</div>
 ${mlBoxHTML()}${sum}${S.mlInsp?mlInspoHTML():''}
