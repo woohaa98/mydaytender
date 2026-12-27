@@ -2685,11 +2685,11 @@ function nextTrip(){const L=trips(),m=today.slice(0,7);
  return L.filter(t=>t.start&&t.start<=today&&(t.end||t.start)>=today).sort((a,b)=>a.start.localeCompare(b.start))[0]
   ||L.filter(t=>t.start&&t.start>today).sort((a,b)=>a.start.localeCompare(b.start))[0]
   ||L.filter(t=>!t.start&&tripMonth(t)&&tripMonth(t)>=m).sort((a,b)=>tripMonth(a).localeCompare(tripMonth(b)))[0]||null}
-const travSeg=a=>`<div class="seg tseg" role="group" aria-label="Travel view">${[['next','Next trip'],['year','By month'],['list','All trips'],['ideas','Ideas']].map(([k,n])=>`<button data-act="tmode" data-m="${k}" aria-pressed="${a===k}">${n}</button>`).join('')}</div>`;
+const travSeg=a=>`<div class="seg tseg" role="group" aria-label="Travel view">${[['list','All trips'],['next','Next trip'],['year','By month'],['ideas','Ideas']].map(([k,n])=>`<button data-act="tmode" data-m="${k}" aria-pressed="${a===k}">${n}</button>`).join('')}</div>`;
 function renderIdeas(){const n=ideas().length;$('#hero').innerHTML=`<div class="hero"><div><h1>Travel ideas</h1><p class="sub">${n?`${n} idea${n===1?'':'s'} for future trips`:'Places to go and things to try'}</p></div><div class="hctl">${travSeg('ideas')}</div></div>`;
  $('#view').innerHTML=`<div class="wrap" style="padding-bottom:60px">${ideasHTML()}</div>`}
 function renderTravel(){
- if(!S.tmode)S.tmode='next';
+ if(!S.tmode)S.tmode='list';
  if(S.tmode==='next'&&!S.trip){const n=nextTrip();if(n)S.trip=n.id;else S.tmode='year'}
  if(S.tmode==='ideas'&&!S.trip)return renderIdeas();
  const t=S.trip&&tripById(S.trip);if(t)return renderTrip(t);S.trip=null;
@@ -3403,7 +3403,7 @@ function groundLine(){const k=dayKind(),n=dayNum(today),W=[...(mottoOf()?[{t:mot
 function tripDayN(t){return Math.round((parse(today)-parse(t.start))/864e5)+1}
 function goHome(){S.day=today;S.mview=S.mview==='refl'||S.mview==='list'||S.mview==='day'||!S.mview?dayFirst():S.mview;const k=today.slice(0,7);if(S.month!==k){S.month=k;load(mpath(k),{days:{}}).then(()=>{if(S.view==='month')render()})}
  if(S.view!=='month'||location.hash!=='#month')location.hash='#month';else render();scrollTo({top:0,behavior:'smooth'})}
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a[aria-current],#mtabs a[aria-current]');if(!a||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href');if(h==='#month')return;if(h==='#travel'&&S.trip&&S.view==='travel'){e.preventDefault();S.trip=null;if(S.tmode==='next')S.tmode='year';render();scrollTo({top:0,behavior:'smooth'});return}if(h==='#more'&&S.view!=='more')return;e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a[aria-current],#mtabs a[aria-current]');if(!a||e.metaKey||e.ctrlKey)return;const h=a.getAttribute('href');if(h==='#month')return;if(h==='#travel'&&S.trip&&S.view==='travel'){e.preventDefault();S.trip=null;if(S.tmode==='next')S.tmode='list';render();scrollTo({top:0,behavior:'smooth'});return}if(h==='#more'&&S.view!=='more')return;e.preventDefault();scrollTo({top:0,behavior:'smooth'})});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#brand a,#tabs a[href="#month"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();goHome()});
 function goTripToday(t){const a=$('#arrive');S.trip=t.id;S.tmode='next';S.ttab=S.ttab||{};S.ttab[t.id]='plan';if(location.hash!=='#travel')location.hash='#travel';else render();scrollTo(0,0)}
 const RHY={even:{n:'Even',ph:[['breathe in',5],['breathe out',5]]},long:{n:'Longer exhale',ph:[['breathe in',4],['breathe out',6]]},box:{n:'Box',ph:[['breathe in',4],['hold',4],['breathe out',4],['hold',4]]}};
@@ -4847,7 +4847,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='wnewcat'&&e.key==='Ent
  if(S.view==='words'&&S.wedit==null&&(S.wmode||'read')==='read'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')wStep(1);if(e.key==='ArrowLeft')wStep(-1)}});
 function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.querySelector('#hero h1');if(h){if(!h.querySelector('.hpi'))h.insertAdjacentHTML('afterbegin',`<span class="hpi">${ic}</span>`);return}
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
-function route(){refreshDocs();{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='next';render();
+function route(){refreshDocs();{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='list';render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7)||S.mview==='day')return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip,.ledger .dhint')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
 /* pull in changes made on another device (phone, tablet, another tab) */
@@ -4868,7 +4868,7 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
  for(const p of Object.keys(timers)){clearTimeout(timers[p]);await flush(p)}location.reload()});
 addEventListener('hashchange',()=>{if(!/travel/.test(location.hash))S.tJump=null});
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){if(a.getAttribute('href')==='#travel')S.tmode='next';S.trip=null;S.tk=null;S.lsel={};render()}});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabs a');if(a&&(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month'))){if(a.getAttribute('href')==='#travel')S.tmode='list';S.trip=null;S.tk=null;S.lsel={};render()}});
 [].forEach(a=>a.addEventListener('click',()=>{if(a.getAttribute('href')===location.hash||(!location.hash&&a.getAttribute('href')==='#month')){S.trip=null;render()}}));
 
 /* ---------- item actions ---------- */
@@ -4966,9 +4966,9 @@ document.addEventListener('click',e=>{
  case'mtoday':goMonth(today.slice(0,7),today);break;
  case'yprev':S.year--;render();break;
  case'ynext':S.year++;render();break;
- case'trip-open':S.trip=b.dataset.id;if(S.tmode==='next')S.tmode='year';render();scrollTo(0,0);break;
+ case'trip-open':S.trip=b.dataset.id;if(S.tmode==='next')S.tmode='list';render();scrollTo(0,0);break;
  case'chip-trip':S.trip=b.dataset.id;S.tmode='year';if(getMenu().includes('travel')&&location.hash!=='#travel'){location.hash='#travel'}else{S.view='travel';render()}scrollTo(0,0);break;
- case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='year';render();break;
+ case'trip-back':S.trip=null;if(S.tmode==='next')S.tmode='list';render();break;
  case'wx-open':openWx();break;
  case'd-mood':case'd-feel':{const doc=cache[dpath(S.dmonth)],dd=b.dataset.dd;doc.entries=doc.entries||{};const x=doc.entries[dd]||(doc.entries[dd]={t:'',at:Date.now()});
   if(act==='d-mood'){const v=+b.dataset.v;x.mood=x.mood===v?0:v}else{const w=b.dataset.w,F=x.feel||(x.feel=[]),i=F.indexOf(w);if(i>=0)F.splice(i,1);else F.push(w)}
