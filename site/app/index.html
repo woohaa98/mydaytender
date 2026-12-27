@@ -5078,20 +5078,24 @@ function openMove(ul,id){
  $('#mvh').textContent=note?'Put this note on a day':'Move to another day';
  $('#mvt').textContent=it.t.length>90?it.t.slice(0,90)+'…':it.t;
  $('#mvc').innerHTML=getCols().map(c=>`<option value="${esc(c.id)}">${esc(colShort(c.id))}</option>`).join('');
- $('#mlmvd').value=note?today:addDays(base,1);{const ids=getCols().map(c=>c.id);$('#mvc').value=note?(ids.includes('er')?'er':ids.at(-1)):(ids.includes(ul.dataset.col)?ul.dataset.col:ids[0])}
+ $('#mvd').value=note?today:addDays(base,1);{const ids=getCols().map(c=>c.id);$('#mvc').value=note?(ids.includes('er')?'er':ids.at(-1)):(ids.includes(ul.dataset.col)?ul.dataset.col:ids[0])}
  $('#mv').showModal();
 }
 document.querySelector('.quick').addEventListener('click',e=>{const q=e.target.dataset.q;if(!q)return;const b=S.mv.base;
- if(q==='today')$('#mlmvd').value=today;else if(q==='1')$('#mlmvd').value=addDays(b,1);
- else{const d=parse(b);const add=((8-d.getDay())%7)||7;$('#mlmvd').value=addDays(b,add)}});
+ if(q==='today')$('#mvd').value=today;else if(q==='1')$('#mvd').value=addDays(b,1);
+ else{const d=parse(b);const add=((8-d.getDay())%7)||7;$('#mvd').value=addDays(b,add)}});
 $('#mvx').addEventListener('click',()=>$('#mv').close());
 $('#mvf').addEventListener('submit',async e=>{
- e.preventDefault();const date=$('#mlmvd').value,col=$('#mvc').value,src=S.mv;if(!date||!src)return;$('#mv').close();
+ e.preventDefault();const date=$('#mvd').value,col=$('#mvc').value,src=S.mv;if(!date||!src)return;$('#mv').close();
  const k=date.slice(0,7),p=mpath(k);await load(p,{days:{}});
  if(failed[p]){toast("Couldn't open that month, so nothing moved.");return}
  const i=src.arr.findIndex(x=>x.id===src.id);if(i<0)return;const[it]=src.arr.splice(i,1);
  const item=src.note?{id:uid(),t:it.t,d:false}:it;
- const doc=cache[p],dd=date.slice(8),day=doc.days[dd]||(doc.days[dd]={});(day[col]||(day[col]=[])).push(item);
+ const doc=cache[p],dd=date.slice(8),day=doc.days[dd]||(doc.days[dd]={}),dup=it.pj&&Object.values(day).some(A=>Array.isArray(A)&&A.some(z=>z.pj===it.pj));if(!dup)(day[col]||(day[col]=[])).push(item);
+ if(!src.note&&(it.pj||it.pp)&&src.base&&src.base!==date){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===(it.pj||it.pp));
+  if(x){if(it.pj){const S2=x.skip||(x.skip=[]);if(!S2.includes(src.base))S2.push(src.base);x.skip=S2.filter(z=>z!==date)}
+   else{const t=(x.tasks||[]).find(q=>q.id===it.pt);if(t){const P=ltPl(t),q=P.find(z=>z.iid===it.id)||P.find(z=>z.date===src.base);if(q){q.date=date;q.col=col}P.sort((a,b)=>a.date<b.date?-1:1)}}
+   save(lpath('projects'))}}
  save(src.path);if(p!==src.path)save(p);render();
  const d=parse(date);toast(`${src.note?'Added':'Moved'} to ${WD[d.getDay()]}, ${MS[d.getMonth()]} ${d.getDate()}`,{label:'Show',fn:()=>goMonth(k,date)});
 });
