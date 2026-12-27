@@ -2471,6 +2471,7 @@ if(NATIVE){document.documentElement.classList.add('native');
 const OFFLINE_ON=NATIVE;
 const offOK=()=>OFFLINE_ON&&typeof S!=='undefined'&&S.user&&!S.localOnly;
 const offKey=p=>'dt-off:'+S.user.id+':'+p,pendKey=()=>'dt-pend:'+S.user.id;
+function offWipe(){try{Object.keys(localStorage).forEach(k=>{if(/^dt-(off|pend|twx):/.test(k))localStorage.removeItem(k)})}catch(_){}}
 function offPut(p,v){if(!offOK())return;try{localStorage.setItem(offKey(p),JSON.stringify(v===undefined?null:v))}catch(_){}}
 function offGet(p){if(!offOK())return undefined;try{const v=localStorage.getItem(offKey(p));return v===null?undefined:JSON.parse(v)}catch(_){return undefined}}
 function offPend(){if(!offOK())return[];try{return JSON.parse(localStorage.getItem(pendKey())||'[]')}catch(_){return[]}}
@@ -5727,7 +5728,7 @@ const supaBackend=(sb,uid)=>({
 function showWaiting(em,st){$('#hero').innerHTML='';$('#tabs').innerHTML='';
  $('#view').innerHTML=`<div class="signin"><h1>${st==='declined'?'Not open just yet.':'Almost there.'}</h1><p>${st==='declined'?`My DayTender is in a small, private trial for now. Thank you for your interest, and we'll reach out to ${esc(em)} if more spots open.`:`Thanks for signing up with ${esc(em)}. My DayTender is in a small trial, and your request is waiting for approval. You'll get an email as soon as you're in.`}</p>
 <p><button type="button" class="linkbtn" id="wso">Use a different email</button></p></div>`;
- $('#wso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()})}
+ $('#wso').addEventListener('click',async()=>{offWipe();await S.sb.auth.signOut();location.reload()})}
 async function signupOpen(){try{const{data,error}=await S.sb.rpc('signup_open');return !error&&data===true}catch(_){return false}}
 async function showSignIn(){
  $('#hero').innerHTML='';$('#tabs').innerHTML='';
@@ -5923,7 +5924,7 @@ async function boot(){
  if(session)start(session);else if(NATIVE&&!navigator.onLine&&storedUser()){offline(true);start({user:storedUser()})}else showSignIn();
  $('#xp').addEventListener('click',exportData);
  $('#imf').addEventListener('change',e=>{const f=e.target.files[0];if(f)importData(f);e.target.value=''});
- $('#so').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});$('#sacso').addEventListener('click',async()=>{await S.sb.auth.signOut();location.reload()});
+ $('#so').addEventListener('click',async()=>{offWipe();await S.sb.auth.signOut();location.reload()});$('#sacso').addEventListener('click',async()=>{offWipe();await S.sb.auth.signOut();location.reload()});
  $('#delopen').addEventListener('click',()=>{$('#thd').close();$('#delok').checked=false;$('#delyes').disabled=true;$('#delm').textContent='';$('#deld').showModal()});
  $('#delok').addEventListener('change',e=>{$('#delyes').disabled=!e.target.checked});
  $('#delno').addEventListener('click',()=>$('#deld').close());
