@@ -2022,6 +2022,7 @@ h2{font-weight:400}
 .lbvals{margin:18px 0 4px}.lbvals p{margin:0 0 8px;font:400 16.5px/1.5 var(--serif);color:var(--ink)}.vbar{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;max-width:520px}.vbar i{display:block;background:var(--vc)}
 .lbvals .vleg{display:flex;flex-wrap:wrap;gap:4px 14px;font:13px var(--sans);color:var(--mut);margin:8px 0 0}.vleg span{display:inline-flex;align-items:center;gap:6px}.vleg i{width:7px;height:7px;border-radius:50%;background:var(--vc)}
 .grbad{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--mut);text-align:center;padding:6px}
+.mlaqr{display:flex;gap:8px;align-items:stretch}.mlaqr input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:16px;background:var(--card,#fff)}.mlaqr .btn{min-height:46px;border-radius:12px;padding:0 18px}
 </style>
 </head>
 <body>
@@ -4710,7 +4711,9 @@ function mlAddOpen(day){S.mlAddDay=day;S.mlAddQ='';let d=$('#mladdd');if(!d){d=d
    if(b.dataset.act==='mla-done'){e.preventDefault();d.close();return}
    if(b.dataset.pick!==undefined){e.preventDefault();mlAddPick(b.dataset.src,+b.dataset.pick)}});
   d.addEventListener('input',e=>{if(e.target.id==='mlaq'){S.mlAddQ=e.target.value;mlAddDraw(true)}});
-  d.addEventListener('keydown',e=>{if(e.target.id==='mlaq'&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=e.target.value.trim();if(!v)return;itemSplit(v).forEach(t=>t.trim()&&mlAddTo(S.mlAddDay,'m',t.trim()));S.mlAddQ='';render();mlAddDraw();toast(`Added to ${fmtLong(S.mlAddDay)}`)}});
+  const typed=()=>{const q=$('#mlaq'),v=(q&&q.value||'').trim();if(!v)return false;itemSplit(v).forEach(t=>t.trim()&&mlAddTo(S.mlAddDay,'m',t.trim()));save(MLP);S.mlAddQ='';render();mlAddDraw();toast(`Added to ${fmtLong(S.mlAddDay)}`);return true};
+  d.addEventListener('keydown',e=>{if(e.target.id==='mlaq'&&e.key==='Enter'){e.preventDefault();if(e.isComposing||e.keyCode===229){setTimeout(typed,60);return}typed()}});
+  d.addEventListener('submit',e=>{e.preventDefault();typed()});
   d.addEventListener('close',()=>render())}
  mlAddDraw();d.open||d.showModal();setTimeout(()=>{const q=$('#mlaq');q&&innerWidth>700&&q.focus()},30)}
 function mlAddList(){const D=mlDoc(),q=(S.mlAddQ||'').toLowerCase().trim(),m=t=>!q||t.toLowerCase().includes(q);
@@ -4725,9 +4728,9 @@ ${L.rec.length?`<h4>From your recipes</h4><div class="mlapw">${L.rec.slice(0,30)
  if(keepInput&&d.querySelector('.mlal')){d.querySelector('.mlal').outerHTML=body;return}
  d.innerHTML=`<form method="dialog" class="mlaf"><h3>Add to ${esc(fmtLong(S.mlAddDay))}</h3>
 ${dy.length?`<p class="mlaon">On this day: ${dy.map(x=>esc(x.t)).join(' · ')}</p>`:''}
-<input id="mlaq" placeholder="Type a dish, or find an idea" autocomplete="off" value="${esc(S.mlAddQ||'')}" aria-label="Type a dish or search your ideas">
-${body}<div class="mvacts"><span class="mut sm">Press Enter to add what you typed</span><button class="btn sm" data-act="mla-done" value="x">Done</button></div></form>`}
-function mlAddPick(src,i){const D=mlDoc(),day=S.mlAddDay;if(src==='idea'){const x=D.aiIdeas[i];if(!x)return;D.aiIdeas.splice(i,1);const it=mlAddTo(day,'m',x.t);if(x.ing&&x.ing.length&&!it.rid)it.ing=x.ing.slice();save(MLP);toast(`${x.t} is on ${fmtLong(day)}`,{label:'Undo',fn:()=>{const L=D.days[day].m,k=L.indexOf(it);k>=0&&L.splice(k,1);D.aiIdeas.splice(i,0,x);save(MLP);render();mlAddDraw()}})}
+<div class="mlaqr"><input id="mlaq" placeholder="Type a dish, or find an idea" autocomplete="off" enterkeyhint="done" value="${esc(S.mlAddQ||'')}" aria-label="Type a dish or search your ideas"><button type="submit" class="btn sm pri">Add</button></div>
+${body}<div class="mvacts"><span class="mut sm">Tap an idea, or type a dish and tap Add</span><button type="button" class="btn sm" data-act="mla-done">Done</button></div></form>`}
+function mlAddPick(src,i){const D=mlDoc(),day=S.mlAddDay;if(src==='idea'){const x=D.aiIdeas[i];if(!x)return;D.aiIdeas.splice(i,1);const dupI=[];for(let j=D.aiIdeas.length-1;j>=0;j--)if((D.aiIdeas[j].t||'').trim().toLowerCase()===(x.t||'').trim().toLowerCase()){dupI.push(D.aiIdeas[j]);D.aiIdeas.splice(j,1)}const it=mlAddTo(day,'m',x.t);if(x.ing&&x.ing.length&&!it.rid)it.ing=x.ing.slice();save(MLP);toast(`${x.t} is on ${fmtLong(day)}`,{label:'Undo',fn:()=>{const L=D.days[day].m,k=L.indexOf(it);k>=0&&L.splice(k,1);D.aiIdeas.splice(i,0,x);save(MLP);render();mlAddDraw()}})}
  else{const r=mlRecipes()[i];if(!r)return;const it=mlAddTo(day,'m',r.title);it.rid=r.id;save(MLP);toast(`${r.title} is on ${fmtLong(day)}`)}
  mlAddDraw()}
 function mlMoveOpen(m){S.mv=m;S.mvw=S.mlweek||mlWeekStart(today);let d=$('#mlmvd');if(!d){d=document.createElement('dialog');d.id='mlmvd';d.className='shsheet';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d)return d.close();const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;if(!/^mv-/.test(a))return;e.preventDefault();e.stopPropagation();
