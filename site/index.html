@@ -222,6 +222,12 @@ footer span{margin-right:auto}
 .verb .vk{display:block;font:400 30px/1.1 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--acc,#1f3a2e);margin-bottom:10px}
 .verb p{margin:0;font-size:16.5px;line-height:1.55;color:var(--mut,#5b665f)}
 @media(max-width:900px){.verbs{grid-template-columns:1fr 1fr}}@media(max-width:560px){.verbs{grid-template-columns:1fr}}
+.shot3{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:0;padding:10px 0 30px;min-height:520px}
+.p3{margin:0;width:33%;max-width:250px;position:relative}
+.p3 img{display:block;width:100%;height:auto;border-radius:26px;border:7px solid #16241c;box-shadow:0 30px 60px -18px rgba(20,35,27,.45);background:#16241c}
+.p3 figcaption{text-align:center;font:500 14px var(--sans,'Figtree',sans-serif);color:var(--moss,#2b4a3a);margin-top:14px;letter-spacing:.02em}
+.p3a{transform:rotate(-5deg) translate(9%,44px);z-index:1}.p3b{z-index:2}.p3c{transform:rotate(5deg) translate(-9%,44px);z-index:1}
+@media(max-width:700px){.shot3{min-height:0;padding-top:18px}.p3{width:33%}.p3a{transform:rotate(-5deg) translate(5%,30px)}.p3c{transform:rotate(5deg) translate(-5%,30px)}.p3 img{border-width:5px;border-radius:18px}.p3 figcaption{font-size:12px}}
 </style>
 </head>
 <body>
@@ -250,10 +256,10 @@ footer span{margin-right:auto}
     </form>
     <div class="sub2"><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two minute tour</a><span class="note">Free during early access, on the web and your phone. Coming soon to the App Store.</span></div>
    </div>
-   <div class="shot" aria-label="My DayTender on a laptop and a phone">
-    <div class="lap"><div class="bar"><i></i><i></i><i></i><span>mydaytender.com</span></div><img src="/img/hero-desk.jpg?v=3" width="1600" height="1000" alt="A day in My DayTender, with a line to breathe with, tonight's meal and finished things lit up"></div>
-    <div class="ph"><img src="/img/hero-phone.jpg?v=3" width="600" height="1169" alt="My DayTender on a phone, showing today"></div>
-    <div class="lit" aria-hidden="true"><span class="lk">Not crossed out. Lit up.</span><span class="li"><span class="sweep loop">Call the dentist</span></span><span class="li"><span class="sweep loop l2">Walk with the dog</span></span></div>
+   <div class="shot3" aria-label="My DayTender on three phones: arriving with a hand on your heart, a calm day with things lit up, and the month read back as a story">
+    <figure class="p3 p3a"><img src="/img/hero-p1.jpg?v=4" width="660" height="1434" alt="How are you arriving: hand on your heart, with a photo of the lake at home"><figcaption>Arrive</figcaption></figure>
+    <figure class="p3 p3b"><img src="/img/hero-p2.jpg?v=4" width="660" height="1434" alt="A calm day, with finished things lit up"><figcaption>Live your day</figcaption></figure>
+    <figure class="p3 p3c"><img src="/img/hero-p3.jpg?v=4" width="660" height="1434" alt="Looking back on December, written as a short story"><figcaption>Look back</figcaption></figure>
    </div>
   </div>
   <ul class="promise">
