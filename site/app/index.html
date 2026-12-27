@@ -1539,7 +1539,11 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .lbr p{margin:4px 0 0;font-size:15.5px;line-height:1.7}.lbr .hl{background:var(--hl);color:var(--hlink);border-radius:4px;padding:1px 5px;margin-right:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
 #view>.wrap.shelf,#view>.shelf,#view>.wrap.ldet,#view>.ldet,.mlwrap{max-width:1240px!important}
-.ldet p,.ldet .lbody{max-width:72ch}.wrap.shitem>*{max-width:760px}.phsug figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.phsl{flex-basis:100%;font-size:13px;color:var(--mut)}.phsl a{color:inherit}.shrow .shtxt{flex:1 1 auto;min-width:0;text-align:left}
+.ldet p,.ldet .lbody{max-width:72ch}.wrap.shitem>*{max-width:760px}
+.shsec{margin-top:18px;border-top:1px solid var(--hair)}.shsec:first-of-type{margin-top:6px}
+.shsech{display:flex;align-items:baseline;justify-content:space-between;width:100%;border:0;background:none;padding:16px 0 10px;cursor:pointer;color:var(--ink);text-align:left}
+.shsech h2{margin:0;font:400 24px var(--serif)}.shsech span{font-size:13px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.shsec.col .shsech{padding-bottom:16px}.shsecb .shh2{font-size:18px;margin-top:22px}.shsecb>.empty{margin:4px 0 8px;font-size:14.5px}.phsug figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.phsl{flex-basis:100%;font-size:13px;color:var(--mut)}.phsl a{color:inherit}.shrow .shtxt{flex:1 1 auto;min-width:0;text-align:left}
 .hline.dline{background:#1f3a2e!important;border:0!important;box-shadow:0 18px 36px -26px rgba(20,40,30,.55)!important;color:#f4f2ec}
 [data-palette=night] .hline.dline{background:#2a4a3a!important}
 .hline.dline:hover{background:#244535!important}
@@ -3772,21 +3776,23 @@ function renderMedia(){
  const tabs=[['now','Now'],['want','Want to'],['kept','Kept'],['close','Kept close']];
  const fil=[['','All'],['book','Books'],['film','Films & shows'],['music','Music'],['people','People']];
  const inF=x=>!f||f==='people'||shGrp(x.kind)===f;
+ const secB=tab=>{let body='';if(tab==='close'){const L=all.filter(x=>x.close&&inF(x)&&x.kind!=='person'),P=shPeople(all.filter(x=>x.close)).slice(0,8);
+  body=L.length?`<div class="shgrid">${L.map(x=>`<button type="button" class="shg" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x,'big')}<span>${esc(x.t)}</span></button>`).join('')}</div>`:'<p class="empty">Tap the heart on anything you finish and truly love. Your favorites gather here.</p>';
+  if(P.length)body+=`<h2 class="shh2">People you love</h2><div class="shpr">${P.map(o=>`<button type="button" class="shpc" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></button>`).join('')}</div>`}
+else{const L=all.filter(x=>x.st===tab&&inF(x)&&x.kind!=='person');
+  if(tab==='now'){const G=['book','film','music','other'].map(g=>[g,L.filter(x=>shGrp(x.kind)===g)]).filter(([,a])=>a.length);
+   body=G.length?G.map(([g,a])=>`<h3 class="shg3">${SHVERB[g]}</h3><div class="shlist">${a.map(shCard).join('')}</div>`).join('')+'<p class="shnote">When you finish something, it moves to Kept and waits for your words.</p>':'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
+  else{const s=tab==='kept'?[...L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):L;
+   if(tab==='want')body+=`<div class="shprow"><button type="button" class="lnk" data-act="sh-paste">Paste a list</button><span>from your AI or anywhere</span></div>`;
+   body+=s.length?`<div class="shlist">${s.map(shCard).join('')}</div>`:tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}return body};
  let body='';
  if(T.person){const o=shPeople(all).find(o=>o.n.toLowerCase()===T.person);const L=o?o.items:[];
   body=`<button type="button" class="shback" data-act="sh-person" data-p="">‹ Shelf</button><h2 class="shh">${esc(o?o.n:T.person)}</h2><p class="shsub">${o?esc(shRole(o)):''}</p><div class="shlist">${L.map(shCard).join('')||'<p class="empty">Nothing on your shelf by them yet.</p>'}</div>`}
  else if(f==='people'){const P=shPeople(all.filter(x=>x.st!=='want'||x.kind==='person'));
   body=P.length?`<div class="shppl">${P.map(o=>`<button type="button" class="shp" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></span></button>`).join('')}</div>`:'<p class="empty">The authors, directors and musicians you love will gather here as your shelf grows.</p>'}
- else if(T.tab==='close'){const L=all.filter(x=>x.close&&inF(x)&&x.kind!=='person'),P=shPeople(all.filter(x=>x.close)).slice(0,8);
-  body=L.length?`<div class="shgrid">${L.map(x=>`<button type="button" class="shg" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x,'big')}<span>${esc(x.t)}</span></button>`).join('')}</div>`:'<p class="empty">Tap the heart on anything you finish and truly love. Your favorites gather here.</p>';
-  if(P.length)body+=`<h2 class="shh2">People you love</h2><div class="shpr">${P.map(o=>`<button type="button" class="shpc" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></button>`).join('')}</div>`}
- else{const L=all.filter(x=>x.st===T.tab&&inF(x)&&x.kind!=='person');
-  if(T.tab==='now'){const G=['book','film','music','other'].map(g=>[g,L.filter(x=>shGrp(x.kind)===g)]).filter(([,a])=>a.length);
-   body=G.length?G.map(([g,a])=>`<h3 class="shg3">${SHVERB[g]}</h3><div class="shlist">${a.map(shCard).join('')}</div>`).join('')+'<p class="shnote">When you finish something, it moves to Kept and waits for your words.</p>':'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
-  else{const s=T.tab==='kept'?[...L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):L;
-   if(T.tab==='want')body+=`<div class="shprow"><button type="button" class="lnk" data-act="sh-paste">Paste a list</button><span>from your AI or anywhere</span></div>`;
-   body+=s.length?`<div class="shlist">${s.map(shCard).join('')}</div>`:T.tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}
- $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><span class="seg shseg" role="group" aria-label="Shelf">${tabs.map(([k,n])=>`<button type="button" data-act="sh-tab" data-k="${k}" aria-pressed="${T.tab===k&&f!=='people'}">${n}</button>`).join('')}</span><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
+ else{const col=S.shCol||(S.shCol={});
+  body=tabs.map(([k,n])=>{const c=!!col[k];return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2><span>${c?'Show':'Hide'}</span></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
+ $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
 }
 function renderShelfItem(x){
  const st=[['want','Want to'],['now','With me now'],['kept','Kept']];
@@ -4900,7 +4906,7 @@ document.addEventListener('keydown',e=>{if(e.target.id==='wnewcat'&&e.key==='Ent
  if(S.view==='words'&&S.wedit==null&&(S.wmode||'read')==='read'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){if(e.key==='ArrowRight')wStep(1);if(e.key==='ArrowLeft')wStep(-1)}});
 function heroIcon(){const ic=picon(S.view);if(!ic)return;const h=document.querySelector('#hero h1');if(h){if(!h.querySelector('.hpi'))h.insertAdjacentHTML('afterbegin',`<span class="hpi">${ic}</span>`);return}
  const i=document.querySelector('#hero .h1in');if(i&&!(i.previousElementSibling&&i.previousElementSibling.classList.contains('hpi')))i.insertAdjacentHTML('beforebegin',`<span class="hpi hpin">${ic}</span>`)}
-function route(){refreshDocs();{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='list';render();
+function route(){refreshDocs();{const pb=$('#pbar');if(pb){pb.classList.remove('on');pb.dataset.k='';document.documentElement.style.setProperty('--pbarh','0px')}}let h=location.hash.slice(1);const was=S.view;if(h==='diary'&&S.ready){S.mview='refl';h='month';history.replaceState(null,'','#month')}if(h==='shelf'){h='media';history.replaceState(null,'','#media')}S.view=S.ready&&(getMenu().includes(h)||h==='more')?h:(S.ready?'month':(h||'month'));if(S.view==='travel'&&was!=='travel'&&!S.trip)S.tmode='list';if(S.view==='media'&&was!=='media')S.shCol={};render();
  if(S.ready&&S.view==='month'&&(was!=='month'||!S.seenToday)){S.seenToday=true;toToday()}}
 function toToday(){if(S.month!==today.slice(0,7)||S.mview==='day')return;requestAnimationFrame(()=>{const el=document.querySelector('.ledger .kstrip,.ledger .dhint')||document.getElementById('d-'+today);if(el)el.scrollIntoView({block:'start'})})}
 /* pull in changes made on another device (phone, tablet, another tab) */
@@ -5140,6 +5146,7 @@ document.addEventListener('click',e=>{
  case'p-used':{const D=mlDoc(),i=D.pantry.findIndex(q=>q.id===b.closest('li').dataset.pid);if(i<0)return;const[x]=D.pantry.splice(i,1);save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{D.pantry.splice(i,0,x);save(MLP);render()}});break}
  case'p-clear':{const D=mlDoc(),old=D.pantry.slice();D.pantry=[];save(MLP);render();toast('Pantry cleared',{label:'Undo',fn:()=>{mlDoc().pantry=old;save(MLP);render()}});break}
  case'ml-move':{const li=b.closest('[data-mid]');if(li)mlMoveOpen({mid:li.dataset.mid});break}
+ case'sh-col':{const c=S.shCol||(S.shCol={}),k=b.dataset.k;c[k]=!c[k];render();break}
  case'ml-box':{const o=!mlBoxOpen();try{localStorage.setItem('dt-mlbox',o?'1':'0')}catch(_){S.mlBoxO=o}render();break}
  case'ml-addopen':{mlAddOpen(b.dataset.d);break}
  case'ml-idel':{const D=mlDoc(),i=+b.dataset.i,[x]=D.aiIdeas.splice(i,1);if(!x)return;save(MLP);render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{mlDoc().aiIdeas.splice(i,0,x);save(MLP);render()}});break}
