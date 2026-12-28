@@ -275,6 +275,8 @@ footer span{margin-right:auto}
 @media(min-width:1000px){.hero h1.disp{font-size:clamp(48px,4.4vw,64px);line-height:1.04}.shot3{max-width:700px!important}}
 @media(max-width:1240px) and (min-width:701px){.promise{grid-template-columns:1fr 1fr!important;gap:28px 48px}}
 @media(max-width:1100px) and (min-width:641px){nav a.l[href="#four"],nav a.l[href="#story"]{display:none}}
+.tourvw{position:relative}.tourcap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;max-width:86%;width:max-content;box-sizing:border-box;padding:7px 14px;border-radius:10px;background:rgba(24,40,32,.82);color:#fff;font:500 clamp(13px,1.6vw,17px)/1.4 var(--sans,'DM Sans',sans-serif);text-align:center;pointer-events:none}.tourcap[hidden]{display:none}#tourv.ctl+.tourcap{bottom:calc(7% + 44px)}
+#tourcc{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(31,58,46,.2);color:var(--moss,#1f3a2e);font:inherit;font-size:13.5px;border-radius:999px;padding:5px 14px;cursor:pointer}#tourcc::before{content:'CC';font-size:10px;font-weight:700;letter-spacing:.02em;border:1.2px solid currentColor;border-radius:3px;padding:0 3px;line-height:1.35}#tourcc[aria-pressed=false]{opacity:.7}
 </style>
 </head>
 <body>
@@ -323,8 +325,8 @@ footer span{margin-right:auto}
  <div class="wrap">
   <h2 class="disp">See it in two minutes</h2>
   <figure class="tour">
-   <video id="tourv" src="/intro.mp4?v=3" poster="/intro-poster.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="A two minute tour of My DayTender, with narration"></video>
-   <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button></figcaption>
+   <div class="tourvw"><video id="tourv" src="/intro.mp4?v=3" poster="/intro-poster.jpg?v=3" autoplay muted loop playsinline preload="metadata" aria-label="A two minute tour of My DayTender, with narration and captions"><track kind="captions" src="/intro.vtt?v=1" srclang="en" label="English" default></video><p class="tourcap" id="tourcap" aria-hidden="true"></p></div>
+   <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button> <button type="button" id="tourcc" aria-pressed="true">Captions on</button></figcaption>
   </figure>
  </div>
 </section>
@@ -526,6 +528,12 @@ footer span{margin-right:auto}
   if(v&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}
   const sb=document.getElementById('toursnd');
   if(sb)sb.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on);if(on)v.controls=true});
+  {const cap=document.getElementById('tourcap'),cc=document.getElementById('tourcc');let show=true;try{if(localStorage.getItem('dt-cc')==='0')show=false}catch(_){}
+   const tr=v&&v.textTracks&&v.textTracks[0];
+   const draw=()=>{if(!tr||!cap)return;const c=tr.activeCues&&tr.activeCues[0];cap.textContent=show&&c?c.text:'';cap.hidden=!cap.textContent;v.classList.toggle('ctl',!!v.controls)};
+   if(tr){tr.mode='hidden';tr.addEventListener('cuechange',draw)}
+   const lab=()=>{if(cc){cc.textContent=show?'Captions on':'Captions off';cc.setAttribute('aria-pressed',show)}};lab();
+   if(cc)cc.addEventListener('click',()=>{show=!show;try{localStorage.setItem('dt-cc',show?'1':'0')}catch(_){}lab();draw()});}
 }
  for (const b of document.querySelectorAll('.col button')) b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'));
  const pattern = [2,3,1,0,3,2,0,3,2,2,1,3,0,0,2,3,2,3,2,1,0,1,2,0,1,0,0,2,1,1], now = 18;
