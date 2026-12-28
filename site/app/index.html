@@ -4086,22 +4086,26 @@ function shAddDraw(){const K=[['book','Book'],['film','Film or show'],['music','
  const q=$('#slq').value.trim(),isUrl=/^https?:\/\//i.test(q);
  const own=q?[{own:1,t:isUrl?'':q,link:isUrl?q:'',kind:SHA.kind==='film'?'film':SHA.kind}]:[];
  const R=[...SHA.res,...own];
- $('#slr').innerHTML=R.length?R.map((r,i)=>r.own?`<li><button type="button" class="shres${SHA.pick===i?' on':''}" data-i="${i}">${isUrl?`<span class="shcv sm" style="--a:#5d6a7c;--b:#a9b4c4"><b>Link</b></span><span><b>Add this link</b><small>${esc(q.replace(/^https?:\/\/(www\.)?/,'').slice(0,48))}</small></span>`:`<span class="shcv sm" style="--a:${shTint(q)[0]};--b:${shTint(q)[1]}"><b>${esc(q)}</b></span><span><b>Add “${esc(q)}”</b><small>Just as you typed it</small></span>`}</button></li>`:`<li><button type="button" class="shres${SHA.pick===i?' on':''}" data-i="${i}">${shCover(r,'sm')}<span><b>${esc(r.t)}</b><small>${esc([r.by,SHK[r.kind]||'',r.year].filter(Boolean).join(' · '))}</small></span></button></li>`).join(''):`<li class="hint">${SHA.busy?'Looking…':'Type a title, or paste a link from anywhere.'}</li>`;
+ $('#slr').innerHTML=(SHA.sugg&&SHA.res.length?`<li class="hint">Showing results for “${esc(SHA.sugg)}”</li>`:'')+(R.length?R.map((r,i)=>r.own?`<li><button type="button" class="shres${SHA.pick===i?' on':''}" data-i="${i}">${isUrl?`<span class="shcv sm" style="--a:#5d6a7c;--b:#a9b4c4"><b>Link</b></span><span><b>Add this link</b><small>${esc(q.replace(/^https?:\/\/(www\.)?/,'').slice(0,48))}</small></span>`:`<span class="shcv sm" style="--a:${shTint(q)[0]};--b:${shTint(q)[1]}"><b>${esc(q)}</b></span><span><b>Add “${esc(q)}”</b><small>Just as you typed it</small></span>`}</button></li>`:`<li><button type="button" class="shres${SHA.pick===i?' on':''}" data-i="${i}">${shCover(r,'sm')}<span><b>${esc(r.t)}</b><small>${esc([r.by,SHK[r.kind]||'',r.year].filter(Boolean).join(' · '))}</small></span></button></li>`).join(''):`<li class="hint">${SHA.busy?'Looking…':'Type a title, or paste a link from anywhere.'}</li>`);
  const p=R[SHA.pick];$('#slinfo').hidden=!(p&&!p.own&&(p.desc||p.url));
  if(p&&!p.own)$('#slinfo').innerHTML=`<small>Found for you</small>${p.desc?`<p>${esc(p.desc)}</p>`:''}${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">More about this ${SHA.kind==='book'?'book':SHA.kind==='person'?'person':SHA.kind==='music'?'piece':'title'}</a>`:''}`;
  if(isUrl&&!$('#sltitle').value)$('#sltitlew').hidden=false;else $('#sltitlew').hidden=!(p&&p.own&&isUrl);
  $('#slgo').disabled=!q}
-async function shSearch(){const q=$('#slq').value.trim(),my=++SHA.seq;SHA.res=[];SHA.pick=-1;if(!q||/^https?:\/\//i.test(q)||q.length<2){SHA.busy=false;if(q)SHA.pick=0;shAddDraw();return}
- SHA.busy=true;shAddDraw();let out=[];
+async function shSearch(){const q=$('#slq').value.trim(),my=++SHA.seq;SHA.res=[];SHA.sugg='';SHA.pick=-1;if(!q||/^https?:\/\//i.test(q)||q.length<2){SHA.busy=false;if(q)SHA.pick=0;shAddDraw();return}
+ SHA.busy=true;shAddDraw();let out=[],sgU='';
  try{if(SHA.kind==='book'){const j=await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5&fields=key,title,author_name,first_publish_year,cover_i`).then(r=>r.json());
    out=(j.docs||[]).slice(0,4).map(d=>({t:d.title,by:(d.author_name||[]).slice(0,2).join(', '),year:d.first_publish_year?String(d.first_publish_year):'',img:d.cover_i?`https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg`:'',url:d.key?'https://openlibrary.org'+d.key:'',kind:'book',desc:''}))}
-  else{const sfx={film:' film OR TV series',music:' album OR song OR band',person:''}[SHA.kind]||'';
-   const j=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(q+sfx)}&gsrlimit=6&prop=pageimages|description&piprop=thumbnail&pithumbsize=240`).then(r=>r.json());
-   const pg=Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index);
-   out=pg.slice(0,4).map(x=>{const d=x.description||'',ym=d.match(/\b(1[89]\d{2}|20\d{2})\b/),bm=d.match(/\bby ([^,;]+)/i),isShow=/television|tv series|miniseries|series/i.test(d);
-    return {t:x.title.replace(/\s*\((?:[^)]*film|[^)]*series|[^)]*album|[^)]*song|[^)]*novel|[^)]*band)\)\s*$/i,''),by:bm?bm[1].trim():'',year:ym?ym[1]:'',img:x.thumbnail?x.thumbnail.source:'',url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),kind:SHA.kind==='film'?(isShow?'show':'film'):SHA.kind,desc:d?d.charAt(0).toUpperCase()+d.slice(1):''}})}}
+  else{const K=SHA.kind,FIT={film:/\b(film|movie|television|tv|series|miniseries|sitcom|soap opera|drama|comedy|documentary|anime|animated|show|programme|program)\b/i,music:/\b(album|song|single|ep|soundtrack|band|musician|singer|rapper|group|duo|composer|symphony|opera|concerto)\b/i},WHO=/\b(born|actor|actress|director|producer|screenwriter|filmmaker|writer|author|politician|businessman|businesswoman|journalist|presenter|comedian|footballer|player)\b|\(\d{4}\s*[–-]/i;
+   const look=async t=>{const j=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrsearch=${encodeURIComponent(t)}&gsrlimit=12&prop=pageimages|description&piprop=thumbnail&pithumbsize=240`).then(r=>r.json());
+    return Object.values((j.query&&j.query.pages)||{}).sort((a,b)=>a.index-b.index).filter(x=>{const d=x.description||'';if(K==='person')return !FIT.film.test(d)||WHO.test(d);if(/disambiguation|list of|wikimedia/i.test(d))return false;return FIT[K].test(d)&&(K!=='film'||!WHO.test(d))})};
+   let pg=await look(q);
+   if(pg.length<2){const j=await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srsearch=${encodeURIComponent(q)}&srinfo=suggestion&srlimit=1`).then(r=>r.json()).catch(()=>({}));const sg=j.query&&j.query.searchinfo&&j.query.searchinfo.suggestion;
+    if(sg&&sg.toLowerCase()!==q.toLowerCase()){const p2=await look(sg);if(p2.length){pg=[...p2,...pg.filter(x=>!p2.some(y=>y.pageid===x.pageid))];sgU=sg.replace(/\b\w/g,c=>c.toUpperCase())}}}
+   if(!pg.length&&K!=='person')pg=await look(q+(K==='film'?' TV series':' album'));
+   out=pg.slice(0,4).map(x=>{const d=x.description||'',ym=K==='person'?null:d.match(/\b(1[89]\d{2}|20\d{2})\b/),bm=d.match(/\bby ([^,;]+)/i),isShow=/television|tv|series|miniseries|sitcom|soap|programme|program|show/i.test(d);
+    return {t:x.title.replace(/\s*\((?:[^)]*film|[^)]*series|[^)]*album|[^)]*song|[^)]*novel|[^)]*band|[^)]*TV[^)]*)\)\s*$/i,''),by:bm?bm[1].trim():'',year:ym?ym[1]:'',img:x.thumbnail?x.thumbnail.source:'',url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(x.title.replace(/ /g,'_')),kind:K==='film'?(isShow?'show':'film'):K,desc:d?d.charAt(0).toUpperCase()+d.slice(1):''}})}}
  catch(_){out=[]}
- if(my!==SHA.seq)return;SHA.busy=false;SHA.res=out;SHA.pick=out.length?0:0;shAddDraw()}
+ if(my!==SHA.seq)return;SHA.busy=false;SHA.res=out;SHA.sugg=sgU;SHA.pick=out.length?0:0;shAddDraw()}
 let shqT=0;
 $('#slq').addEventListener('input',()=>{clearTimeout(shqT);shqT=setTimeout(shSearch,380);shAddDraw()});
 $('#slkinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;SHA.kind=b.dataset.k;shSearch()});
