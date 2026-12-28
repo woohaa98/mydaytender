@@ -277,6 +277,13 @@ footer span{margin-right:auto}
 @media(max-width:1100px) and (min-width:641px){nav a.l[href="#four"],nav a.l[href="#story"]{display:none}}
 .tourvw{position:relative}.tourcap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;max-width:86%;width:max-content;box-sizing:border-box;padding:7px 14px;border-radius:10px;background:rgba(24,40,32,.82);color:#fff;font:500 clamp(13px,1.6vw,17px)/1.4 var(--sans,'DM Sans',sans-serif);text-align:center;pointer-events:none}.tourcap[hidden]{display:none}#tourv.ctl+.tourcap{bottom:calc(7% + 44px)}
 #tourcc{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(31,58,46,.2);color:var(--moss,#1f3a2e);font:inherit;font-size:13.5px;border-radius:999px;padding:5px 14px;cursor:pointer}#tourcc::before{content:'CC';font-size:10px;font-weight:700;letter-spacing:.02em;border:1.2px solid currentColor;border-radius:3px;padding:0 3px;line-height:1.35}#tourcc[aria-pressed=false]{opacity:.7}
+.more li{position:relative;cursor:default;outline:none;transition:border-color .2s,box-shadow .2s}.more li:hover,.more li:focus-visible,.more li.on{border-color:rgba(31,58,46,.35);box-shadow:0 12px 30px -18px rgba(20,40,30,.35)}
+.mpv{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(480px,86vw);transform:translate(-50%,6px);opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;z-index:20;border-radius:14px;overflow:hidden;background:#f4f3ee;box-shadow:0 24px 50px -16px rgba(20,40,30,.4),0 0 0 1px rgba(31,58,46,.12);pointer-events:none}.mpv img{display:block;width:100%;height:auto}
+.more li:hover .mpv,.more li:focus-visible .mpv,.more li.on .mpv{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.more li:nth-child(4n+1) .mpv{left:0;transform:translate(0,6px)}.more li:nth-child(4n+1):is(:hover,:focus-visible,.on) .mpv{transform:translate(0,0)}
+.more li:nth-child(4n) .mpv{left:auto;right:0;transform:translate(0,6px)}.more li:nth-child(4n):is(:hover,:focus-visible,.on) .mpv{transform:translate(0,0)}
+.mhint2{display:none}@media(hover:none){.mhint{display:none}.mhint2{display:inline}.more li{cursor:pointer}.more li:hover:not(.on) .mpv{opacity:0;visibility:hidden}}
+@media(max-width:700px){.more li .mpv,.more li:nth-child(n) .mpv{left:0;right:auto;width:100%;transform:translate(0,6px)}.more li.on .mpv{transform:translate(0,0)}}
 </style>
 </head>
 <body>
@@ -400,14 +407,15 @@ footer span{margin-right:auto}
     <div><p class="eb">Finance</p><h3>Your money, kept calm</h3><p>A monthly budget, with spending as it happens, and a gentle long view: what you own and owe, goals and the months ahead. No red, no shame.</p></div></article>
   </div>
   <h3 class="morehd">And more, when you need it</h3>
-  <ul class="more">
-   <li><b>Projects</b>Big things in calm pieces. Put any task on one day or several.</li>
-   <li><b>Trackers</b>Hours toward a goal, refills before you run out, renewals before they're due.</li>
-   <li><b>Words</b>Quotes, poems and lines that hold you, sorted by feeling.</li>
-   <li><b>Bucket list</b>Dreams with a photo, and how it felt when you did them.</li>
-   <li><b>Shopping</b>What to buy this month or later, and a grocery list that knows your pantry.</li>
+  <ul class="more" id="morel">
+   <li tabindex="0" aria-describedby="mpv-projects"><b>Projects</b>Big things in calm pieces. Put any task on one day or several.<span class="mpv" id="mpv-projects" role="img" aria-label="Sample Projects screen"><img src="/img/more-projects.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-trackers"><b>Trackers</b>Hours toward a goal, refills before you run out, renewals before they're due.<span class="mpv" id="mpv-trackers" role="img" aria-label="Sample Trackers screen"><img src="/img/more-trackers.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-words"><b>Words</b>Quotes, poems and lines that hold you, sorted by feeling.<span class="mpv" id="mpv-words" role="img" aria-label="Sample Words screen"><img src="/img/more-words.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-bucket"><b>Bucket list</b>Dreams with a photo, and how it felt when you did them.<span class="mpv" id="mpv-bucket" role="img" aria-label="Sample Bucket list screen"><img src="/img/more-bucket.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-shopping"><b>Shopping</b>What to buy this month or later, and a grocery list that knows your pantry.<span class="mpv" id="mpv-shopping" role="img" aria-label="Sample Shopping screen"><img src="/img/more-shopping.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-pages"><b>Your own pages</b>Ideas, gift lists, anything. Choose what each entry holds: a photo, a link, a date, tags.<span class="mpv" id="mpv-pages" role="img" aria-label="Sample Your own pages screen"><img src="/img/more-pages.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
   </ul>
-  <p class="small" style="margin-top:18px">Screens show sample content.</p>
+  <p class="small" style="margin-top:18px"><span class="mhint">Hover over a card to see a sample screen.</span><span class="mhint2">Tap a card to see a sample screen.</span></p>
  </div>
 </section>
 
@@ -557,5 +565,6 @@ D.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
 const mq=matchMedia('(max-width:700px)');const init=()=>{if(mq.matches){go(1,1);set(1)}};if(document.readyState==='complete')init();else addEventListener('load',init);mq.addEventListener&&mq.addEventListener('change',init);
 r.addEventListener('keydown',e=>{if(!mq.matches)return;const cur=D.findIndex(d=>d.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&cur<2){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'&&cur>0){go(cur-1);e.preventDefault()}})})();
 </script>
+<script>{const L=document.getElementById('morel');if(L){L.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const on=!li.classList.contains('on');L.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));if(on)li.classList.add('on')});document.addEventListener('click',e=>{if(!e.target.closest('#morel'))L.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'))})}}</script>
 </body>
 </html>
