@@ -2040,6 +2040,13 @@ h2{font-weight:400}
 @media(prefers-reduced-motion:reduce){.hline .hrings i{animation:none!important}}
 @media(max-width:700px){.hline{padding:18px 20px!important;min-height:0!important;border-radius:20px!important}.hline .hlx{max-width:74%}.hline .hlx b{font-size:21px!important}
 .hline .hrings{right:-34px!important;width:150px!important;height:150px!important}.hline.hasph .hrings{display:none}.hline .hph{width:62%}}
+.lback.hasside{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:44px;align-items:start}.lback .lbmain{min-width:0}
+.lbside{padding-top:6px}.lbwk,.lbcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.lbwk{font:500 11px var(--sans);color:var(--mut);text-align:center;margin-bottom:5px}
+.lbcal i{position:relative;aspect-ratio:1;border-radius:8px;box-sizing:border-box}.lbcal i.e{visibility:hidden}.lbcal i.m{background:var(--mc)}.lbcal i.w{background:color-mix(in srgb,var(--ink) 8%,var(--card))}.lbcal i.n{border:1.5px dashed color-mix(in srgb,var(--ink) 14%,transparent)}.lbcal i.f{border:1px solid color-mix(in srgb,var(--ink) 7%,transparent)}
+.lbcal b{position:absolute;left:5px;top:3px;font:500 10.5px var(--sans);color:rgba(29,42,35,.55)}.lbcal i.f b{opacity:.5}
+.lbleg{display:flex;flex-wrap:wrap;gap:4px 10px;font:12px var(--sans);color:var(--mut);margin:10px 0 0}.lbleg span{display:inline-flex;align-items:center;gap:5px}.lbleg i{width:9px;height:9px;border-radius:3px;background:var(--mc)}
+.lbbloom{margin-top:20px;font-family:var(--serif);line-height:1.15;color:var(--forest,#1f3a2e)}.lbbloom span{display:inline-block;margin:0 12px 4px 0}.lbcap{font:13px var(--sans);color:var(--mut);margin:4px 0 0}
+@media(max-width:1000px){.lback.hasside{display:block}.lbside{margin-top:22px;max-width:360px}}
 </style>
 </head>
 <body>
@@ -3463,7 +3470,7 @@ document.addEventListener('change',e=>{if(e.target.closest('[data-lvf]'))setTime
 const dpath=k=>`diary/${k}`;
 const PROMPTS=['What do you want to remember about today?','What felt good today, even a little?','What did you let go of today?','Where did you feel most like yourself?','What are you grateful for right now?','What would make tomorrow feel gentle?','What did your body need today?','Who did you feel close to today?'];
 const dayNum=s=>Math.floor(parse(s)/864e5);
-const MOODS=[[1,'Heavy','#8f9fbd'],[2,'Low','#b3c2d3'],[3,'Steady','#ddd3bb'],[4,'Good','#b8d69a'],[5,'Bright','#e3ea6f']];
+const MOODS=[[1,'Heavy','#8f9fbd'],[2,'Low','#b3c2d3'],[3,'Steady','#ddd3bb'],[4,'Good','#b8d69a'],[5,'Bright','#f0cf82']];
 const FEELS=['calm','grateful','hopeful','content','joyful','proud','loved','tired','anxious','sad','frustrated','overwhelmed','lonely','restless'];
 const moodOf=v=>MOODS.find(m=>m[0]===v);
 const dHas=e=>e&&((e.t||'').trim()||e.mood||(e.feel||[]).length||(e.g||'').trim());
@@ -4930,6 +4937,14 @@ function lbPrompt(k,doc,m,picksAll,ts,did,kept,ents,withR){const L=[`This is my 
  if(withR){const R=Object.entries(ents).sort().map(([dd,e])=>{const w=[...(e.feel||[])];const mo=e.mood&&MOODS.find(x=>x[0]===e.mood);if(mo)w.unshift(mo[1].toLowerCase());const bits=[w.length?`felt ${w.join(', ')}`:'',e.t&&e.t.trim()?`wrote "${e.t.trim().replace(/\s+/g,' ').slice(0,500)}"`:'',e.g?`grateful for ${e.g}`:''].filter(Boolean);return bits.length?`${MS[m-1]} ${+dd}: ${bits.join('; ')}`:''}).filter(Boolean);if(R.length)L.push('From my reflections:\n'+R.join('\n'))}
  const hasR=withR&&Object.values(ents).some(e=>(e.t&&e.t.trim())||(e.feel||[]).length||e.mood);
  L.push('',`Write my ${MN[m-1]} as a short story I can keep: two or three gentle paragraphs, in the second person ("you"), warm and plain.${hasR?` Let how I felt be the heart of it. Follow how my feelings moved through the month, in my own words where you can, including the harder days, and how they sat alongside what I did. Notice the moments I chose to write about.`:' Notice threads and small moments.'} Only use what is here, don't invent anything. No lists, no advice, no judging, no numbers or scores. No title.`);return L.join('\n')}
+const FEELLV={calm:3,content:3,steady:3,okay:3,ok:3,grateful:4,hopeful:4,proud:4,loved:4,good:4,tender:3,peaceful:4,joyful:5,bright:5,happy:5,excited:5,tired:2,restless:2,low:2,sad:1,anxious:1,frustrated:1,overwhelmed:1,lonely:1,heavy:1};
+function lbSide(k,y,m,n,ents,fw){const E=ents||{};let any=0;const lv=dd=>{const e=E[dd];if(!e)return 0;if(e.mood)return e.mood;const L=(e.feel||[]).map(w=>FEELLV[String(w).toLowerCase().trim()]).filter(Boolean);if(L.length)return Math.round(L.reduce((a,b)=>a+b,0)/L.length);return (e.t||'').trim()?-1:0};
+ const first=(new Date(y,m-1,1).getDay()+6)%7;let cells='';for(let i=0;i<first;i++)cells+='<i class="e"></i>';
+ for(let d=1;d<=n;d++){const dd=pad(d),v=lv(dd),mo=v>0&&MOODS.find(x=>x[0]===v),fut=`${k}-${dd}`>today;if(v)any++;
+  cells+=`<i class="${mo?'m':v<0?'w':fut?'f':'n'}"${mo?` style="--mc:${mo[2]}" title="${MN[m-1].slice(0,3)} ${d}: ${esc(mo[1])}"`:''}><b>${d}</b></i>`}
+ if(!any)return '';const fw2={};Object.values(E).forEach(e=>(e&&e.feel||[]).forEach(x=>{x=String(x).toLowerCase().trim();if(x)fw2[x]=(fw2[x]||0)+1}));const W=Object.entries(fw2).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=W.length?W[0][1]:1,mn=W.length?W[W.length-1][1]:1,sc=c=>mx===mn?0:(c-mn)/(mx-mn);
+ const bloom=W.length?`<div class="lbbloom">${W.map(([w,c],i)=>`<span style="font-size:${Math.round(17+11*sc(c))}px;opacity:${(.7+.3*sc(c)).toFixed(2)}">${esc(w)}</span>`).join('')}</div><p class="lbcap">Words you came back to</p>`:'';
+ return `<aside class="lbside" aria-label="How ${MN[m-1]} felt"><div class="lbwk" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="lbcal">${cells}</div><p class="lbleg">${MOODS.map(x=>`<span><i style="--mc:${x[2]}"></i>${esc(x[1])}</span>`).join('')}</p>${bloom}</aside>`}
 function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n;d++){const day=doc.days[pad(d)]||{};cols.forEach(c=>(day[c.id]||[]).forEach(it=>{if(it.d&&it.t)lit.push(it.t)}))}
  const lbClean=t=>t.replace(/\[[^\]]*\]|\([^)]*\)/g,' ').replace(/\b\d{1,2}(:\d\d)?\s?(am|pm|a\.m\.|p\.m\.)/gi,' ').replace(/\b\d{1,2}:\d\d\b/g,' ').replace(/\s+([,.])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,·:-]+|[\s,·:-]+$/g,'').trim();
  const seed=+k.replace('-',''),pick=[];const L=[...new Set(lit.map(lbClean).filter(t=>t.length>1))];for(let i=0;i<Math.min(4,L.length);i++)pick.push(L[(seed*7+i*13)%L.length]);if(pick.length<Math.min(4,L.length))L.forEach(t=>pick.length<4&&!pick.includes(t)&&pick.push(t));const picks=[...new Set(pick)];
@@ -4940,18 +4955,18 @@ function lookBack(k,doc,y,m,n,ents){const cols=getCols(),lit=[];for(let d=1;d<=n
  let line=dl?dl[1].t.trim().split(/(?<=[.!?])\s+/)[0]:'';if(line.length>170){line=line.slice(0,170);line=line.slice(0,line.lastIndexOf(' ')).replace(/[\s,;:]+$/,'')+'…'}
  const dot=a=>a.map(t=>`<span class="lbit">${esc(t)}</span>`).join('<i class="lbsep">·</i>');
  const fw={};Object.values(ents).forEach(e=>{const w=[...(e.feel||[])];const mo=e.mood&&MOODS.find(x=>x[0]===e.mood);if(mo)w.push(mo[1].toLowerCase());w.forEach(x=>{x=String(x).toLowerCase().trim();if(x)fw[x]=(fw[x]||0)+1})});const felt=Object.entries(fw).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
- const rows=[felt.length?`<div class="lbr"><dt>Words you came back to</dt><dd>${dot(felt)}</dd></div>`:'',picks.length?`<div class="lbr"><dt>Moments you lit up</dt><dd>${dot(picks)}</dd></div>`:'',
+ const side=lbSide(k,y,m,n,ents,fw),rows=[!side&&felt.length?`<div class="lbr"><dt>Words you came back to</dt><dd>${dot(felt)}</dd></div>`:'',picks.length?`<div class="lbr"><dt>Moments you lit up</dt><dd>${dot(picks)}</dd></div>`:'',
   ts.length?`<div class="lbr"><dt>Where you went</dt><dd>${dot(ts)}</dd></div>`:'',
   did.length?`<div class="lbr"><dt>From your bucket list</dt><dd>${dot(did)}</dd></div>`:'',
   kept.length?`<div class="lbr"><dt>Taken care of</dt><dd>${dot(kept.slice(0,4))}</dd></div>`:''].filter(Boolean);
  const quote=line?`<figure class="lbq"><blockquote>${esc(line)}</blockquote><figcaption>You wrote this on ${MS[m-1]} ${+dl[0]}</figcaption></figure>`:'';
- if(!rows.length&&!quote&&!doc.intent&&!doc.story)return '';
+ if(!rows.length&&!quote&&!doc.intent&&!doc.story&&!side)return '';
  const sOn=mvOn('story'),sv=doc.story&&sOn&&!(S.lbList||{})[k];S.lbData=S.lbData||{};S.lbData[k]=()=>{const all=[...new Set(lit.map(lbClean).filter(t=>t.length>1))].slice(0,60);return lbPrompt(k,doc,m,all,ts,did,kept,ents,S.lbR!==false)};
  const sbody=sv?`<div class="lbstory">${doc.story.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim())}</p>`).join('')}</div>`:'';
  const tools=!sOn?'':S.lbEdit===k?`<div class="lbask"><textarea id="lbst" rows="6" placeholder="Paste the story your AI wrote">${esc(doc.story||'')}</textarea><div class="fpb"><button type="button" class="btn sm pri" data-act="lb-save" data-k="${k}">Keep this story</button><button type="button" class="lnk sm" data-act="lb-edit" data-k="">Not now</button></div></div>`
   :doc.story?`<p class="lbfoot">Written with your AI · <button type="button" class="lnk sm" data-act="lb-edit" data-k="${k}">Edit</button> · <button type="button" class="lnk sm" data-act="lb-copy" data-k="${k}">Write a new one</button> · <button type="button" class="lnk sm" data-act="lb-list" data-k="${k}">${sv?'See the list':'See the story'}</button></p>`
   :`<div class="lbask"><p><b>Read it as a story?</b> Copy your month for your AI, with how you felt in your reflections, then paste the story it writes back here.</p><div class="fpb"><button type="button" class="btn sm pri" data-act="lb-copy" data-k="${k}">Copy for AI</button><button type="button" class="lnk sm" data-act="lb-edit" data-k="${k}">Paste a story</button><label class="lbr2"><input type="checkbox" id="lbr"${S.lbR!==false?' checked':''}> Include what I wrote in Reflections</label></div></div>`;
- return `<section class="lback"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent.replace(/[.\s]+$/,''))}</b>.</p>`:''}${sv?sbody:`${rows.length?`<dl class="lbg">${rows.join('')}</dl>`:''}${quote}`}${valsMonthHTML(doc)}${tools}</section>`}
+ return `<section class="lback${side?' hasside':''}"><button type="button" class="mhide" data-act="mv-hide" data-k="back" aria-label="Hide this" title="Hide this">${I.del}</button><div class="lbmain"><h2>Looking back on ${MN[m-1]}</h2>${doc.intent?`<p class="lbint">You wanted this month to feel <b>${esc(doc.intent.replace(/[.\s]+$/,''))}</b>.</p>`:''}${sv?sbody:`${rows.length?`<dl class="lbg">${rows.join('')}</dl>`:''}${quote}`}${valsMonthHTML(doc)}${tools}</div>${side}</section>`}
 document.addEventListener('change',e=>{if(e.target.id==='lbr')S.lbR=e.target.checked});
 document.addEventListener('submit',e=>{if(e.target.id!=='vaddf')return;e.preventDefault();const n=($('#vaddi').value||'').trim();if(!n)return;const st=cache['planner/settings'],L=st.vals||(st.vals=[]),ex=vals().find(v=>v.n.toLowerCase()===n.toLowerCase());let id=ex&&ex.id;if(!ex){id='v'+uid();L.push({id,n,c:VALX[L.length%VALX.length]});save('planner/settings')}S.valAdd=false;const c=curList();if(c&&c.it){const a=(c.it.vals||[]).filter(z=>z!==id);a.push(id);if(a.length>2)a.shift();c.it.vals=a;save(lpath(c.key))}render()});
 document.addEventListener('change',e=>{if(e.target.id!=='mintent')return;const p=mpath(e.target.dataset.k);if(!cache[p])return;cache[p].intent=e.target.value.trim();save(p);toast(cache[p].intent?'Intention kept for this month':'Intention cleared')});
