@@ -2122,6 +2122,12 @@ html[data-palette=night] .dtrip .dth small,html[data-palette=night] .dtrip .dth 
 @media(min-width:701px) and (hover:hover){.tabs{overflow:visible!important}}
 @media(min-width:1100px){body{zoom:1.1}}
 .aland svg{display:block;width:100%;height:100%}.aphoto.aland svg{animation:aphin 1.6s ease both}
+.seg button{position:relative}
+.seg button+button::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:color-mix(in srgb,currentColor 28%,transparent)}
+.seg button[aria-pressed=true]::before,.seg button[aria-pressed=true]+button::before{display:none}
+.seg button:not([aria-pressed=true]):hover{background:color-mix(in srgb,currentColor 10%,transparent);color:var(--ink)}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg button:not([aria-pressed=true]):hover{color:var(--bink)!important;background:rgba(255,255,255,.1)}
+html[data-palette=night] .seg button:not([aria-pressed=true]):hover{color:var(--bink)}
 </style>
 </head>
 <body>
