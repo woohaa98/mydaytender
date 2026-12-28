@@ -2024,6 +2024,22 @@ h2{font-weight:400}
 .grbad{display:flex;align-items:center;justify-content:center;height:100%;font-size:12px;color:var(--mut);text-align:center;padding:6px}
 .mlaqr{display:flex;gap:8px;align-items:stretch}.mlaqr input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px;font-size:16px;background:var(--card,#fff)}.mlaqr .btn{min-height:46px;border-radius:12px;padding:0 18px}
 .shelp{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 6px}.shelp a{color:var(--forest,var(--ink));font-size:15px;text-underline-offset:3px}
+.hline{position:relative;overflow:hidden;display:flex!important;align-items:center;padding:26px 30px!important;min-height:150px!important;border-radius:24px!important;background:#2a4a3a!important}
+.hline.hasph{background:#22402f!important}
+.hline .hlx{position:relative;z-index:2;max-width:62%}
+.hline .hlx small{color:rgba(244,242,236,.74)!important;letter-spacing:.02em}
+.hline .hlx b{font-size:clamp(22px,2.3vw,30px)!important;margin:6px 0 10px!important;line-height:1.25!important}
+.hline .hlx em{display:inline-flex!important;align-items:center;gap:8px;color:rgba(244,242,236,.86)!important}.hline .hlx em i{width:7px;height:7px;border-radius:50%;background:#e9efe5;opacity:.8}
+.hline .hph{position:absolute;right:0;top:0;bottom:0;width:52%;background-position:center;background-size:cover;z-index:0}
+.hline .hph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#22402f 0%,rgba(34,64,47,.78) 32%,rgba(34,64,47,.22) 100%)}
+.hline .hrings{right:64px!important;width:148px!important;height:148px!important;top:50%!important;transform:translateY(-50%)!important;z-index:1}
+.hline.hasph .hrings{width:120px!important;height:120px!important;right:52px!important}
+.hline .hrings i{border-color:rgba(244,242,236,.2)!important;animation:hbr 8s ease-in-out infinite!important}
+.hline .hrings i:nth-child(2){border-color:rgba(244,242,236,.26)!important}
+.hline .hrings i:nth-child(3){background:radial-gradient(circle,rgba(233,239,229,.42),rgba(233,239,229,.06) 70%)!important}
+@media(prefers-reduced-motion:reduce){.hline .hrings i{animation:none!important}}
+@media(max-width:700px){.hline{padding:18px 20px!important;min-height:0!important;border-radius:20px!important}.hline .hlx{max-width:74%}.hline .hlx b{font-size:21px!important}
+.hline .hrings{right:-34px!important;width:150px!important;height:150px!important}.hline.hasph .hrings{display:none}.hline .hph{width:62%}}
 </style>
 </head>
 <body>
@@ -2379,6 +2395,8 @@ function tdetPanel(t){const k=(S.tdet||{})[t.id];if(!k)return '';const id=esc(t.
  const f=(t.flights||{})[k]||{},tk=k==='go'?'startTime':'endTime';
  return `<section class="tdet" aria-label="${k==='go'?'Leaving':'Coming home'} flight"><div class="tdh"><h3>${k==='go'?'Leaving':'Coming home'} flight</h3><button class="lnk" data-act="tdet" data-k="${k}" data-trip="${id}">Done</button></div>
 ${fpasteHTML(t,k)}<div class="flgrid">${FLK.slice(0,4).map(([key,lab,ph,ty])=>`<label class="fld"><span>${lab}</span><input data-fl="${k}" data-k="${key}" data-trip="${id}" value="${esc(f[key]||'')}" placeholder="${esc(ph)}"${key==='from'||key==='to'?' style="text-transform:none"':''}></label>`).join('')}<label class="fld"><span>Takes off</span><input type="time" data-f="${tk}" data-trip="${id}" value="${esc(t[tk]||'')}"></label>${FLK.slice(4).map(([key,lab,ph,ty])=>`<label class="fld${key==='note'?' wide':''}"><span>${lab}</span><input${ty?` type="${ty}"`:''} data-fl="${k}" data-k="${key}" data-trip="${id}" value="${esc(f[key]||'')}" placeholder="${esc(ph)}"></label>`).join('')}</div></section>`}
+function hlinePhoto(){const P=gPhotos();if(!P.length)return '';const n=Math.floor(Date.parse(today+'T12:00:00')/864e5),x=P[n%P.length];return imgSrc(x.img.p)||''}
+function hlineHTML(g,cls){const ph=hlinePhoto();return `<button type="button" class="hline${cls?' '+cls:''}${ph?' hasph':''}" data-act="h-breathe" aria-label="Take a breath">${ph?`<span class="hph" aria-hidden="true" style="background-image:url('${esc(ph)}')"></span>`:''}<span class="hlx"><small>${g.by?esc(g.by):'A line for today'}</small><b>${esc(g.t)}</b><em><i aria-hidden="true"></i>Tap to take a breath</em></span><span class="hrings" aria-hidden="true"><i></i><i></i><i></i></span></button>`}
 const readFlights=(()=>{// Flight confirmation reader. Pure function: text, today(YYYY-MM-DD) -> {segs,legs,conf,seats}
 const AIRL={AS:'Alaska',AA:'American',DL:'Delta',UA:'United',WN:'Southwest',B6:'JetBlue',HA:'Hawaiian',F9:'Frontier',NK:'Spirit',G4:'Allegiant',SY:'Sun Country',AC:'Air Canada',WS:'WestJet',KE:'Korean Air',OZ:'Asiana',JL:'Japan Airlines',NH:'ANA',CX:'Cathay Pacific',SQ:'Singapore Airlines',BR:'EVA Air',CI:'China Airlines',TG:'Thai Airways',VN:'Vietnam Airlines',PR:'Philippine Airlines',QF:'Qantas',NZ:'Air New Zealand',BA:'British Airways',VS:'Virgin Atlantic',AF:'Air France',KL:'KLM',LH:'Lufthansa',LX:'SWISS',OS:'Austrian',SK:'SAS',AY:'Finnair',IB:'Iberia',TP:'TAP Air Portugal',EI:'Aer Lingus',AZ:'ITA Airways',TK:'Turkish Airlines',EK:'Emirates',QR:'Qatar Airways',EY:'Etihad',AM:'Aeromexico',CM:'Copa',AV:'Avianca',LA:'LATAM','7C':'Jeju Air',LJ:'Jin Air',TW:"T'way",ZE:'Eastar Jet',MM:'Peach',GK:'Jetstar Japan',JQ:'Jetstar',ZG:'ZIPAIR',HX:'Hong Kong Airlines',MU:'China Eastern',CA:'Air China',CZ:'China Southern',FR:'Ryanair',U2:'easyJet',W6:'Wizz Air',VX:'Virgin America',QX:'Horizon',OO:'SkyWest',YX:'Republic',MQ:'Envoy',G7:'GoJet',PD:'Porter',FI:'Icelandair',ET:'Ethiopian',MS:'EgyptAir',SA:'South African',AI:'Air India',MH:'Malaysia Airlines',GA:'Garuda',BI:'Royal Brunei',KA:'Cathay Dragon',UO:'HK Express',BX:'Air Busan',RS:'Air Seoul'};
 const NAME2={};for(const[k,v]of Object.entries(AIRL))NAME2[v.toLowerCase()]=k;Object.assign(NAME2,{'alaska airlines':'AS','american airlines':'AA','delta air lines':'DL','united airlines':'UA','southwest airlines':'WN','hawaiian airlines':'HA','korean air lines':'KE','asiana airlines':'OZ','all nippon airways':'NH','air canada':'AC','eva airways':'BR'});
@@ -2715,7 +2733,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
  $('#hero').innerHTML=`<div class="hero dhero"><div><p class="sub dsub">${sub}</p><div class="mtitle"><h1>${WD[x.getDay()]}, ${MS[x.getMonth()]} ${x.getDate()}${x.getFullYear()!==+today.slice(0,4)?` <span class="myr">${x.getFullYear()}</span>`:''}</h1>${dayWx(D)}<span class="mstep"><button class="nb" data-act="d-prev" aria-label="Previous day">‹</button><button class="nb" data-act="d-next" aria-label="Next day">›</button></span>${D!==today?'<button class="nb mback" data-act="d-today">Back to today</button>':''}</div></div>
 <div class="dhwk">${weekHTML(D)}</div><div class="hctl"><div class="mnav"><span class="seg" role="group" aria-label="How to see your days"><button type="button" data-act="mview" data-v="day" aria-pressed="true">Day</button><button type="button" data-act="mview" data-v="grid" aria-pressed="false">Calendar</button><button type="button" data-act="mview" data-v="refl" aria-pressed="false">Reflections</button></span></div></div></div>`;
  const isT=D===today,ev=new Date().getHours()>=18,g=isT?groundLine():null;S.hRefs=hRefs(D);
- const line=isT?`<button type="button" class="hline dline" data-act="h-breathe" aria-label="Take a breath"><span class="hlx"><small>${g.by?esc(g.by):'A line for today'}</small><b>${esc(g.t)}</b><em>Tap to take a breath</em></span><span class="hrings" aria-hidden="true"><i></i><i></i><i></i></span></button>`:'';
+ const line=isT?hlineHTML(g,'dline'):'';
  const ks=isT?keepStrip():'';
  if(!cache[SHLP()]&&!S.shL){S.shL=1;load(SHLP(),{items:[]}).then(()=>S.view==='month'&&render())}
  $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}${dayMealHTML(D)}${D<=today?shDayNote(D):''}<div class="dday"><div class="ledger one" style="--cols:repeat(${cols.length},minmax(0,1fr))">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${ks?`<div class="dkeep">${ks}</div>`:''}${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
@@ -3562,7 +3580,7 @@ function hTxt(x){const o=lsplit(x.t);return (o.text||'').trim()||(o.links[0]&&o.
 function hIts(L,tap){return `<p class="hits">${L.map(x=>{const r=tap?S.hRefs.findIndex(q=>q.it===x):-1;const inner=x.d?`<span class="hlt">${esc(hTxt(x))}</span>`:esc(hTxt(x));return r>=0?`<button type="button" class="hit${x.d?' on':''}" data-act="h-tog" data-i="${r}" aria-pressed="${!!x.d}" title="${x.d?'Tap to un-highlight':'Tap to highlight as done'}">${inner}</button>`:inner}).join('<span class="sep" aria-hidden="true">·</span>')}</p>`}
 function homeHTML(){if(S.month!==today.slice(0,7))return '';if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ev=new Date().getHours()>=18,g=groundLine(),t=tripNow();S.hRefs=hRefs(today);const its=S.hRefs.map(r=>r.it);
- const line=`<button type="button" class="hline" data-act="h-breathe" aria-label="Take a breath"><span class="hlx"><small>${g.by?esc(g.by):'A line for today'}</small><b>${esc(g.t)}</b><em>Tap to take a breath</em></span><span class="hrings" aria-hidden="true"><i></i><i></i><i></i></span></button>`;
+ const line=hlineHTML(g,'');
  const trip=t?`<button type="button" class="htrip" data-act="h-trip"><small>Happening now</small><b>${esc(t.name||'Your trip')}, day ${tripDayN(t)}</b><span>See today's plan ›</span></button>`:'';
  let cards;
  if(ev){const lit=its.filter(x=>x.d),tom=rDayItems(addDays(today,1)).slice(0,6);
