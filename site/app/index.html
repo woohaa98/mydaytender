@@ -1543,11 +1543,11 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .lbq{grid-column:1/-1}.lbq p{font:italic 400 19px/1.5 var(--serif)}
 .mlsum.quiet{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;justify-content:flex-end;min-height:0}
 /* mono with a breath of forest */
-html:not([data-palette=night]) .hero h1,html:not([data-palette=night]) .hero h1 .h1in,html:not([data-palette=night]) .shitem h1{color:var(--forest)!important}
-html:not([data-palette=night]) .tabs a[aria-current=page]{color:var(--forest)!important;border-bottom-color:var(--forest)!important}
+html[data-palette=quiet] .hero h1,html[data-palette=quiet] .hero h1 .h1in,html:not([data-palette=night]) .shitem h1{color:var(--forest)!important}
+html[data-palette=quiet] .tabs a[aria-current=page]{color:var(--forest)!important;border-bottom-color:var(--forest)!important}
 html:not([data-palette=night]) .bnav a[aria-current=page],html:not([data-palette=night]) .bnav [aria-current=page]{color:var(--forest)!important}
 :root{--forest:#1f3a2e}[data-palette=night]{--forest:var(--acc)}
-.morelist .mic{background:color-mix(in srgb,var(--forest) 12%,var(--card))!important;color:var(--forest)!important}html:not([data-palette=night]) .morelist .mic{background:#e3ebe2!important}.hero h1 svg,.hero .hpi{color:var(--forest)}
+.morelist .mic{background:color-mix(in srgb,var(--forest) 12%,var(--card))!important;color:var(--forest)!important}html:not([data-palette=night]) .morelist .mic{background:#e3ebe2!important}html[data-palette=quiet] .hero h1 svg,html[data-palette=quiet] .hero .hpi{color:var(--forest)}
 html:not([data-palette=night]) .btn:not(.pri):not(.ghost){border-color:color-mix(in srgb,var(--forest) 38%,transparent);color:var(--forest)}
 html:not([data-palette=night]) .lnk{color:var(--forest)}
 .tknew2{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--csh);margin:6px 0 20px;display:flex;flex-direction:column;gap:14px}
@@ -2064,6 +2064,23 @@ h2{font-weight:400}
 .spb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
 #shad .shcv.shmi{width:44px;height:64px;border-radius:7px;margin-bottom:10px}.sao{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.sao button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font:500 16px var(--sans);color:var(--ink);cursor:pointer}.sao button small{display:block;font:400 13px var(--sans);color:var(--mut);margin-top:2px}.sao button:hover{border-color:var(--forest,#1f3a2e)}
 #shpd input[type=date],#shpd input[type=time]{height:46px!important;min-height:0!important;padding:8px 12px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important;width:100%;box-sizing:border-box}
+html:not([data-palette=quiet]):not([data-palette=night]){--forest:var(--pri,var(--acc))}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .btn:not(.pri),html:not([data-palette=quiet]):not([data-palette=night]) .hero .lnk{color:var(--bink)!important;border-color:color-mix(in srgb,var(--bink) 40%,transparent)!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .sub,html:not([data-palette=quiet]):not([data-palette=night]) .hero .greet,html:not([data-palette=quiet]):not([data-palette=night]) .hero .dsub{color:var(--bsoft)!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .dwk,html:not([data-palette=quiet]):not([data-palette=night]) .hero .dwk button,html:not([data-palette=quiet]):not([data-palette=night]) .hero .dwk span,html:not([data-palette=quiet]):not([data-palette=night]) .hero .dwk b,html:not([data-palette=quiet]):not([data-palette=night]) .hero .dwk small{color:var(--bink)!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg{background:rgba(255,255,255,.13)!important;box-shadow:none!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg button{color:var(--bsoft)!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg button[aria-pressed=true],html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg button[aria-selected=true],html:not([data-palette=quiet]):not([data-palette=night]) .hero .seg button.on{color:var(--pri)!important}
+html:not([data-palette=quiet]):not([data-palette=night]) .hero .btn.ghost{background:transparent!important}
+/* day sections: a quiet tint each */
+.dmeal{background:color-mix(in srgb,#d29d58 11%,var(--card))!important;border-color:color-mix(in srgb,#d29d58 22%,transparent)!important}
+.dmeal .dmic{background:color-mix(in srgb,#d29d58 20%,var(--card))!important;color:#8a5f2a}
+.dtrip{background:color-mix(in srgb,#7a95b2 11%,var(--card))!important}
+.rnow{background:linear-gradient(180deg,color-mix(in srgb,#968fb9 14%,var(--card)),color-mix(in srgb,#968fb9 5%,var(--card)))!important;border-color:color-mix(in srgb,#968fb9 22%,transparent)!important}
+html[data-palette=night] .dmeal .dmic{color:#e2b77a}
+.dtrip .dth{background:color-mix(in srgb,#7a95b2 16%,var(--card))!important;color:var(--ink)!important}
+.dtrip .dth small{color:#4f6a86!important;opacity:1!important}.dtrip .dth svg{color:#4f6a86}
+html[data-palette=night] .dtrip .dth small,html[data-palette=night] .dtrip .dth svg{color:#a9c0d8!important}
 </style>
 </head>
 <body>
