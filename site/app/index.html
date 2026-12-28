@@ -2387,7 +2387,7 @@ const STOP=new Set('THE AND FOR YOU ARE NOT BUT ALL ANY CAN HAS HAD HER WAS ONE 
 const SEATRE=/(?:\bseats?|좌석)\s*(?:number|no\.?|assignment)?\s*:?\s*((?:\d{1,2}[A-K](?![A-Za-z])(?:\s*(?:,|and|\/|&)\s*)?)+)/gi;
 const pad=n=>String(n).padStart(2,'0');
 function readFlights(raw,today){
- const text=String(raw||'').replace(/\r/g,'').replace(/[   ]/g,' ').replace(/[–—]/g,'-').replace(/(\d)(?=(?:Operated|Flight|Departs?|Arrives?|Terminal|Gate|Seat|Economy|Business|First|Class|Nonstop|Duration)\b)/gi,'$1 ').replace(/\b(20\d\d)(\d{1,2}:\d{2})/g,'$1 $2').replace(/(\d{1,2}:\d{2})(?=[A-Za-z가-힣])/g,'$1 ');
+ const text=String(raw||'').replace(/\r/g,'').replace(/[   ]/g,' ').replace(/[–—]/g,'-').replace(/(\d)(?=(?:Operated|Flight|Departs?|Arrives?|Terminal|Gate|Seat|Economy|Business|First|Class|Nonstop|Duration)\b)/gi,'$1 ').replace(/\b(20\d\d)(\d{1,2}:\d{2})/g,'$1 $2').replace(/(\d{1,2}:\d{2})(?=[A-Za-z가-힣])/g,'$1 ').replace(/([a-z])([A-Z]{3})(?![A-Za-z])/g,'$1 $2');
  const ty=+today.slice(0,4);
  // flight numbers: codes like KE 20 / KE020, or airline names like "Alaska Airlines Flight 843"
  const hits=[];let m;
