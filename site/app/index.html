@@ -2055,6 +2055,15 @@ h2{font-weight:400}
 .shitem>*{max-width:none!important;grid-column:2}.shitem>.shback{grid-column:1/-1}.shitem>.shhd{display:contents}
 .shitem .shcvw{grid-column:1;grid-row:2/span 30;position:sticky;top:90px;align-self:start;max-width:280px;width:100%}.shitem .shhd>div:not(.shcvw){grid-column:2;grid-row:2;margin:6px 0 18px}
 .shitem .shhd h1{font-size:44px;line-height:1.08}.shitem .shcv.hero{width:200px;height:296px;border-radius:14px;box-shadow:0 18px 36px -22px rgba(20,40,30,.45)}.shitem .shcv.hero.sq{height:200px}.shitem .shcv.hero b{font-size:20px}.shitem .shrows,.shitem .shst{max-width:880px!important}.shitem textarea{max-width:880px}}
+.shcw{display:flex;flex-direction:column}.shcw .shcard{border-bottom-left-radius:0;border-bottom-right-radius:0}.shpa{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 12px;background:var(--card);border-radius:0 0 16px 16px;margin-top:-2px}
+.shpl{border:1.5px solid var(--line);background:none;border-radius:99px;padding:6px 13px;font:500 13.5px var(--sans);color:var(--ink);cursor:pointer;min-height:36px}.shpl.on{background:color-mix(in srgb,var(--forest,#1f3a2e) 10%,var(--card));border-color:transparent;color:var(--forest,#1f3a2e)}
+.shcv.shmi{width:18px;height:26px;border-radius:3px;flex:none;margin-right:2px;align-self:center}.shcv.shmi.sq{height:18px}.shcv.shmi b{display:none}
+#shpd,#shad{max-width:460px}.spw{position:relative;padding:4px 2px}.spw h3{font:400 22px/1.25 var(--serif);margin:0 36px 4px 0}.spw .mut{margin:0 0 14px}.spx{position:absolute;right:-4px;top:-4px}
+.spc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.spc button{border:1.5px solid var(--line);background:none;border-radius:99px;padding:8px 14px;font:500 14.5px var(--sans);cursor:pointer;min-height:40px;color:var(--ink)}.spc button[aria-pressed=true]{border-color:var(--forest,#1f3a2e);background:color-mix(in srgb,var(--forest,#1f3a2e) 10%,var(--card))}
+.spw .fld{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}.spw .fld>span{font:600 13.5px var(--sans)}.spw input{font-size:16px;height:46px;min-height:46px;box-sizing:border-box}
+.spb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+#shad .shcv.shmi{width:44px;height:64px;border-radius:7px;margin-bottom:10px}.sao{display:flex;flex-direction:column;gap:8px;margin:0 0 10px}.sao button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:11px 14px;font:500 16px var(--sans);color:var(--ink);cursor:pointer}.sao button small{display:block;font:400 13px var(--sans);color:var(--mut);margin-top:2px}.sao button:hover{border-color:var(--forest,#1f3a2e)}
+#shpd input[type=date],#shpd input[type=time]{height:46px!important;min-height:0!important;padding:8px 12px!important;border:1px solid var(--line)!important;border-radius:12px!important;background:#fff!important;width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -2690,7 +2699,7 @@ function tSplit(t){const m=String(t||'').match(/^\s*((?:[01]?\d|2[0-3]):[0-5]\d\
 function itemHTML(it,scope,rec){
  const n=scope==='n',drag=!n&&!rec,ts=scope==='m'?tSplit(it.t):null;
  return `<li class="it${it.d?' done':''}${it.r?' rel':''}${rec?' rec':''}${n&&it.pin?' pinned':''}" data-id="${esc(it.id)}"${rec?` data-rid="${esc(it.id)}"`:''}${drag?' draggable="true"':''}>
-<div class="row">${drag?`<span class="grip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:''}<button class="txt" data-act="toggle" aria-pressed="${!!it.d}" title="${it.r?'Tap to bring back':'Tap to highlight as done'}">${scope==='t'&&(it.tm||it.meal)?`<span class="timeta">${it.tm?`<b>${esc(tm12(it.tm))}</b>`:''}${it.meal?`<i>${MEALN[it.meal]}</i>`:''}</span>`:''}<span class="ck" aria-hidden="true"></span><span class="hl">${ltxt(ts?ts.t:it.t)}</span>${ts?`<span class="itm">${esc(ts.tm)}</span>`:''}${scope==='t'&&it.note?`<small class="tinote">${esc(it.note)}</small>`:''}${it.pj?'<small class="pjt">project</small>':''}${vdot(it)}${rec?`<span class="rep" title="Repeats weekly">${I.rep}</span>`:''}${it.r?'<span class="sr"> (let go)</span>':''}${n?`<small class="stamp">${esc(stamp(it.at))}</small>`:''}</button>${llinks(it.t)}${scope==='t'&&!rec?`<button class="tied" data-act="ti-ed" aria-label="Edit ${esc(it.t.slice(0,40))}">${I.edit}</button>`:''}<button class="more" data-act="more" aria-expanded="false" aria-label="More for ${esc(it.t.slice(0,40))}">${I.more}</button></div>
+<div class="row">${drag?`<span class="grip" title="Drag to reorder" aria-hidden="true">${I.grip}</span>`:''}<button class="txt" data-act="toggle" aria-pressed="${!!it.d}" title="${it.r?'Tap to bring back':'Tap to highlight as done'}">${scope==='t'&&(it.tm||it.meal)?`<span class="timeta">${it.tm?`<b>${esc(tm12(it.tm))}</b>`:''}${it.meal?`<i>${MEALN[it.meal]}</i>`:''}</span>`:''}<span class="ck" aria-hidden="true"></span>${it.sh?shMini(it.sh):''}<span class="hl">${ltxt(ts?ts.t:it.t)}</span>${ts?`<span class="itm">${esc(ts.tm)}</span>`:''}${scope==='t'&&it.note?`<small class="tinote">${esc(it.note)}</small>`:''}${it.pj?'<small class="pjt">project</small>':''}${vdot(it)}${rec?`<span class="rep" title="Repeats weekly">${I.rep}</span>`:''}${it.r?'<span class="sr"> (let go)</span>':''}${n?`<small class="stamp">${esc(stamp(it.at))}</small>`:''}</button>${llinks(it.t)}${scope==='t'&&!rec?`<button class="tied" data-act="ti-ed" aria-label="Edit ${esc(it.t.slice(0,40))}">${I.edit}</button>`:''}<button class="more" data-act="more" aria-expanded="false" aria-label="More for ${esc(it.t.slice(0,40))}">${I.more}</button></div>
 <div class="acts">${actsHTML(scope,it,rec)}</div></li>`;
 }
 const recRules=()=>(cache['planner/settings'].rec||(cache['planner/settings'].rec=[]));
@@ -3865,11 +3874,46 @@ const SHFEEL=['tender','comforting','haunting','made me laugh','changed me','fel
 function shNorm(x){if(!SHK[x.kind])x.kind=SHOLD[x.kind]||'other';if(!x.st)x.st=x.d?'kept':'want';x.d=x.st==='kept';if(!Array.isArray(x.feel))x.feel=[];return x}
 function shItems(){const C=cache[SHLP()];return ((C&&C.items)||[]).map(shNorm)}
 const shGrp=k=>k==='book'?'book':k==='film'||k==='show'?'film':k==='music'||k==='podcast'?'music':k==='person'?'person':'other';
+const shPV=x=>({book:'Read',film:'Watch',music:'Listen'}[shGrp(x.kind)]||'Enjoy');
+const shLong=x=>x.kind!=='film'&&x.kind!=='person'&&x.kind!=='other';
+const shPlanTxt=pl=>pl&&pl.date?`${WDS[parse(pl.date).getDay()]}, ${MS[parse(pl.date).getMonth()]} ${parse(pl.date).getDate()}${pl.tm?' · '+tm12(pl.tm):''}`:'';
+async function shPlanClear(x){const pl=x.plan;if(!pl)return;const mp=mpath(pl.date.slice(0,7));if(!cache[mp])await load(mp,{days:{}});const day=(cache[mp].days||{})[pl.date.slice(8)];if(day)Object.values(day).forEach(A=>{if(Array.isArray(A)){const i=A.findIndex(z=>z.id===pl.iid||z.sh===x.id&&!z.d);if(i>=0)A.splice(i,1)}});save(mp);delete x.plan}
+async function shPlanPut(x,date,tm,col){await shPlanClear(x);const mp=mpath(date.slice(0,7));if(!cache[mp])await load(mp,{days:{}});const D=cache[mp],dd=date.slice(8),day=D.days[dd]||(D.days[dd]={}),cols=getCols().map(c=>c.id),c=cols.includes(col)?col:(cols.includes('er')?'er':cols[cols.length-1]);
+ const it={id:uid(),t:`${shPV(x)}: ${x.t}${tm?' '+tm12(tm):''}`,sh:x.id};(day[c]||(day[c]=[])).push(it);save(mp);x.plan={date,tm:tm||'',col:c,iid:it.id};save(SHLP())}
+function shMini(id){const C=cache[SHLP()];if(!C){if(!S.shLoading){S.shLoading=1;load(SHLP(),{items:[]}).then(()=>render())}return ''}const x=(C.items||[]).find(y=>y.id===id);return x?shCover(x,'shmi'):''}
+function shPlanOpen(x){S.shp={id:x.id,date:(x.plan&&x.plan.date)||today,tm:(x.plan&&x.plan.tm)||'',col:(x.plan&&x.plan.col)||(getCols().some(c=>c.id==='er')?'er':getCols().slice(-1)[0].id)};let d=$('#shpd');if(!d){d=document.createElement('dialog');d.id='shpd';d.className='sheet';document.body.appendChild(d);
+  d.addEventListener('click',async e=>{const b=e.target.closest('[data-sp]');if(e.target===d){d.close();return}if(!b)return;const P=S.shp,x2=shItems().find(y=>y.id===P.id);if(!x2)return;const k=b.dataset.sp;
+   if(k==='tonight'){P.date=today;shPlanDraw()}
+   else if(k==='weekend'){const t=parse(today),n=(6-t.getDay()+7)%7;P.date=n?addDays(today,n):today;shPlanDraw()}
+   else if(k==='col'){P.col=b.dataset.v;shPlanDraw()}
+   else if(k==='go'){P.date=$('#spd').value||P.date;P.tm=$('#spt').value||'';await shPlanPut(x2,P.date,P.tm,P.col);d.close();render();toast(`Planned for ${shPlanTxt(x2.plan)}`)}
+   else if(k==='clear'){await shPlanClear(x2);save(SHLP());d.close();render();toast('Plan removed')}
+   else if(k==='x')d.close()});
+  d.addEventListener('change',e=>{if(e.target.id==='spd')S.shp.date=e.target.value;if(e.target.id==='spt')S.shp.tm=e.target.value})}
+ shPlanDraw();d.showModal()}
+function shPlanDraw(){const P=S.shp,x=shItems().find(y=>y.id===P.id);if(!x)return;const v=shPV(x).toLowerCase(),sat=(()=>{const t=parse(today),n=(6-t.getDay()+7)%7;return n?addDays(today,n):today})();
+ $('#shpd').innerHTML=`<div class="spw"><button type="button" class="ic spx" data-sp="x" aria-label="Close">${I.del}</button><h3>When will you ${esc(v)} ${esc(x.t)}?</h3><p class="mut">It will show on that day.</p>
+<div class="spc"><button type="button" data-sp="tonight" aria-pressed="${P.date===today}">${new Date().getHours()<17?'Today':'Tonight'}</button><button type="button" data-sp="weekend" aria-pressed="${P.date===sat&&P.date!==today}">This weekend</button></div>
+<label class="fld"><span>Day</span><input type="date" id="spd" value="${esc(P.date)}" min="${today}"></label>
+<label class="fld"><span>Time <small class="mut">(optional)</small></span><input type="time" id="spt" value="${esc(P.tm)}"></label>
+<p class="fld"><span>On your day, under</span></p><div class="spc">${getCols().map(c=>`<button type="button" data-sp="col" data-v="${esc(c.id)}" aria-pressed="${P.col===c.id}">${esc(colShort(c.id))}</button>`).join('')}</div>
+<div class="spb"><button type="button" class="btn pri" data-sp="go">Plan it</button><button type="button" class="btn" data-sp="x">Not now</button>${x.plan?'<button type="button" class="lnk" data-sp="clear">Remove the plan</button>':''}</div></div>`}
+function shAsk(id,date){const x=shItems().find(y=>y.id===id);if(!x||x.st==='kept')return;S.sha={id,date,step:shLong(x)&&x.kind!=='film'?'go':'how'};let d=$('#shad');if(!d){d=document.createElement('dialog');d.id='shad';d.className='sheet';document.body.appendChild(d);
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-sa]');if(e.target===d){d.close();return}if(!b)return;const A=S.sha,C=cache[SHLP()],x2=C&&C.items.find(y=>y.id===A.id);if(!x2){d.close();return}shNorm(x2);const k=b.dataset.sa;
+   if(k==='still'){x2.st='now';x2.d=false;if(!x2.from)x2.from=A.date;delete x2.plan;save(SHLP());d.close();toast(`${x2.t} is with you now.`);render()}
+   else if(k==='fin'){A.step='how';shAskDraw()}
+   else if(k==='keep'||k==='close'){x2.st='kept';x2.d=true;if(k==='close')x2.close=true;x2.date=A.date.slice(0,7);x2.doneOn=A.date;delete x2.plan;save(SHLP());d.close();render();toast(k==='close'?'Kept close.':'Kept.',{label:'Add your words',fn:()=>{S.sh.open=x2.id;location.hash='#media';render()}})}
+   else if(k==='go'){const i=C.items.indexOf(x2);C.items.splice(i,1);save(SHLP());d.close();render();toast('Let go.',{label:'Undo',fn:()=>{C.items.splice(i,0,x2);save(SHLP());render()}})}
+   else d.close()})}
+ shAskDraw();d.showModal()}
+function shAskDraw(){const A=S.sha,x=shItems().find(y=>y.id===A.id);if(!x)return;
+ $('#shad').innerHTML=`<div class="spw">${shCover(x,'shmi')}<h3>${A.step==='go'?`Still going, or finished?`:'How did it sit with you?'}</h3><p class="mut">${esc(x.t)}</p><div class="sao">${A.step==='go'?`<button type="button" data-sa="still">Still going<small>Keeps it in Now on your Shelf</small></button><button type="button" data-sa="fin">Finished<small>Choose where it goes</small></button>`:`<button type="button" data-sa="keep">Keep<small>Moves to Kept with today's date</small></button><button type="button" data-sa="close">\u2661 Keep close<small>Moves to Kept close</small></button><button type="button" data-sa="go">Let it go<small>Takes it off your Shelf</small></button>`}</div><button type="button" class="lnk" data-sa="later">Decide later</button></div>`}
 const SHVERB={book:'Reading',film:'Watching',music:'Listening',other:'Also with me'};
 const shTint=t=>{const P=[['#7a5a3a','#c79a63'],['#27445f','#6f93ad'],['#3c3b5e','#9a8fc2'],['#2f5d50','#8cc3a7'],['#5a3550','#c48fb2'],['#b06a4f','#e7b48e'],['#6b5b2e','#d2bf7a'],['#3f4f39','#a7b98e']];let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return P[h%P.length]};
 function shCover(x,cls){const sq=shGrp(x.kind)==='music'||x.kind==='person';const[a,b]=shTint(x.t);
  return `<span class="shcv ${cls||''}${sq?' sq':''}${x.kind==='person'?' pp':''}" style="--a:${a};--b:${b}" aria-hidden="true">${(()=>{const u=x.pic?imgSrc(x.pic):x.img||(!x.nosug&&x.sug&&x.sug.img)||'';if(!u&&!x.nosug&&x.kind!=='person')shQueue(x);return u?`<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''})()}<b>${esc(x.t)}</b></span>`}
 function shMeta(x){const s=[SHK[x.kind]];if(x.year)s.push(x.year);if(x.st==='now'){if(x.from)s.push('started '+MS[parse(x.from).getMonth()]+' '+parse(x.from).getDate());if(x.prog)s.push(x.prog)}else if(x.st==='kept'&&x.date)s.push(shDateTxt(x.date));if(x.with)s.push('with '+x.with);return s.join(' · ')}
+function shWant(x){return `<div class="shcw">${shCard(x)}<div class="shpa">${x.plan&&x.plan.date?`<button type="button" class="shpl on" data-act="sh-plan" data-id="${esc(x.id)}">Planned · ${esc(shPlanTxt(x.plan))}</button>`:`<button type="button" class="shpl" data-act="sh-plan" data-id="${esc(x.id)}">Plan a day</button>`}${shLong(x)?`<button type="button" class="shpl" data-act="sh-start" data-id="${esc(x.id)}">Started</button>`:''}</div></div>`}
 function shCard(x){return `<button type="button" class="shcard" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x)}<span class="shct"><span class="shtt"><b>${esc(x.t)}</b>${x.close?`<i class="shheart" aria-label="Kept close">${I.heart||'♥'}</i>`:''}</span>${x.by?`<span class="shby">${esc(x.by)}</span>`:''}<small>${esc(shMeta(x))}</small>${x.feel.length?`<span class="shfeels">${x.feel.slice(0,3).map(f=>`<i>${esc(f)}</i>`).join('')}</span>`:''}</span></button>`}
 function shPeople(L){const m=new Map();L.forEach(x=>{const names=x.kind==='person'?[x.t]:String(x.by||'').split(/\s*(?:,|&| and )\s*/).filter(Boolean).slice(0,2);names.forEach(n=>{const k=n.toLowerCase();if(!m.has(k))m.set(k,{n,items:[],close:0});const o=m.get(k);if(x.kind!=='person')o.items.push(x);if(x.close)o.close++})});return [...m.values()].sort((a,b)=>b.close-a.close||b.items.length-a.items.length||a.n.localeCompare(b.n))}
 function shRole(o){const k=o.items[0]?shGrp(o.items[0].kind):'';const n=o.items.length;return n?`${k==='book'?'Author':k==='film'?'Director':k==='music'?'Artist':'Creator'} · ${n} ${k==='book'?'book':k==='film'?'title':'piece'}${n===1?'':'s'}`:'Someone you love'}
@@ -3890,14 +3934,14 @@ else{const L=all.filter(x=>x.st===tab&&inF(x)&&x.kind!=='person');
    body=G.length?G.map(([g,a])=>`<h3 class="shg3">${SHVERB[g]}</h3><div class="shlist">${a.map(shCard).join('')}</div>`).join('')+'<p class="shnote">When you finish something, it moves to Kept and waits for your words.</p>':'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
   else{const s=tab==='kept'?[...L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):L;
    if(tab==='want')body+=`<div class="shprow"><button type="button" class="lnk" data-act="sh-paste">Paste a list</button><span>from your AI or anywhere</span></div>`;
-   body+=s.length?`<div class="shlist">${s.map(shCard).join('')}</div>`:tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}return body};
+   body+=s.length?`<div class="shlist">${s.map(tab==='want'?shWant:shCard).join('')}</div>`:tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}return body};
  let body='';
  if(T.person){const o=shPeople(all).find(o=>o.n.toLowerCase()===T.person);const L=o?o.items:[];
   body=`<button type="button" class="shback" data-act="sh-person" data-p="">‹ Shelf</button><h2 class="shh">${esc(o?o.n:T.person)}</h2><p class="shsub">${o?esc(shRole(o)):''}</p><div class="shlist">${L.map(shCard).join('')||'<p class="empty">Nothing on your shelf by them yet.</p>'}</div>`}
  else if(f==='people'){const P=shPeople(all.filter(x=>x.st!=='want'||x.kind==='person'));
   body=P.length?`<div class="shppl">${P.map(o=>`<button type="button" class="shp" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></span></button>`).join('')}</div>`:'<p class="empty">The authors, directors and musicians you love will gather here as your shelf grows.</p>'}
  else{const col=S.shCol||(S.shCol={});
-  body=tabs.map(([k,n])=>{const c=!!col[k];return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2><span>${c?'Show':'Hide'}</span></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
+  body=tabs.filter(([k])=>k!=='now'||all.some(x=>x.st==='now'&&inF(x)&&x.kind!=='person')).map(([k,n])=>{const c=!!col[k];return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2><span>${c?'Show':'Hide'}</span></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
  $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
 }
 document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||el.dataset.shpic===undefined)return;const f=el.files&&el.files[0];if(!f)return;const x=(cache[SHLP()].items||[]).find(y=>y.id===el.dataset.shpic);if(!x)return;
@@ -3920,7 +3964,7 @@ ${(S.shC&&S.shC.id===x.id)?`<div class="shcands">${S.shC.busy?'<p class="mut sm"
 <span class="seg shst" role="group" aria-label="Where is it for you">${st.map(([k,n])=>`<button type="button" data-act="sh-st" data-k="${k}" aria-pressed="${x.st===k}">${n}</button>`).join('')}</span>
 <div class="shrows">
 ${x.st==='now'?`<label class="shrow"><span>Started</span><input type="date" data-shf="from" value="${esc(x.from||'')}"></label><label class="shrow"><span>Where I am</span><input data-shf="prog" value="${esc(x.prog||'')}" placeholder="page 120, episode 4…"></label>`:''}
-${x.st==='kept'?`<div class="shrow"><span>${verb}</span>${shDatePick(x.date)}</div>`:''}
+${x.st==='kept'?`<div class="shrow"><span>${verb}</span>${shDatePick(x.date)}</div>`:''}${x.st==='want'?`<div class="shrow"><span>Plan</span><button type="button" class="lnk" data-act="sh-plan" data-id="${esc(x.id)}">${x.plan&&x.plan.date?esc(shPlanTxt(x.plan)):'Plan a day'}</button></div>`:''}
 <label class="shrow"><span>With</span><input data-shf="with" value="${esc(x.with||'')}" placeholder="on my own, with J…"></label>
 <label class="shrow"><span>By</span><input data-shf="by" value="${esc(x.by||'')}" placeholder="author, director, artist"></label>
 ${x.url?`<a class="shrow shlink" href="${esc(x.url)}" target="_blank" rel="noopener"><span>More about this ${shGrp(x.kind)==='book'?'book':shGrp(x.kind)==='film'?(x.kind==='show'?'show':'film'):x.kind==='person'?'person':'piece'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`:''}
@@ -3928,13 +3972,13 @@ ${x.link?`<a class="shrow shlink" href="${esc(x.link)}" target="_blank" rel="noo
 <label class="shrow"><span>My link</span><input inputmode="url" data-shf="link" value="${esc(x.link||'')}" placeholder="Goodreads, IMDb, Spotify…"></label>
 </div>
 ${x.desc?`<p class="shdesc">${esc(x.desc)}</p>`:''}
-<h3 class="shg3">How it stayed with me</h3>
+${x.st!=='want'?`<h3 class="shg3">How it stayed with me</h3>
 <div class="shfeel" role="group" aria-label="Feelings">${fs.map(k=>`<button type="button" data-act="sh-feel" data-k="${esc(k)}" aria-pressed="${x.feel.includes(k)}">${esc(k)}</button>`).join('')}<input class="shfadd" id="slnewfeel" placeholder="+ your own word" aria-label="Add your own word"></div>
 <h3 class="shg3">A line that stayed</h3>
 <textarea class="shline" data-shf="line" rows="2" placeholder="A sentence, a lyric, a moment…">${esc(x.line||'')}</textarea>
 ${x.line?`<button type="button" class="lnk shtow" data-act="sh-words">${(((cache[WP()]||{}).items)||[]).some(w=>w.text===x.line)?'Saved to Words':'Also save to Words'}</button>`:''}
 <h3 class="shg3">My notes</h3>
-<textarea class="shnotes" data-shf="notes" rows="4" placeholder="What it made you think about, who you were when you met it…">${esc(x.notes||'')}</textarea>
+<textarea class="shnotes" data-shf="notes" rows="4" placeholder="What it made you think about, who you were when you met it…">${esc(x.notes||'')}</textarea>`:''}
 ${x.st==='kept'&&x.date&&x.date.length===10?`<button type="button" class="shrefl" data-act="r-open" data-date="${esc(x.date)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16"/></svg>In your reflection for ${MS[parse(x.date).getMonth()]} ${parse(x.date).getDate()}</button>`:''}
 <p class="shdel"><button type="button" class="lnk" data-act="sh-del">Remove from shelf</button></p></div>`;
 }
@@ -3955,7 +3999,9 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-add':shAddOpen();return true;
   case'sh-paste':shPasteOpen();return true;
   case'sh-love':{const x=shFind();if(!x)return true;x.close=!x.close;if(x.close&&x.st!=='kept'){x.st='kept';x.d=true;if(!x.date){x.date=today.slice(0,7);x.doneOn=today}}save(SHLP());tap();render();if(x.close)toast('Kept close. It\u2019s in your favorites now.');return true}
-  case'sh-st':{const x=shFind();if(!x)return true;const k=b.dataset.k;x.st=k;x.d=k==='kept';if(k==='now'&&!x.from)x.from=today;if(k==='kept'&&!x.date){x.date=today.slice(0,7);x.doneOn=today;x.doneAt=Date.now()}save(SHLP());render();if(k==='kept')toast('Kept. Add a few words while it\u2019s fresh.');return true}
+  case'sh-plan':{const x=shItems().find(y=>y.id===b.dataset.id);if(x)shPlanOpen(x);return true}
+ case'sh-start':{const x=shItems().find(y=>y.id===b.dataset.id);if(!x)return true;x.st='now';x.d=false;if(!x.from)x.from=today;if(x.plan)shPlanClear(x).then(()=>save(SHLP()));save(SHLP());render();toast(`${x.t} is with you now.`);return true}
+ case'sh-st':{const x=shFind();if(!x)return true;const k=b.dataset.k;x.st=k;x.d=k==='kept';if(k==='now'&&!x.from)x.from=today;if(k==='kept'&&!x.date){x.date=today.slice(0,7);x.doneOn=today;x.doneAt=Date.now()}save(SHLP());render();if(k==='kept')toast('Kept. Add a few words while it\u2019s fresh.');return true}
   case'sh-feel':{const x=shFind();if(!x)return true;const k=b.dataset.k,i=x.feel.indexOf(k);i<0?x.feel.push(k):x.feel.splice(i,1);save(SHLP());b.setAttribute('aria-pressed',i<0);return true}
   case'sh-words':{const x=shFind();if(!x||!x.line)return true;const go=()=>{const W=cache[WP()];if(W.items.some(w=>w.text===x.line)){toast('Already in your Words');return}W.items.unshift({id:uid(),text:x.line,by:[x.by,x.t].filter(Boolean).join(', '),cats:[],fav:false,at:Date.now()});save(WP());toast('Saved to Words');render()};cache[WP()]?go():load(WP(),{items:[]}).then(go);return true}
   case'sh-del':{const arr=C.items,i=arr.findIndex(y=>y.id===T.open);if(i<0)return true;const[x]=arr.splice(i,1);T.open=null;save(SHLP());render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(SHLP());render()}});return true}
@@ -5140,6 +5186,7 @@ $('#mvf').addEventListener('submit',async e=>{
  const i=src.arr.findIndex(x=>x.id===src.id);if(i<0)return;const[it]=src.arr.splice(i,1);
  const item=src.note?{id:uid(),t:it.t,d:false}:it;
  const doc=cache[p],dd=date.slice(8),day=doc.days[dd]||(doc.days[dd]={}),dup=it.pj&&Object.values(day).some(A=>Array.isArray(A)&&A.some(z=>z.pj===it.pj));if(!dup)(day[col]||(day[col]=[])).push(item);
+ if(!src.note&&it.sh){const C=cache[SHLP()],x=C&&(C.items||[]).find(y=>y.id===it.sh);if(x&&x.plan){x.plan.date=date;x.plan.col=col;x.plan.iid=item.id;save(SHLP())}}
  if(!src.note&&(it.pj||it.pp)&&src.base&&src.base!==date){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===(it.pj||it.pp));
   if(x){if(it.pj){const S2=x.skip||(x.skip=[]);if(!S2.includes(src.base))S2.push(src.base);x.skip=S2.filter(z=>z!==date)}
    else{const t=(x.tasks||[]).find(q=>q.id===it.pt);if(t){const P=ltPl(t),q=P.find(z=>z.iid===it.id)||P.find(z=>z.date===src.base);if(q){q.date=date;q.col=col}P.sort((a,b)=>a.date<b.date?-1:1)}}
@@ -5160,7 +5207,7 @@ document.addEventListener('click',e=>{
    save(mpath(date.slice(0,7)));updateProgress();break}
   const{arr,path}=listFor(ul),it=arr.find(x=>x.id===li.dataset.id);if(!it)return;
   if(it.r){it.r=false;save(path);render();break}
-  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pt)ltFromDays(it);if(it.ti&&ul.dataset.scope==='t'){const tt=tripById(ul.dataset.trip),x=tt&&(tt.saved||[]).find(y=>y.id===it.ti);if(x){x.d=it.d;save('planner/trips')}}if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
+  it.d=!it.d;li.classList.toggle('done',it.d);b.setAttribute('aria-pressed',it.d);save(path);updateProgress();if(S.trip)refreshShare();if(it.sd)sdFromDays(it,ul.dataset.key);if(it.pt)ltFromDays(it);if(it.sh&&it.d)shAsk(it.sh,ul.dataset.key||today);if(it.ti&&ul.dataset.scope==='t'){const tt=tripById(ul.dataset.trip),x=tt&&(tt.saved||[]).find(y=>y.id===it.ti);if(x){x.d=it.d;save('planner/trips')}}if(it.pj){const C=cache[lpath('projects')],x=C&&C.items.find(y=>y.id===it.pj);if(x){const W=x.worked||(x.worked=[]),dt=ul.dataset.key,i=W.indexOf(dt);if(it.d&&i<0)W.push(dt);if(!it.d&&i>=0)W.splice(i,1);save(lpath('projects'))}}break}
  case'more':{const open=!li.classList.contains('open');document.querySelectorAll('li.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.more').setAttribute('aria-expanded','false')});if(open){li.classList.add('open');b.setAttribute('aria-expanded','true');li.querySelector('.acts button')?.focus()}break}
  case'split':{const{arr,path}=listFor(ul),i=arr.findIndex(x=>x.id===li.dataset.id);if(i<0)return;const it=arr[i],parts=itemSplit(it.t);if(parts.length<2)return;const nw=parts.map((t,k)=>k?{id:uid(),t,d:!!it.d}:{...it,t});arr.splice(i,1,...nw);save(path);render();toast(`Split into ${parts.length} items`,{label:'Undo',fn:()=>{arr.splice(i,nw.length,it);save(path);render()}});break}
  case'up':case'down':{const{arr,path}=listFor(ul),id=li.dataset.id,i=arr.findIndex(x=>x.id===id),j=act==='up'?i-1:i+1;if(i<0||j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]];save(path);render();
