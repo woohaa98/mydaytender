@@ -1898,7 +1898,7 @@ h2{font-weight:400}
 .shfeel button{all:unset;cursor:pointer;height:32px;padding:0 12px;border-radius:99px;font:500 13px var(--sans);background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ink) 16%,transparent)}
 .shfeel button[aria-pressed=true]{background:color-mix(in srgb,var(--acc) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 45%,transparent)}
 .shfeel .shfadd{height:32px;border:0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 25%,transparent);background:none;font:400 13px var(--sans);width:9em;color:var(--ink);outline:none}
-.shline{width:100%;box-sizing:border-box;border:0;border-left:2px solid var(--hl);background:none;padding:4px 0 4px 12px;font:italic 400 19px/1.35 var(--serif);color:var(--ink);resize:vertical;outline:none}
+.shline{width:100%;box-sizing:border-box;border:0;border-left:2px solid color-mix(in srgb,var(--forest,#1f3a2e) 35%,transparent);background:none;padding:4px 0 4px 12px;font:italic 400 19px/1.35 var(--serif);color:var(--ink);resize:vertical;outline:none}
 .shtow{margin:6px 0 0 14px;font:500 13px var(--sans)}
 .shnotes{width:100%;box-sizing:border-box;border:0;border-radius:14px;background:var(--card);box-shadow:var(--shadow-soft);padding:12px 14px;font:400 15.5px/1.5 var(--sans);color:var(--ink);resize:vertical;outline:none}
 .shrefl{all:unset;cursor:pointer;margin-top:14px;display:inline-flex;align-items:center;gap:8px;font:400 13.5px var(--sans);color:var(--mut);min-height:40px}
@@ -2051,6 +2051,10 @@ h2{font-weight:400}
 .rcard.hasm::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--mc)}
 .rcard .rch{position:relative}.rmood{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans);color:var(--mut);align-self:center}.rmood i{width:9px;height:9px;border-radius:3px;background:var(--mc)}
 .rcard.brief .rmood{display:none}.rcard.brief::before{top:14px;bottom:14px}
+@media(min-width:1000px){#view>.wrap.shelf.shitem{max-width:1240px!important;display:grid;grid-template-columns:280px minmax(0,1fr);column-gap:56px;align-items:start}
+.shitem>*{max-width:none!important;grid-column:2}.shitem>.shback{grid-column:1/-1}.shitem>.shhd{display:contents}
+.shitem .shcvw{grid-column:1;grid-row:2/span 30;position:sticky;top:90px;align-self:start;max-width:280px;width:100%}.shitem .shhd>div:not(.shcvw){grid-column:2;grid-row:2;margin:6px 0 18px}
+.shitem .shhd h1{font-size:44px;line-height:1.08}.shitem .shcv.hero{width:200px;height:296px;border-radius:14px;box-shadow:0 18px 36px -22px rgba(20,40,30,.45)}.shitem .shcv.hero.sq{height:200px}.shitem .shcv.hero b{font-size:20px}.shitem .shrows,.shitem .shst{max-width:880px!important}.shitem textarea{max-width:880px}}
 </style>
 </head>
 <body>
