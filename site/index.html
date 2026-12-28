@@ -228,6 +228,53 @@ footer span{margin-right:auto}
 .p3 figcaption{text-align:center;font:500 14px var(--sans,'Figtree',sans-serif);color:var(--moss,#2b4a3a);margin-top:14px;letter-spacing:.02em}
 
 @media(max-width:700px){.shot3{min-height:0;padding-top:18px}.shot3{gap:10px;margin:0 auto}.p3 img{border-width:4px;border-radius:16px}.p3 figcaption{font-size:12px}}
+
+/* refinement pass */
+.hero .copy{max-width:560px}
+.eyebrow{margin-bottom:22px}
+.hero h1.disp{margin-bottom:14px}
+.author{margin:0 0 18px!important}
+.lede{max-width:40ch!important;line-height:1.6;margin-bottom:30px!important}
+.join{position:relative;display:flex;flex-wrap:nowrap;gap:0;max-width:460px;background:#fff;border:1px solid rgba(31,58,46,.18);border-radius:999px;padding:5px;box-shadow:0 8px 24px -18px rgba(31,58,46,.35)}
+.join:focus-within{border-color:var(--moss);box-shadow:0 0 0 3px rgba(31,58,46,.12)}
+.join input{flex:1 1 auto;min-width:0;border:0!important;background:transparent!important;min-height:48px;padding:0 18px;outline:none}
+.join button{flex:none;min-height:48px;padding:0 24px}
+.join .jmsg{position:absolute;left:18px;top:calc(100% + 8px);margin:0;font-size:14px}
+.join button:focus-visible,.watch:focus-visible,.p3dots button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+.sub2{flex-direction:column;gap:10px;margin-top:22px}
+.sub2 .note{font-size:14.5px;color:#5a675f}
+.sub2 .watch{align-self:flex-start;font-weight:500}
+.promise{top:0!important;margin:56px 0 0!important;padding:30px 0 0!important;background:none!important;border:0!important;border-top:1px solid rgba(31,58,46,.12)!important;border-radius:0!important;box-shadow:none!important;gap:40px}
+.promise li{padding:0!important;border:0!important;column-gap:14px}
+.promise b{font-family:'Fraunces','Noto Serif KR',Georgia,serif;font-weight:500;font-size:19px;letter-spacing:-.005em;margin-bottom:4px;display:block}
+.promise span{font-size:15px;line-height:1.55}
+.promise svg{width:26px;height:26px}
+.p3 img{box-shadow:0 18px 36px -22px rgba(20,35,27,.38)}
+.p3dots{display:none}
+@media(max-width:980px){.promise{gap:28px 36px}}
+@media(max-width:700px){
+ .hero .copy{max-width:none}
+ .hero h1.disp{font-size:clamp(38px,10.5vw,52px)}
+ .lede{font-size:17px!important}
+ .join{flex-direction:column;border-radius:18px;padding:6px;gap:6px;max-width:none}
+ .join input{min-height:52px;text-align:left}
+ .join button{min-height:52px;border-radius:14px;width:100%}
+ .join .jmsg{position:static;padding:6px 10px 2px}
+ .shot3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;padding:8px 13% 14px!important;margin:0 -20px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:none!important}
+ .shot3::-webkit-scrollbar{display:none}
+ .shot3 .p3{flex:0 0 74%;scroll-snap-align:center}
+ .shot3 .p3 img{border-width:5px;border-radius:24px}
+ .shot3 .p3 figcaption{font-size:14px}
+ .p3dots{display:flex;justify-content:center;gap:10px;margin:2px 0 0}
+ .p3dots button{width:28px;height:28px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+ .p3dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(31,58,46,.25);transition:width .25s}
+ .p3dots button[aria-selected=true]::before{width:22px;border-radius:99px;background:var(--moss)}
+ .promise{grid-template-columns:1fr!important;gap:22px;margin-top:44px!important;padding-top:26px!important}
+}
+@media(prefers-reduced-motion:reduce){.p3dots button::before{transition:none}.shot3{scroll-behavior:auto}}
+@media(min-width:1000px){.hero h1.disp{font-size:clamp(48px,4.4vw,64px);line-height:1.04}.shot3{max-width:700px!important}}
+@media(max-width:1240px) and (min-width:701px){.promise{grid-template-columns:1fr 1fr!important;gap:28px 48px}}
+@media(max-width:1100px) and (min-width:641px){nav a.l[href="#four"],nav a.l[href="#story"]{display:none}}
 </style>
 </head>
 <body>
@@ -244,29 +291,30 @@ footer span{margin-right:auto}
   </nav>
   <div class="hero">
    <div class="copy">
-    <p class="eyebrow"><i></i>A mindful life space. Not a productivity app.</p>
+    <p class="eyebrow"><i></i>A gentler way to organize your life.</p>
     <h1 class="disp">A mindful space for the life <span class="sweep mk">you're living.</span></h1>
-    <p class="author">Organize gently. Live on purpose. Your AI helps, you decide.</p>
-    <p class="lede">My DayTender is for people who like to keep their life in order without trying to control it. Your days, trips, money and projects sit in one calm place, alongside how your days actually feel, with a pause built in for when you need one.</p>
+    <p class="author">Organize gently. Live on purpose.</p>
+    <p class="lede">Make room for everything that matters: your days, travels, finances, projects, and how you feel along the way. All in one calm, personal space.</p>
     <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
      <button type="submit">Try it free</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
-    <div class="sub2"><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two minute tour</a><span class="note">Free during early access, on the web and your phone. Coming soon to the App Store.</span></div>
+    <div class="sub2"><span class="note">Free during early access. Available on the web and your phone.</span><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two-minute tour</a></div>
    </div>
-   <div class="shot3" aria-label="My DayTender on three phones: arriving with a hand on your heart, a calm day with things lit up, and the month read back as a story">
+   <div class="shot3" id="shot3" tabindex="0" aria-roledescription="carousel" aria-label="My DayTender on three phones: arriving with a hand on your heart, a calm day with things lit up, and the month read back as a story">
     <figure class="p3 p3a"><img src="/img/hero-p1.jpg?v=4" width="660" height="1434" alt="How are you arriving: hand on your heart, with a photo of the lake at home"><figcaption>Arrive</figcaption></figure>
     <figure class="p3 p3b"><img src="/img/hero-p2.jpg?v=4" width="660" height="1434" alt="A calm day, with finished things lit up"><figcaption>Live your day</figcaption></figure>
     <figure class="p3 p3c"><img src="/img/hero-p3.jpg?v=4" width="660" height="1434" alt="Looking back on December, written as a short story"><figcaption>Look back</figcaption></figure>
    </div>
+   <div class="p3dots" role="tablist" aria-label="Choose a screen"><button type="button" role="tab" aria-selected="true" aria-label="Arrive" data-i="0"></button><button type="button" role="tab" aria-selected="false" aria-label="Live your day" data-i="1"></button><button type="button" role="tab" aria-selected="false" aria-label="Look back" data-i="2"></button></div>
   </div>
   <ul class="promise">
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><b>Not a productivity app</b><span>No streaks, scores or red warnings. Done things light up.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/></svg><b>Not just a calendar</b><span>It holds how your days felt, not only what was on them.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><b>A pause, built in</b><span>A breath, your own photos, a gentle bowl. Whenever you need it.</span></li>
-   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 7 4 4"/></svg><b>Not run by AI</b><span>Bring your own AI to think. Everything comes back to you to keep.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg><b>Progress without pressure</b><span>No streaks, scores or guilt. Celebrate what you did, not what you missed.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="M12 17.5s-2.6-1.6-2.6-3.4a1.3 1.3 0 0 1 2.6-.6 1.3 1.3 0 0 1 2.6.6c0 1.8-2.6 3.4-2.6 3.4Z"/></svg><b>More than a calendar</b><span>Remember not only what happened, but how it felt to live through it.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><b>Space to pause</b><span>Small moments to breathe, reconnect and return to yourself.</span></li>
+   <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg><b>Your AI, your agency</b><span>Let AI support your thinking without taking over your decisions.</span></li>
   </ul>
  </div>
 </header>
@@ -491,6 +539,15 @@ footer span{margin-right:auto}
  });
  cal.innerHTML = h;}
 }
+</script>
+<script>
+(()=>{const r=document.getElementById('shot3');if(!r)return;const F=[...r.querySelectorAll('.p3')],D=[...document.querySelectorAll('.p3dots button')];
+const set=i=>D.forEach((d,k)=>d.setAttribute('aria-selected',k===i));
+r.addEventListener('scroll',()=>{const c=r.scrollLeft+r.clientWidth/2;let b=0,bd=1e9;F.forEach((f,k)=>{const m=f.offsetLeft+f.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;b=k}});set(b)},{passive:true});
+const go=(i,now)=>{const f=F[i];r.scrollTo({left:f.offsetLeft-(r.clientWidth-f.offsetWidth)/2,behavior:now||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+D.forEach((d,k)=>d.addEventListener('click',()=>go(k)));
+const mq=matchMedia('(max-width:700px)');const init=()=>{if(mq.matches){go(1,1);set(1)}};if(document.readyState==='complete')init();else addEventListener('load',init);mq.addEventListener&&mq.addEventListener('change',init);
+r.addEventListener('keydown',e=>{if(!mq.matches)return;const cur=D.findIndex(d=>d.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&cur<2){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'&&cur>0){go(cur-1);e.preventDefault()}})})();
 </script>
 </body>
 </html>
