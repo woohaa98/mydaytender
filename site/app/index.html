@@ -2047,6 +2047,10 @@ h2{font-weight:400}
 .lbleg{display:flex;flex-wrap:wrap;gap:4px 10px;font:12px var(--sans);color:var(--mut);margin:10px 0 0}.lbleg span{display:inline-flex;align-items:center;gap:5px}.lbleg i{width:9px;height:9px;border-radius:3px;background:var(--mc)}
 .lbbloom{margin-top:20px;font-family:var(--serif);line-height:1.15;color:var(--forest,#1f3a2e)}.lbbloom span{display:inline-block;margin:0 12px 4px 0}.lbcap{font:13px var(--sans);color:var(--mut);margin:4px 0 0}
 @media(max-width:1000px){.lback.hasside{display:block}.lbside{margin-top:22px;max-width:360px}}
+.rcard{position:relative;overflow:hidden}.rcard.hasm{background:color-mix(in srgb,var(--mc) 9%,var(--card))}
+.rcard.hasm::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:var(--mc)}
+.rcard .rch{position:relative}.rmood{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:500 13px var(--sans);color:var(--mut);align-self:center}.rmood i{width:9px;height:9px;border-radius:3px;background:var(--mc)}
+.rcard.brief .rmood{display:none}.rcard.brief::before{top:14px;bottom:14px}
 </style>
 </head>
 <body>
@@ -3626,7 +3630,8 @@ function renderRefl(k,y,m){if(rLocked()){$('#view').innerHTML=`<div class="wrap"
  const en=D.entries||{},cur=k===today.slice(0,7),days=Object.keys(en).filter(dd=>rHas(en[dd])).sort().reverse();
  let ago='';if(cur&&mvOn('ago')){const ly=`${y-1}-${pad(m)}`,L=mDiary(ly),e=L&&(L.entries||{})[today.slice(8)];if(e&&rHas(e)&&(e.t||'').trim())ago=`<div class="rago"><button type="button" class="mhide" data-act="mv-hide" data-k="ago" aria-label="Hide this" title="Hide this">${I.del}</button><span class="rd" style="font-size:13px;color:var(--mut)">A year ago today</span><p class="rtx">${esc(e.t.trim())}</p></div>`}
  const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date),e=en[dd],x=parse(date),w=rWords(e),tx=(e.t||'').trim(),gr=(e.g||'').trim();
-  return `<button type="button" class="rcard${tx?'':' brief'}" data-act="r-open" data-date="${date}" aria-label="${esc(rLab(date))}, open to read or edit"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${tn?` · ${esc(tn)}`:''}</small></span></span>${tx?`<p class="rtx">${esc(tx)}</p>`:''}${w.length?`<p class="rwd">${w.map(esc).join('<span aria-hidden="true"> · </span>')}</p>`:''}${gr?`<p class="rg">${ILEAF}<span>${esc(gr)}</span></p>`:''}</button>`};
+  const fl=feelLv(e),fm=fl>0&&MOODS.find(q=>q[0]===fl);
+  return `<button type="button" class="rcard${tx?'':' brief'}${fm?' hasm':''}"${fm?` style="--mc:${fm[2]}"`:''} data-act="r-open" data-date="${date}" aria-label="${esc(rLab(date))}, open to read or edit"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${tn?` · ${esc(tn)}`:''}</small></span>${fm?`<span class="rmood"><i></i>${esc(fm[1])}</span>`:''}</span>${tx?`<p class="rtx">${esc(tx)}</p>`:''}${w.length?`<p class="rwd">${w.map(esc).join('<span aria-hidden="true"> · </span>')}</p>`:''}${gr?`<p class="rg">${ILEAF}<span>${esc(gr)}</span></p>`:''}</button>`};
  const last=new Date(y,m,0).getDate(),ask=cur&&!rHas(en[today.slice(8)])?`<button type="button" class="rcard rask" data-act="r-open" data-date="${today}"><span>How was today?</span><small>A sentence, a word, or nothing at all</small></button>`:'';
  const aiB=days.length?`<button class="btn ghost" data-act="r-ai">Copy this month for your AI</button>`:'';
  $('#view').innerHTML=`<div class="wrap rwrap" style="padding-bottom:60px"><div class="rtop"><p class="mut" style="margin:0">How your days felt, in your own words. Only you can see these.</p><label class="fld"><span>Write for another day</span><input type="date" id="rpick" min="${k}-01" max="${cur?today:`${k}-${pad(last)}`}"></label>${aiB?`<p class="rsai">${aiB}</p>`:''}</div>
@@ -4938,7 +4943,8 @@ function lbPrompt(k,doc,m,picksAll,ts,did,kept,ents,withR){const L=[`This is my 
  const hasR=withR&&Object.values(ents).some(e=>(e.t&&e.t.trim())||(e.feel||[]).length||e.mood);
  L.push('',`Write my ${MN[m-1]} as a short story I can keep: two or three gentle paragraphs, in the second person ("you"), warm and plain.${hasR?` Let how I felt be the heart of it. Follow how my feelings moved through the month, in my own words where you can, including the harder days, and how they sat alongside what I did. Notice the moments I chose to write about.`:' Notice threads and small moments.'} Only use what is here, don't invent anything. No lists, no advice, no judging, no numbers or scores. No title.`);return L.join('\n')}
 const FEELLV={calm:3,content:3,steady:3,okay:3,ok:3,grateful:4,hopeful:4,proud:4,loved:4,good:4,tender:3,peaceful:4,joyful:5,bright:5,happy:5,excited:5,tired:2,restless:2,low:2,sad:1,anxious:1,frustrated:1,overwhelmed:1,lonely:1,heavy:1};
-function lbSide(k,y,m,n,ents,fw){const E=ents||{};let any=0;const lv=dd=>{const e=E[dd];if(!e)return 0;if(e.mood)return e.mood;const L=(e.feel||[]).map(w=>FEELLV[String(w).toLowerCase().trim()]).filter(Boolean);if(L.length)return Math.round(L.reduce((a,b)=>a+b,0)/L.length);return (e.t||'').trim()?-1:0};
+function feelLv(e){if(!e)return 0;if(e.mood)return e.mood;const L=(e.feel||[]).map(w=>FEELLV[String(w).toLowerCase().trim()]).filter(Boolean);if(L.length)return Math.round(L.reduce((a,b)=>a+b,0)/L.length);return (e.t||'').trim()?-1:0}
+function lbSide(k,y,m,n,ents,fw){const E=ents||{};let any=0;const lv=dd=>feelLv(E[dd]);
  const first=(new Date(y,m-1,1).getDay()+6)%7;let cells='';for(let i=0;i<first;i++)cells+='<i class="e"></i>';
  for(let d=1;d<=n;d++){const dd=pad(d),v=lv(dd),mo=v>0&&MOODS.find(x=>x[0]===v),fut=`${k}-${dd}`>today;if(v)any++;
   cells+=`<i class="${mo?'m':v<0?'w':fut?'f':'n'}"${mo?` style="--mc:${mo[2]}" title="${MN[m-1].slice(0,3)} ${d}: ${esc(mo[1])}"`:''}><b>${d}</b></i>`}
