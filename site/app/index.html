@@ -2164,6 +2164,8 @@ dialog#cpd{width:min(480px,94vw)}#cpf .fld{display:block;margin-bottom:12px}#cpf
 .pc.pri-high{color:var(--forest,#1f3a2e);background:color-mix(in srgb,var(--forest,#1f3a2e) 10%,var(--card))}.pc.pri-med{color:#6b4a1f;background:color-mix(in srgb,#d29d58 14%,var(--card))}.pc.past{opacity:.7}
 #view .dkeep{margin:0 0 14px}#view .dkeep .kstrip{margin:0!important;background:color-mix(in srgb,var(--forest,#1f3a2e) 5%,var(--card));border:1px solid color-mix(in srgb,var(--forest,#1f3a2e) 16%,var(--line));box-shadow:none;border-radius:18px;padding:10px 12px}
 #view .wcard{max-width:none!important;margin-left:0!important;margin-right:0!important}#view .wcard>.wtext{max-width:900px;margin-left:auto;margin-right:auto}
+.mlinew input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;background:var(--card);color:var(--ink);outline:none}.mlinew input:focus{border-color:color-mix(in srgb,var(--forest,#1f3a2e) 45%,var(--line))}.mlinew{display:flex;gap:8px;align-items:center;margin-top:14px}.mlwrap .mlnav{margin-top:22px}
+@media(max-width:600px){#view .xrow .xic{display:none}#view .xrow .xn{font-size:16px;line-height:1.25}#view .xrow .xd{font-size:11.5px;padding:3px 8px}#view .xrow .tools .ic{width:30px;height:30px}#view .xrow{gap:8px}}
 </style>
 </head>
 <body>
@@ -2855,7 +2857,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
 function dayMealHTML(D){const st=cache['planner/settings']||{},mn=Array.isArray(st.menu)?st.menu:null;if(mn&&!mn.includes('recipes'))return '';
  if(!cache[MLP]){if(!S.dmL){S.dmL=1;load(MLP,{days:{},ideas:[],hide:{},pantry:[]}).then(()=>S.view==='month'&&render()).catch(()=>{})}return ''}
  const dy=mlDoc().days[D]||{},L=dy.m||[];if(!L.length)return '';
- return `<div class="dmeal"><span class="dmic" aria-hidden="true">${PIC('<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9.5 8.5c0-1.2 1-1.6 1-2.8M13.5 8.5c0-1.2 1-1.6 1-2.8"/>')}</span><span><small>${D===today?'On the menu today':'On the menu'}</small><b>${L.map(x=>`<button type="button" class="dmd${x.d?' on':''}" data-act="dm-made" data-d="${D}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it':'Tap when you made it'}"><span class="${x.d?'hl':''}">${esc(x.t)}</span></button>`).join('<i>·</i>')}</b></span><button type="button" class="dmgo" data-act="dm-go" data-d="${D}">This week ›</button></div>`}
+ return `<div class="dmeal"><span class="dmic" aria-hidden="true">${PIC('<path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9.5 8.5c0-1.2 1-1.6 1-2.8M13.5 8.5c0-1.2 1-1.6 1-2.8"/>')}</span><span><small>${D===today?'On the menu today':'On the menu'}</small><b>${L.map(x=>`<button type="button" class="dmd${x.d?' on':''}" data-act="dm-made" data-d="${D}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it':'Tap when you made it'}"><span class="${x.d?'hl':''}">${esc(x.t)}</span></button>`).join('<i>·</i>')}</b></span><button type="button" class="dmgo" data-act="dm-go" data-d="${D}">Menu ›</button></div>`}
 function renderMonth(){
  const k=S.month,p=mpath(k);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening the month…</p>';load(p,{days:{}}).then(()=>S.view==='month'&&render());return}
@@ -4875,8 +4877,9 @@ ${(cache[MLP].pics||{})[x.t.toLowerCase().trim()]?`<div class="mlprow"><span cla
  const insp='';
  const sum=`<div class="mlsum quiet">${G?`<button class="lnk sm" data-act="ml-togroc">Groceries: ${G} to get ›</button>`:''}${insp}</div>`;
  $('#view').innerHTML=`<div class="wrap mlwrap"><datalist id="mlopts">${opts.map(o=>`<option value="${esc(o)}">`).join('')}</datalist>
-<div class="mlnav"><button class="mlnb" data-act="ml-wk" data-n="-7" aria-label="Previous week">‹</button><div><b>${lab||'Week of'}</b><span>${esc(fmtLong(ws))} – ${esc(fmtLong(we))}</span></div><button class="mlnb" data-act="ml-wk" data-n="7" aria-label="Next week">›</button>${lab==='This week'?'':`<button class="lnk" data-act="ml-wk" data-n="0">This week</button>`}</div>
 ${mlBoxHTML()}
+<div class="mlnav"><button class="mlnb" data-act="ml-wk" data-n="-7" aria-label="Previous week">‹</button><div><b>${lab||'Week of'}</b><span>${esc(fmtLong(ws))} – ${esc(fmtLong(we))}</span></div><button class="mlnb" data-act="ml-wk" data-n="7" aria-label="Next week">›</button>${lab==='This week'?'':`<button class="lnk" data-act="ml-wk" data-n="0">This week</button>`}</div>
+
 ${shown.length?`<div class="mlweek">${days.map(dayCard).join('')}</div>`:'<p class="empty">All meals are hidden. Show one again below.</p>'}
 <p class="mvt" style="margin-top:20px">Tap an idea to put it on a day. Changed your mind? Use Move, or drag a dish on a computer.</p><p class="mlrecl"><button type="button" class="lnk sm" data-act="ml-mode" data-v="recipes">Saved recipes${mlRecipes().length?` (${mlRecipes().length})`:''} ›</button></p></div>`;
  if(!S.mlScrolled&&ws===tw){S.mlScrolled=1;const t=document.getElementById('ml-'+today);if(t&&innerWidth<700)setTimeout(()=>t.scrollIntoView({block:'start'}),30)}
