@@ -279,9 +279,9 @@ body{padding-bottom:72px}
 .ledger.one{margin:0}.ledger.one .day{border-radius:20px}
 .dswipe{margin:4px 0 0;text-align:center;font-size:13px;color:var(--mut)}
 @media(max-width:700px){.dhero .mstep{display:none}}
-.dkeep .kstrip{background:none;border:0;box-shadow:none;padding-left:2px;padding-right:2px}
+
 .dhero .dsub{margin:0 0 4px}
-@media(max-width:760px){.dayv{display:flex;flex-direction:column;align-items:stretch;gap:12px}.dayv .ledger.one{margin:0;width:auto}.dayv>.dside,.dayv>.dmain{display:contents}.dwk{order:1;padding:6px;border-radius:18px}.dline{order:2}.dtrip{order:3}.dday{order:4}.dkeep{order:5}.dswipe{order:6}}
+@media(max-width:760px){.dayv{display:flex;flex-direction:column;align-items:stretch;gap:12px}.dayv .ledger.one{margin:0;width:auto}.dayv>.dside,.dayv>.dmain{display:contents}.dwk{order:1;padding:6px;border-radius:18px}.dline{order:2}.dtrip{order:3}.dday{order:4}.dkeep{order:2}.dswipe{order:6}}
 @media(hover:hover){.dswipe{display:none}}
 /* reflections: how your days felt */
 .drefl{grid-column:1/-1;flex:1 1 100%;border-top:1px solid var(--line);padding:12px 16px 14px;background:var(--card);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;font:inherit;color:inherit;border-left:0;border-right:0;border-bottom:0;width:100%}
@@ -1501,7 +1501,7 @@ dialog#qsd{width:min(440px,94vw)}dialog#qsd h3{margin:0 0 4px;font:400 24px/1.2 
 .kschip svg{width:16px;height:16px;flex:none}.kschip small{color:var(--mut);font-size:12.5px}
 .kschip.k-wait svg{color:#56659a}.kschip.k-remind svg{color:#a2742a}
 .kschip.late{background:color-mix(in srgb,#e9c46a 14%,var(--bg));border-color:color-mix(in srgb,#e9c46a 45%,var(--line))}
-.kschip.more{color:var(--mut);padding-left:12px}
+.kschip.ksmore{color:var(--forest,#1f3a2e);padding-left:12px;text-decoration:underline;text-underline-offset:3px;background:none;border-color:transparent}
 .kc-get .khead{background:color-mix(in srgb,var(--acc) 11%,var(--bg));color:var(--acc)}
 .k-get .kic{background:color-mix(in srgb,var(--acc) 11%,var(--bg));color:var(--acc)}
 .kcard.ripe{border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
@@ -2162,6 +2162,7 @@ dialog#cpd{width:min(480px,94vw)}#cpf .fld{display:block;margin-bottom:12px}#cpf
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pchips .pc{display:inline-flex;align-items:center;gap:5px;font:500 12.5px/1 var(--sans);font-style:normal;color:var(--mut);background:color-mix(in srgb,var(--ink) 5%,var(--card));border-radius:99px;padding:5px 10px}.pchips .pc svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pbars{display:inline-flex;align-items:flex-end;gap:1.5px;height:11px}.lcard .pbars .pb{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.25;margin:0}.lcard .pbars .pb:nth-child(1){height:5px}.lcard .pbars .pb:nth-child(2){height:8px}.lcard .pbars .pb:nth-child(3){height:11px}.lcard .pbars .pb.on{opacity:1}.lcard .pchips .pc{margin:0;vertical-align:middle}.lcard .pbars{display:inline-flex!important;margin:0!important}
 .pc.pri-high{color:var(--forest,#1f3a2e);background:color-mix(in srgb,var(--forest,#1f3a2e) 10%,var(--card))}.pc.pri-med{color:#6b4a1f;background:color-mix(in srgb,#d29d58 14%,var(--card))}.pc.past{opacity:.7}
+#view .dkeep{margin:0 0 14px}#view .dkeep .kstrip{margin:0!important;background:color-mix(in srgb,var(--forest,#1f3a2e) 5%,var(--card));border:1px solid color-mix(in srgb,var(--forest,#1f3a2e) 16%,var(--line));box-shadow:none;border-radius:18px;padding:10px 12px}
 </style>
 </head>
 <body>
@@ -2848,7 +2849,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
  const line=isT?hlineHTML(g,'dline'):'';
  const ks=isT?keepStrip():'';
  if(!cache[SHLP()]&&!S.shL){S.shL=1;load(SHLP(),{items:[]}).then(()=>S.view==='month'&&render())}
- $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}${dayMealHTML(D)}${D<=today?shDayNote(D):''}<div class="dday"><div class="ledger one" style="--cols:repeat(${cols.length},minmax(0,1fr))">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${ks?`<div class="dkeep">${ks}</div>`:''}${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
+ $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}${ks?`<div class="dkeep">${ks}</div>`:''}${dayMealHTML(D)}${D<=today?shDayNote(D):''}<div class="dday"><div class="ledger one" style="--cols:repeat(${cols.length},minmax(0,1fr))">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
  if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}}
 function dayMealHTML(D){const st=cache['planner/settings']||{},mn=Array.isArray(st.menu)?st.menu:null;if(mn&&!mn.includes('recipes'))return '';
  if(!cache[MLP]){if(!S.dmL){S.dmL=1;load(MLP,{days:{},ideas:[],hide:{},pantry:[]}).then(()=>S.view==='month'&&render()).catch(()=>{})}return ''}
@@ -5150,7 +5151,7 @@ function renderKeep(){const p=KP(),st=cache['planner/settings']||{};
 <section class="knotes"><div class="knh"><h2 class="khead2"><span aria-hidden="true">${KKIND.note.ic}</span>Notes<small>${cache['planner/notes'].list.length||''}</small></h2>${cache['planner/notes'].list.length>6?`<input class="search" id="nq" type="search" placeholder="Search notes" value="${esc(S.q)}" aria-label="Search notes">`:''}</div><ul class="items notes" data-scope="n" id="nl"></ul></section>
 ${done.length?`<details class="kdonel"><summary>Taken care of <small>${done.length}</small></summary>${done.slice(0,30).map(kCard).join('')}</details>`:''}</div>`;renderNoteList()}
 function keepStrip(){const C=cache[KP()];if(!C)return '';kRoll();const L=(C.items||[]).filter(x=>x.kind!=='get'&&!x.done&&(kLate(x)||kSoon(x))).sort((a,b)=>(a.by||'').localeCompare(b.by||''));L.push(...(C.items||[]).filter(x=>kRipe(x)&&x.last!==today).sort((a,b)=>(b.last?kSince(b)/(b.freq||7):1)-(a.last?kSince(a)/(a.freq||7):1)).slice(0,2));if(!L.length)return '';
- const show=L.slice(0,5);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(x.kind==='get'?(x.last?`last done ${kAgo(kSince(x))}`:'whenever you can'):kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').replace(/^(This|Next|Today|By|Was)\b/,w=>w.toLowerCase()))}</small></button>`).join('')}${L.length>5?`<button type="button" class="kschip more" data-act="k-goto">+${L.length-5} more</button>`:''}</div>`}
+ const show=L.slice(0,5);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(x.kind==='get'?(x.last?`last done ${kAgo(kSince(x))}`:'whenever you can'):kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').replace(/^(This|Next|Today|By|Was)\b/,w=>w.toLowerCase()))}</small></button>`).join('')}${L.length>5?`<button type="button" class="kschip ksmore" data-act="k-goto">+${L.length-5} more</button>`:''}</div>`}
 document.addEventListener('keydown',e=>{const el=e.target;if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&el.tagName==='TEXTAREA'&&el.closest&&el.closest('.kform')){e.preventDefault();el.closest('form').requestSubmit();return}if(e.key!=='Enter'||!el.dataset||!el.dataset.kstep)return;e.preventDefault();const v=el.value.trim();if(!v)return;const x=cache[KP()].items.find(q=>q.id===el.dataset.kstep);if(!x)return;(x.steps||(x.steps=[])).push({id:uid(),t:v,d:false});save(KP());render();const n=$(`[data-kstep="${x.id}"]`);n&&n.focus()});
 document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||!el.dataset.kdate)return;const x=cache[KP()].items.find(q=>q.id===el.closest('[data-kid]').dataset.kid);if(!x)return;x[el.dataset.kdate]=el.value||'';if(el.dataset.kdate==='last'&&!el.value)x.last='';save(KP());render()});
 document.addEventListener('submit',e=>{const f=e.target;if(!f.classList||!f.classList.contains('kform'))return;e.preventDefault();
