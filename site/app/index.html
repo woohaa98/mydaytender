@@ -4795,6 +4795,9 @@ qParse.clean=qCleanLead;
 const qMedKind=raw=>(QMED.find(([re])=>re.test(raw))||[0,'Other'])[1];
 function qMedText(t){t=t.replace(/^(영화|드라마|책|소설|팟캐스트|다큐)\s+/,'').replace(/\s+(영화|드라마|책|소설)\s*(보기|읽기)?$/,'');return t.replace(/^(watch|read|listen to|see)\s+/i,'').replace(/^(the\s+)?(movie|film|show|series|book|novel|podcast|documentary)\s+(called\s+)?/i,'').replace(/\s+(movie|film|show|series|book|novel|podcast)$/i,'')||t}
 const Q={p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false};
+window.dtShared=function(items){S.shareQ=(S.shareQ||[]).concat((items||[]).map(x=>String((x&&x.text)||'').trim()).filter(Boolean));setTimeout(dtShareNext,300)};
+function dtShareNext(){if(!S.ready||!(S.shareQ||[]).length)return;if($('#qad').open||$('#arrive')||document.querySelector('dialog[open]')){clearTimeout(S.shareT);S.shareT=setTimeout(dtShareNext,800);return}const t=S.shareQ.shift();const v=S.view;if(v==='media')S.view='_';qaOpen();S.view=v;$('#qai').value=t;qaPreview();$('#qamsg').textContent=`Shared to My DayTender${S.shareQ.length?` \u00b7 ${S.shareQ.length} more waiting`:''}. Check where it goes, then tap Add.`}
+$('#qad')&&$('#qad').addEventListener('close',()=>{if((S.shareQ||[]).length)setTimeout(dtShareNext,400)});
 function qaOpen(){if(S.view==='media'&&S.ready){shAddOpen();return}Object.assign(Q,{p:null,col:null,picked:false,tEdited:false,dEdited:false,dest:null,destPicked:false,mkPicked:false,wEdited:false,shEdited:false,fdEdited:false,amtEdited:false,catPicked:false});$('#qai').value='';Q.raw='';$('#qamsg').textContent='';$('#qap').hidden=true;$('#qad').showModal();setTimeout(()=>$('#qai').focus(),30);
  clearInterval(Q.poll);Q.poll=setInterval(()=>{if(!$('#qad').open){clearInterval(Q.poll);return}if($('#qai').value!==Q.raw)qaPreview()},350)}
 function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#qap').hidden=true;return}const said=qSaid(raw0),raw=said?qUnsay(raw0):raw0;const p=qParse(raw);Q.p=p;if(said&&!Q.destPicked)Q.dest=said;
@@ -6557,7 +6560,7 @@ async function start(session){
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet');if(!st.shm1)shopRetire()}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();if(ailPending())setTimeout(ailOpen,300);else maybeArrive();
+ S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();if(ailPending())setTimeout(ailOpen,300);else if((S.shareQ||[]).length)setTimeout(dtShareNext,300);else maybeArrive();
  if(offOK()&&offPend().length&&navigator.onLine)offSync();
  loadTripWx();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
