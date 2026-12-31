@@ -2883,6 +2883,7 @@ function secHTML(date,doc,cols){const dd=date.slice(8),x=parse(date),dow=x.getDa
 const WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dRel(d){const n=Math.round((parse(d)-parse(today))/864e5);return n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n>0?`In ${n} days`:`${-n} days ago`}
 function weekOf(d){const x=parse(d),k=(x.getDay()-wkS()+7)%7;return [...Array(7)].map((_,i)=>addDays(d,i-k))}
+document.addEventListener('click',e=>{const l=e.target.closest&&e.target.closest('.ladate');if(!l)return;const n=l.querySelector('input[type=date]');if(!n||!n.showPicker)return;e.preventDefault();if(Date.now()-(l._sp||0)<400)return;l._sp=Date.now();try{n.focus({preventScroll:true});n.showPicker()}catch(_){}});
 document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.djump');if(!i)return;const n=i.querySelector('input');if(e.target!==n&&n.showPicker){e.preventDefault();try{n.showPicker()}catch(_){n.focus()}}});
 document.addEventListener('change',e=>{const n=e.target;if(!n.dataset||!n.dataset.jump||!n.value)return;const d=n.value;if(n.dataset.jump==='day')dSetDay(d);else if(mvOn('dayv')){S.mview='day';dSetDay(d)}else goDay(d);if(n.dataset.jump==='day'||mvOn('dayv'))scrollTo(0,0)});
 function dSetDay(d){S.day=d;const k=d.slice(0,7);if(S.month!==k){S.month=k}render()}
