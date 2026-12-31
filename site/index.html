@@ -274,7 +274,7 @@ footer span{margin-right:auto}
 @media(prefers-reduced-motion:reduce){.p3dots button::before{transition:none}.shot3{scroll-behavior:auto}}
 @media(min-width:1000px){.hero h1.disp{font-size:clamp(48px,4.4vw,64px);line-height:1.04}.shot3{max-width:700px!important}}
 @media(max-width:1240px) and (min-width:701px){.promise{grid-template-columns:1fr 1fr!important;gap:28px 48px}}
-@media(max-width:1100px) and (min-width:641px){nav a.l[href="#connect"],nav a.l[href="#story"],nav a.l[href="#next"]{display:none}}
+@media(max-width:1100px) and (min-width:641px){nav a.l[href="#connect"],nav a.l[href="#story"],nav a.l[href="#start"]{display:none}}
 .tourvw{position:relative}.tourcap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;max-width:86%;width:max-content;box-sizing:border-box;padding:7px 14px;border-radius:10px;background:rgba(24,40,32,.82);color:#fff;font:500 clamp(13px,1.6vw,17px)/1.4 var(--sans,'DM Sans',sans-serif);text-align:center;pointer-events:none}.tourcap[hidden]{display:none}#tourv.ctl+.tourcap{bottom:calc(7% + 44px)}
 #tourcc{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid rgba(31,58,46,.2);color:var(--moss,#1f3a2e);font:inherit;font-size:13.5px;border-radius:999px;padding:5px 14px;cursor:pointer}#tourcc::before{content:'CC';font-size:10px;font-weight:700;letter-spacing:.02em;border:1.2px solid currentColor;border-radius:3px;padding:0 3px;line-height:1.35}#tourcc[aria-pressed=false]{opacity:.7}
 .more li{position:relative;cursor:default;outline:none;transition:border-color .2s,box-shadow .2s}.more li:hover,.more li:focus-visible,.more li.on{border-color:rgba(31,58,46,.35);box-shadow:0 12px 30px -18px rgba(20,40,30,.35)}
@@ -317,6 +317,14 @@ footer span{margin-right:auto}
 .soon{max-width:980px;margin-top:16px;border:1px dashed #c9d6cb;border-radius:18px;padding:16px 18px}.soon p:last-child{color:var(--mut);font-size:15.5px;line-height:1.55}
 #different .vs{max-width:980px}
 #next .nxp{margin-top:20px}
+.stkcap{margin-top:16px;text-align:center;color:var(--mut);font-size:16.5px}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:s;max-width:1000px}
+.steps3 li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px}
+.steps3 li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--moss);color:#fff;font-weight:600;margin-bottom:12px}
+.steps3 b{display:block;font:400 22px/1.2 'Fraunces','Noto Serif KR',Georgia,serif;margin-bottom:6px}.steps3 p{color:var(--mut);font-size:16px;line-height:1.5}
+.stepsnote{margin:18px 0 18px}.stbtn{background:var(--moss)!important;color:#fff!important}
+@media(max-width:900px){.steps3{grid-template-columns:1fr}}
+
 .stack{margin:30px 0 0;max-width:1000px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:stretch}
 .stack svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .stk-ai{background:var(--sage);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink)}
@@ -357,7 +365,7 @@ footer span{margin-right:auto}
    <a class="l" href="#four">What it does</a>
    <a class="l" href="#connect">How it connects</a>
    <a class="l" href="#ai">Your AI</a>
-   <a class="l" href="#next">What’s next</a>
+   <a class="l" href="#start">How to start</a>
    <a class="l" href="#story">Why I built it</a>
    <a class="l si" href="/app/">Sign in</a>
    <a class="pill" href="#join">Try it free</a>
@@ -412,6 +420,7 @@ footer span{margin-right:auto}
    <div class="stk-core"><b class="disp">My DayTender</b><span>Personal context · Consent · Human agency</span><i></i><em>Where AI intelligence becomes intentional living</em></div>
    <div class="stk-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/></svg></div>
    <div class="stk-life"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17h.01M12 17h.01"/></svg><b>Daily life</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 15.6 12 20 12 20Z"/></svg><b>Inner life</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-3-2-5-6-5 0 3 2 5 6 5ZM12 11c0-3.5 2.2-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></svg><b>Personal growth</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><b>Family &amp; home</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v13c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 6.8V20"/></svg><b>Experiences</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><b>Future plans</b></div></div>
+   <figcaption class="stkcap">Bring the AI you already use. My DayTender holds the context of your life, and you decide what comes in.</figcaption>
   </figure>
  </div>
 </section>
@@ -432,14 +441,14 @@ footer span{margin-right:auto}
   </div>
   <h3 class="morehd">And more, when you need it</h3>
   <ul class="more" id="morel">
-   <li tabindex="0" aria-describedby="mpv-kitchen"><b>Kitchen</b>Menu, pantry and groceries together. Cook from what you have, and Low or Out items land on your grocery list.<span class="mpv" id="mpv-kitchen" role="img" aria-label="Sample Kitchen screen"><img src="/img/meals.jpg?v=4" alt="" loading="lazy" width="1600" height="1000"></span></li>
-   <li tabindex="0" aria-describedby="mpv-travel"><b>Travel</b>Each trip on one page: ideas, a plan from your AI, a packing list, and family planning with you.<span class="mpv" id="mpv-travel" role="img" aria-label="Sample Travel screen"><img src="/img/trip.jpg?v=3" alt="" loading="lazy" width="1600" height="1000"></span></li>
-   <li tabindex="0" aria-describedby="mpv-finance"><b>Finance</b>A calm monthly budget and a gentle long view. No red, no shame.<span class="mpv" id="mpv-finance" role="img" aria-label="Sample Finance screen"><img src="/img/finance.jpg?v=3" alt="" loading="lazy" width="1600" height="1000"></span></li>
-   <li tabindex="0" aria-describedby="mpv-projects"><b>Projects</b>Big things in calm pieces. Type a task with its day, like “Friday”, and it’s on your calendar. Tap back to its project from your day.<span class="mpv" id="mpv-projects" role="img" aria-label="Sample Projects screen"><img src="/img/more-projects.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
-   <li tabindex="0" aria-describedby="mpv-trackers"><b>Trackers</b>Hours toward a goal, refills before you run out, renewals before they're due.<span class="mpv" id="mpv-trackers" role="img" aria-label="Sample Trackers screen"><img src="/img/more-trackers.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
-   <li tabindex="0" aria-describedby="mpv-words"><b>Words</b>Quotes, poems and lines that hold you, sorted by feeling.<span class="mpv" id="mpv-words" role="img" aria-label="Sample Words screen"><img src="/img/more-words.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
-   <li tabindex="0" aria-describedby="mpv-bucket"><b>Bucket list</b>Dreams with a photo, and how it felt when you did them.<span class="mpv" id="mpv-bucket" role="img" aria-label="Sample Bucket list screen"><img src="/img/more-bucket.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
-   <li tabindex="0" aria-describedby="mpv-pages"><b>Your own pages</b>Ideas, gift lists, anything. Choose what each entry holds: a photo, a link, a date, tags.<span class="mpv" id="mpv-pages" role="img" aria-label="Sample Your own pages screen"><img src="/img/more-pages.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-kitchen"><b>Kitchen</b>Cook from what you have. Low items go on the list.<span class="mpv" id="mpv-kitchen" role="img" aria-label="Sample Kitchen screen"><img src="/img/meals.jpg?v=4" alt="" loading="lazy" width="1600" height="1000"></span></li>
+   <li tabindex="0" aria-describedby="mpv-travel"><b>Travel</b>Each trip on one page, planned with family.<span class="mpv" id="mpv-travel" role="img" aria-label="Sample Travel screen"><img src="/img/trip.jpg?v=3" alt="" loading="lazy" width="1600" height="1000"></span></li>
+   <li tabindex="0" aria-describedby="mpv-finance"><b>Finance</b>A calm budget. No red, no shame.<span class="mpv" id="mpv-finance" role="img" aria-label="Sample Finance screen"><img src="/img/finance.jpg?v=3" alt="" loading="lazy" width="1600" height="1000"></span></li>
+   <li tabindex="0" aria-describedby="mpv-projects"><b>Projects</b>Big things in calm pieces, right on your days.<span class="mpv" id="mpv-projects" role="img" aria-label="Sample Projects screen"><img src="/img/more-projects.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-trackers"><b>Trackers</b>Goals, refills and renewals, before they're due.<span class="mpv" id="mpv-trackers" role="img" aria-label="Sample Trackers screen"><img src="/img/more-trackers.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-words"><b>Words</b>Lines that hold you, sorted by feeling.<span class="mpv" id="mpv-words" role="img" aria-label="Sample Words screen"><img src="/img/more-words.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-bucket"><b>Bucket list</b>Dreams, and how it felt to live them.<span class="mpv" id="mpv-bucket" role="img" aria-label="Sample Bucket list screen"><img src="/img/more-bucket.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
+   <li tabindex="0" aria-describedby="mpv-pages"><b>Your own pages</b>Gift lists, ideas, anything you like.<span class="mpv" id="mpv-pages" role="img" aria-label="Sample Your own pages screen"><img src="/img/more-pages.jpg?v=1" alt="" loading="lazy" width="960" height="480"></span></li>
   </ul>
   <p class="small" style="margin-top:18px"><span class="mhint">Hover over a card to see a sample screen.</span><span class="mhint2">Tap a card to see a sample screen.</span></p>
  </div>
@@ -499,12 +508,12 @@ footer span{margin-right:auto}
   </div>
   <h3 class="aiwh">Available today</h3>
   <div class="aiw">
-   <div class="aic"><p class="aik">Days</p><h4>Plan my week with my AI</h4><p>Copies your next seven days, what you're keeping in mind and project tasks without a day. Your AI suggests a calm, realistic week.</p><p class="aiex"><span>+ Add to Sat, Jan 2</span> Read 20 pages</p></div>
-   <div class="aic"><p class="aik">Shelf</p><h4>What might I love next?</h4><p>Copies what you've loved and kept close. Your AI suggests a few books, films or albums, each with a line on why.</p><p class="aiex"><span>+ Add to Shelf</span> The Overstory</p></div>
-   <div class="aic"><p class="aik">Your month</p><h4>Carry it into next month</h4><p>Your AI writes your month as a story, then offers an intention and a few invitations. Keep the ones that fit, in your own words.</p><p class="aiex"><span>+ Add as an invitation</span> Unstructured time</p></div>
+   <div class="aic"><p class="aik">Days</p><h4>Plan my week with my AI</h4><p>A calm, realistic week, from your next seven days.</p><p class="aiex"><span>+ Add to Sat, Jan 2</span> Read 20 pages</p></div>
+   <div class="aic"><p class="aik">Shelf</p><h4>What might I love next?</h4><p>A few picks, based on what you've kept close.</p><p class="aiex"><span>+ Add to Shelf</span> The Overstory</p></div>
+   <div class="aic"><p class="aik">Your month</p><h4>Carry it into next month</h4><p>Your month read back, then an intention and a few invitations.</p><p class="aiex"><span>+ Add as an invitation</span> Unstructured time</p></div>
   </div>
   <div class="soon"><p class="nxk">Coming next, not built yet</p><p>Connect your AI directly, choose what it may see, and an optional weekly or monthly check-in.</p></div>
-  <p class="mut aifoot">My DayTender has no AI of its own. Copy for AI sends only what you choose, to the AI you pick, and your plans and reflections aren't used to train anything.</p>
+  <p class="mut aifoot">My DayTender has no built-in AI. You choose what to share, and your plans and reflections aren't used to train anything.</p>
  </div>
 </section>
 
@@ -526,6 +535,20 @@ footer span{margin-right:auto}
    <div><h3>Better together</h3><p>Plan a trip with family. Everything else stays private.</p></div>
    <div><h3>On your phone too</h3><p>On the web today, and soon as an iPhone app.</p></div>
   </div>
+ </div>
+</section>
+
+<section id="start">
+ <div class="wrap">
+  <p class="eyebrow ey2"><i></i>How to start</p>
+  <h2 class="disp" style="margin-bottom:26px">Begin with today. Let the rest grow.</h2>
+  <ol class="steps3">
+   <li><b>Join early access</b><p>Leave your email. Once you're approved, you get a sign-in link. No password, free while in early access.</p></li>
+   <li><b>Start with your days</b><p>Tap + Add and say what's coming up. Add Travel, Kitchen or Shelf whenever you're ready.</p></li>
+   <li><b>Invite your AI, if you like</b><p>Tap Copy for AI, paste it into the AI you use, and tap the add links that fit.</p></li>
+  </ol>
+  <p class="mut stepsnote">Works in any browser on your phone or computer. The iPhone app is coming soon.</p>
+  <a class="pill stbtn" href="#join">Try it free</a>
  </div>
 </section>
 
@@ -602,6 +625,7 @@ footer span{margin-right:auto}
   <a href="#top" onclick="scrollTo({top:0});return false">Back to top</a>
   <a href="/privacy.html">Privacy</a>
   <a href="/app/">Sign in</a>
+  <a href="#next">What’s next</a>
   <a href="#contact">Contact</a>
  </div>
 </footer>
