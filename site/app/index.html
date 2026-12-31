@@ -2201,8 +2201,8 @@ body.mldragging .mlslot.empty{display:block!important}body.mldragging .mlday:has
 .ladate input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
 .labar .lago{margin-left:auto}.labar .lago:disabled{opacity:.45}
 li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:background 1.2s}
-.ltsheet{padding:22px 20px 26px}.ltsheet .lsname{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font:500 21px/1.3 var(--serif);color:var(--ink);padding:4px 46px 10px 0;resize:none;margin-bottom:6px}
-.ltsheet .lsname:focus{outline:none;border-bottom-color:var(--acc)}.lslb{display:block;font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--mut);margin:14px 0 7px;text-transform:uppercase}
+.ltsheet{padding:22px 20px 26px}.ltsheet .lsname,.ailsheet .lsname{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;font:500 21px/1.3 var(--serif);color:var(--ink);padding:4px 46px 10px 0;resize:none;margin-bottom:6px}
+.ltsheet .lsname:focus,.ailsheet .lsname:focus{outline:none;border-bottom-color:var(--acc)}.lslb{display:block;font-size:13px;font-weight:600;letter-spacing:.03em;color:var(--mut);margin:14px 0 7px;text-transform:uppercase}
 .lsq{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.ltsheet .ltmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.lsnote{font-size:14px;color:var(--mut)}
 .ltsheet .ltgrid+.ltgrid{margin-top:6px}.lstwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lstwo select{width:100%}
 .lsfoot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px;font-size:14px;color:var(--mut)}.lsfoot span{margin-right:auto}
@@ -2211,6 +2211,7 @@ li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:back
 .knadd{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 8px 6px 14px;margin:6px 0 12px}.knadd:focus-within{border-color:var(--acc)}.knadd textarea{flex:1;border:0;background:transparent;font:inherit;font-size:16px;resize:none;padding:8px 0;color:var(--ink);min-height:24px}.knadd textarea:focus{outline:none}.knadd button[hidden]{display:none}
 .pjlink{flex:none;display:inline-flex;align-items:center;gap:6px;max-width:44%;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:4px 10px 4px 8px;font:inherit;font-size:13px;cursor:pointer;align-self:center;margin-left:4px}.pjlink i{width:8px;height:8px;border-radius:50%;background:var(--vc,var(--acc));flex:none}.pjlink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pjlink:hover{color:var(--acc);border-color:var(--acc)}@media (max-width:420px){.pjlink{max-width:36%;font-size:12px;padding:3px 8px 3px 7px}}
 .tipb{position:relative}.tipb[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);right:0;width:max-content;max-width:280px;white-space:normal;text-align:left;background:#fff;color:#1d2b24;border:1px solid var(--line);box-shadow:0 8px 24px rgba(20,30,25,.16);border-radius:12px;padding:10px 12px;font:400 14px/1.45 var(--sans,inherit);letter-spacing:0;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .18s,transform .18s;z-index:30}.tipb[data-tip]:hover::after,.tipb[data-tip]:focus-visible::after{opacity:1;transform:none}@media (hover:none){.tipb[data-tip]::after{display:none}}
+.ailsheet{padding:22px 20px 26px}.aisrc{font-size:13px;color:var(--mut);margin-bottom:2px}.aisub{font-size:14.5px;color:var(--mut);margin:2px 0 4px;line-height:1.45}.aibtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.aibtns .btn{justify-content:center;padding:13px}.aisafe{font-size:13px;color:var(--mut);text-align:center;margin-top:12px}.dcols{display:flex;justify-content:flex-end;gap:18px;flex-wrap:wrap}.dcols .tipb[data-tip]::after{right:auto;left:0;top:auto;bottom:calc(100% + 10px)}@media (min-width:700px){dialog.ailsheet[open]{max-width:520px;left:50%;transform:translateX(-50%);border-radius:24px 24px 0 0}}
 </style>
 </head>
 <body>
@@ -2904,7 +2905,7 @@ function renderDayView(cols){const D=S.day,k=D.slice(0,7),doc=cache[mpath(k)],x=
  const line=isT?hlineHTML(g,'dline'):'';
  const ks=isT?keepStrip():'';
  if(!cache[SHLP()]&&!S.shL){S.shL=1;load(SHLP(),{items:[]}).then(()=>S.view==='month'&&render())}
- $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}${ks?`<div class="dkeep">${ks}</div>`:''}${dayMealHTML(D)}${D<=today?shDayNote(D):''}<div class="dday"><div class="ledger one" style="--cols:repeat(${cols.length},minmax(0,1fr))">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
+ $('#view').innerHTML=`<div class="wrap dayv"><aside class="dside">${weekHTML(D)}${dayTripHTML(D)}</aside><div class="dmain">${line}${ks?`<div class="dkeep">${ks}</div>`:''}${dayMealHTML(D)}${D<=today?shDayNote(D):''}<div class="dday"><div class="ledger one" style="--cols:repeat(${cols.length},minmax(0,1fr))">${lheadHTML(cols)}${secHTML(D,doc,cols)}</div><p class="dcols"><button type="button" data-act="wk-ai" class="tipb" data-tip="Copies your next 7 days, reminders and unscheduled project tasks, so your own AI can help you plan. Tap its add links to save what fits.">Plan my week with my AI</button><button type="button" data-act="cols-open">Edit columns</button></p>${isT&&ev?rNowHTML():''}</div>${D!==today?'<p class="dswipe">Swipe or tap ‹ › for another day</p>':''}</div></div>`;
  if(!cache[WP()]&&!S.wpL){S.wpL=1;load(WP(),{items:[]}).then(()=>S.view==='month'&&render())}}
 function dayMealHTML(D){const st=cache['planner/settings']||{},mn=Array.isArray(st.menu)?st.menu:null;if(mn&&!mn.includes('recipes'))return '';
  if(!cache[MLP]){if(!S.dmL){S.dmL=1;load(MLP,{days:{},ideas:[],hide:{},pantry:[]}).then(()=>S.view==='month'&&render()).catch(()=>{})}return ''}
@@ -3289,6 +3290,45 @@ function idAdd(){const v=$('#idt').value;const rows=ideaLines(v);if(!rows.length
 document.addEventListener('submit',e=>{if(e.target.id!=='idf')return;e.preventDefault();idAdd()});
 document.addEventListener('keydown',e=>{const n=e.target;if(n.id==='idt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();idAdd()}});
 document.addEventListener('input',e=>{const n=e.target;if(n.id==='idt'){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,260)+'px'}});
+
+/* ---------- add links from your AI ---------- */
+const AIL_BASE='https://mydaytender.com/app/';
+function ailNote(){return `\n\nWhen you suggest something I might want to keep, put a short add link right after it, so I can save it to my planner in one tap. Write each link as a markdown link, and replace spaces with %20:
+- A book, film, show, album or podcast for my Shelf: [+ Add to Shelf](${AIL_BASE}?to=shelf&k=book&t=TITLE&by=AUTHOR&note=ONE%20LINE) (k can be book, film, show, music or podcast)
+- A task for a day: [+ Add to Sat, Jan 2](${AIL_BASE}?to=day&d=2027-01-02&t=TASK) (d is the date as YYYY-MM-DD)
+- Something to remember: [+ Keep in mind](${AIL_BASE}?to=keep&t=THING)
+Only include links for things you're actually suggesting.`}
+function ailRead(q){try{const u=new URLSearchParams(q),t=(u.get('t')||'').trim().slice(0,200);if(!t)return null;const to=(u.get('to')||'').toLowerCase();return {to:['shelf','day','keep'].includes(to)?to:(u.get('k')?'shelf':u.get('d')?'day':'keep'),t,by:(u.get('by')||'').trim().slice(0,120),k:(u.get('k')||'').toLowerCase(),note:(u.get('note')||'').trim().slice(0,240),d:(u.get('d')||'').trim()}}catch(_){return null}}
+function ailStash(q){const x=ailRead(q);if(!x)return false;try{sessionStorage.setItem('dt-ail',JSON.stringify(x))}catch(_){S.ailP=x}return true}
+function ailPending(){if(S.ailP)return S.ailP;try{const v=sessionStorage.getItem('dt-ail');return v?JSON.parse(v):null}catch(_){return null}}
+function ailClear(){S.ailP=null;try{sessionStorage.removeItem('dt-ail')}catch(_){}}
+(()=>{const q=location.search;if(/[?&](to|t)=/.test(q)&&ailStash(q.slice(1))){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}}})();
+if(typeof NATIVE!=='undefined'&&NATIVE){const A=nPlug('App');if(A&&A.addListener)A.addListener('appUrlOpen',e=>{const u=String((e&&e.url)||''),i=u.indexOf('?');if(i>=0&&ailStash(u.slice(i+1).split('#')[0])&&S.ready)ailOpen()})}
+function ailDate(d){if(/^\d{4}-\d{2}-\d{2}$/.test(d))return d<today?today:d;const r=d&&qResolve(d.replace(/[-_]/g,' '));return r&&r>=today?r:today}
+const AILK={book:'book',books:'book',film:'film',movie:'film',show:'show',tv:'show',series:'show',music:'music',album:'music',song:'music',podcast:'podcast'};
+function ailOpen(){const x=ailPending();if(!x||!S.ready)return;$('#arrive')&&closeArrive();S.ail={...x,to:x.to,d:ailDate(x.d),col:''};ailDraw();const d=$('#aild');d.open||d.showModal()}
+function ailDraw(){let d=$('#aild');if(!d){d=document.createElement('dialog');d.id='aild';d.className='shsheet ailsheet';document.body.appendChild(d);
+  d.addEventListener('click',e=>{if(e.target===d){d.close();return}const b=e.target.closest('[data-ai]');if(!b)return;e.preventDefault();const a=b.dataset.ai;if(a==='to'){S.ail.to=b.dataset.v;ailDraw()}else if(a==='no')d.close();else if(a==='add')ailSave()});
+  d.addEventListener('change',e=>{const n=e.target;if(n.dataset.aid!=null)S.ail.d=n.value||today;if(n.dataset.aic!=null)S.ail.col=n.value;if(n.dataset.ait!=null)S.ail.t=n.value.trim()||S.ail.t});
+  d.addEventListener('close',()=>{ailClear()})}
+ const A=S.ail,k=AILK[A.k]||'book',cols=getCols(),col=A.col||(cols.some(c=>c.id===(cache['planner/settings']||{}).qaLast)?(cache['planner/settings']||{}).qaLast:cols[0]&&cols[0].id);
+ const sub=[A.by,A.note].filter(Boolean).join(' · ');
+ d.innerHTML=`<button type="button" class="dlgx" data-ai="no" aria-label="Close">×</button><p class="aisrc">From your AI</p><textarea class="lsname" data-ait rows="1" aria-label="What to add">${esc(A.t)}</textarea>${sub?`<p class="aisub">${esc(sub)}</p>`:''}
+<span class="lslb">Add to</span><div class="lsq">${[['shelf',`Shelf \u00b7 ${shPV({kind:k})==='Enjoy'?'Want to':'Want to '+shPV({kind:k}).toLowerCase()}`],['day','Days'],['keep','Keep in mind']].map(([v,n])=>`<button type="button" class="lachip${A.to===v?' on':''}" data-ai="to" data-v="${v}" aria-pressed="${A.to===v}">${n}</button>`).join('')}</div>
+${A.to==='day'?`<div class="lstwo"><label><span class="lslb">Day</span><input type="date" class="kdate" data-aid value="${A.d}" min="${today}"></label><label><span class="lslb">Column</span><select class="kdate" data-aic>${cols.map(c=>`<option value="${esc(c.id)}"${c.id===col?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></label></div>`:''}
+<div class="aibtns"><button type="button" class="btn ghost" data-ai="no">Not now</button><button type="button" class="btn pri" data-ai="add" autofocus>Add</button></div><p class="aisafe">Links from your AI can only add. They never change or remove anything.</p>`;
+ S.ail.col=col;requestAnimationFrame(()=>{const t=d.querySelector('[data-ait]');t&&fitTA(t)})}
+async function ailSave(){const A=S.ail,d=$('#aild'),n=d.querySelector('[data-ait]');if(n&&n.value.trim())A.t=n.value.trim();d.close();
+ if(A.to==='shelf'){const p=SHLP();if(!cache[p])await load(p,{items:[]});const k=AILK[A.k]||'book',x={id:uid(),t:A.t,by:A.by||'',desc:A.note||'',kind:k,st:'want',d:false,feel:[],at:Date.now(),from:'ai'};cache[p].items.unshift(x);save(p);
+  toast(`Added to your Shelf`,{label:'See it',fn:()=>{S.sh=S.sh||{};S.sh.tab='want';location.hash='#media'}});if(S.view==='media')render();return}
+ if(A.to==='keep'){const kp=KP();if(!cache[kp])await load(kp,{items:[]});cache[kp].items.push({id:uid(),kind:'remind',t:A.t,by:'',w:'',note:A.note||'',every:'',done:false,at:Date.now()});save(kp);toast('Keeping it in mind',{label:'See it',fn:()=>{location.hash='#keep'}});if(S.view==='keep'||S.view==='month')render();return}
+ const dd=A.d||today,mp=mpath(dd.slice(0,7));if(!cache[mp])await load(mp,{days:{}});const day=cache[mp].days[dd.slice(8)]||(cache[mp].days[dd.slice(8)]={}),L=day[A.col]||(day[A.col]=[]);L.push({id:uid(),t:A.t,d:false});save(mp);
+ toast(`Added to ${ltFd(dd)}`,{label:'See it',fn:()=>goDay(dd)});if(S.view==='month')render()}
+function weekForAI(){const cols=getCols(),lines=[];for(let i=0;i<7;i++){const dd=addDays(today,i),doc=cache[mpath(dd.slice(0,7))],day=doc&&doc.days&&doc.days[dd.slice(8)]||{},its=[];cols.forEach(c=>(day[c.id]||[]).forEach(x=>{if(x&&x.t&&!x.d)its.push(`${x.t} (${colShort(c.id)})`)}));lines.push(`${ltFd(dd)}: ${its.length?its.join('; '):'nothing planned yet'}`)}
+ const K=((cache[KP()]||{}).items||[]).filter(x=>!x.done&&x.kind!=='get').slice(0,10).map(x=>`- ${x.t}${x.by?` (by ${ltFd(x.by)})`:''}`);
+ const P=((cache[lpath('projects')]||{}).items||[]).filter(x=>!x.did).flatMap(x=>(x.tasks||[]).filter(t=>!t.d&&!ltPl(t).length).slice(0,4).map(t=>`- ${t.t} (${x.title||'a project'})`)).slice(0,14);
+ return `Here's my coming week, from my planner:\n${lines.join('\n')}${K.length?`\n\nThings I'm keeping in mind:\n${K.join('\n')}`:''}${P.length?`\n\nProject tasks that don't have a day yet:\n${P.join('\n')}`:''}\n\nHelp me plan a calm, realistic week. Suggest which day each unscheduled thing could go on, keep some room to rest, and keep it short and warm.`+ailNote()}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=wk-ai]');if(!b)return;e.preventDefault();const run=async()=>{for(let i=0;i<7;i++){const k=addDays(today,i).slice(0,7);if(!cache[mpath(k)])await load(mpath(k),{days:{}})}if(!cache[lpath('projects')])await load(lpath('projects'),{items:[]});if(!cache[KP()])await load(KP(),{items:[]});const txt=weekForAI();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied your week. Paste it into your AI, and tap its add links to save what fits.'),()=>toast('Couldn\u2019t copy here.'))};run()});
 /* ---------- notes ---------- */
 function knKeep(){const n=$('#knt');if(!n)return;const v=n.value.trim();if(!v)return;cache['planner/notes'].list.push({id:uid(),t:v,d:false,pin:false,at:Date.now()});save('planner/notes');n.value='';n.style.height='';$('#knbtn').hidden=true;renderNoteList();const c=document.querySelector('.knotes .khead2 small');if(c)c.textContent=cache['planner/notes'].list.length;toast('Note kept')}
 document.addEventListener('submit',e=>{if(e.target.id!=='knadd')return;e.preventDefault();knKeep()});
@@ -3772,7 +3812,7 @@ function arrSeen(){try{localStorage.setItem('dt-seen',String(Date.now()))}catch(
 function arrAway(){let t=0;try{t=+localStorage.getItem('dt-seen')||0}catch(_){}return t?Date.now()-t:Infinity}
 function arrAskNow(){const st=cache['planner/settings']||{},m=st.arrAsk||'pm',h=new Date().getHours();if(!gset().ck||m==='tap')return false;if(m==='pm'&&h<12&&h>=5)return false;const part=ymd(new Date())+(h>=5&&h<12?'am':'pm');let l='';try{l=localStorage.getItem('dt-asked')||''}catch(_){}if(l===part)return false;try{localStorage.setItem('dt-asked',part)}catch(_){}return true}
 function arrDay(){S.day=today;S.mview=S.mview==='refl'?dayFirst():S.mview;if(S.month!==today.slice(0,7)){goMonth(today.slice(0,7))}else if(location.hash!=='#month'&&location.hash!==''){location.hash='#month'}else render();scrollTo(0,0)}
-function maybeArrive(resume){const st=cache['planner/settings']||{},m=st.arrive||'gap',away=arrAway(),gap=(st.arrGap||3)*36e5;arrSeen();if(m==='never'||needsWelcome()||$('#welcome')||$('#arrive'))return;
+function maybeArrive(resume){if(ailPending())return;const st=cache['planner/settings']||{},m=st.arrive||'gap',away=arrAway(),gap=(st.arrGap||3)*36e5;arrSeen();if(m==='never'||needsWelcome()||$('#welcome')||$('#arrive'))return;
  let last='';try{last=localStorage.getItem('dt-arrived')||''}catch(_){}const day=ymd(new Date());
  const due=m==='every'?(!resume||away>5*60e3):m==='day'?last!==day:(away>=gap||last!==day&&away>=36e5);
  if(!due)return;try{localStorage.setItem('dt-arrived',day)}catch(_){}
@@ -4124,7 +4164,7 @@ function renderMedia(){
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your shelf…</p>';load(p,{items:[]}).then(()=>S.view==='media'&&render());return}
  const all=shItems(),T=S.sh,f=T.f;
  if(T.open){const x=all.find(y=>y.id===T.open);if(x)return renderShelfItem(x);T.open=null}
- $('#hero').innerHTML=`<div class="hero shhero"><div><p class="sub">The books, films and music that shape you</p><h1>Shelf</h1></div><div class="hctl shctl"><button type="button" class="btn ghost tipb" data-act="sh-ai" data-tip="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here." aria-description="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here.">Copy for AI</button><button type="button" class="btn pri" data-act="sh-add">+ Add</button></div></div>`;
+ $('#hero').innerHTML=`<div class="hero shhero"><div><p class="sub">The books, films and music that shape you</p><h1>Shelf</h1></div><div class="hctl shctl"><button type="button" class="btn ghost tipb" data-act="sh-ai" data-tip="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap." aria-description="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap.">Copy for AI</button><button type="button" class="btn pri" data-act="sh-add">+ Add</button></div></div>`;
  const tabs=[['now','Now'],['want','Want to'],['kept','Kept'],['close','Kept close']];
  const fil=[['','All'],['book','Books'],['film','Films & shows'],['music','Music'],['people','People']];
  const inF=x=>!f||f==='people'||shGrp(x.kind)===f;
@@ -4208,8 +4248,8 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-words':{const x=shFind();if(!x||!x.line)return true;const go=()=>{const W=cache[WP()];if(W.items.some(w=>w.text===x.line)){toast('Already in your Words');return}W.items.unshift({id:uid(),text:x.line,by:[x.by,x.t].filter(Boolean).join(', '),cats:[],fav:false,at:Date.now()});save(WP());toast('Saved to Words');render()};cache[WP()]?go():load(WP(),{items:[]}).then(go);return true}
   case'sh-del':{const arr=C.items,i=arr.findIndex(y=>y.id===T.open);if(i<0)return true;const[x]=arr.splice(i,1);T.open=null;save(SHLP());render();toast(`Removed ${x.t}`,{label:'Undo',fn:()=>{arr.splice(i,0,x);save(SHLP());render()}});return true}
   case'sh-ai':{const L=shItems().filter(x=>x.close||x.st==='kept');if(!L.length){toast('Keep a few things first, then ask your AI what\u2019s next.');return true}
-   const txt=`Here are books, films and music I've loved${L.some(x=>x.close)?' (♥ marks my favorites)':''}:\n`+L.slice(0,40).map(x=>`- ${x.close?'♥ ':''}${x.t}${x.by?` by ${x.by}`:''} (${SHK[x.kind]}${x.year?', '+x.year:''})${x.feel.length?`: ${x.feel.join(', ')}`:''}`).join('\n')+`\n\nBased on these, what might I love next? Suggest a few books, films or shows, and albums, with one line each on why. Keep it warm and personal.`;
-   navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into your AI.'),()=>toast('Couldn\u2019t copy here.'));return true}
+   const txt=`Here are books, films and music I've loved${L.some(x=>x.close)?' (♥ marks my favorites)':''}:\n`+L.slice(0,40).map(x=>`- ${x.close?'♥ ':''}${x.t}${x.by?` by ${x.by}`:''} (${SHK[x.kind]}${x.year?', '+x.year:''})${x.feel.length?`: ${x.feel.join(', ')}`:''}`).join('\n')+`\n\nBased on these, what might I love next? Suggest a few books, films or shows, and albums, with one line each on why. Keep it warm and personal.`+ailNote();
+   navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into your AI, then tap its add links to keep what you like.'),()=>toast('Couldn\u2019t copy here.'));return true}
  }return false}
 /* add sheet */
 const SHA={kind:'film',st:'want',res:[],pick:-1,q:'',seq:0};
@@ -6433,7 +6473,7 @@ async function start(session){
  {const st=cache['planner/settings'];if(Array.isArray(st.menu)&&new Set(st.menu).size!==st.menu.length){st.menu=[...new Set(st.menu)];save('planner/settings')}}
  keepMigrate();maybeWelcome();
  {const st=cache['planner/settings'];if(!st.q1){st.q1=1;if(!st.theme||st.theme==='forest')st.theme='quiet';save('planner/settings')}applyTheme(st.theme||'quiet');if(!st.shm1)shopRetire()}$('#who').textContent=`Signed in as ${session.user.email}`;$('#acct').hidden=false;
- S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();maybeArrive();
+ S.ready=true;S.mview=(cache['planner/settings']||{}).mview||'list';$('#qab').hidden=false;newPages();route();if(ailPending())setTimeout(ailOpen,300);else maybeArrive();
  if(offOK()&&offPend().length&&navigator.onLine)offSync();
  loadTripWx();
  loadWeather().then(()=>{if(S.wx&&S.view==='month')render()});
