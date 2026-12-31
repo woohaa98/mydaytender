@@ -317,6 +317,34 @@ footer span{margin-right:auto}
 .soon{max-width:980px;margin-top:16px;border:1px dashed #c9d6cb;border-radius:18px;padding:16px 18px}.soon p:last-child{color:var(--mut);font-size:15.5px;line-height:1.55}
 #different .vs{max-width:980px}
 #next .nxp{margin-top:20px}
+.stack{margin:30px 0 0;max-width:1000px;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:stretch}
+.stack svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stk-ai{background:var(--sage);border-radius:20px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:var(--ink)}
+.stk-ai svg{width:32px;height:32px;margin-bottom:4px}.stk-ai b{font-size:21px;font-weight:600}.stk-ai span{font-size:16px}.stk-ai .stk-sub{color:var(--mut)}
+.stk-arr{display:flex;justify-content:center;padding:10px 0;color:var(--mut)}
+.stk-core{background:var(--moss);color:var(--band);border-radius:20px;padding:24px 22px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.stk-core b{font-size:30px;color:#fff}.stk-core span{color:var(--soft);font-size:17.5px}.stk-core i{display:block;align-self:stretch;height:1px;background:rgba(255,255,255,.16);margin:8px 0}.stk-core em{font:italic 400 18px 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--band)}
+.stk-life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stk-life div{background:var(--sage);border-radius:16px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--moss)}
+.stk-life b{font-weight:500;font-size:16.5px;color:var(--ink);text-align:center}
+@media(max-width:560px){.stack{padding:14px;border-radius:22px}.stk-life{grid-template-columns:1fr 1fr}.stk-core b{font-size:26px}.stk-core span{font-size:15.5px}}
+
+.onefig{margin:28px 0 0;max-width:1000px}.onefig svg{width:100%;height:auto;display:block}.onefig figcaption{font:italic 400 22px/1.3 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--moss);margin-top:8px;text-align:center}
+.spot p{font-size:18px}
+.jflows{display:flex;flex-direction:column;gap:14px;margin-top:30px}
+.jflow{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px}
+.jflow .jk{margin:0}.jflow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.jflow li{background:var(--sage);border-radius:999px;padding:7px 14px;font-size:15.5px;color:var(--ink)}
+.jflow li:not(:last-child)::after{content:"\2192";margin-left:12px;color:#9fb3a6}
+.jflow li:not(:last-child){background:none;padding-left:0;padding-right:0}.jflow li:first-child{padding-left:0}
+.jflow li.jend{background:var(--hl);font-weight:500;padding:7px 14px}
+.ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1000px}
+.ft div{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:#fff}
+.ft span{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}.ft span::after{content:" \2192"}
+.ft b{font:400 21px/1.25 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--ink)}.ft i.hlt{font-style:normal}
+@media(max-width:900px){.jflow{grid-template-columns:1fr;gap:8px}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.onefig figcaption{font-size:19px}}
+
 @media(max-width:900px){.pbl,.jrs,.trio{grid-template-columns:1fr}.feat{grid-template-columns:1fr;padding:32px 24px;gap:32px}.fphone{max-width:260px}}
 
 </style>
@@ -378,12 +406,13 @@ footer span{margin-right:auto}
 <section id="why" class="why">
  <div class="wrap">
   <h2 class="disp">Your life is one life. Why keep it in pieces?</h2>
-  <p class="measure mut whyp">Your calendar lives in one app, your budget in another, your reading list in a third. Your reflections are in a notebook, and your best ideas are in an AI chat you may never find again. My DayTender brings the pieces together, so you spend less time managing your life and more time living it.</p>
-  <div class="pbl">
-   <div><p class="pk">Scattered</p><p>Plans, lists, money and memories sit in a dozen places that never talk to each other.</p></div>
-   <div><p class="pk">Disconnected</p><p>Most tools keep track of what you did. Few remember how it felt, or what it meant to you.</p></div>
-   <div><p class="pk">Left in the chat</p><p>AI offers good ideas, and then they stay in the conversation. Little of it reaches your real days.</p></div>
-  </div>
+  <figure class="stack" aria-label="Your AI, such as ChatGPT, Claude or Gemini, connects through My DayTender, which keeps your personal context, consent and agency, to every part of your life.">
+   <div class="stk-ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6Z"/><circle cx="18.5" cy="5" r="1.6"/></svg><b>AI intelligence</b><span class="stk-sub">ChatGPT, Claude, Gemini and others</span><span>Ideas · Recommendations · Planning · Reflection</span></div>
+   <div class="stk-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/></svg></div>
+   <div class="stk-core"><b class="disp">My DayTender</b><span>Personal context · Consent · Human agency</span><i></i><em>Where AI intelligence becomes intentional living</em></div>
+   <div class="stk-arr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16M8 20l-3-3M8 20l3-3M16 20V4M16 4l-3 3M16 4l3 3"/></svg></div>
+   <div class="stk-life"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4M8.5 14h.01M12 14h.01M15.5 14h.01M8.5 17h.01M12 17h.01"/></svg><b>Daily life</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.5A3.5 3.5 0 0 1 12 8a3.5 3.5 0 0 1 7 2.5C19 15.6 12 20 12 20Z"/></svg><b>Inner life</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-8M12 13c0-3-2-5-6-5 0 3 2 5 6 5ZM12 11c0-3.5 2.2-6 6.5-6 0 3.6-2.4 6-6.5 6Z"/></svg><b>Personal growth</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><b>Family &amp; home</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c3-1.3 6-1.3 9 .8 3-2.1 6-2.1 9-.8v13c-3-1.3-6-1.3-9 .8-3-2.1-6-2.1-9-.8z"/><path d="M12 6.8V20"/></svg><b>Experiences</b></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><b>Future plans</b></div></div>
+  </figure>
  </div>
 </section>
 
@@ -391,16 +420,15 @@ footer span{margin-right:auto}
  <div class="wrap">
   <p class="eyebrow ey2"><i></i>What it helps you do</p>
   <h2 class="disp" style="margin-bottom:10px">Four things, in one calm place</h2>
-  <p class="mut measure">Start with Days, Travel, Finance and Projects. Add the pages your life needs, in the order you like, and leave out the rest.</p>
   <div class="spots">
    <article class="spot"><figure><img src="/img/month.jpg?v=3" alt="The month at a glance, with finished things lit up in green" loading="lazy" width="1600" height="1000"></figure>
-    <div><p class="eb">Hold your life together</p><h3>Not crossed out. Lit up.</h3><p>Each day is its own card, with columns you name. Projects in calm pieces, trips, money, meals and the little things to remember, each arriving on the day it matters. When you finish something, you light it up the way you would with a highlighter. Unfinished things can wait, move, or be let go. Nothing turns red.</p></div></article>
+    <div><p class="eb">Hold your life together</p><h3>Not crossed out. Lit up.</h3><p>Days, projects, trips, money and meals in one calm place. What you finish lights up. Nothing turns red.</p></div></article>
    <article class="spot"><figure><img src="/img/shelf.jpg?v=3" alt="Shelf, with films, music and books kept with a few words about each" loading="lazy" width="1600" height="1000"></figure>
-    <div><p class="eb">Make room for what enriches you</p><h3>A shelf for what shapes you</h3><p>Not a reading list to get through. Shelf remembers the books, films, music and people that have become part of you. When you finish something, it isn't marked complete. It's Kept, with a few words about how it stayed with you: comforting, changed me, still lingering. Then you make real time for the next one.</p></div></article>
+    <div><p class="eb">Make room for what enriches you</p><h3>A shelf for what shapes you</h3><p>The books, films and music that became part of you. Kept, not completed, with a word for how they stayed: <i>comforting, changed me, lingering.</i></p></div></article>
    <article class="spot"><figure><img src="/img/ground.jpg?v=3" alt="The grounding screen: Hand on your heart, with a photo of a lake at home" loading="lazy" width="1600" height="1000"></figure>
-    <div><p class="eb">Stay connected to yourself</p><h3>Arrive before you plan</h3><p>After a break, it greets you first with one gentle question: how are you arriving? Answer with a word or in your own words, and it meets you with a breath, your own photo or your own voice. Each evening, a word or a line about the day. At the end of the month, read it back and choose what to carry forward.</p></div></article>
+    <div><p class="eb">Stay connected to yourself</p><h3>Arrive before you plan</h3><p>One gentle question when you open it: how are you arriving? Then a breath, in your own words, with your own photo or voice.</p></div></article>
    <article class="spot"><figure><img src="/img/ai-add.jpg?v=1" alt="An add link from your AI: The Overstory, waiting for you to choose Add or Not now" loading="lazy" width="1600" height="1000"></figure>
-    <div><p class="eb">Let AI help, on your terms</p><h3>One tap, your yes</h3><p>Copy what you choose for the AI you already use. Its suggestions come back as add links. Tap one, see exactly where it will go, and choose Add or Not now. Links can only add. They never change or remove anything.</p></div></article>
+    <div><p class="eb">Let AI help, on your terms</p><h3>One tap, your yes</h3><p>Your AI suggests. You look, then choose Add or Not now. Links can only add, never change or remove.</p></div></article>
   </div>
   <h3 class="morehd">And more, when you need it</h3>
   <ul class="more" id="morel">
@@ -421,11 +449,11 @@ footer span{margin-right:auto}
  <div class="wrap">
   <p class="eyebrow ey2"><i></i>How it connects</p>
   <h2 class="disp" style="margin-bottom:10px">Each part makes the others richer</h2>
-  <p class="mut measure">The difference isn't how many pages there are. It's how they talk to each other, so one small moment can carry through your days.</p>
-  <div class="jrs">
-   <div class="jr"><p class="jk">Everyday life</p><h3>From the grocery bag to dinner</h3><ol><li>Paste a receipt</li><li>Your pantry updates</li><li>Your AI suggests meals from what you have</li><li class="lit">Dinner lands on a day</li></ol></div>
-   <div class="jr"><p class="jk">What enriches you</p><h3>From what moved you to what's next</h3><ol><li>What you've loved</li><li>Your AI suggests what's next</li><li>Saved to your Shelf</li><li>Time made for it on a day</li><li class="lit">Kept, with how it stayed with you</li></ol></div>
-   <div class="jr"><p class="jk">Living on purpose</p><h3>From how you felt to how you want to live</h3><ol><li>A word or a line each evening</li><li>Your month, read back with your AI</li><li>An intention for next month</li><li class="lit">Small invitations on your days</li></ol></div>
+  
+  <div class="jflows">
+   <div class="jflow"><p class="jk">Everyday life</p><ol><li>Receipt</li><li>Pantry</li><li>AI meal ideas</li><li class="jend">Dinner on your day</li></ol></div>
+   <div class="jflow"><p class="jk">What enriches you</p><ol><li>What you loved</li><li>AI picks</li><li>Shelf</li><li>Time for it</li><li class="jend">Kept</li></ol></div>
+   <div class="jflow"><p class="jk">Living on purpose</p><ol><li>A line each evening</li><li>Month read back</li><li>An intention</li><li class="jend">Daily invitation</li></ol></div>
   </div>
 
   <div class="feat">
@@ -433,10 +461,10 @@ footer span{margin-right:auto}
     <p class="fk">From my own planner</p>
     <h3 class="disp">December, carried into January</h3>
     <ol class="fsteps">
-     <li><b>December, a line at a time.</b> Most evenings I wrote a word or a line about how the day felt.</li>
-     <li><b>Read back with my AI.</b> At the end of the month I copied it for my own AI, which read back what I had lived through and offered a few words for January.</li>
-     <li><b>I chose what fit.</b> I kept one intention: <span class="hlt">Live freely, trust deeply.</span></li>
-     <li><b>It meets me each day.</b> Now it sits at the top of my days, with a small invitation around freedom and self-trust that changes from day to day. Nothing to tick off.</li>
+     <li><b>December,</b> a line most evenings.</li>
+     <li><b>Read back</b> with my own AI.</li>
+     <li><b>One intention kept:</b> <span class="hlt">Live freely, trust deeply.</span></li>
+     <li><b>Each January day,</b> a small invitation around freedom and self-trust.</li>
     </ol>
     <p class="fsig">Elise, maker of My DayTender</p>
    </div>
@@ -449,8 +477,7 @@ footer span{margin-right:auto}
  <div class="wrap split">
   <div>
    <h2 class="disp">Just say it. It finds its place.</h2>
-   <p class="measure" style="margin-bottom:14px">Tap + Add, then type or use your phone's microphone. Say it the way you'd tell a friend, and My DayTender puts it where it belongs. You check the preview, then tap Add.</p>
-   <p class="measure mut">Anything with a day lands on that day. Spending goes to your budget, a book goes on your Shelf, a café for your next trip waits in Travel ideas, and "someday" goes on your To get to list.</p>
+   <p class="measure mut">Type it or say it, the way you'd tell a friend. It lands on the right day, page or list. You check, then tap Add.</p>
   </div>
   <div class="says" aria-label="Examples of + Add">
    <div class="say"><p class="q">"Pick up the mail on Monday, before Thursday"</p><p class="a"><b>Days</b>Mon · Personal errands · by Thu</p></div>
@@ -464,7 +491,7 @@ footer span{margin-right:auto}
 <section id="ai">
  <div class="wrap">
   <h2 class="disp" style="margin-bottom:10px">Your AI, your call</h2>
-  <p class="measure mut" style="margin-bottom:26px">AI can help you find what might nourish you, plan a week you can actually live, and see your month more clearly. Here, the AI you already use joins in when you invite it, and every suggestion waits for your yes.</p>
+  <p class="measure mut" style="margin-bottom:26px">The AI you already use, invited in when you want it.</p>
   <div class="trio">
    <div><span>1</span><b>Your life gives the context</b><p>You choose what to share: your week, your shelf, your month.</p></div>
    <div><span>2</span><b>Your AI offers possibilities</b><p>Ideas, picks and plans, each with an add link.</p></div>
@@ -476,7 +503,7 @@ footer span{margin-right:auto}
    <div class="aic"><p class="aik">Shelf</p><h4>What might I love next?</h4><p>Copies what you've loved and kept close. Your AI suggests a few books, films or albums, each with a line on why.</p><p class="aiex"><span>+ Add to Shelf</span> The Overstory</p></div>
    <div class="aic"><p class="aik">Your month</p><h4>Carry it into next month</h4><p>Your AI writes your month as a story, then offers an intention and a few invitations. Keep the ones that fit, in your own words.</p><p class="aiex"><span>+ Add as an invitation</span> Unstructured time</p></div>
   </div>
-  <div class="soon"><p class="nxk">Coming next, not built yet</p><p>Connect your AI directly, choose which pages it may see, and turn on a weekly or monthly check-in if you'd like one. Until then, everything goes through Copy for AI and add links, so you see each step.</p></div>
+  <div class="soon"><p class="nxk">Coming next, not built yet</p><p>Connect your AI directly, choose what it may see, and an optional weekly or monthly check-in.</p></div>
   <p class="mut aifoot">My DayTender has no AI of its own. Copy for AI sends only what you choose, to the AI you pick, and your plans and reflections aren't used to train anything.</p>
  </div>
 </section>
@@ -484,15 +511,13 @@ footer span{margin-right:auto}
 <section id="different">
  <div class="wrap">
   <h2 class="disp" style="margin-bottom:10px">Not another system to manage</h2>
-  <p class="measure mut" style="margin-bottom:26px">Many good tools help people get more done. My DayTender is built for a different hope: to live the life you have a little more consciously.</p>
-  <div class="vs">
-   <div class="vrow vh" aria-hidden="true"><p class="v1">The usual way</p><p class="v2">In My DayTender</p></div>
-   <div class="vrow"><p class="v1">Separate apps for tasks, money, reading and reflection</p><p class="v2"><b>Your whole life, together.</b> Days, trips, money, meals, what you love and how you feel, in one place.</p></div>
-   <div class="vrow"><p class="v1">Every hour optimized</p><p class="v2"><b>Conscious living.</b> Plan a day you can actually live, with room left over.</p></div>
-   <div class="vrow"><p class="v1">Streaks, scores and red overdue warnings</p><p class="v2"><b>Recognition.</b> Lit up, not crossed out. Nothing turns red.</p></div>
-   <div class="vrow"><p class="v1">Collect more and more information</p><p class="v2"><b>Personal meaning.</b> Keep what mattered, and how it felt to live through it.</p></div>
-   <div class="vrow"><p class="v1">AI that decides and reshuffles your day</p><p class="v2"><b>You decide.</b> Nothing moves unless you move it.</p></div>
-   <div class="vrow"><p class="v1">Every week starts from scratch</p><p class="v2"><b>Continuity.</b> Days become months, and months become years you can look back on.</p></div>
+  <div class="ft">
+   <div><span>Separate apps</span><b>Whole life, together</b></div>
+   <div><span>Optimizing</span><b>Conscious living</b></div>
+   <div><span>Streaks and scores</span><b><i class="hlt">Lit up</i>, gently</b></div>
+   <div><span>More information</span><b>Personal meaning</b></div>
+   <div><span>AI decides</span><b>You decide</b></div>
+   <div><span>Starting over each week</span><b>Continuity over years</b></div>
   </div>
   <div class="princ" style="margin-top:56px">
    <div><h3>Shaped like your life</h3><p>Name your columns, choose your pages, keep only what you use.</p></div>
@@ -519,7 +544,7 @@ footer span{margin-right:auto}
  <div class="wrap">
   <p class="eyebrow"><i></i>Where it's going</p>
   <h2 class="disp">A companion that means more over time</h2>
-  <p class="measure mut nxint">As AI grows more capable, what matters most is a calm, trusted place where it meets your real life. A place that holds years of what you've planned, loved and learned, and where you stay the one who decides.</p>
+  <p class="measure mut nxint">A trusted place that holds years of what you've planned, loved and learned, and grows more helpful as AI does. You stay the one who decides.</p>
   <div class="nxg">
    <div class="nxc now"><p class="nxk">Launching now</p><h3>My DayTender on the App Store</h3><ul><li>The iPhone app, on its way to the App Store</li><li>Share links to it from other apps</li><li>Gentle reminders, only the ones you ask for</li></ul></div>
    <div class="nxc now"><p class="nxk">Here now</p><h3>Your AI, one tap away</h3><ul><li>Copy what you choose for the AI you already use</li><li>Add links bring its suggestions back, with your yes</li><li>Plan my week, Shelf picks, and Begin next month</li></ul></div>
