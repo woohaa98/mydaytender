@@ -2946,7 +2946,7 @@ function renderMonth(){
  if(!cache[KP()]&&!S.kLoad){S.kLoad=true;load(KP(),{items:[]}).then(()=>S.view==='month'&&render())}
  const ks=k===today.slice(0,7)?keepStrip():'';
  if(S.mview==='refl')return renderRefl(k,y,m);
- if(S.mview==='grid'){$('#view').innerHTML=homeHTML()+(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
+ if(S.mview==='grid'){$('#view').innerHTML=(ks?`<div class="wrap kswrap">${ks}</div>`:'')+monthTop(k,doc,y,m,n)+gridHTML(k,doc,y,m,n,cols);if(typeof updateProgress==='function')updateProgress();return}
  let rows='';
  for(let d=1;d<=n;d++){
   const dd=pad(d),date=`${k}-${dd}`,dow=new Date(y,m-1,d).getDay(),day=doc.days[dd]||{};
