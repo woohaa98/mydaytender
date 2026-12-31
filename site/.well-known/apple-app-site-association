@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["69KAKZLPA4.com.jwee.mydaytender"],
+        "components": [
+          { "/": "/app/", "?": { "to": "*" }, "comment": "Add links from your AI" },
+          { "/": "/app/*", "?": { "to": "*" } }
+        ]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["69KAKZLPA4.com.jwee.mydaytender"] }
+}
