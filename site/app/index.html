@@ -2208,6 +2208,7 @@ li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:back
 .lsfoot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px;font-size:14px;color:var(--mut)}.lsfoot span{margin-right:auto}
 @media (min-width:700px){dialog.ltsheet[open]{max-width:560px;left:50%;transform:translateX(-50%);border-radius:24px 24px 0 0}}
 .djump{position:relative;display:inline-flex;align-items:center;cursor:pointer;border-radius:10px}.djump input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px;border:0;padding:0}.djump input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.djc{display:inline-flex;vertical-align:middle;margin-left:8px;color:var(--mut);opacity:.75}.djc svg{width:18px;height:18px}.djump:hover .djc{opacity:1;color:var(--acc)}
+.knadd{display:flex;gap:8px;align-items:flex-end;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:6px 8px 6px 14px;margin:6px 0 12px}.knadd:focus-within{border-color:var(--acc)}.knadd textarea{flex:1;border:0;background:transparent;font:inherit;font-size:16px;resize:none;padding:8px 0;color:var(--ink);min-height:24px}.knadd textarea:focus{outline:none}.knadd button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -3286,6 +3287,11 @@ document.addEventListener('submit',e=>{if(e.target.id!=='idf')return;e.preventDe
 document.addEventListener('keydown',e=>{const n=e.target;if(n.id==='idt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();idAdd()}});
 document.addEventListener('input',e=>{const n=e.target;if(n.id==='idt'){n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,260)+'px'}});
 /* ---------- notes ---------- */
+function knKeep(){const n=$('#knt');if(!n)return;const v=n.value.trim();if(!v)return;cache['planner/notes'].list.push({id:uid(),t:v,d:false,pin:false,at:Date.now()});save('planner/notes');n.value='';n.style.height='';$('#knbtn').hidden=true;renderNoteList();const c=document.querySelector('.knotes .khead2 small');if(c)c.textContent=cache['planner/notes'].list.length;toast('Note kept')}
+document.addEventListener('submit',e=>{if(e.target.id!=='knadd')return;e.preventDefault();knKeep()});
+document.addEventListener('keydown',e=>{if(e.target.id==='knt'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();knKeep()}});
+document.addEventListener('input',e=>{const n=e.target;if(n.id!=='knt')return;n.style.height='auto';n.style.height=Math.min(n.scrollHeight+2,220)+'px';$('#knbtn').hidden=!n.value.trim()});
+document.addEventListener('focusout',e=>{if(e.target.id!=='knt')return;setTimeout(()=>{const n=$('#knt');if(n&&document.activeElement!==n&&document.activeElement!==$('#knbtn')&&n.value.trim())knKeep()},200)});
 function renderNotes(){
  const list=cache['planner/notes'].list;
  $('#hero').innerHTML=`<div class="hero"><div><h1>Notes</h1><p class="sub">Little things to remember · ${list.length} kept</p></div></div>`;
@@ -3296,7 +3302,7 @@ function renderNotes(){
 function renderNoteList(){
  const q=S.q.trim().toLowerCase();
  const list=cache['planner/notes'].list.filter(n=>!q||n.t.toLowerCase().includes(q)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||(b.at||0)-(a.at||0));
- $('#nl').innerHTML=list.length?list.map(n=>itemHTML(n,'n')).join(''):`<li class="empty">${q?'No notes match that.':S.view==='keep'?'Little things to remember, like a wifi password or a shoe size. Choose Note above to keep one.':'Nothing here yet. Jot the first thing above.'}</li>`;
+ $('#nl').innerHTML=list.length?list.map(n=>itemHTML(n,'n')).join(''):S.view==='keep'&&!q?'':`<li class="empty">${q?'No notes match that.':S.view==='keep'?'':'Nothing here yet. Jot the first thing above.'}</li>`;
 }
 function keepNote(){
  const ta=$('#nt'),v=ta.value.trim();if(!v)return;
@@ -5275,7 +5281,7 @@ function renderKeep(){const p=KP(),st=cache['planner/settings']||{};
  $('#view').innerHTML=`<div class="wrap keep">${S.kedit?'':kFormHTML(null)}
 <div class="kboard">${col('wait',W)}${col('remind',R)}${col('get',G)}</div>
 
-<section class="knotes"><div class="knh"><h2 class="khead2"><span aria-hidden="true">${KKIND.note.ic}</span>Notes<small>${cache['planner/notes'].list.length||''}</small></h2>${cache['planner/notes'].list.length>6?`<input class="search" id="nq" type="search" placeholder="Search notes" value="${esc(S.q)}" aria-label="Search notes">`:''}</div><ul class="items notes" data-scope="n" id="nl"></ul></section>
+<section class="knotes"><div class="knh"><h2 class="khead2"><span aria-hidden="true">${KKIND.note.ic}</span>Notes<small>${cache['planner/notes'].list.length||''}</small></h2>${cache['planner/notes'].list.length>6?`<input class="search" id="nq" type="search" placeholder="Search notes" value="${esc(S.q)}" aria-label="Search notes">`:''}</div><form class="knadd" id="knadd"><textarea id="knt" rows="1" placeholder="+ Add a note, like a wifi password or a shoe size" aria-label="Add a note"></textarea><button class="btn pri sm" id="knbtn" hidden>Keep</button></form><ul class="items notes" data-scope="n" id="nl"></ul></section>
 ${done.length?`<details class="kdonel"><summary>Taken care of <small>${done.length}</small></summary>${done.slice(0,30).map(kCard).join('')}</details>`:''}</div>`;renderNoteList()}
 function keepStrip(){const C=cache[KP()];if(!C)return '';kRoll();const L=(C.items||[]).filter(x=>x.kind!=='get'&&!x.done&&(kLate(x)||kSoon(x))).sort((a,b)=>(a.by||'').localeCompare(b.by||''));L.push(...(C.items||[]).filter(x=>kRipe(x)&&x.last!==today).sort((a,b)=>(b.last?kSince(b)/(b.freq||7):1)-(a.last?kSince(a)/(a.freq||7):1)).slice(0,2));if(!L.length)return '';
  const show=L.slice(0,5);return `<div class="kstrip" role="region" aria-label="Keep in mind"><button type="button" class="kslab" data-act="k-goto"><span aria-hidden="true">${PICONS.keep}</span>Keep in mind</button>${show.map(x=>`<button type="button" class="kschip k-${x.kind}${kLate(x)?' late':''}" data-act="k-goto"><span aria-hidden="true">${(KKIND[x.kind]||KKIND.remind).ic}</span>${esc(x.t)}<small>${esc(x.kind==='get'?(x.last?`last done ${kAgo(kSince(x))}`:'whenever you can'):kLate(x)&&x.kind==='wait'?'still waiting':kWhenText(x).replace(/^Expected /,'').replace(/^(This|Next|Today|By|Was)\b/,w=>w.toLowerCase()))}</small></button>`).join('')}${L.length>5?`<button type="button" class="kschip ksmore" data-act="k-goto">+${L.length-5} more</button>`:''}</div>`}
