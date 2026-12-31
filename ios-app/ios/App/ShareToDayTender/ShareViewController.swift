@@ -98,7 +98,8 @@ final class ShareViewController: UIViewController {
                         if let u = data as? URL { self?.sharedURL = u.absoluteString }
                         group.leave()
                     }
-                } else if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
+                }
+                if provider.hasItemConformingToTypeIdentifier(UTType.plainText.identifier) {
                     group.enter()
                     provider.loadItem(forTypeIdentifier: UTType.plainText.identifier, options: nil) { [weak self] data, _ in
                         if let s = data as? String { self?.sharedText = s }
@@ -109,9 +110,19 @@ final class ShareViewController: UIViewController {
         }
         group.notify(queue: .main) { [weak self] in
             guard let self else { return }
-            let parts = [self.sharedText.trimmingCharacters(in: .whitespacesAndNewlines), self.sharedURL]
-                .filter { !$0.isEmpty && !(self.sharedText.contains($0) && $0 == self.sharedURL) }
-            self.textView.text = parts.joined(separator: " ")
+            let text = self.sharedText.trimmingCharacters(in: .whitespacesAndNewlines)
+            let host = URL(string: self.sharedURL)?.host?.lowercased() ?? ""
+            let aiHosts = ["chatgpt.com", "chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "perplexity.ai"]
+            let isAIChatLink = aiHosts.contains { host == $0 || host.hasSuffix("." + $0) }
+            if isAIChatLink && (text.isEmpty || text == self.sharedURL) {
+                // AI apps often share a link to the chat, not the words. Ask for the words instead.
+                self.note.text = "This app shared a link to your chat, not its words. Go back, press and hold the reply, choose Copy, then paste it here."
+                self.textView.text = ""
+            } else {
+                let parts = [text, self.sharedURL].filter { !$0.isEmpty }
+                var seen = Set<String>()
+                self.textView.text = parts.filter { p in !parts.contains { $0 != p && $0.contains(p) } && seen.insert(p).inserted }.joined(separator: " ")
+            }
             self.textView.becomeFirstResponder()
         }
     }
