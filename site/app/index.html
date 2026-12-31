@@ -1730,13 +1730,9 @@ html.wzon body{overflow:hidden}
 .dplus{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:13px;color:var(--mut)}
 @media(max-width:600px){#welcome{padding:4vh 16px 30px}#welcome h1{font-size:36px}#welcome h2{font-size:27px}.wzpages{grid-template-columns:1fr}.wzpg{min-height:0}.wzdl{width:78px}}
 @media(prefers-reduced-motion:reduce){.wzcard.anim{animation:none}.wzit .hl,.wzlit{transition:none}}
-/* Words: warm paper feel */
-.wordsbg{background:radial-gradient(90% 60% at 85% 0%,rgba(240,200,150,.28),transparent 60%),radial-gradient(80% 50% at 0% 30%,rgba(230,170,160,.16),transparent 60%),linear-gradient(180deg,#fbf4ea 0%,#f7ecde 100%);min-height:70vh}
-html[data-view=words] .top{background:radial-gradient(110% 140% at 100% 0%,rgba(255,214,160,.28),transparent 60%),linear-gradient(135deg,#7a4e3c 0%,#9a6a52 55%,#b58a6a 100%)}
-html[data-view=words] .hpi{color:#ffe3b8}
-html[data-view=words] body{background:#fbf4ea}
-.words .mchips button{background:rgba(255,252,246,.75);border-color:#ead9c4;color:#4a3d33}
-.words .mchips button[aria-pressed="true"]{background:#5b4636;border-color:#5b4636;color:#fff8ee}
+/* Words: same palette as the rest of the app */
+.wordsbg{min-height:70vh}
+.words .mchips button[aria-pressed="true"]{background:var(--forest,var(--acc));border-color:var(--forest,var(--acc));color:#fff}
 .wdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--wt);margin-right:7px;vertical-align:1px;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .wcard{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--wt) 30%,#fffaf2) 0%,#fffaf2 62%)!important;border:1px solid #efdfca!important;border-radius:32px!important;box-shadow:0 40px 70px -40px rgba(120,80,40,.35),0 2px 0 rgba(255,255,255,.7) inset!important;padding-top:clamp(56px,8vw,84px)!important}
 .wmark{position:absolute;top:6px;left:50%;transform:translateX(-50%);font:400 120px/1 var(--serif);color:var(--wt);opacity:.9;pointer-events:none}
@@ -2232,6 +2228,7 @@ li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:back
 .dintw{margin-bottom:12px}.dintw .dint{margin-bottom:4px}.dintl{font-size:13px;color:var(--mut);margin:0 4px}.dintl .lnk{font-size:13px}
 .mtip{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;color:var(--mut);line-height:1.45}.mtipi{color:var(--acc)}.mtip>span:nth-child(2){flex:1;min-width:220px}.mtipb{display:flex;gap:14px;align-items:center}.mtip .lnk{font-size:14px}
 .dinv{list-style:none;margin:12px 0 0;padding:10px 0 0;border-top:1px dashed var(--line);display:grid;gap:8px}.dinv li{font-size:14.5px;line-height:1.45;color:var(--ink)}.dinv b{display:inline;font:600 15px var(--sans);margin:0}.dinv em{font-style:normal;color:var(--mut)}
+.qawhen{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:color-mix(in srgb,var(--acc) 7%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 20%,var(--line));border-radius:12px;padding:9px 12px;margin:0 0 10px;font-size:15px;color:var(--ink)}.qawhen[hidden]{display:none}.qawhen svg{width:16px;height:16px;color:var(--acc)}.qawhen span{color:var(--mut);font-size:14px}.qawhen span::before{content:'· ';}
 </style>
 </head>
 <body>
@@ -2320,7 +2317,7 @@ li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:back
  <div class="qap" id="qap" hidden>
   <div><p class="qalab">Goes to</p><div class="qadest" id="qadest" role="group" aria-label="Where it goes"></div></div>
   <label class="fld"><span>Shows as</span><input id="qat" aria-label="Item text"></label>
-  <div id="qamonth"><div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qamulti"></p><p class="qadl" id="qadl"></p></div>
+  <div id="qamonth"><p class="qawhen" id="qawhen" aria-live="polite"></p><div class="qadates"><label class="fld"><span>On</span><input type="date" id="qadd"></label><p class="qadl" id="qamulti"></p><p class="qadl" id="qadl"></p></div>
   <div class="qacols" id="qacols" role="group" aria-label="Column"></div></div>
   <div class="qafin" id="qafin" hidden><label class="fld"><span>Amount ($)</span><input id="qaamt" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="fld"><span>Category</span><select id="qacat"></select></label><label class="fld"><span>Date</span><input id="qafd" type="date"></label></div>
   <div class="qafin" id="qashop" hidden><label class="fld"><span>For</span><input id="qasfor"></label><label class="fld"><span>About ($)</span><input id="qasp" type="number" min="0" step="0.01" inputmode="decimal"></label><label class="fld"><span>When</span><select id="qasw"><option value="now">This month</option><option value="later">Next month</option><option value="someday">Someday</option></select></label><label class="fld" style="grid-column:1/-1"><span>Buy on (optional)</span><input id="qasd" type="date"></label></div>
@@ -4704,7 +4701,7 @@ function qKo(s){if(!/[가-힣]/.test(s))return s;
  s=s.replace(new RegExp('('+QDATE+')\\s*(까지|전까지|이전에|전에)','gi'),' by $1 ').replace(new RegExp('('+QDATE+')\\s*(에는|에|엔|날)(?=[\\s,.]|$)','gi'),' on $1 ');
  return s.replace(/\s{2,}/g,' ').trim()}
 const QKOEND=/\s*(기억해\s*줘|알려\s*줘|리마인드(\s*해\s*줘)?|메모해\s*줘|추가해\s*줘|넣어\s*줘|저장해\s*줘)\s*[.!]?\s*$/;
-function qCleanLead(t){t=t.replace(QKOEND,'');t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}
+function qCleanLead(t){t=t.replace(QKOEND,'');t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/^\s*(?:i'm|i am|i'll|i will|we're|we are|we'll)\s+(?=\w+ing\b)/i,'').replace(/^\s*(?:i have|i've got|i got|we have)\s+(?:a|an|my|the)\s+/i,'').replace(/\s(morning|afternoon|evening|night)$/i,' in the $1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}
 function qParse(raw){let t=' '+qKo(raw.trim()).replace(QKOEND,'')+' ',dds=[],dl=null;const every=[];
  const WDN='monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tues|tue|wed|thurs|thur|thu|fri|sat|sun';
  t=t.replace(new RegExp("\\b(?:every|each)\\s+((?:(?:"+WDN+")s?(?:\\s*(?:,|and|&)\\s*)?)+)","gi"),(all,list)=>{(list.match(new RegExp(WDN,'gi'))||[]).forEach(w=>{const d=QWD[w.toLowerCase()];if(!every.includes(d))every.push(d)});return ' '});
@@ -4720,7 +4717,7 @@ function qParse(raw){let t=' '+qKo(raw.trim()).replace(QKOEND,'')+' ',dds=[],dl=
   if(bare&&wk&&!mk){d=addDays(wk==='next'?nextMon:thisMon,(QWD[pl]+6)%7)}else d=qResolve(ph);
   if(!d)return all;has=true;if(mk||/^\s*,?\s*(on|for)\s/i.test(all))marked=true;
   if(mk){if(!dl)dl=d;else return all}else if(!dds.includes(d))dds.push(d);return ' '});
- t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s+(and|so|to|on|for|,)$/i,'');
+ t=t.replace(/^\s*(?:hey,?\s*)?(?:i (?:want|need|have|got) to|i'd like to|i should|i must|need to|remind me to|remember to|don't forget to|please|save|note|add|remember|jot down|that's a good|that is a good|check out|look up|look into later)\s+/i,'').replace(/^\s*(?:i'm|i am|i'll|i will|we're|we are|we'll)\s+(?=\w+ing\b)/i,'').replace(/^\s*(?:i have|i've got|i got|we have)\s+(?:a|an|my|the)\s+/i,'').replace(/\s+([,.!?])/g,'$1').replace(/\s{2,}/g,' ').replace(/^[\s,.-]+|[\s,.-]+$/g,'').replace(/\s(morning|afternoon|evening|night)$/i,' in the $1').replace(/\s+(and|so|to|on|for|,)$/i,'');
  t=t.charAt(0).toUpperCase()+t.slice(1);
  dds.sort();let dd=dds[0];if(!dd)dd=dl?(addDays(dl,-2)<today?today:addDays(dl,-2)):today;if(dl&&dd>dl)dd=dl;
  const timed=/\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bat \d{1,2}(:\d{2})?\b|\bnoon\b|(오전|오후|아침|저녁)\s*\d|\d{1,2}\s*시/i.test(raw);
@@ -4815,7 +4812,9 @@ function qaPreview(){const raw0=$('#qai').value;Q.raw=raw0;if(!raw0.trim()){$('#
  if(Q.dest==='media'){const k=Q.mkPicked?$('#qakind').value:qMedKind(raw);$('#qakind').innerHTML=MKINDS.map(x=>`<option${x===k?' selected':''}>${x}</option>`).join('')}
  $('#qadl').textContent=p.dl?`Deadline ${WD[qDow(p.dl)]} ${md(p.dl)}`:'';
  if(!Q.picked)Q.col=qGuess(p,raw);
- $('#qacols').innerHTML=getCols().map(c=>`<button type="button" class="qacol${c.id===Q.col?' on':''}" data-qcol="${esc(c.id)}" aria-pressed="${c.id===Q.col}">${esc(colShort(c.id))}</button>`).join('');$('#qap').hidden=false}
+ $('#qacols').innerHTML=getCols().map(c=>`<button type="button" class="qacol${c.id===Q.col?' on':''}" data-qcol="${esc(c.id)}" aria-pressed="${c.id===Q.col}">${esc(colShort(c.id))}</button>`).join('');qaWhen();$('#qap').hidden=false}
+function qaWhen(){const w=$('#qawhen');if(!w)return;const v=$('#qadd').value,multi=$('#qamulti').textContent;if(multi||!v){w.textContent=multi?'':'';w.hidden=!0;return}const x=parse(v),rel=v===today?'Today':v===addDays(today,1)?'Tomorrow':'';w.hidden=false;w.innerHTML=`${I.cal}<b>${rel?rel+', ':''}${WDL[x.getDay()]}, ${MN[x.getMonth()]} ${x.getDate()}</b><span>${esc(colShort(Q.col||''))}</span>`}
+['change','input'].forEach(ev=>$('#qadd').addEventListener(ev,qaWhen));
 $('#qab').addEventListener('click',qaOpen);
 $('#qax').addEventListener('click',()=>$('#qad').close());
 ['input','change','keyup','compositionend','paste'].forEach(ev=>$('#qai').addEventListener(ev,()=>setTimeout(qaPreview,0)));
