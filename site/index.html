@@ -368,11 +368,13 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
 .pill,.lt .pill,.stbtn,.nxbtn{background:none!important;color:var(--moss)!important;border-radius:0!important;min-height:0!important;padding:0 0 4px!important;border-bottom:1.5px solid currentColor;font-weight:600;box-shadow:none!important}
 .pill:hover,.lt .pill:hover{background:none!important;color:var(--ink)!important}
 .nxp .nxbtn{color:#f4f0e6!important}
-.lt .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start;padding-top:56px}
+.lt .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center;padding-top:56px}
+.p3 img{border-radius:22px;box-shadow:0 18px 36px -24px rgba(20,35,27,.35)}
+.p3 figcaption{font:italic 300 16px 'Fraunces',Georgia,serif;color:var(--mut);letter-spacing:0}
 .lt .eyebrow.hdate{display:block;background:none;border:0;box-shadow:none;padding:0;border-radius:0;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:26px}
 .lt h1,.hero h1.disp{font-weight:300!important;letter-spacing:-.025em;color:var(--ink);font-variation-settings:"opsz" 144}
 .hero h1 em{font-style:italic;font-weight:300}.lt h1,.hero h1.disp{letter-spacing:-.012em!important}
-.hdate em{display:block;margin-top:6px;font:italic 300 17px 'Fraunces',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--mut)}
+.hdate em{display:flex;align-items:center;gap:14px;margin:0;font:italic 400 clamp(19px,1.7vw,23px)/1.3 'Fraunces','Noto Serif KR',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--moss)}.hdate em::before{content:'';flex:none;width:36px;height:1.5px;background:var(--moss)}
 .lt .author{font-style:italic;color:var(--mut);font-weight:300}
 .lt .lede{color:#3d4842}
 .join,.lt .join,.end .join{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:22px!important;align-items:flex-end;max-width:440px}
@@ -429,7 +431,7 @@ h2.disp{font-weight:300;letter-spacing:-.02em}
 .nxp{border-radius:3px}
 .cform input,.cform textarea{border-radius:3px}
 .cact button{border-radius:3px}
-.p3dots{display:none!important}
+@media(min-width:701px){.p3dots{display:none!important}}
 /* night falls over the founder story */
 .story{position:relative;background:var(--moss);color:#e8efe9;padding:190px 0 96px}
 .story .hills{position:absolute;left:0;top:-1px;width:100%;height:170px;display:block;background:#fff}
@@ -437,6 +439,7 @@ h2.disp{font-weight:300;letter-spacing:-.02em}
 .story .small{color:#a9c2b2!important}
 .story .byline img{box-shadow:0 0 0 3px rgba(255,255,255,.2)}
 .story .sig{color:#fff}
+a.byline{max-width:100%}.byline>div{min-width:0}
 @media(max-width:980px){.lt .hero{grid-template-columns:1fr;gap:44px}.smarg{position:static;display:block;margin-top:12px;text-align:right}}
 @media(max-width:700px){.lt .hero{padding-top:24px}.sheet{padding:22px 18px 24px 42px;background-position:0 70px}.sheet::before{left:26px}.scols{grid-template-columns:1fr;gap:0}.scols .k{margin-top:4px}.sh-h b{font-size:26px}
  .join,.lt .join,.end .join{flex-direction:column!important;align-items:flex-start!important;gap:16px!important}.join input{width:100%;min-height:44px!important}.join button{min-height:0!important}.hero h1.disp{font-size:46px!important;line-height:1.04}
@@ -458,7 +461,7 @@ h2.disp{font-weight:300;letter-spacing:-.02em}
   </nav>
   <div class="hero">
    <div class="copy">
-    <p class="eyebrow hdate"><span id="hdate">Today</span><em>A personal life companion for the age of AI</em></p>
+    <p class="eyebrow hdate"><em>A personal life companion for the age of AI</em></p>
     <h1 class="disp">One calm place for your <em>whole</em> life.</h1>
     <p class="author">Organize gently. Live on purpose.</p>
     <p class="lede">Bring your days, projects, trips and money together with the books you love, how you feel and what you hope for. Make room for what matters, stay connected to yourself, and let AI help you live more intentionally, on your own terms.</p>
@@ -470,16 +473,12 @@ h2.disp{font-weight:300;letter-spacing:-.02em}
     </form>
     <div class="sub2"><span class="note">Free during early access. On the web today, and coming soon to the App Store.</span><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two-minute tour</a></div>
    </div>
-   <figure class="sheet" aria-label="A day in My DayTender, laid out like a planner page: plans, work and home, with finished things lit up">
-    <div class="sh-h"><b id="shd">Fri, Jan 1</b><span>Trust</span></div>
-    <div class="scols">
-     <div><p class="k">Plans</p><p><span class="shl">Morning walk</span></p><p>Lunch with June</p><p>Call Mom</p></div>
-     <div><p class="k">Work</p><p><span class="shl">Team check-in</span></p><p>Draft grant notes</p></div>
-     <div><p class="k">Home</p><p><span class="shl">Kimchi jjigae</span></p><p>Library books</p><p>Water the fern</p></div>
-    </div>
-    <p class="sint"><span id="shm">January</span>, I'd like to feel: live freely, trust deeply.</p>
-    <figcaption class="smarg">Finished things get lit up, never crossed out.</figcaption>
-   </figure>
+   <div class="shot3" id="shot3" tabindex="0" aria-roledescription="carousel" aria-label="My DayTender on three phones: arriving with a hand on your heart, a calm day with things lit up, and the month read back as a story">
+    <figure class="p3 p3a"><img src="/img/hero-p1.jpg?v=4" width="660" height="1434" alt="How are you arriving: hand on your heart, with a photo of the lake at home"><figcaption>Arrive</figcaption></figure>
+    <figure class="p3 p3b"><img src="/img/hero-p2.jpg?v=4" width="660" height="1434" alt="A calm day, with finished things lit up"><figcaption>Live your day</figcaption></figure>
+    <figure class="p3 p3c"><img src="/img/hero-p3.jpg?v=4" width="660" height="1434" alt="Looking back on December, written as a short story"><figcaption>Look back</figcaption></figure>
+   </div>
+   <div class="p3dots" role="tablist" aria-label="Choose a screen"><button type="button" role="tab" aria-selected="true" aria-label="Arrive" data-i="0"></button><button type="button" role="tab" aria-selected="false" aria-label="Live your day" data-i="1"></button><button type="button" role="tab" aria-selected="false" aria-label="Look back" data-i="2"></button></div>
   </div>
   <ul class="promise">
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Your everyday life</b><span>Days, projects, trips, money and meals, each arriving when it matters.</span></li>

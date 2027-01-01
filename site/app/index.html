@@ -2244,6 +2244,28 @@ li.ltnew{background:color-mix(in srgb,var(--acc) 9%,var(--card));transition:back
 .starthere{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 14px}.starthere .shk{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--acc,#2d6a4c);margin:0 0 8px}.starthere ol{margin:0 0 8px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}.starthere b{font-weight:600}.starthere .shplus{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;vertical-align:-3px;font-weight:600;border-radius:50%;background:var(--moss,#1f3a2e);color:#fff;font-size:13px;line-height:1}
 #welcome .valchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .qaprj{margin:2px 0 6px}.qaprj .qalab{margin-bottom:6px}
+
+/* notebook page look, Jan 2027 */
+:root[data-palette=quiet]{--bg:#fff;--sage:#f5f7f5;--line:#e6e9e6;--chip:#f1f3f1;--tint:#f5f7f5;--band:#fff}
+:root[data-palette=quiet].dusk{--bg:#fbfbfa}
+:root{--csh:none;--shadow-soft:none}
+html body main h1,html body .wrap h1,html body h1.dt{font-weight:300!important;letter-spacing:-.012em}
+section.day,.bgc,.kcol,.shsec,.rcard,.kform,.knadd,.knotes,.starthere{border-radius:2px!important;box-shadow:none!important}
+section.day{border:1px solid var(--line)!important}
+.day .cell{border-radius:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.day .cell::before{font-size:11px!important;font-weight:600!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:var(--mut)!important}
+.day .it{border-radius:0}
+.dint{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+.dint b,.dint strong{font-weight:300!important;font-style:italic}
+.btn{border-radius:3px!important;box-shadow:none!important}
+.btn.ghost{background:none!important;border:0!important;border-bottom:1px solid currentColor!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+.seg{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+.seg button,.seg a{border-radius:0!important;background:none!important;box-shadow:none!important;border-bottom:2px solid transparent!important}
+.seg .on,.seg [aria-pressed=true],.seg [aria-selected=true],.seg [aria-current]{border-bottom-color:var(--pri)!important;font-weight:600}
+.djump,.hline,.nb,[class*=chips] button,[class*=chip]:not([class*=chips]),.shfil button,.ktabs button,[class*=fil] button{border-radius:3px!important}
+.fld input,.knotein,input.in,textarea{border-radius:2px}
+.yrart{border-radius:0!important}
+@media(min-width:900px){.yrart svg{height:150px!important;width:100%}}
 </style>
 </head>
 <body>
@@ -3418,7 +3440,7 @@ function scene(kind,label,o={}){const S2=SCN[kind]||SCN.dawn,H=o.h||120,id='sc'+
  const h1=`M0 ${y(.77)} C60 ${y(.65)} 110 ${y(.72)} 170 ${y(.63)} S290 ${y(.58)} 400 ${y(.68)} V${H} H0Z`,h2=`M0 ${y(.87)} C80 ${y(.77)} 150 ${y(.85)} 230 ${y(.78)} S340 ${y(.75)} 400 ${y(.82)} V${H} H0Z`,h3=`M0 ${y(.95)} C90 ${y(.88)} 170 ${y(.96)} 260 ${y(.91)} S360 ${y(.9)} 400 ${y(.94)} V${H} H0Z`;
  const path=S2.path?`<path d="M212 ${y(.66)} C206 ${y(.74)} 236 ${y(.8)} 210 ${y(.88)} S170 ${y(.96)} 196 ${H}" stroke="#f3ead8" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`:'';
  const road=S2.road?`<path d="M200 ${y(.64)} C198 ${y(.74)} 190 ${y(.84)} 150 ${H}" stroke="#efe6d3" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M200 ${y(.64)} C198 ${y(.74)} 190 ${y(.84)} 150 ${H}" stroke="#c9b98f" stroke-width="1.2" stroke-dasharray="5 6" fill="none"/>`:'';
- return `<div class="yrart${o.big?' big':''}${o.solo?' solo':''}" aria-hidden="true"><svg viewBox="0 0 400 ${H}" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S2.sky[0]}"/><stop offset=".65" stop-color="${S2.sky[1]}"/><stop offset="1" stop-color="${S2.sky[2]}"/></linearGradient>${S2.sun?`<radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${S2.sun[2]}"/><stop offset=".6" stop-color="${S2.sun[3]}" stop-opacity=".7"/><stop offset="1" stop-color="${S2.sun[3]}" stop-opacity="0"/></radialGradient>`:''}</defs><rect width="400" height="${H}" fill="url(#${id}s)"/>${sun}${peaks}<path d="${h1}" fill="#a9c2ad"/><path d="${h2}" fill="#6f9479"/>${path}${road}<path d="${h3}" fill="#1f3a2e"/></svg>${label?`<span>${esc(label)}</span>`:''}</div>`}
+ return `<div class="yrart${o.big?' big':''}${o.solo?' solo':''}" aria-hidden="true"><svg viewBox="0 0 400 ${H}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${S2.sky[0]}"/><stop offset=".65" stop-color="${S2.sky[1]}"/><stop offset="1" stop-color="${S2.sky[2]}"/></linearGradient>${S2.sun?`<radialGradient id="${id}g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${S2.sun[2]}"/><stop offset=".6" stop-color="${S2.sun[3]}" stop-opacity=".7"/><stop offset="1" stop-color="${S2.sun[3]}" stop-opacity="0"/></radialGradient>`:''}</defs><rect width="400" height="${H}" fill="url(#${id}s)"/>${sun}${peaks}<path d="${h1}" fill="#a9c2ad"/><path d="${h2}" fill="#6f9479"/>${path}${road}<path d="${h3}" fill="#1f3a2e"/></svg>${label?`<span>${esc(label)}</span>`:''}</div>`}
 const yrArt=(y,big)=>scene('dawn',String(y),{big,h:big?150:120});
 function startHTML(D){const st=cache['planner/settings']||{};if(D!==today||!st.onbAt||st.startDone||(parse(today)-parse(st.onbAt))/864e5>10)return '';
  return `<section class="starthere"><p class="shk">Getting started</p><ol><li><b>Add anything.</b> Tap <span class="shplus" aria-label="plus">+</span> and type or say it, like \u201cCoffee with June Saturday at 10.\u201d It finds its day and column.</li><li><b>Light it up.</b> When something\u2019s done, tap it. It lights up instead of being crossed out.</li><li><b>Invite your AI, if you like.</b> Tap Copy for AI on any page, paste it into the AI you use, and tap its add links to keep what fits.</li></ol><button type="button" class="lnk" data-act="start-x">Got it</button></section>`}
