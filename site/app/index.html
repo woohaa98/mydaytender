@@ -2268,6 +2268,11 @@ section.day{border:1px solid var(--line)!important}
 .fld input,.knotein,input.in,textarea{border-radius:2px}
 .yrart{border-radius:0!important}
 @media(min-width:900px){.yrart svg{height:150px!important;width:100%}}
+
+.seg>button{position:relative;color:var(--mut)!important}
+.seg>button::before,.seg>button::after{display:none!important}
+.seg>button+button::before{content:""!important;display:block!important;position:absolute;left:0;top:18%;bottom:18%;width:1px;background:color-mix(in srgb,var(--ink) 35%,transparent)!important;border:0!important}
+.seg>button[aria-pressed=true]{color:var(--ink)!important;font-weight:600}
 </style>
 </head>
 <body>
