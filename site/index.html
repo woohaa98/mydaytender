@@ -360,6 +360,87 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
 
 @media(max-width:900px){.pbl,.jrs,.trio{grid-template-columns:1fr}.feat{grid-template-columns:1fr;padding:32px 24px;gap:32px}.fphone{max-width:260px}}
 
+/* notebook page pass, Jan 2027 */
+:root{--line:#e6e9e6}
+.lt{background:#fff}
+.lt nav{padding:24px 0 14px}
+.lt .brand{font-weight:400}
+.pill,.lt .pill,.stbtn,.nxbtn{background:none!important;color:var(--moss)!important;border-radius:0!important;min-height:0!important;padding:0 0 4px!important;border-bottom:1.5px solid currentColor;font-weight:600;box-shadow:none!important}
+.pill:hover,.lt .pill:hover{background:none!important;color:var(--ink)!important}
+.nxp .nxbtn{color:#f4f0e6!important}
+.lt .hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:start;padding-top:56px}
+.lt .eyebrow.hdate{display:block;background:none;border:0;box-shadow:none;padding:0;border-radius:0;font-size:12.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:26px}
+.lt h1,.hero h1.disp{font-weight:300!important;letter-spacing:-.025em;color:var(--ink);font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;font-weight:300}.lt h1,.hero h1.disp{letter-spacing:-.012em!important}
+.hdate em{display:block;margin-top:6px;font:italic 300 17px 'Fraunces',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--mut)}
+.lt .author{font-style:italic;color:var(--mut);font-weight:300}
+.lt .lede{color:#3d4842}
+.join,.lt .join,.end .join{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;gap:22px!important;align-items:flex-end;max-width:440px}
+.join input,.lt .join input,.end .join input{border:0!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;background:transparent!important;padding:8px 0!important;min-height:44px!important}
+.join:focus-within{box-shadow:none!important}.join:focus-within input{border-bottom-color:var(--moss)!important;border-bottom-width:2px!important}
+.join button,.lt .join button,.end .join button{background:none!important;color:var(--moss)!important;border-radius:0!important;padding:0 0 6px!important;min-height:0!important;border-bottom:1.5px solid var(--moss)!important;font-weight:600;width:auto!important}
+.join .jmsg{left:0}
+.sub2 .watch span{background:none;border:1px solid var(--moss);width:24px;height:24px}
+/* planner sheet */
+.sheet{margin:8px 0 0;position:relative;background:#fff;border:1px solid var(--line);padding:28px 34px 34px 66px;box-shadow:0 1px 0 #eef0ee,0 2px 0 #f5f6f5;background-image:repeating-linear-gradient(to bottom,transparent 0 31px,#eceeec 31px 32px);background-position:0 76px}
+.sheet::before{content:"";position:absolute;left:44px;top:0;bottom:0;width:1px;background:#cfe0d3}
+.sh-h{display:flex;justify-content:space-between;align-items:baseline;height:40px;margin-bottom:14px}
+.sh-h b{font:400 31px 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--ink)}.sh-h span{font:italic 300 17px 'Fraunces',Georgia,serif;color:var(--mut)}
+.scols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.scols p{margin:0;font:italic 400 18px/32px 'Fraunces','Noto Serif KR',Georgia,serif;color:#2b332e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scols .k{font:600 11.5px/32px 'Figtree',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-style:normal}
+.shl{background:linear-gradient(104deg,transparent .9%,rgba(214,248,92,.95) 2.4%,rgba(214,248,92,.75) 5.8%,rgba(214,248,92,.85) 93%,rgba(214,248,92,.55) 96%,transparent 98%);padding:0 4px;margin:0 -4px;border-radius:2px 6px 3px 5px;color:var(--hlink)}
+.sint{margin-top:12px;font:italic 300 17px/32px 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--moss)}
+.smarg{position:absolute;right:18px;bottom:-34px;font:italic 300 15px 'Fraunces',Georgia,serif;color:var(--mut)}
+/* promise: hairline columns */
+.promise{border-top:0!important;margin-top:96px!important;padding-top:0!important;gap:40px!important}
+.promise li{display:block!important;border-top:1px solid var(--ink)!important;padding-top:14px!important}
+.promise svg{display:none}
+.promise b{font-weight:400!important;font-size:21px!important;color:var(--ink)!important}
+/* quieter surfaces everywhere */
+.eyebrow.ey2,#next .eyebrow{font:italic 300 17px 'Fraunces',Georgia,serif;color:var(--mut);letter-spacing:0;text-transform:none}
+.ey2 i,#next .eyebrow i{display:none}
+h2.disp{font-weight:300;letter-spacing:-.02em}
+.tour video{border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+#toursnd,#tourcc,.tourwrap #toursnd{border-radius:3px}
+.spot figure{border-radius:3px;box-shadow:0 0 0 1px var(--line)}
+.spot .eb{font:italic 300 17px 'Fraunces',Georgia,serif;letter-spacing:0;text-transform:none;color:var(--mut)}
+.spot h3{font-weight:300}
+.more li,.aic,.nxc,.trio>div,.steps3 li,.ft div,.jflow,.say,.ct,.soon{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+.more li:hover,.more li:focus-visible,.more li.on{border-top-color:var(--ink)!important}
+.mpv{border-radius:4px}
+.ct[aria-pressed=true]{border-top:2px solid var(--moss)!important}
+
+.trio>div{padding-left:38px!important}.trio span{left:0;background:none;width:auto;height:auto;font:italic 300 22px 'Fraunces',Georgia,serif;color:var(--mut);top:14px}
+.steps3 li::before{background:none;color:var(--mut);font:italic 300 26px 'Fraunces',Georgia,serif;width:auto;height:auto;display:block;margin-bottom:6px}
+.aik,.nxk,.jk,.fk{font:italic 300 16px 'Fraunces',Georgia,serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--mut)!important}
+.fk{color:#c9d8cd!important}
+.aic h4,.nxc h3{font-weight:400}
+.say .a b{background:none;color:var(--acc);padding:0;border-radius:0}
+.jflow li{background:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+.jflow li.jend{background:none!important;font-weight:500;padding:0!important;border-bottom:1.5px solid var(--moss)}
+.jflow li.par span{border-radius:0;background:none;border:0;border-bottom:1px solid var(--line);padding:2px 0}
+.connect{background:#fff;border-top:1px solid var(--line)}
+.stack{border:0;border-radius:0;padding:0}
+.stk-ai,.stk-life div{border-radius:3px;background:#f5f7f5}.stk-core{border-radius:3px}
+.feat{border-radius:3px}.fphone{border-radius:22px}
+.fsteps li::before{border-radius:0;border:0;font:italic 300 20px 'Fraunces',Georgia,serif;width:auto;height:auto;top:-1px}
+.nxc.now{background:none!important;border-top:1px solid var(--ink)!important}
+.nxp{border-radius:3px}
+.cform input,.cform textarea{border-radius:3px}
+.cact button{border-radius:3px}
+.p3dots{display:none!important}
+/* night falls over the founder story */
+.story{position:relative;background:var(--moss);color:#e8efe9;padding:190px 0 96px}
+.story .hills{position:absolute;left:0;top:-1px;width:100%;height:170px;display:block;background:#fff}
+.story h2{color:#fff}.story p{color:#d7e2da}
+.story .small{color:#a9c2b2!important}
+.story .byline img{box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.story .sig{color:#fff}
+@media(max-width:980px){.lt .hero{grid-template-columns:1fr;gap:44px}.smarg{position:static;display:block;margin-top:12px;text-align:right}}
+@media(max-width:700px){.lt .hero{padding-top:24px}.sheet{padding:22px 18px 24px 42px;background-position:0 70px}.sheet::before{left:26px}.scols{grid-template-columns:1fr;gap:0}.scols .k{margin-top:4px}.sh-h b{font-size:26px}
+ .join,.lt .join,.end .join{flex-direction:column!important;align-items:flex-start!important;gap:16px!important}.join input{width:100%;min-height:44px!important}.join button{min-height:0!important}.hero h1.disp{font-size:46px!important;line-height:1.04}
+ .promise{margin-top:64px!important;gap:26px!important}.story{padding:120px 0 72px}.story .hills{height:96px}}
 </style>
 </head>
 <body>
@@ -377,24 +458,28 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
   </nav>
   <div class="hero">
    <div class="copy">
-    <p class="eyebrow"><i></i>A personal life companion for the age of AI</p>
-    <h1 class="disp">One calm place for your <span class="sweep mk">whole life.</span></h1>
+    <p class="eyebrow hdate"><span id="hdate">Today</span><em>A personal life companion for the age of AI</em></p>
+    <h1 class="disp">One calm place for your <em>whole</em> life.</h1>
     <p class="author">Organize gently. Live on purpose.</p>
     <p class="lede">Bring your days, projects, trips and money together with the books you love, how you feel and what you hope for. Make room for what matters, stay connected to yourself, and let AI help you live more intentionally, on your own terms.</p>
     <form class="join" data-signup>
      <label class="sr" for="e1">Email address</label>
      <input id="e1" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-     <button type="submit">Try it free</button>
+     <button type="submit">Try it free →</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
     <div class="sub2"><span class="note">Free during early access. On the web today, and coming soon to the App Store.</span><a class="watch" href="#tour"><span aria-hidden="true">▶</span> Watch the two-minute tour</a></div>
    </div>
-   <div class="shot3" id="shot3" tabindex="0" aria-roledescription="carousel" aria-label="My DayTender on three phones: arriving with a hand on your heart, a calm day with things lit up, and the month read back as a story">
-    <figure class="p3 p3a"><img src="/img/hero-p1.jpg?v=4" width="660" height="1434" alt="How are you arriving: hand on your heart, with a photo of the lake at home"><figcaption>Arrive</figcaption></figure>
-    <figure class="p3 p3b"><img src="/img/hero-p2.jpg?v=4" width="660" height="1434" alt="A calm day, with finished things lit up"><figcaption>Live your day</figcaption></figure>
-    <figure class="p3 p3c"><img src="/img/hero-p3.jpg?v=4" width="660" height="1434" alt="Looking back on December, written as a short story"><figcaption>Look back</figcaption></figure>
-   </div>
-   <div class="p3dots" role="tablist" aria-label="Choose a screen"><button type="button" role="tab" aria-selected="true" aria-label="Arrive" data-i="0"></button><button type="button" role="tab" aria-selected="false" aria-label="Live your day" data-i="1"></button><button type="button" role="tab" aria-selected="false" aria-label="Look back" data-i="2"></button></div>
+   <figure class="sheet" aria-label="A day in My DayTender, laid out like a planner page: plans, work and home, with finished things lit up">
+    <div class="sh-h"><b id="shd">Fri, Jan 1</b><span>Trust</span></div>
+    <div class="scols">
+     <div><p class="k">Plans</p><p><span class="shl">Morning walk</span></p><p>Lunch with June</p><p>Call Mom</p></div>
+     <div><p class="k">Work</p><p><span class="shl">Team check-in</span></p><p>Draft grant notes</p></div>
+     <div><p class="k">Home</p><p><span class="shl">Kimchi jjigae</span></p><p>Library books</p><p>Water the fern</p></div>
+    </div>
+    <p class="sint"><span id="shm">January</span>, I'd like to feel: live freely, trust deeply.</p>
+    <figcaption class="smarg">Finished things get lit up, never crossed out.</figcaption>
+   </figure>
   </div>
   <ul class="promise">
    <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><b>Your everyday life</b><span>Days, projects, trips, money and meals, each arriving when it matters.</span></li>
@@ -561,6 +646,7 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
 </section>
 
 <div class="story" id="story">
+ <svg class="hills" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 92C220 40 420 24 700 40s520 46 740 22v108H0Z" fill="#b8cbb9"/><path d="M0 120c240-38 520-52 800-34s460 30 640 8v76H0Z" fill="#809f86"/><path d="M0 150c300-28 620-34 900-22s400 14 540 4v38H0Z" fill="#1f3a2e"/></svg>
  <div class="wrap">
   <h2 class="disp" style="font-size:40px;margin-bottom:22px">Why I built My DayTender</h2>
   <p>For years, I organized my life in a notebook I rebuilt by hand every month: three columns for each day, a yearly travel table, and a green highlighter for everything I finished. I even built my own Excel templates to manage our family finances and plan for our future. I loved having these personal systems, but not how much work it took to maintain them.</p>
@@ -600,7 +686,7 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
   <form class="join" data-signup>
      <label class="sr" for="e2">Email address</label>
      <input id="e2" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-     <button type="submit">Try it free</button>
+     <button type="submit">Try it free →</button>
      <p class="jmsg" aria-live="polite"></p>
     </form>
  </div>
@@ -698,5 +784,6 @@ const mq=matchMedia('(max-width:700px)');const init=()=>{if(mq.matches){go(1,1);
 r.addEventListener('keydown',e=>{if(!mq.matches)return;const cur=D.findIndex(d=>d.getAttribute('aria-selected')==='true');if(e.key==='ArrowRight'&&cur<2){go(cur+1);e.preventDefault()}if(e.key==='ArrowLeft'&&cur>0){go(cur-1);e.preventDefault()}})})();
 </script>
 <script>{const L=document.getElementById('morel');if(L){L.addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const on=!li.classList.contains('on');L.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'));if(on)li.classList.add('on')});document.addEventListener('click',e=>{if(!e.target.closest('#morel'))L.querySelectorAll('li.on').forEach(x=>x.classList.remove('on'))})}}</script>
+<script>(function(){try{var d=new Date(),L=navigator.language||'en-US';var e=document.getElementById('hdate');if(e)e.textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});var h=document.getElementById('shd');if(h)h.textContent=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});var m=document.getElementById('shm');if(m)m.textContent=d.toLocaleDateString('en-US',{month:'long'})}catch(_){}})()</script>
 </body>
 </html>
