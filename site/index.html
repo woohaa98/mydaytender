@@ -487,6 +487,20 @@ a.byline{max-width:100%}
 .strip li+li::before{content:"\00b7";margin:0 14px;color:var(--soft)}
 @media(max-width:980px){.phil{grid-template-columns:1fr 1fr;gap:36px 40px}}
 @media(max-width:600px){.phil{grid-template-columns:1fr;gap:28px}.strip{flex-direction:column;gap:8px}.strip li+li::before{display:none}}
+/* Life is connected */
+.connect{padding:88px 0 80px}
+.connect h2{margin-bottom:10px;max-width:24ch}
+.cflows{max-width:1040px;border-top:1px solid var(--line)}
+.cflow{display:grid;grid-template-columns:230px 1fr;gap:10px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.ck{margin:0;display:flex;align-items:center;gap:12px}
+.ck svg{width:24px;height:24px;fill:none;stroke:var(--moss);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ck b{font:400 20px/1.2 'Fraunces','Noto Serif KR',Georgia,serif;color:var(--ink)}
+.cflow ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;row-gap:8px;font-size:16px;color:var(--ink)}
+.cflow li{display:flex;align-items:center;white-space:nowrap}
+.cflow li:not(:last-child)::after{content:"\2192";margin:0 14px;color:var(--soft);font-size:15px}
+.cflow li.cend{font-weight:500}.cflow li.cend .hlt{padding:1px 6px}
+.cnote{margin:16px 0 0;font-size:14.5px;color:var(--mut)}
+@media(max-width:800px){.cflow{grid-template-columns:1fr;gap:10px;padding:18px 0}.cflow li{white-space:normal}.cflow li:not(:last-child)::after{margin:0 10px}.cflow ol{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -588,16 +602,16 @@ a.byline{max-width:100%}
 
 <section id="connect" class="connect">
  <div class="wrap">
-  <p class="eyebrow ey2"><i></i>How it connects</p>
-  <h2 class="disp" style="margin-bottom:10px">Each part makes the others richer</h2>
-  
-  <div class="jflows">
-   <div class="jflow"><p class="jk">Meals</p><ol><li>Receipt</li><li>Pantry</li><li>AI meal ideas</li><li class="jend">Dinner on your day</li></ol></div>
-   <div class="jflow"><p class="jk">Travel</p><ol><li class="par"><span>Travel ideas</span><i>+</i><span>A plan from your AI</span><i>+</i><span>Packing list</span></li><li>One trip page</li><li class="jend">The trip on your days</li></ol></div>
-   <div class="jflow"><p class="jk">Money</p><ol><li>"Spent $20 on lunch"</li><li>Dining out</li><li>What's left this month</li><li class="jend">Your month read back with your AI</li></ol></div>
-   <div class="jflow"><p class="jk">What enriches you</p><ol><li>What you loved</li><li>AI picks</li><li>Shelf</li><li>Time for it</li><li class="jend">Kept, with how it moved you</li></ol></div>
-   <div class="jflow"><p class="jk">Living on purpose</p><ol><li>A line each evening</li><li>Month read back</li><li>An intention</li><li class="jend">Daily invitation</li></ol></div>
-  </div>
+  <h2 class="disp">Life is connected. Your planner should be too.</h2>
+  <p class="aisub">Small moments, everyday plans, and bigger dreams, all flowing into one another.</p>
+  <div class="cflows">
+   <div class="cflow"><p class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 21V3c-2.2 1.2-3 3.8-3 7v3h3"/></svg><b>Meals</b></p><ol><li>Grocery receipt</li><li>Your pantry</li><li>Meal ideas</li><li class="cend"><span class="hlt">Dinner plan</span></li></ol></div>
+   <div class="cflow"><p class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17.5h18M5.5 14l-2-4 2-.6 3 2.6 4.2-1.2L9 4.6l2.2-.6 6 5.2 3.2-.9a1.6 1.6 0 0 1 .9 3z"/></svg><b>Travel</b></p><ol><li>Dream destination</li><li>Trip itinerary</li><li>Packing list</li><li class="cend"><span class="hlt">Daily plans</span></li></ol></div>
+   <div class="cflow"><p class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16"/><path d="M6.5 16V11M11 16V7M15.5 16v-5.5M20 16V5"/></svg><b>Finances</b></p><ol><li>Daily spending</li><li>Monthly budget</li><li class="cend"><span class="hlt">Financial insights</span></li></ol></div>
+   <div class="cflow"><p class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h4v15H5zM10 4.5h4v15h-4z"/><path d="m15.2 5.6 3.8-1 3 14.6-3.8 1z"/></svg><b>Personal enrichment</b></p><ol><li>Favorites</li><li>New discoveries</li><li>Your shelf</li><li class="cend"><span class="hlt">Time to enjoy</span></li></ol></div>
+   <div class="cflow"><p class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5V11"/><path d="M12 11c0-3.6-2.4-6-6.5-6 0 3.6 2.4 6 6.5 6ZM12 13c0-3.2 2.2-5.5 6.5-5.5 0 3.3-2.4 5.5-6.5 5.5Z"/></svg><b>Intentional living</b></p><ol><li>Daily reflections</li><li>Monthly insights</li><li>Intentions</li><li class="cend"><span class="hlt">Daily invitations</span></li></ol></div>
+   </div>
+  <p class="cnote">You move things along with a tap, when you're ready.</p>
 
   <div class="feat">
    <div class="ftxt">
