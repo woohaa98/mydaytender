@@ -916,7 +916,7 @@ dialog h3{font:500 22px var(--serif);margin:0 0 6px}
 dialog .fld{margin-bottom:12px}
 .btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .share .btns{justify-content:flex-start}
-#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:92vw}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 40px));visibility:hidden;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;transition:transform .25s;z-index:9;max-width:92vw}
 #toast.on{transform:translate(-50%,0);visibility:visible}
 #toast button{background:none;border:1px solid currentColor;color:inherit;border-radius:99px;min-height:36px;padding:0 14px;cursor:pointer}
 @media(max-width:760px){
@@ -1050,6 +1050,7 @@ html:not([data-view=month]) .brand .bword,html:not([data-view=month]) .brand .fo
  .top .tabs a svg{width:22px;height:22px;flex:none}
  .top .tabs a[aria-current=page]{border:0;color:var(--acc)!important;font-weight:600}
  .qab{right:max(14px,env(safe-area-inset-right));bottom:calc(var(--nbh) + env(safe-area-inset-bottom) + 12px)}
+ #toast{bottom:calc(var(--nbh) + env(safe-area-inset-bottom) + 72px);z-index:31;width:max-content;max-width:calc(100vw - 28px)}
  .mini{display:none!important}
  .tabs a .tdl{display:none}.tabs a .tdm{display:inline}
  .tbar.stuck{padding-top:calc(6px + env(safe-area-inset-top))}
