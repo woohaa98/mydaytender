@@ -214,3 +214,12 @@ Intention over optimization.
 Living over doing.**
 
 Use this document as a standing product strategy and design reference for all future development. Review proposed changes against these principles, proactively identify unnecessary complexity, and recommend simpler alternatives when appropriate.
+## AI integration roadmap: ideas on hold
+
+These are ideas Woohee wants to keep for later. Each one still goes through the feature decision framework before it's built.
+
+- **A daily spoken check-in** (from the psych check-ins in *Ad Astra*, Dec 31, 2026). Keep the steadying ritual of saying how you are, out loud and in your own words. Leave out the assessing, scoring and pass or fail. Possible forms, simplest first:
+  1. A microphone on "How was today?" that saves what you say as your evening line.
+  2. A short prompt: "In one breath: how is your body, your mind, your heart today?" No scale.
+  3. An optional weekly read-back of check-ins with your own AI, like the monthly one.
+  Open question: which part matters most, speaking it, the structured questions, or being reflected back.
