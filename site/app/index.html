@@ -2297,6 +2297,9 @@ section.day{border:1px solid var(--line)!important}
 .drefl.ask:hover .rkq{color:var(--acc)}
 .drefl .rlab{font-size:12.5px!important;color:var(--mut)}
 .drefl .rlab svg{width:12px;height:12px}
+.rlh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.drefl:not(.ask) .drh{margin-bottom:4px}
+.drefl .rtx{font-size:16.5px;color:#3d4842}
 </style>
 </head>
 <body>
@@ -4116,7 +4119,7 @@ function rDoc(date){const k=date.slice(0,7),p=dpath(k);if(!cache[p]&&!S['dl'+k])
 function rOf(date){const D=rDoc(date),e=D&&(D.entries||{})[date.slice(8)];return e&&rHas(e)?e:null}
 const rHas=e=>e&&((e.t||'').trim()||(e.feel||[]).length||(e.g||'').trim()||e.mood);
 const rWords=e=>{const f=(e.feel||[]).slice();if(!f.length&&e.mood){const m=moodOf(e.mood);if(m)f.push(m[1].toLowerCase())}return f};
-function rShow(e,lock){const w=rWords(e);return `<span class="drh">${lock?`<span class="rlab">${ILOCK}How it felt</span>`:'<span></span>'}${w.length?`<span class="rws">${w.map(x=>`<span class="rw">${esc(x)}</span>`).join('')}</span>`:''}</span>${(e.t||'').trim()?`<p class="rtx">${esc(e.t.trim())}</p>`:''}${(e.g||'').trim()?`<p class="rg">${ILEAF}<span>${esc(e.g.trim())}</span></p>`:''}`}
+function rShow(e,lock){const w=rWords(e);return `<span class="drh">${lock?`<span class="rlh"><span class="rkq">How it felt</span><span class="rlab">${ILOCK}Just for you</span></span>`:'<span></span>'}${w.length?`<span class="rws">${w.map(x=>`<span class="rw">${esc(x)}</span>`).join('')}</span>`:''}</span>${(e.t||'').trim()?`<p class="rtx">${esc(e.t.trim())}</p>`:''}${(e.g||'').trim()?`<p class="rg">${ILEAF}<span>${esc(e.g.trim())}</span></p>`:''}`}
 function rForm(date,e,mode){e=e||{};const fe=e.feel||[],all=[...RW,...fe.filter(f=>!RW.includes(f))];
  return `<div class="rform" data-rdate="${date}"><label class="sr" for="rt-${mode}">How was the day</label><textarea class="rt" id="rt-${mode}" placeholder="A sentence or two, or just a word.">${esc(e.t||'')}</textarea>
 <div><p class="rq">A word for the day, if one fits</p><div class="rchips" role="group" aria-label="Words for the day">${all.map(f=>`<button type="button" class="rchip${fe.includes(f)?' on':''}" data-act="r-word" data-w="${esc(f)}" aria-pressed="${fe.includes(f)}">${esc(f)}</button>`).join('')}<input class="fadd" data-radd placeholder="+ your own" aria-label="Your own word"></div></div>
