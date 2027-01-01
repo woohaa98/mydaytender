@@ -472,6 +472,21 @@ a.byline{max-width:100%}
 .aitrust svg{width:22px!important;height:22px!important;margin-top:1px}
 .aitrust p{margin:0;font-size:15px;line-height:1.55;color:var(--mut);max-width:70ch}.aitrust b{color:var(--ink);font-weight:600}
 @media(max-width:800px){.aiflow{grid-template-columns:1fr;gap:0;margin-bottom:40px;border-left:1px solid var(--soft);margin-left:4px}.aiflow li{border-top:0;padding:0 0 22px 24px}.aiflow li::before{left:-5px;top:6px}.aiflow li:last-child{padding-bottom:0}.aigrid{grid-template-columns:1fr}}
+/* Less managing. More living. */
+#different{padding:88px 0 72px}
+#different h2{margin-bottom:10px}
+#different h2 .hlt{padding:0 .12em;border-radius:4px}
+.phil{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 56px;max-width:1040px;margin-top:8px}
+.phil>div{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-content:start}
+.phil>div>*:not(svg){grid-column:2}
+.phil svg{grid-row:span 2;width:26px;height:26px;fill:none;stroke:var(--moss);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.phil h3{font:400 21px/1.25 'Fraunces','Noto Serif KR',Georgia,serif;margin:0 0 6px;color:var(--ink)}
+.phil p{margin:0;font-size:15.5px;line-height:1.55;color:var(--mut)}
+.strip{list-style:none;margin:56px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 0;max-width:1040px;font-size:14.5px;color:var(--mut)}
+.strip li{display:flex;align-items:center}
+.strip li+li::before{content:"\00b7";margin:0 14px;color:var(--soft)}
+@media(max-width:980px){.phil{grid-template-columns:1fr 1fr;gap:36px 40px}}
+@media(max-width:600px){.phil{grid-template-columns:1fr;gap:28px}.strip{flex-direction:column;gap:8px}.strip li+li::before{display:none}}
 </style>
 </head>
 <body>
@@ -637,22 +652,10 @@ a.byline{max-width:100%}
 
 <section id="different">
  <div class="wrap">
-  <h2 class="disp" style="margin-bottom:10px">Not another system to manage</h2>
-  <div class="ft">
-   <div><span>Separate apps</span><b>Whole life, together</b></div>
-   <div><span>Optimizing</span><b>Conscious living</b></div>
-   <div><span>Streaks and scores</span><b><i class="hlt">Lit up</i>, gently</b></div>
-   <div><span>More information</span><b>Personal meaning</b></div>
-   <div><span>AI decides</span><b>You decide</b></div>
-   <div><span>Starting over each week</span><b>Continuity over years</b></div>
-  </div>
-  <div class="princ" style="margin-top:56px">
-   <div><h3>Shaped like your life</h3><p>Name your columns, choose your pages, keep only what you use.</p></div>
-   <div><h3>Nothing required</h3><p>No tags, priorities or deadlines unless you want them.</p></div>
-   <div><h3>English and 한국어</h3><p>Write in either, or both.</p></div>
-   <div><h3>Better together</h3><p>Plan a trip with family. Everything else stays private.</p></div>
-   <div><h3>On your phone too</h3><p>On the web today, and soon as an iPhone app.</p></div>
-  </div>
+  <h2 class="disp">Less managing. <span class="hlt">More living.</span></h2>
+  <p class="aisub">A space for your whole life, not just the things you need to get done.</p>
+  <div class="phil"><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg><h3>Your whole life, together</h3><p>Plans, dreams, interests, finances and reflections in one place.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5V11"/><path d="M12 11c0-3.6-2.4-6-6.5-6 0 3.6 2.4 6 6.5 6ZM12 13c0-3.2 2.2-5.5 6.5-5.5 0 3.3-2.4 5.5-6.5 5.5Z"/></svg><h3>Live intentionally</h3><p>Make room for what matters, not just what needs to get done.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4.5 15.5 9-9 4 4-9 9H4.5z"/><path d="M12 8l4 4M4 20.5h16"/></svg><h3>Celebrate, gently</h3><p>Highlight your days without streaks, scores or pressure.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><h3>Make it yours</h3><p>Customize your space. No rigid rules or required fields.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><h3>Stay in charge</h3><p>Your choices, your pace, your AI, your privacy.</p></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5c0-8 5-13.5 14-15-1 9-6.5 15-14 15Z"/><path d="M5 20.5 13 12"/></svg><h3>Grow with your life</h3><p>Build a meaningful record of your life, year after year.</p></div></div>
+  <ul class="strip"><li>English &amp; 한국어</li><li>Shared trip planning</li><li>Available on the web</li><li>iPhone app coming soon</li></ul>
  </div>
 </section>
 
