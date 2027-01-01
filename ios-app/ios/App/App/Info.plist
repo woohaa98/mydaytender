@@ -37,8 +37,10 @@
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
 	</array>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>So you can say what to add, and it appears as text for you to check.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Record a kind note to yourself for your grounding moments. It stays private in your account.</string>
+	<string>So you can say what to add, or record a kind note to yourself for grounding moments. It only listens when you tap the microphone.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose photos that help you feel grounded, like a pet or a place you love.</string>
 	<key>NSCameraUsageDescription</key>
