@@ -317,6 +317,7 @@ footer span{margin-right:auto}
 .soon{max-width:980px;margin-top:16px;border:1px dashed #c9d6cb;border-radius:18px;padding:16px 18px}.soon p:last-child{color:var(--mut);font-size:15.5px;line-height:1.55}
 #different .vs{max-width:980px}
 #next .nxp{margin-top:20px}
+@media(max-width:700px){.tourvw .tourcap,#tourv.ctl+.tourcap{position:static;transform:none;display:block;width:auto;max-width:none;margin:10px 0 0;background:none;color:var(--ink,#1b221e);font-size:15px;padding:0 4px;min-height:2.9em}.tourcap[hidden]{display:block;visibility:hidden}}
 @media(max-width:800px){.spots{gap:0!important}.spot{gap:18px!important;padding:40px 0;border-top:1px solid var(--line)}.spot:first-child{border-top:0;padding-top:8px}.spot figure,.spot:nth-child(even) figure{order:2!important}.spot h3{margin-bottom:10px}.spot div p:last-child{font-size:17px}}
 a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .sig{text-decoration:underline;text-underline-offset:4px}
 .jflow li.par{display:inline-flex;align-items:center;flex-wrap:wrap;row-gap:6px;gap:0}.jflow li.par span,.jflow li.par i{flex:none}.jflow li.par span{display:block;border:1px solid var(--line);border-radius:10px;padding:4px 10px;font-size:14.5px;background:#fff}.jflow li.par span{white-space:nowrap}.jflow li.par i{font-style:normal;color:var(--mut);margin:0 8px;font-size:17px}
@@ -408,7 +409,7 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
  <div class="wrap">
   <h2 class="disp">See it in two minutes</h2>
   <figure class="tour">
-   <div class="tourvw"><video id="tourv" src="/intro.mp4?v=6" poster="/intro-poster.jpg?v=5" autoplay muted loop playsinline preload="metadata" aria-label="A two minute tour of My DayTender, with narration and captions"><track kind="captions" src="/intro.vtt?v=4" srclang="en" label="English" default></video><p class="tourcap" id="tourcap" aria-hidden="true"></p></div>
+   <div class="tourvw"><video id="tourv" src="/intro.mp4?v=6" poster="/intro-poster.jpg?v=5" autoplay muted loop playsinline preload="metadata" aria-label="A two minute tour of My DayTender, with narration and captions"></video><p class="tourcap" id="tourcap" aria-hidden="true"></p></div>
    <figcaption><span id="tourc">A short tour of My DayTender.</span> <button type="button" id="toursnd" aria-pressed="false">Sound on</button> <button type="button" id="tourcc" aria-pressed="true">Captions on</button></figcaption>
   </figure>
  </div>
@@ -667,9 +668,10 @@ a.byline{color:inherit;text-decoration:none;width:max-content}a.byline:hover .si
   const sb=document.getElementById('toursnd');
   if(sb)sb.addEventListener('click',()=>{const on=v.muted;v.muted=!on;if(on){v.currentTime=0;v.play().catch(()=>{})}sb.textContent=on?'Sound off':'Sound on';sb.setAttribute('aria-pressed',on);if(on)v.controls=true});
   {const cap=document.getElementById('tourcap'),cc=document.getElementById('tourcc');let show=true;try{if(localStorage.getItem('dt-cc')==='0')show=false}catch(_){}
-   const tr=v&&v.textTracks&&v.textTracks[0];
-   const draw=()=>{if(!tr||!cap)return;const c=tr.activeCues&&tr.activeCues[0];cap.textContent=show&&c?c.text:'';cap.hidden=!cap.textContent;v.classList.toggle('ctl',!!v.controls)};
-   if(tr){tr.mode='hidden';tr.addEventListener('cuechange',draw)}
+   let cues=[];const ts=t=>{const p=t.trim().split(':').map(Number);return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]};
+   fetch('/intro.vtt?v=4').then(r=>r.text()).then(t=>{cues=t.replace(/\r/g,'').split(/\n\n+/).map(b=>{const L=b.split('\n'),i=L.findIndex(l=>l.includes('-->'));if(i<0)return null;const [a,z]=L[i].split('-->');return{a:ts(a),z:ts(z.trim().split(' ')[0]),t:L.slice(i+1).join(' ').replace(/<[^>]+>/g,'')}}).filter(Boolean);draw()}).catch(()=>{});
+   const draw=()=>{if(!cap||!v)return;const now=v.currentTime,c=cues.find(x=>now>=x.a&&now<x.z);cap.textContent=show&&c?c.t:'';cap.hidden=!cap.textContent;v.classList.toggle('ctl',!!v.controls)};
+   if(v)v.addEventListener('timeupdate',draw);
    const lab=()=>{if(cc){cc.textContent=show?'Captions on':'Captions off';cc.setAttribute('aria-pressed',show)}};lab();
    if(cc)cc.addEventListener('click',()=>{show=!show;try{localStorage.setItem('dt-cc',show?'1':'0')}catch(_){}lab();draw()});}
 }
