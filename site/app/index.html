@@ -2419,6 +2419,18 @@ section.day{border:1px solid var(--line)!important}
 .fshow .lnk{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent}
 .fshow .lnk.on{color:var(--ink);font-weight:600;border-bottom-color:var(--pri)}
 @media(max-width:700px){.fctl{width:100%;justify-content:flex-start;gap:14px!important;margin-top:6px}.ftabs{padding:0 16px}.ftabs .seg button{padding:10px 12px!important;font-size:15px}.fbar{padding:14px 16px 0}.fbar h2{font-size:22px}}
+
+/* meals lit everywhere */
+.dmd{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.dmd span{padding:0 3px;margin:0 -3px;border-radius:3px}
+.dmd.on span,.dmd span.hl{background:var(--hl);color:var(--hlink)}
+.dmsep{font-style:normal;color:var(--mut);margin:0 8px}
+.mlsub .dmd{font-size:inherit}
+.mltt .mlttk{flex:none;width:86px;border:0;background:none;padding:0;font:inherit;font-weight:600;font-size:13px;color:var(--mut);text-align:left;cursor:pointer}
+.mltt .dmd{font-size:15px}
+@media(max-width:759px){.mltt{display:flex;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:10px 0}
+ .mlcn{display:flex!important}.mlcn .mlcd:nth-child(n+2){display:none}.mlcn small{display:none}.mlcd{font-size:10.5px!important;line-height:1.3}
+ .mlcdots{display:none!important}.mlc{min-height:58px}}
 </style>
 </head>
 <body>
@@ -5365,7 +5377,8 @@ function renderTabs(){
 function gpkHTML(date){const k=date.slice(0,7),doc=cache[mpath(k)];if(!doc)return '';const day=doc.days[date.slice(8)]||{},cols=getCols();const x=parse(date);
  const secs=cols.map(c=>{const rec=recFor(date,c.id,day).filter(it=>!it.r),L=(day[c.id]||[]).filter(it=>!it.r);if(!rec.length&&!L.length)return '';
   return `<div class="gpks"><p class="gpkc">${esc(colShort(c.id))}</p><ul>${rec.map(it=>`<li class="${it.d?'on':''}"><span class="gpkt"><span class="gpkh">${esc(it.t)}</span></span></li>`).join('')}${L.map(it=>`<li class="${it.d?'on':''}"><button type="button" class="gpkt" data-act="gpk-tog" data-date="${date}" data-col="${esc(c.id)}" data-id="${esc(it.id)}" aria-pressed="${!!it.d}" title="${it.d?'Tap to un-highlight':'Tap to highlight as done'}"><span class="gpkh">${esc(it.t)}</span></button></li>`).join('')}</ul></div>`}).join('');
- return `<div id="gpk" class="gpk" role="dialog" aria-label="${esc(rLab(date))}"><div class="gpkhd"><b>${date===today?'Today':esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()])}, ${MS[x.getMonth()]} ${x.getDate()}</b><button type="button" class="gpkx" data-act="gpk-x" aria-label="Close">\u00d7</button></div>${secs||'<p class="gpkm">Nothing planned. An open day.</p>'}<div class="gpkf"><button type="button" class="lnk" data-act="mgo" data-go="1" data-date="${date}">Open the day \u203a</button></div></div>`}
+ const ML=cache[MLP]&&((mlDoc().days[date]||{}).m||[]),mls=ML&&ML.length?`<div class="gpks"><p class="gpkc">On the menu</p><ul>${ML.map(x=>`<li class="${x.d?'on':''}"><button type="button" class="gpkt" data-act="dm-made" data-d="${date}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it. Tap to undo':'Tap when you’ve made it'}"><span class="gpkh">${esc(x.t)}</span></button></li>`).join('')}</ul></div>`:'';
+ return `<div id="gpk" class="gpk" role="dialog" aria-label="${esc(rLab(date))}"><div class="gpkhd"><b>${date===today?'Today':esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][x.getDay()])}, ${MS[x.getMonth()]} ${x.getDate()}</b><button type="button" class="gpkx" data-act="gpk-x" aria-label="Close">\u00d7</button></div>${secs||(mls?'':'<p class="gpkm">Nothing planned. An open day.</p>')}${mls}<div class="gpkf"><button type="button" class="lnk" data-act="mgo" data-go="1" data-date="${date}">Open the day \u203a</button></div></div>`}
 function gpkDraw(keep){const old=$('#gpk');if(old&&keep){old.style.animation='none'}if(old)old.remove();document.querySelectorAll('.gc.gsel').forEach(e=>e.classList.remove('gsel'));if(!S.gpk||S.view!=='month'||S.mview!=='grid')return;
  const cell=document.querySelector(`.gc[data-date="${S.gpk}"]`);if(!cell)return;const g=cell.closest('.grid7');if(!g)return;cell.classList.add('gsel');
  g.insertAdjacentHTML('beforeend',gpkHTML(S.gpk));const P=$('#gpk');if(!P)return;if(keep)P.style.animation='none';
@@ -5483,7 +5496,7 @@ function mlMonthHTML(){const D=mlDoc(),k=S.mlmon||today.slice(0,7),y=+k.slice(0,
  for(let d=1;d<=n;d++){const date=`${k}-${pad(d)}`,L=((D.days[date]||{}).m)||[],past=date<today;
   cells+=`<button type="button" class="gc mlc${L.length?'':' br'}${date===today?' gt':''}${past?' mlpast':''}" data-act="mlc-go" data-date="${date}" aria-label="${esc(fmtLong(date))}: ${L.length?esc(L.map(x=>x.t).join(', ')):'nothing planned'}"><span class="gn">${d}</span><span class="mlcn">${L.slice(0,2).map(x=>`<span class="mlcd${x.d?' on':''}"><span>${esc(x.t)}</span></span>`).join('')}${L.length>2?`<small>+${L.length-2}</small>`:''}</span><span class="mlcdots" aria-hidden="true">${L.slice(0,3).map(x=>`<i${x.d?' class="on"':''}></i>`).join('')}</span></button>`}
  const lab=`${MN[mo-1]} ${y}`,cur=k===today.slice(0,7);
- const tt=[today,addDays(today,1)].map(d=>{const L=((D.days[d]||{}).m)||[];return `<button type="button" class="mltt" data-act="mlc-go" data-date="${d}"><b>${d===today?'Today':'Tomorrow'}</b><span>${L.length?esc(L.map(x=>x.t).join(' · ')):'<i>Nothing yet</i>'}</span></button>`}).join('');
+ const tt=[today,addDays(today,1)].map(d=>{const L=((D.days[d]||{}).m)||[];return `<div class="mltt"><button type="button" class="mlttk" data-act="mlc-go" data-date="${d}">${d===today?'Today':'Tomorrow'} ›</button><span>${L.length?L.map(x=>`<button type="button" class="dmd${x.d?' on':''}" data-act="dm-made" data-d="${d}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it. Tap to undo':'Tap when you’ve made it'}"><span class="${x.d?'hl':''}">${esc(x.t)}</span></button>`).join('<i class="dmsep">·</i>'):'<i>Nothing yet</i>'}</span></div>`}).join('');
  return `<div class="mlnav mlmnav"><button class="mlnb" data-act="mlc-mon" data-n="-1" aria-label="Previous month">‹</button><div><b>${esc(lab)}</b></div><button class="mlnb" data-act="mlc-mon" data-n="1" aria-label="Next month">›</button>${cur?'':`<button class="lnk" data-act="mlc-mon" data-n="0">This month</button>`}</div>
 <div class="mltt2">${cur?tt:''}</div>
 <div class="grid7 mlgrid">${wkLetters().map(l=>`<div class="gw">${l}</div>`).join('')}${cells}</div>
@@ -5508,8 +5521,8 @@ function renderMeals(){
  if(m==='pantry')return renderPantry();
  if(m==='groc')return renderGroc();
  const D=mlDoc(),ws=S.mlweek||mlWeekStart(today),days=[...Array(7)].map((_,i)=>addDays(ws,i)),shown=mlShown(),hidden=MSLOT.filter(([k])=>D.hide[k]);
- const tn=(D.days[today]||{}).m||[];const sub=tn.length?`Tonight: ${tn.map(x=>x.t).join(', ')}`:'Plan what you’ll eat, as loosely as you like';
- $('#hero').innerHTML=`<div class="hero"><div><h1>Kitchen</h1><p class="sub">${esc(sub)}</p></div><div class="hctl">${mlSeg()}${aiBtn('recipes')}</div></div>`;
+ const tn=(D.days[today]||{}).m||[];const sub=tn.length?`Today: ${tn.map(x=>`<button type="button" class="dmd${x.d?' on':''}" data-act="dm-made" data-d="${today}" data-id="${esc(x.id)}" aria-pressed="${!!x.d}" title="${x.d?'Made it. Tap to undo':'Tap when you’ve made it'}"><span class="${x.d?'hl':''}">${esc(x.t)}</span></button>`).join('<i class="dmsep">·</i>')}`:'Plan what you’ll eat, as loosely as you like';
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Kitchen</h1><p class="sub mlsub">${sub}</p></div><div class="hctl">${mlSeg()}${aiBtn('recipes')}</div></div>`;
  const past=[];Object.values(D.days).forEach(dy=>Object.values(dy).forEach(L=>(L||[]).forEach(x=>past.push(x.t))));
  const opts=[...new Set([...mlRecipes().map(r=>r.title).filter(Boolean),...D.ideas.map(x=>x.t),...past])].slice(0,200);
  const panel=x=>{const I2=dishIng(x),r=I2.r,st=I2.list.map(n=>[n,ingState(n)]),need=st.filter(q=>q[1]==='need');
@@ -5544,7 +5557,7 @@ try{const _c=cfPrompt;cfPrompt=async k=>withVals(await _c(k));const _y=yrPrompt;
 
 function mlParseIdeas(txt){return String(txt||'').split('\n').flatMap(l=>{l=l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/,'').replace(/\*\*|__/g,'').trim();return /:|\s[–—-]\s|\(/.test(l)?[l]:l.split(/\s*[,，、;·]\s*/)}).map(l=>l.replace(/^\s*(?:[-*•·]|\d+[.)])\s*/,'').replace(/[.。]$/,'').trim()).filter(l=>l&&l.length<160&&!/^(here|sure|these|enjoy|let me|i hope)/i.test(l)).map(l=>{const m=l.match(/^(.+?)\s*(?::|\s[–—-]\s|\()\s*(.+?)\)?$/);const t=(m?m[1]:l).trim(),ing=m?m[2].split(/,\s*|\s+and\s+/).map(ingName).filter(Boolean):[];return {t,ing}}).filter(x=>x.t&&x.t.split(' ').length<=8)}
 function mlInspoHTML(){const I3=mlInspo(),pk=S.mlPick;
- const card=x=>`<li class="insp src-${x.src}" data-t="${esc(x.t)}"${x.rid?` data-rid="${esc(x.rid)}"`:''} data-ing="${esc(x.list.join('|'))}">${mlThumb(x.t,'inspth')}<div class="inspm"><b>${esc(x.t)}</b>${x.src==='recipe'?'<small class="mlhas">your recipe</small>':''}<span>${I3.P&&x.list.length?(x.miss.length?`Have ${x.have.length} of ${x.list.length} · need ${esc(x.miss.slice(0,3).join(', '))}${x.miss.length>3?'…':''}`:'You have everything'):esc(x.list.join(', '))}</span></div><div class="inspa"><button type="button" class="btn sm pri" data-act="ml-tonight">Tonight</button><button type="button" class="btn sm" data-act="ml-pick">Another day</button></div>${pk===x.t?`<div class="tipick"><select id="mlpd">${[...Array(7)].map((_,i)=>addDays(S.mlweek&&S.mlweek>today?S.mlweek:today,i)).map(d=>`<option value="${d}">${esc(fmtLong(d))}</option>`).join('')}</select><select id="mlpk">${mlShown().map(([k,n])=>`<option value="${k}"${k==='d'?' selected':''}>${n}</option>`).join('')}</select><button class="btn pri sm" data-act="ml-pickgo">Put it there</button></div>`:''}</li>`;
+ const card=x=>`<li class="insp src-${x.src}" data-t="${esc(x.t)}"${x.rid?` data-rid="${esc(x.rid)}"`:''} data-ing="${esc(x.list.join('|'))}">${mlThumb(x.t,'inspth')}<div class="inspm"><b>${esc(x.t)}</b>${x.src==='recipe'?'<small class="mlhas">your recipe</small>':''}<span>${I3.P&&x.list.length?(x.miss.length?`Have ${x.have.length} of ${x.list.length} · need ${esc(x.miss.slice(0,3).join(', '))}${x.miss.length>3?'…':''}`:'You have everything'):esc(x.list.join(', '))}</span></div><div class="inspa"><button type="button" class="btn sm pri" data-act="ml-tonight">Today</button><button type="button" class="btn sm" data-act="ml-pick">Another day</button></div>${pk===x.t?`<div class="tipick"><select id="mlpd">${[...Array(7)].map((_,i)=>addDays(S.mlweek&&S.mlweek>today?S.mlweek:today,i)).map(d=>`<option value="${d}">${esc(fmtLong(d))}</option>`).join('')}</select><select id="mlpk">${mlShown().map(([k,n])=>`<option value="${k}"${k==='d'?' selected':''}>${n}</option>`).join('')}</select><button class="btn pri sm" data-act="ml-pickgo">Put it there</button></div>`:''}</li>`;
  const sec=(title,L,note)=>L.length?`<h3 class="insph">${title}</h3>${note?`<p class="mut sm" style="margin:-4px 0 8px">${note}</p>`:''}<ul class="insplist">${L.map(card).join('')}</ul>`:'';
  return `<section class="mlinsp"><div class="tdh"><h3>From your recipes and quick ideas</h3><button class="lnk" data-act="ml-insp">Close</button></div>
 
@@ -6202,7 +6215,7 @@ document.addEventListener('click',e=>{
  case'ml-nopic':{const f=mlFind(b.closest('li').dataset.mid);if(!f)return;const D=mlDoc(),k=f.x.t.toLowerCase().trim(),old=(D.pics||{})[k];D.pics[k]='';save(MLP);render();toast('Picture removed',{label:'Undo',fn:()=>{D.pics[k]=old;save(MLP);render()}});break}
  case'ml-insp':S.mlInsp=!S.mlInsp;S.mlPick=null;render();break;
  case'ml-tonight':case'ml-pickgo':{const li=b.closest('li.insp');if(!li)return;let d=today,k=mlShown().some(x=>x[0]==='d')?'d':(mlShown().slice(-1)[0]||['d'])[0];if(act==='ml-pickgo'){d=$('#mlpd').value;k=$('#mlpk').value}
-  const x=mlAddTo(d,k,li.dataset.t);if(li.dataset.rid)x.rid=li.dataset.rid;else if(!x.rid&&!x.ing&&li.dataset.ing)x.ing=li.dataset.ing.split('|').filter(Boolean);S.mlPick=null;S.mlweek=mlWeekStart(d);save(MLP);render();toast(`${li.dataset.t} · ${fmtLong(d)} ${MSLOT.find(m=>m[0]===k)[1].toLowerCase()}`,{label:'Undo',fn:()=>{const f=mlFind(x.id);if(f){f.L.splice(f.i,1);save(MLP);render()}}});break}
+  const x=mlAddTo(d,k,li.dataset.t);if(li.dataset.rid)x.rid=li.dataset.rid;else if(!x.rid&&!x.ing&&li.dataset.ing)x.ing=li.dataset.ing.split('|').filter(Boolean);S.mlPick=null;S.mlweek=mlWeekStart(d);save(MLP);render();toast(`${li.dataset.t} · ${fmtLong(d)}`,{label:'Undo',fn:()=>{const f=mlFind(x.id);if(f){f.L.splice(f.i,1);save(MLP);render()}}});break}
  case'ml-pick':{const t=b.closest('li.insp').dataset.t;S.mlPick=S.mlPick===t?null:t;render();break}
  case'ml-aicopy':{const txt=mlAiPrompt();(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied. Paste it into your AI chat.')).catch(()=>{const t=$('#mlaitext');if(t){t.value=txt;t.select()}toast('Select the request in the box and copy it')});break}
  case'ml-airead':{const t=$('#mlaitext'),L=mlParseIdeas(t&&t.value);if(!L.length){toast("I couldn't find dishes in that. Try one per line.");return}const D=mlDoc();let n=0;L.forEach(x=>{if(!D.aiIdeas.some(y=>y.t.toLowerCase()===x.t.toLowerCase())){D.aiIdeas.push(x);n++}});S.mlPaste=false;save(MLP);render();toast(n?'Added to your ideas':'Those are already in your ideas');break}
