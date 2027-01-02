@@ -5459,7 +5459,7 @@ function tabHints(){return;const st=cache['planner/settings'];if(!st||!S.ready)r
  if(fresh.length&&!(st.tabTip||{})[pg]&&!sg.closest('.hero').querySelector('.tabtip')){const n=bs.length,names=bs.map(b=>b.textContent.trim());const tip=document.createElement('p');tip.className='tabtip';tip.innerHTML=`<span>${n===2?'Two':n===3?'Three':n===4?'Four':n} views here: ${names.map(x=>`<b>${esc(x)}</b>`).join(n===2?' and ':', ')}. Tap one to look around.</span><button type="button" class="tabtipx" aria-label="Got it">Got it</button>`;sg.closest('.hero').appendChild(tip);if(S.view!=='month'&&scrollY>200)scrollTo({top:0,behavior:'smooth'});
   tip.querySelector('.tabtipx').addEventListener('click',()=>{st.tabTip=st.tabTip||{};st.tabTip[pg]=1;save('planner/settings');tip.remove()})}
  sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;seen[key(b)]=1;if(!bs.some(x=>!seen[key(x)])){st.tabTip=st.tabTip||{};st.tabTip[pg]=1}save('planner/settings')},{once:true,capture:true})}
-function tipCaps(){try{if(!matchMedia('(hover:none)').matches)return}catch(_){return}
+function tipCaps(){document.querySelectorAll('.tipcap').forEach(e=>e.remove());return;try{if(!matchMedia('(hover:none)').matches)return}catch(_){return}
  document.querySelectorAll('.tipb[data-tip][data-act]').forEach(b=>{const id=b.dataset.act+(b.dataset.pg?':'+b.dataset.pg:''),k='dt-tipused-'+id;let used=false;try{used=!!localStorage.getItem(k)}catch(_){}if(used)return;
   const host=b.closest('.hctl')||b.closest('.dcols')||b.parentElement;if(!host||document.querySelector('.tipcap[data-cap="'+id+'"]'))return;
   const p=document.createElement('p');p.className='tipcap';p.dataset.cap=id;p.textContent=b.dataset.tip;host.after(p);
