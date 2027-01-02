@@ -2812,6 +2812,38 @@ tr.bbot th,tr.bbot td{background:color-mix(in srgb,var(--pri) 9%,transparent)!im
 #view .bkwrap .bkg .lcard{border-radius:14px!important}
 #view .bkchips button{border-radius:999px!important}
 #view .bkf2 .bkin,#view .bkf2 .bksel select,#view .bkf2 .btn{border-radius:10px!important}
+
+/* words, reading card (Jan 2027) */
+#view .words .wfil{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 24px}
+#view .words .wfil button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line)!important;border-radius:999px!important;background:var(--card)!important;padding:8px 16px!important;font:500 15px var(--sans)!important;color:var(--ink)!important}
+#view .words .wfil button[aria-pressed=true]{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}
+#view .words .wfil small{font:inherit;opacity:.85;margin-left:2px}
+.wfh{font-size:15px}
+#view .words .wfil .wdot,.wcats .wdot{width:12px;height:12px;border-radius:50%;background:var(--wt);display:inline-block;flex:0 0 auto}
+#view .wcard2{position:relative;text-align:left!important;max-width:none!important;margin:0!important;border:1px solid var(--line)!important;border-radius:20px!important;background:linear-gradient(160deg,color-mix(in srgb,#f3e9d8 55%,var(--card)),color-mix(in srgb,#f3e9d8 30%,var(--card)))!important;box-shadow:0 18px 40px -30px rgba(31,58,46,.35)!important;padding:58px 14% 30px!important;overflow:hidden}
+#view .wcard2::before{content:"";position:absolute;right:-40px;top:-30px;width:360px;height:280px;background:radial-gradient(ellipse at 60% 40%,rgba(31,58,46,.07),transparent 65%);pointer-events:none}
+#view .wcard2 .wmark,#view .wcard2 .worn{display:none}
+.wtop{position:absolute;top:22px;right:26px;display:flex;gap:6px}
+.wico{width:42px;height:42px;border-radius:50%;border:0;background:none;display:grid;place-items:center;font-size:26px;line-height:1;color:var(--ink);cursor:pointer}
+.wico:hover{background:rgba(31,58,46,.06)}
+.wfav.on{color:var(--pri)}
+.wttl{margin:0 0 20px!important;font:400 clamp(28px,3.4vw,42px)/1.15 var(--serif)!important;color:var(--pri)!important;letter-spacing:0!important;text-transform:none!important}
+#view .wcard2 .wtext{font:400 clamp(19px,1.9vw,25px)/1.65 var(--serif)!important;color:var(--ink);text-align:left!important}
+#view .wcard2 .wtext.long{font-size:clamp(17px,1.6vw,21px)!important}
+#view .wcard2 .wcats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start!important;margin:24px 0 0!important}
+#view .wcard2 .wcats span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:color-mix(in srgb,var(--wt) 16%,rgba(255,255,255,.6));padding:6px 14px;font:500 14.5px var(--sans);color:var(--ink);text-transform:none;letter-spacing:0;border:0}
+.wnav2{display:flex;align-items:center;justify-content:center;gap:clamp(18px,5vw,90px);margin-top:36px}
+.wpos2{font:400 16px var(--sans);color:var(--mut);min-width:60px;text-align:center}
+.wsurp{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:none;font:500 17px var(--sans);color:var(--ink);cursor:pointer;padding:8px 12px;border-radius:999px}
+.wsurp:hover{background:rgba(31,58,46,.06)}
+.wsurp svg{width:22px;height:22px}
+.wsurp-out{display:none}
+@media(max-width:700px){#view .words .wfil{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px}#view .words .wfil button{flex:0 0 auto}
+#view .wcard2{padding:60px 24px 22px!important;border-radius:16px!important}.wtop{top:14px;right:14px}.wttl{font-size:27px!important}#view .wcard2 .wtext{font-size:18px!important}
+.wnav2{gap:0;justify-content:space-between;margin-top:26px}.wsurp-in{display:none}.wsurp-out{display:flex;width:100%;margin-top:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px}}
+.wnav2 .wico{font-size:36px;font-weight:300;padding-bottom:4px}
+.wttl{font-weight:500!important}
+#view .wcard2 .wcats span{color:var(--ink)!important}
 </style>
 </head>
 <body>
@@ -6383,21 +6415,22 @@ function wFormHTML(w){const cats=(w&&w.cats)||(S.wf&&S.wf!=='fav'?[S.wf]:[]),ext
 <label class="fld"><span>By, or where it's from (optional)</span><input id="wby" value="${esc((w&&w.by)||'')}" placeholder="Mary Oliver, my grandmother, a book, me" autocomplete="off"></label>
 <div class="fld"><span>What it holds for you</span><div class="mchips wkc" role="group" aria-label="Feelings">${[...WKINDS.map(x=>x[0]),...extra].map(k=>`<button type="button" data-act="w-cat" data-k="${esc(k)}" aria-pressed="${cats.includes(k)}">${esc(wName(k))}</button>`).join('')}<input class="fadd" id="wnewcat" placeholder="+ your own word" aria-label="Add your own feeling"></div></div>
 <input type="hidden" id="wcats" value="${esc(cats.join(','))}"><div class="wfb"><button class="btn pri">${w?'Save':'Keep these words'}</button><button type="button" class="btn ghost" data-act="w-cancel">Cancel</button>${w?`<button type="button" class="lnk" data-act="w-del" style="margin-left:auto">Delete</button>`:''}</div></form>`}
+const WSHUF=PIC('<path d="M3.5 7h3.2c2 0 3.2 1 4.3 2.7l2 3.6c1 1.7 2.3 2.7 4.3 2.7h3.2M3.5 17h3.2c1.2 0 2.1-.4 2.8-1.1M14.2 8.1c.7-.7 1.6-1.1 2.8-1.1h3.5"/><path d="M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/>');
 function renderWords(){const p=WP();
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your words…</p>';load(p,{items:[]}).then(()=>S.view==='words'&&render());return}
  const all=cache[p].items||[],L=wList(),mode=S.wmode||'read';
  if(S.wi==null||S.wi>=L.length)S.wi=0;const w=L[S.wi];
  const used=[...new Set(all.flatMap(x=>x.cats||[]))],kinds=[...WKINDS.map(x=>x[0]).filter(k=>used.includes(k)),...used.filter(k=>!WKINDS.some(x=>x[0]===k))];
- $('#hero').innerHTML=`<div class="hero"><div><h1>Words</h1><p class="sub">${all.length?`${all.length} piece${all.length===1?'':'s'} that hold you`:'Quotes, poems and lines that hold you'}</p></div><div class="hctl"><div class="seg" role="group" aria-label="View"><button data-act="w-mode" data-m="read" aria-pressed="${mode==='read'}">Read</button><button data-act="w-mode" data-m="all" aria-pressed="${mode==='all'}">Collection</button><button data-act="w-mode" data-m="disc" aria-pressed="${mode==='disc'}">Discover</button></div>${aiBtn('words')}<button class="nb" data-act="w-new">+ Add words</button></div></div>`;
- const chips=all.length?`<div class="mchips wfil" role="group" aria-label="Show">${[['','All'],['fav','♥ Favorites'],...kinds.map(k=>[k,wName(k)])].map(([k,n])=>`<button type="button" data-act="w-f" data-k="${esc(k)}" aria-pressed="${(S.wf||'')===k}">${k&&k!=='fav'?`<i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>`:''}${esc(n)}</button>`).join('')}</div>`:'';
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Words</h1><p class="sub shtag">Words to return to.</p></div><div class="hctl"><div class="seg" role="group" aria-label="View"><button data-act="w-mode" data-m="read" aria-pressed="${mode==='read'}">Read</button><button data-act="w-mode" data-m="all" aria-pressed="${mode==='all'}">Saved words</button><button data-act="w-mode" data-m="disc" aria-pressed="${mode==='disc'}">Discover</button></div>${aiBtn('words')}<button class="nb" data-act="w-new">+ Add words</button></div></div>`;
+ const chips=all.length?`<div class="mchips wfil" role="group" aria-label="Show">${[['','All'],['fav','Favorites'],...kinds.map(k=>[k,wName(k)])].map(([k,n])=>`<button type="button" data-act="w-f" data-k="${esc(k)}" aria-pressed="${(S.wf||'')===k}">${k==='fav'?'<span class="wfh" aria-hidden="true">♥</span>':k?`<i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>`:''}${esc(n)}${k?'':` <small>${all.length}</small>`}</button>`).join('')}</div>`:'';
  let body='';
  if(S.wedit==null&&mode==='disc'){const df=S.wdf||'',D=df?WLIB.filter(x=>x.cats.includes(df)):WLIB;
   body=`<p class="mut wdintro">A small library of lines from poets, writers and old texts that anyone may share freely. Tap Keep to add one to your own words.</p><div class="mchips wfil" role="group" aria-label="Feeling">${[['','All'],...WKINDS.filter(k=>WLIB.some(x=>x.cats.includes(k[0]))).map(k=>[k[0],k[1]])].map(([k,n])=>`<button type="button" data-act="wd-f" data-k="${k}" aria-pressed="${df===k}">${k?`<i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>`:''}${n}</button>`).join('')}</div><div class="wgrid">${D.map(x=>{const i=WLIB.indexOf(x),kept=wKept(x.t);return `<div class="wmini wdc" style="--wt:${wTint({cats:x.cats})}"><span class="wmk" aria-hidden="true">“</span><span class="wmt">${esc(x.t)}</span><small>${esc(x.by)}${x.src&&x.src!==x.by?`, <span>${esc(x.src)}</span>`:''}</small><button type="button" class="wkeep${kept?' kept':''}" data-act="wd-keep" data-i="${i}"${kept?' disabled':''}>${kept?'✓ Kept':'+ Keep'}</button></div>`}).join('')}</div><p class="small mut" style="margin-top:18px">All lines are in the public domain. Translations are noted.</p>`;
   $('#view').innerHTML=`<div class="wordsbg"><div class="wrap words" style="padding-bottom:70px">${body}</div></div>`;return}
  if(S.wedit!=null){const ew=S.wedit==='new'?null:all.find(x=>x.id===S.wedit);body=wFormHTML(ew)}
  else if(!all.length)body=`<div class="wempty"><p class="wq">“Keep the words that steady you close, and come back to them often.”</p><p class="mut">Add a quote, a poem, a line from a friend, or something you wrote yourself. Sort them by what they hold for you, like courage, grace or gratitude, and open this page whenever you need them.</p><div class="wfb" style="justify-content:center"><button class="btn pri" data-act="w-new">+ Add your first words</button><button class="btn ghost" data-act="w-mode" data-m="disc">Browse Discover</button></div></div>`;
- else if(mode==='read'){body=w?`<article class="wcard" style="--wt:${wTint(w)}" id="wcard"><span class="wmark" aria-hidden="true">“</span><div class="wtext${w.text.length>260?' long':''}">${esc(w.text).replace(/\n/g,'<br>')}</div><span class="worn" aria-hidden="true"></span>${w.by?`<p class="wby">${esc(w.by)}</p>`:''}${(w.cats||[]).length?`<p class="wcats">${w.cats.map(k=>`<span>${esc(wName(k))}</span>`).join('')}</p>`:''}
-<div class="wnav"><button class="nb" data-act="w-prev" aria-label="Previous">‹</button><button class="nb wfav${w.fav?' on':''}" data-act="w-fav" aria-pressed="${!!w.fav}" aria-label="Favorite">${w.fav?'♥':'♡'}</button><button class="nb" data-act="w-shuf">Another</button><button class="nb" data-act="w-edit" aria-label="Edit">Edit</button><button class="nb" data-act="w-next" aria-label="Next">›</button></div><p class="wpos">${S.wi+1} of ${L.length}</p></article>`:`<p class="empty">Nothing here yet for this feeling.</p>`}
+ else if(mode==='read'){body=w?`<article class="wcard wcard2" style="--wt:${wTint(w)}" id="wcard"><div class="wtop"><button type="button" class="wico wfav${w.fav?' on':''}" data-act="w-fav" aria-pressed="${!!w.fav}" aria-label="Favorite">${w.fav?'♥':'♡'}</button><button type="button" class="wico" data-act="w-edit" aria-label="Edit these words">⋯</button></div>${w.by?`<h2 class="wttl">${esc(w.by)}</h2>`:''}<div class="wtext${w.text.length>260?' long':''}">${esc(w.text).replace(/\n/g,'<br>')}</div>${(w.cats||[]).length?`<p class="wcats">${w.cats.map(k=>`<span><i class="wdot" style="--wt:${wTint({cats:[k]})}"></i>${esc(wName(k))}</span>`).join('')}</p>`:''}
+<div class="wnav2"><button type="button" class="wico" data-act="w-prev" aria-label="Previous">‹</button><span class="wpos2">${S.wi+1} of ${L.length}</span><button type="button" class="wsurp wsurp-in" data-act="w-shuf">${WSHUF}Surprise me</button><button type="button" class="wico" data-act="w-next" aria-label="Next">›</button></div></article><button type="button" class="wsurp wsurp-out" data-act="w-shuf">${WSHUF}Surprise me</button>`:`<p class="empty">Nothing here yet for this feeling.</p>`}
  else body=`<div class="wgrid">${L.map((x,i)=>`<button class="wmini" style="--wt:${wTint(x)}" data-act="w-open" data-i="${i}"><span class="wmk" aria-hidden="true">“</span><span class="wmt">${esc(x.text.length>220?x.text.slice(0,220)+'…':x.text)}</span>${x.by?`<small>${esc(x.by)}</small>`:''}${x.fav?'<i>♥</i>':''}</button>`).join('')}</div>`;
  $('#view').innerHTML=`<div class="wordsbg"><div class="wrap words" style="padding-bottom:70px">${S.wedit==null?chips:''}${body}</div></div>`;
  const c=$('#wcard');if(c){let x0=null;c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});c.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50){wStep(dx<0?1:-1)}},{passive:true})}}
