@@ -2437,6 +2437,24 @@ section.day{border:1px solid var(--line)!important}
 .tyear h2{font:400 26px/1.2 var(--serif);margin:0 4px;color:var(--ink)}
 .tyl{margin-left:auto;font-size:14.5px;color:var(--mut)}
 .tundec{margin-top:36px}
+
+/* shelf item, calmer */
+.shcvm{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.shmore{border-top:1px solid var(--line);margin-top:2px}
+.shmore summary{list-style:none;cursor:pointer;padding:12px 0;font-size:14.5px;color:var(--mut)}
+.shmore summary::-webkit-details-marker{display:none}
+.shmore summary::after{content:" \203a";display:inline-block;transition:transform .2s}
+.shmore[open] summary::after{transform:rotate(90deg)}
+.shfeel .shfmore{font-size:13.5px;align-self:center;margin-left:4px;border:0!important;background:none!important;padding:4px 2px!important;text-decoration:underline;text-underline-offset:3px;color:var(--mut)}
+.shaddn{display:block;margin-top:18px;font-size:14.5px}
+.shpnh{position:absolute!important;top:6px;right:6px;padding:0!important;background:none!important}
+.shpn .shitem{padding-top:44px!important}
+.shpsheet .shitem{padding-top:40px!important}
+.shpn .shcv.hero{width:92px!important;height:136px!important;overflow:hidden}
+.shpn .shcv.hero img{width:100%!important;height:100%!important;object-fit:cover}
+.shpn .shcv.hero.sq{height:92px!important}
+.shpn .shhd h1{font-size:24px!important}
+.shpn .shpicb{margin-top:8px}
 </style>
 </head>
 <body>
@@ -4631,27 +4649,27 @@ function renderShelfItem(x){
  $('#hero').innerHTML='';
  $('#view').innerHTML=`<div class="wrap shelf shitem" data-id="${esc(x.id)}">
 <button type="button" class="shback" data-act="sh-close">‹ Shelf</button>
-<div class="shhd"><div class="shcvw">${shCover(x,'hero')}<div class="shpicb">${!x.pic&&!x.img&&x.sug&&!x.nosug?`<span class="shsugl">A suggested cover</span><button type="button" class="btn sm pri" data-act="sh-sugkeep">Keep it</button><button type="button" class="lnk" data-act="sh-covers">More covers</button><button type="button" class="lnk" data-act="sh-nosug">No photo</button>`:''}${!x.pic&&x.img?`<button type="button" class="lnk" data-act="sh-covers">Other covers</button>`:''}${!x.pic&&!x.img&&!x.sug&&x.kind!=='person'?`<button type="button" class="lnk" data-act="sh-covers">Find a cover</button>`:''}<label class="lnk">${x.pic?'Change photo':'Use my own photo'}<input type="file" accept="image/*" data-shpic="${esc(x.id)}" hidden></label>${x.pic?`<button type="button" class="lnk" data-act="sh-picdel">Remove</button>`:''}</div></div><div><small class="shk">${esc([SHK[x.kind],x.year,x.st==='kept'?'Kept':x.st==='now'?'With me now':'Want to'].filter(Boolean).join(' · '))}</small><h1>${esc(x.t)}</h1>${x.by?`<p class="shby">${esc(x.by)}</p>`:''}
+<div class="shhd"><div class="shcvw">${shCover(x,'hero')}<div class="shpicb">${!x.pic&&!x.img&&x.sug&&!x.nosug?`<span class="shsugl">A suggested cover</span><button type="button" class="btn sm pri" data-act="sh-sugkeep">Keep it</button><button type="button" class="lnk" data-act="sh-cvm">Other options</button>`:`<button type="button" class="lnk" data-act="sh-cvm" aria-expanded="${S.shCvM===x.id}">${x.pic||x.img?'Change cover':x.kind==='person'?'Add a photo':'Add a cover'}</button>`}${S.shCvM===x.id?`<span class="shcvm">${x.kind!=='person'&&!x.pic?`<button type="button" class="lnk" data-act="sh-covers">${x.img?'Other covers':'Find a cover'}</button>`:''}<label class="lnk">${x.pic?'Change photo':'Use my own photo'}<input type="file" accept="image/*" data-shpic="${esc(x.id)}" hidden></label>${x.pic?`<button type="button" class="lnk" data-act="sh-picdel">Remove photo</button>`:''}${x.sug&&!x.img&&!x.pic?`<button type="button" class="lnk" data-act="sh-nosug">No photo</button>`:''}</span>`:''}</div></div><div><small class="shk">${esc([SHK[x.kind],x.year].filter(Boolean).join(' · '))}</small><h1>${esc(x.t)}</h1>${x.by?`<p class="shby">${esc(x.by)}</p>`:''}
 <button type="button" class="shlove${x.close?' on':''}" data-act="sh-love" aria-pressed="${!!x.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${x.close?'Kept close':'Keep close'}</button></div></div>
 ${(S.shC&&S.shC.id===x.id)?`<div class="shcands">${S.shC.busy?'<p class="mut sm">Looking for covers…</p>':S.shC.L.length?`<p class="mut sm">Tap one to use it</p><div class="shcg">${S.shC.L.map((c,i)=>`<button type="button" class="shcd${(x.img||x.sug&&x.sug.img)===c.img?' on':''}" data-act="sh-cpick" data-i="${i}"><img src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join('')}</div>`:'<p class="mut sm">No covers found. You can use your own photo.</p>'}<button type="button" class="lnk sm" data-act="sh-cclose">Close</button></div>`:''}
 <span class="seg shst" role="group" aria-label="Where is it for you">${st.map(([k,n])=>`<button type="button" data-act="sh-st" data-k="${k}" aria-pressed="${x.st===k}">${n}</button>`).join('')}</span>
 <div class="shrows">
 ${x.st==='now'?`<label class="shrow"><span>Started</span><input type="date" data-shf="from" value="${esc(x.from||'')}"></label><label class="shrow"><span>Where I am</span><input data-shf="prog" value="${esc(x.prog||'')}" placeholder="page 120, episode 4…"></label>`:''}
 ${x.st==='kept'?`<div class="shrow"><span>${verb}</span>${shDatePick(x.date)}</div>`:''}${x.st==='want'?`<div class="shrow"><span>Plan</span><button type="button" class="lnk" data-act="sh-plan" data-id="${esc(x.id)}">${x.plan&&x.plan.date?esc(shPlanTxt(x.plan)):'Plan a day'}</button></div>`:''}
-<label class="shrow"><span>With</span><input data-shf="with" value="${esc(x.with||'')}" placeholder="on my own, with J…"></label>
+<details class="shmore"${S.shMore===x.id?' open':''}><summary data-act="sh-more" onclick="event.preventDefault()">More details</summary><label class="shrow"><span>With</span><input data-shf="with" value="${esc(x.with||'')}" placeholder="on my own, with J…"></label>
 <label class="shrow"><span>By</span><input data-shf="by" value="${esc(x.by||'')}" placeholder="author, director, artist"></label>
 ${x.url?`<a class="shrow shlink" href="${esc(x.url)}" target="_blank" rel="noopener"><span>More about this ${shGrp(x.kind)==='book'?'book':shGrp(x.kind)==='film'?(x.kind==='show'?'show':'film'):x.kind==='person'?'person':'piece'}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`:''}
 ${x.link?`<a class="shrow shlink" href="${esc(x.link)}" target="_blank" rel="noopener"><span>${esc(x.link.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>`:''}
 <label class="shrow"><span>My link</span><input inputmode="url" data-shf="link" value="${esc(x.link||'')}" placeholder="Goodreads, IMDb, Spotify…"></label>
-</div>
+</details></div>
 ${x.desc?`<p class="shdesc">${esc(x.desc)}</p>`:''}
 ${x.st!=='want'?`<h3 class="shg3">How it stayed with me</h3>
-<div class="shfeel" role="group" aria-label="Feelings">${fs.map(k=>`<button type="button" data-act="sh-feel" data-k="${esc(k)}" aria-pressed="${x.feel.includes(k)}">${esc(k)}</button>`).join('')}<input class="shfadd" id="slnewfeel" placeholder="+ your own word" aria-label="Add your own word"></div>
+<div class="shfeel" role="group" aria-label="Feelings">${(S.shFeelAll===x.id?fs:fs.filter((k,n)=>n<6||x.feel.includes(k))).map(k=>`<button type="button" data-act="sh-feel" data-k="${esc(k)}" aria-pressed="${x.feel.includes(k)}">${esc(k)}</button>`).join('')}${S.shFeelAll===x.id?'<input class="shfadd" id="slnewfeel" placeholder="+ your own word" aria-label="Add your own word">':'<button type="button" class="lnk shfmore" data-act="sh-feelall">More words</button>'}</div>
 <h3 class="shg3">A line that stayed</h3>
 <textarea class="shline" data-shf="line" rows="2" placeholder="A sentence, a lyric, a moment…">${esc(x.line||'')}</textarea>
 ${x.line?`<button type="button" class="lnk shtow" data-act="sh-words">${(((cache[WP()]||{}).items)||[]).some(w=>w.text===x.line)?'Saved to Words':'Also save to Words'}</button>`:''}
-<h3 class="shg3">My notes</h3>
-<textarea class="shnotes" data-shf="notes" rows="4" placeholder="What it made you think about, who you were when you met it…">${esc(x.notes||'')}</textarea>`:''}
+${x.notes||S.shNotes===x.id?`<h3 class="shg3">My notes</h3>
+<textarea class="shnotes" data-shf="notes" rows="4" placeholder="What it made you think about, who you were when you met it…">${esc(x.notes||'')}</textarea>`:`<button type="button" class="lnk shaddn" data-act="sh-notes">+ Add notes</button>`}`:''}
 ${x.st==='kept'&&x.date&&x.date.length===10?`<button type="button" class="shrefl" data-act="r-open" data-date="${esc(x.date)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16"/></svg>In your reflection for ${MS[parse(x.date).getMonth()]} ${parse(x.date).getDate()}</button>`:''}
 <p class="shdel"><button type="button" class="lnk" data-act="sh-del">Remove from shelf</button></p></div>`;
 }
@@ -4667,7 +4685,11 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-tab':T.tab=b.dataset.k;if(T.f==='people')T.f='';render();scrollTo(0,0);return true;
   case'sh-f':T.f=b.dataset.k;render();return true;
   case'sh-person':T.person=b.dataset.p||null;render();scrollTo(0,0);return true;
-  case'sh-open':T.open=b.dataset.id;render();{const q=$('.shpn');if(q)q.scrollTop=0}return true;
+  case'sh-cvm':S.shCvM=S.shCvM===T.open?null:T.open;render();return true;
+ case'sh-feelall':S.shFeelAll=T.open;render();setTimeout(()=>{const q=$('#slnewfeel');if(q)q.focus()},30);return true;
+ case'sh-notes':S.shNotes=T.open;render();setTimeout(()=>{const q=$('.shnotes');if(q)q.focus()},30);return true;
+ case'sh-more':S.shMore=S.shMore===T.open?null:T.open;render();return true;
+ case'sh-open':T.open=b.dataset.id;render();{const q=$('.shpn');if(q)q.scrollTop=0}return true;
   case'sh-close':T.open=null;render();return true;
   case'sh-add':shAddOpen();return true;
   case'sh-paste':shPasteOpen();return true;
