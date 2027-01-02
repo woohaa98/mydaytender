@@ -2600,6 +2600,42 @@ section.day{border:1px solid var(--line)!important}
 .fmixw{margin-top:22px}
 @media(max-width:1000px){.fsum{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.fsc{border-right:0}.fsp{grid-column:1/-1}#view .flist{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#view .flist{grid-template-columns:1fr}.fsc b,.fsbin{font-size:25px}.fsl b{font-size:28px}}
+
+/* months ahead, refined */
+.bovrow{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:16px;margin:20px 0 16px}
+.bov{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:center;margin:0!important}
+.bovk{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px;color:var(--ink)}
+.bovn{display:flex;align-items:flex-end;gap:12px;flex-wrap:nowrap}
+.bovn b{display:block;font:400 clamp(22px,2.1vw,30px)/1.1 var(--serif);color:var(--ink);white-space:nowrap}
+.bovn small{font-size:13.5px;color:var(--mut)}
+.bovn>span{font-size:22px;color:var(--mut);padding-bottom:22px}
+.bovc{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;color:var(--pri);background:#e6efe3;padding:5px 12px;border-radius:999px}
+.bspark{width:100%;height:auto;display:block}
+.bsg{stroke:var(--line);stroke-width:1}
+.bst{font-size:15px;fill:var(--mut);font-family:var(--sans)}
+.bsa{fill:color-mix(in srgb,var(--pri) 10%,transparent)}
+.bsl{fill:none;stroke:var(--pri);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.bsd{fill:#fff;stroke:var(--pri);stroke-width:2}.bsd.end{fill:var(--pri)}
+.bup{margin:0!important}
+.buph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.buph h2{margin:0!important;display:flex;align-items:center;gap:10px}
+.bupl{list-style:none;margin:0;padding:0}
+.bupl li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bupl li:last-child{border-bottom:0}
+.bupi{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--sage);color:var(--pri);flex:none;font-size:14px}
+.bupn{flex:1;min-width:0}.bupn small{color:var(--mut);margin-left:4px}
+.bupm{color:var(--mut);font-size:14px;white-space:nowrap}
+.btabh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:10px}.btabh h2{margin:0!important}.btabh .lvnote{margin:0;font-size:13.5px}
+table.bal th.now,table.bal td.now{background:color-mix(in srgb,var(--pri) 7%,transparent)!important}
+tr.bsec2 th,tr.bsec2 td{background:var(--sage)!important;font-weight:600;padding-top:10px!important;padding-bottom:10px!important}
+tr.bsec2 th button{display:flex;align-items:baseline;gap:10px;border:0;background:none;font:inherit;cursor:pointer;color:var(--ink);padding:0}
+tr.bsec2 th button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;align-self:center}
+tr.bsec2 th b{font:400 20px var(--serif)}
+tr.bsec2 th small{font-weight:400;color:var(--mut);font-size:13.5px}
+tr.bbot th,tr.bbot td{background:color-mix(in srgb,var(--pri) 9%,transparent)!important;font:400 17px var(--serif)!important;border-top:1px solid var(--line)}
+#bplans{margin-top:16px}
+@media(max-width:1000px){.bovrow{grid-template-columns:1fr}.bov{grid-template-columns:1fr}}
+@media(max-width:600px){.bovn b{font-size:25px}}
 </style>
 </head>
 <body>
@@ -4125,10 +4161,19 @@ function renderBal(){const P=cache[LVP],cm=curM();P.plans=P.plans||[];if(!cache[
 <td class="bkeep">${owe?'':`<input type="number" inputmode="decimal" min="0" data-lvf="keep" data-aid="${esc(a.id)}" data-k="bk-${esc(a.id)}" value="${a.keep??''}" placeholder="–" aria-label="Keep about, ${esc(a.name||'account')}">`}</td>
 ${ms.map(m=>{const lab=`${esc(a.name||'Account')}, ${MN[+m.slice(5)-1]} ${m.slice(0,4)}`;if(m>cm){const v=(a.proj||{})[m],pv=at(a,m),L=pl(a,m);return `<td class="fut${L.length?' pl':''}"${L.length?` title="${esc(L.map(p=>p.note||'Planned').join('; '))}"`:''}><input type="number" inputmode="decimal" data-lvf="proj" data-m="${m}" data-aid="${esc(a.id)}" data-k="bp-${esc(a.id)}-${m}" value="${v??''}" placeholder="${pv!=null?Math.round(pv):''}" aria-label="${lab}, projected"></td>`}
   const v=(a.bal||{})[m],carry=v==null?lvAt(P,a,m):null;return `<td class="${cc(m)}"><input type="number" inputmode="decimal" min="0" data-lvf="bal" data-m="${m}" data-aid="${esc(a.id)}" data-k="bv-${esc(a.id)}-${m}" value="${v??''}" placeholder="${carry!=null?Math.round(carry):''}" aria-label="${lab} balance"></td>`}).join('')}</tr>`).join('')+(k==='home'&&P.acc.some(a=>a.kind==='mortgage')?`<tr class="beq"><th scope="row">Equity, after mortgages</th><td></td>${ms.map(m=>{const h=sumAt(m,a=>a.kind==='home'),g=sumAt(m,a=>a.kind==='mortgage');return `<td class="${cc(m)}">${h!=null?fmt(h-(g||0)):''}</td>`}).join('')}</tr>`:''))}).join('')};
+ const secRow=(owe,lab)=>{const k=owe?'owe':'own',shut=!!(S.bsecF||{})[k],now=sumAt(cm,a=>!!a.owe===owe);return `<tr class="bsec2"><th scope="rowgroup"><button type="button" data-lv="bsec" data-k="${k}" aria-expanded="${!shut}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${shut?'m9 6 6 6-6 6':'m6 9 6 6 6-6'}"/></svg><b>${lab}</b>${now!=null?`<small>Total: ${fmt(now)}</small>`:''}</button></th><td></td>${ms.map(m=>{const v=sumAt(m,a=>!!a.owe===owe);return `<td class="${cc(m)}">${v!=null?fmt(v):''}</td>`}).join('')}</tr>`};
  const tot=(owe,lab)=>`<tr class="btot"><th scope="row">${lab}</th><td></td>${ms.map(m=>{const v=sumAt(m,a=>!!a.owe===owe);return `<td class="${cc(m)}">${v!=null?fmt(v):''}</td>`}).join('')}</tr>`;
  const trow=(lab,f)=>{const vals=ms.map(m=>sumAt(m,f));return vals.some(v=>v!=null)?`<tr class="btype"><th scope="row">${lab}</th><td></td>${ms.map((m,i)=>`<td class="${cc(m)}">${vals[i]!=null?fmt(vals[i]):''}</td>`).join('')}</tr>`:''};
  const netF=m=>{let x=0,any=false;for(const a of P.acc){const v=at(a,m);if(v!=null){x+=a.owe?-v:v;any=true}}return any?x:null};
  const summary=`<tr class="btot bnet btop"><th scope="row">Net worth</th><td></td>${ms.map(m=>{const v=netF(m);return `<td class="${cc(m)}">${v!=null?fmt(v):''}</td>`}).join('')}</tr>`;
+
+ const NW=ms.map(m=>netF(m)),n0=NW[0],nL=NW[NW.length-1];
+ const spark=(()=>{const V=NW.map((v,i)=>[i,v]).filter(x=>x[1]!=null);if(V.length<2)return '';const W=520,H=170,pl=70,pr=14,pt=14,pb=28;let lo=Math.min(...V.map(x=>x[1])),hi=Math.max(...V.map(x=>x[1]));if(hi===lo){hi+=1;lo-=1}const pad2=(hi-lo)*.25;lo-=pad2;hi+=pad2;const X=i=>pl+(W-pl-pr)*(i/(NW.length-1)),Y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));const line=V.map(([i,v],k)=>`${k?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ');const area=line+` L${X(V[V.length-1][0]).toFixed(1)} ${H-pb} L${X(V[0][0]).toFixed(1)} ${H-pb} Z`;const sh=v=>Math.abs(v)>=1e6?`$${(v/1e6).toFixed(2).replace(/0$/,'')}M`:Math.abs(v)>=1e3?`$${Math.round(v/1e3)}K`:`$${Math.round(v)}`;const tk=[hi-pad2,(hi+lo)/2,lo+pad2];
+  return `<svg class="bspark amt" viewBox="0 0 ${W} ${H}" role="img" aria-label="Net worth from ${ym(ms[0])} to ${ym(ms[n-1])}">${tk.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" class="bsg"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" class="bst">${sh(v)}</text>`).join('')}<path d="${area}" class="bsa"/><path d="${line}" class="bsl"/>${V.map(([i,v],k)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="${k===V.length-1?5:4}" class="${k===V.length-1?'bsd end':'bsd'}"/>`).join('')}${ms.map((m,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="bst">${MS[+m.slice(5)-1]}</text>`).join('')}</svg>`})();
+ const ch=n0!=null&&nL!=null?nL-n0:null;
+ const nwCard=P.acc.length&&n0!=null?`<section class="lvcard bov"><div class="bovl"><p class="bovk">${fic('bal')}Net worth, projected</p><div class="bovn"><div><b class="amt">${fmt(n0)}</b><small>${ym(ms[0])}${ms[0]===cm?' (now)':''}</small></div>${nL!=null&&n>1?`<span aria-hidden="true">→</span><div><b class="amt">${fmt(nL)}</b><small>${ym(ms[n-1])}</small></div>`:''}</div>${ch!=null&&n>1?`<span class="bovc amt">${ch>=0?'↑ +':'↓ −'}${fmt(Math.abs(ch))}${n0?` (${ch>=0?'+':'−'}${Math.abs(ch/Math.abs(n0)*100).toFixed(1)}%)`:''}</span>`:''}</div>${spark?`<div class="bovr">${spark}</div>`:''}</section>`:'';
+ const upc=(()=>{const L=[];for(const p of P.plans){if(!(p.note||+p.amt))continue;const m=p.rep?ms.find(x=>x>=cm&&lvHits(p,x)):p.m;if(!m||m<cm)continue;L.push({p,m})}L.sort((a,b)=>a.m.localeCompare(b.m));return L.slice(0,4)})();
+ const upCard=`<section class="lvcard bup"><div class="buph"><h2 class="lvh">${fic('plan')}Coming up</h2><button type="button" class="lnk" data-lv="bup-all">${P.plans.length?'View all':'Plan something'} →</button></div>${upc.length?`<ul class="bupl">${upc.map(({p,m})=>{const to=P.acc.find(a=>a.id===p.to),fr=P.acc.find(a=>a.id===p.from),kind=!p.from&&p.to?'in':p.from&&!p.to?'out':'move';return `<li><span class="bupi k-${kind}" aria-hidden="true">${p.rep?'↻':kind==='in'?'↓':kind==='out'?'↑':'⇄'}</span><span class="bupn">${esc(p.note||'Planned')}${+p.amt?` <small class="amt">${kind==='out'?'−':kind==='in'?'+':''}${fmt(+p.amt)}</small>`:''}</span><span class="bupm">${ym(m)}</span></li>`}).join('')}</ul>`:'<p class="lvnote">Paychecks, bonuses, tax, a big payment. Add what you know is coming and the months follow along.</p>'}</section>`;
  const onceAt=m=>P.plans.filter(p=>!p.rep&&p.m===m&&(p.note||+p.amt)),repAt=m=>P.plans.filter(p=>p.rep&&lvHits(p,m)&&(p.note||+p.amt)&&(m===ms.find(x=>lvHits(p,x))));const anyPl=ms.some(m=>onceAt(m).length||repAt(m).length);
  const plRow=anyPl?`<tr class="bplan"><th scope="row">Coming up</th><td></td>${ms.map(m=>`<td class="${cc(m)}">${onceAt(m).map(p=>`<span class="bpn" title="${esc(p.note||'')}${+p.amt?' · '+fmt(p.amt):''}">${esc(p.note||fmt(p.amt))}</span>`).join('')}${repAt(m).map(p=>`<span class="bpn rep" title="${esc(p.note||'')} · ${fmt(p.amt)} ${p.rep==='y'?'every year':'every month'}">↻ ${esc(p.note||fmt(p.amt))}</span>`).join('')}</td>`).join('')}</tr>`:'';
  const head=`<tr><th scope="col">Account</th><th scope="col" class="bkeep">Keep about</th>${ms.map((m,i)=>`<th scope="col" class="${cc(m)}">${mlab(m,i)}</th>`).join('')}</tr>`;
@@ -4163,10 +4208,11 @@ ${(()=>{const B=P.bud||{},bt=lvBudAt(addM(cm,1)),own=P.acc.filter(a=>!a.owe);ret
 ${RP.length?`<h3 class="bpgh">${fic('repeat')}Regular</h3><ul class="bpl">${RP.map(prow).join('')}</ul>`:''}${OP.length?`<h3 class="bpgh">${fic('plan')}One time</h3><ul class="bpl">${OP.map(prow).join('')}</ul>`:''}
 </section>`;
  $('#view').innerHTML=`<div class="wrap lv${P.hide?' hid':''}" style="padding-bottom:60px">
-<p class="hint" style="margin-top:22px">This month sits on the left. Type each balance when you check your accounts; a grey number is carried from before. Months ahead are a sketch you can type over. "Keep about" is the cushion you like in that account.</p>
-${plans}${nudge}
-<div class="lvcard btable"><div class="bscroll"><table class="bal" style="min-width:${300+n*108}px"><thead>${head}</thead><tbody>${plRow}${P.acc.length?summary:''}${own?`<tr class="bsec"><th colspan="${n+2}"><span>Own</span></th></tr>${grp(false)}${tot(false,'Total')}`:''}${owe?`<tr class="bsec"><th colspan="${n+2}"><span>Owe</span></th></tr>${grp(true)}${tot(true,'Total owed')}`:''}</tbody></table></div>
-<div class="tacts" style="margin-top:12px"><button class="btn" data-lv="acc-add" data-kind="cash">+ Add an account</button><button class="btn" data-lv="acc-add" data-kind="loan" data-owe="1">+ Add something you owe</button>${st===cm&&!lastFilled?`<button class="btn ghost" data-lv="bal-carry">Carry last balances into ${MS[+cm.slice(5)-1]}</button>`:''}</div></div></div>`;
+<div class="bovrow">${nwCard}${upCard}</div>
+${nudge}
+<div class="lvcard btable"><div class="btabh"><h2 class="lvh">Balances by month</h2><p class="lvnote">Type a balance when you check an account; grey numbers carry over. Months ahead are a sketch you can type over.</p></div><div class="bscroll"><table class="bal" style="min-width:${300+n*108}px"><thead>${head}</thead><tbody>${plRow}${own?`${secRow(false,'Own')}${(S.bsecF||{}).own?'':grp(false)}`:''}${owe?`${secRow(true,'Owe')}${(S.bsecF||{}).owe?'':grp(true)}`:''}${P.acc.length?summary.replace('btop','bbot'):''}</tbody></table></div>
+<div class="tacts" style="margin-top:12px"><button class="btn" data-lv="acc-add" data-kind="cash">+ Add an account</button><button class="btn" data-lv="acc-add" data-kind="loan" data-owe="1">+ Add something you owe</button>${st===cm&&!lastFilled?`<button class="btn ghost" data-lv="bal-carry">Carry last balances into ${MS[+cm.slice(5)-1]}</button>`:''}</div></div>
+<div id="bplans">${plans}</div></div>`;
  const sc=$('.bscroll');if(sc&&S.bscrollX!=null)sc.scrollLeft=S.bscrollX;if(sc)sc.addEventListener('scroll',()=>{S.bscrollX=sc.scrollLeft},{passive:true});
 }
 function renderLong(){
@@ -4204,6 +4250,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!
  switch(act){
  case'hide':P.hide=!P.hide;break;
  case'col':P.col=P.col||{};P.col[b.dataset.k]=!P.col[b.dataset.k];break;
+  case'bsec':S.bsecF=S.bsecF||{};S.bsecF[b.dataset.k]=!S.bsecF[b.dataset.k];render();return;
+  case'bup-all':P.pfold=false;save(LVP);render();setTimeout(()=>{const q=$('#bplans');if(q)q.scrollIntoView({block:'start',behavior:'smooth'})},40);return;
  case'cat':S.lvcat=S.lvcat===b.dataset.c?null:b.dataset.c;render();return;
  case'cat-go':{const c=b.dataset.c,k={home:'home',debts:'loan'}[c]||c;if(P.col){delete P.col[k];save(LVP)}S.lvflash=k;S.lvcat=null;render();return}
  case'loan-open':S.loanOpen=S.loanOpen===b.dataset.aid?null:b.dataset.aid;render();return;
