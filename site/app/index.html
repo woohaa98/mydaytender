@@ -2636,6 +2636,53 @@ tr.bbot th,tr.bbot td{background:color-mix(in srgb,var(--pri) 9%,transparent)!im
 #bplans{margin-top:16px}
 @media(max-width:1000px){.bovrow{grid-template-columns:1fr}.bov{grid-template-columns:1fr}}
 @media(max-width:600px){.bovn b{font-size:25px}}
+
+/* keep in mind, refined */
+.keep .kform:not(.kf-edit){display:flex;flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;gap:10px 12px;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card)!important;box-shadow:none!important;padding:16px!important}
+.keep .kform:not(.kf-edit) .ktabs{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.keep .ktabs button{border-radius:999px!important;padding:8px 16px!important}
+.keep .kform:not(.kf-edit)>.kin{flex:2 1 260px;border:1px solid var(--line)!important;border-radius:8px!important;padding:10px 14px!important;font:400 16px var(--sans)!important;background:var(--bg)!important;margin:0!important}
+.keep .kform:not(.kf-edit)>.kwrow{flex:0 1 auto;display:flex;align-items:center;gap:8px;margin:0!important}
+.keep .kform:not(.kf-edit)>.kwrow:has(.knotein){flex:1.4 1 220px}
+.keep .kform:not(.kf-edit) .knotein{width:100%;border:1px solid var(--line)!important;border-radius:8px!important;padding:10px 14px!important;background:var(--bg)!important}
+.keep .kform:not(.kf-edit) .kchips button{padding:6px 10px!important;font-size:13.5px}
+.keep .kform:not(.kf-edit) .kfb{flex:0 0 auto;margin:0!important}
+.keep .kform:not(.kf-edit) .kfb .btn{padding:11px 20px!important;border-radius:8px!important}
+.keep .kform:not(.kf-edit) .klab{font-size:13px;color:var(--mut)}
+.kboard{gap:16px!important}
+.kcol{border:1px solid var(--line)!important;border-radius:10px!important;overflow:hidden;background:var(--card)!important;box-shadow:none!important;padding:0 0 8px!important}
+.kcol .khead{margin:0!important;padding:14px 18px!important;font:400 21px var(--serif)!important;display:flex;align-items:center;gap:10px}
+.kcol .khead small{font:600 13px var(--sans);background:rgba(255,255,255,.7);border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;padding:0 7px;margin-left:2px!important}
+.kcol .kcard{display:grid!important;grid-template-columns:30px minmax(0,1fr) auto;align-items:start;gap:2px 12px;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;background:none!important;margin:0 16px!important;padding:12px 0!important}
+.kcol .kcard .kic{display:none!important}
+.kcol .kcard .kmain{grid-column:2;grid-row:1;min-width:0}
+.kcol .kcard .kacts{display:contents!important}
+.kcol .kcard .kdone{grid-column:1;grid-row:1;width:22px!important;height:22px!important;min-width:0!important;border-radius:50%!important;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent)!important;background:none!important;padding:0!important;font-size:0!important;color:transparent!important;margin-top:3px;cursor:pointer}
+.kcol .kcard.done .kdone{background:var(--pri)!important;border-color:var(--pri)!important}
+.kcol .kcard .ic{grid-column:3;grid-row:1;opacity:0;transition:opacity .2s}
+.kcol .kcard:hover .ic,.kcol .kcard:focus-within .ic{opacity:1}
+@media(hover:none){.kcol .kcard .ic{opacity:.6}}
+.kcol .ktitle{font:500 16.5px/1.35 var(--sans)!important;text-align:left}
+.kcol .kwhen{margin:2px 0 0!important;font-size:13.5px;color:var(--mut)}
+.kcol .kempty{margin:14px 18px!important}
+.knotes{margin-top:26px}
+@media(max-width:700px){.keep .kform:not(.kf-edit)>.kin,.keep .kform:not(.kf-edit)>.kwrow,.keep .kform:not(.kf-edit) .kfb{flex:1 1 100%}.keep .kform:not(.kf-edit) .kfb .btn{width:100%}}
+
+.keep .kwsel{display:none}
+@media(min-width:701px){.keep .kform:not(.kf-edit) .kwrow:has(.kwsel) .kchips,.keep .kform:not(.kf-edit) .kwrow:has(.kwsel) .klab{display:none}
+.keep .kwsel{display:block;appearance:none;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231f3a2e' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding:10px 34px 10px 14px;font:500 15px var(--sans);color:var(--ink);cursor:pointer}}
+.kcol .kcard .kchev{grid-column:3;grid-row:1;background:none;border:0;font-size:22px;line-height:1;color:var(--mut);padding:2px 4px;cursor:pointer;align-self:center}
+.kcol .kcard .ic{grid-column:4!important}
+.kcol .kcard{grid-template-columns:30px minmax(0,1fr) auto auto!important}
+.kmore2{display:block;margin:10px 18px 4px;background:none;border:0;padding:4px 0;font:500 15px var(--sans);color:var(--pri);cursor:pointer}
+.kmore2 u{text-underline-offset:3px}
+.kcol .kcard:last-of-type{border-bottom-color:transparent!important}
+#view .keep .items.notes{grid-template-columns:1fr!important;gap:10px}
+#view .keep .items.notes>li{background:var(--card)!important;border-radius:10px!important;min-height:0;padding:14px 16px!important}
+#view .keep .items.notes .txt{font-size:16px;color:var(--ink)}
+#view .keep .items.notes .hlw{display:block;white-space:pre-line;text-align:left}
+.kcol .kcard .kchev{font-size:26px!important}
+.knotes .khead2{font:400 21px var(--serif)!important;display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
@@ -5975,6 +6022,7 @@ document.addEventListener('keydown',e=>{const n=e.target;if(!n.dataset)return;
  if(n.dataset.mling&&e.key==='Enter'&&!e.isComposing){e.preventDefault();const v=n.value.trim();if(!v)return;const f=mlFind(n.dataset.mling);if(!f)return;const L=f.x.ing||(f.x.ing=[]);v.split(/[,\n、，]+/).map(ingName).filter(Boolean).forEach(t=>{if(!L.some(q=>ingMatch(q,t)))L.push(t)});save(MLP);render();const m=document.querySelector(`[data-mling="${f.x.id}"]`);m&&m.focus()}});
 document.addEventListener('change',e=>{const n=e.target;if(!n.dataset||!n.dataset.mladd)return;const v=n.value.trim();if(!v)return;const ok=[...document.querySelectorAll('#mlopts option')].some(o=>o.value===v);if(!ok)return;const[d,k]=n.dataset.mladd.split('|');mlAddTo(d,k,v);render()});
 /* ---------- Keep in mind: waiting for, and little reminders ---------- */
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('kwsel'))return;const c=t.closest('form').querySelector(`[data-act=k-w][data-v=${t.value}]`);c&&c.click()});
 const KP=()=>lpath('keep');
 const KKIND={wait:{n:'Waiting for',one:'Waiting for',done:'Arrived',ph:'A check, a package, a reply…',ic:PIC('<path d="M4 7.5h16v11H4z"/><path d="M4 7.5l8 6 8-6"/>')},
  remind:{n:'Remind me',one:'Reminder',done:'Did it',ph:'Call Dad, renew the parking pass…',ic:PIC('<path d="M12 4.5v3M12 20.5a1.6 1.6 0 0 0 1.6-1.6h-3.2a1.6 1.6 0 0 0 1.6 1.6z"/><path d="M6.5 17h11c-1.2-1.4-1.6-2.8-1.6-5.2a3.9 3.9 0 0 0-7.8 0c0 2.4-.4 3.8-1.6 5.2z"/>')}};
@@ -6006,7 +6054,7 @@ function kCard(x){if(x.kind==='get')return kGetCard(x);const K=KKIND[x.kind]||KK
 <div class="kmain"><button type="button" class="ktitle" data-act="k-edit" title="Edit"><span class="hl">${esc(x.t)}</span></button>
 <p class="kwhen">${x.done?`${K.done} ${kDIn(x,'doneAt',K.done+' on')}${x.every==='week'?' · back next week':''}`:esc(kWhenText(x))}${!x.done&&x.every==='week'?' · every week':''}</p>
 ${x.note?`<p class="knote">${esc(x.note)}</p>`:''}${nudge?`<p class="knudge">${nudge}</p>`:''}</div>
-<div class="kacts"><button type="button" class="kdone" data-act="k-done" aria-pressed="${!!x.done}">${x.done?'✓ '+K.done:K.done+'?'}</button><button class="ic" data-act="k-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></div></article>`}
+<div class="kacts"><button type="button" class="kchev" data-act="k-edit" aria-label="Open ${esc(x.t)}">›</button><button type="button" class="kdone" data-act="k-done" aria-pressed="${!!x.done}">${x.done?'✓ '+K.done:K.done+'?'}</button><button class="ic" data-act="k-del" aria-label="Remove ${esc(x.t)}">${I.del}</button></div></article>`}
 
 const kDIn=(x,f,label)=>`<label class="kdin"><span>${x[f]?`${WD[parse(x[f]).getDay()]}, ${MS[parse(x[f]).getMonth()]} ${parse(x[f]).getDate()}`:'pick a date'}</span><input type="date" data-kdate="${f}" value="${esc(x[f]||'')}" max="${today}" aria-label="${label}"></label>`;
 function kGetCard(x){const K=KKIND.get,often=x.sub==='often',n=kSince(x),ripe=kRipe(x),fq=(KFREQ.find(f=>f[0]===(x.freq||7))||[7,'Weekly'])[1];
@@ -6040,7 +6088,7 @@ ${kind==='note'?'<input type="hidden" name="d">':kind==='get'?`<div class="kwrow
 <div class="kwrow kfreq"${sub==='often'?'':' hidden'}><span class="klab">Last done</span><div class="kchips" role="group" aria-label="Last done">${[['','Not yet'],['today','Today'],['date','Pick a date']].map(([k,n])=>`<button type="button" data-act="k-ld" data-v="${k}" aria-pressed="${ld===k}">${n}</button>`).join('')}</div><input type="date" name="ld" class="kdate" max="${today}"${ld==='date'?'':' hidden'} value="${esc(x&&x.last&&ld==='date'?x.last:'')}" aria-label="Last done date"></div>
 <div class="kwrow konce"${sub==='once'?'':' hidden'}><span class="klab">When</span><div class="kchips" role="group" aria-label="When">${[['none','No date yet'],['date','Pick a day']].map(([k,n])=>`<button type="button" data-act="k-od" data-v="${k}" aria-pressed="${od===k}">${n}</button>`).join('')}</div><input type="date" name="od" class="kdate"${od==='date'?'':' hidden'} value="${esc(x&&x.plan?x.plan.date:'')}" aria-label="Day to do it"><select name="oc" class="kdate"${od==='date'?'':' hidden'} aria-label="Column">${getCols().map(c=>`<option value="${esc(c.id)}"${c.id===(x&&x.plan?x.plan.col:((cache['planner/settings']||{}).qaLast||getCols()[0].id))?' selected':''}>${esc(colShort(c.id))}</option>`).join('')}</select></div>
 <input type="hidden" name="sub" value="${sub}"><input type="hidden" name="fq" value="${fq}"><input type="hidden" name="ldv" value="${ld}"><input type="hidden" name="odv" value="${od}"><input type="hidden" name="d">`:`<div class="kwrow"><span class="klab">${kind==='wait'?'Expect it':'When'}</span><div class="kchips" role="group" aria-label="When">${chips.map(([k,n])=>`<button type="button" data-act="k-w" data-v="${k}" aria-pressed="${w===k}">${n}</button>`).join('')}</div>
-<input type="date" name="d" class="kdate"${w==='date'?'':' hidden'} value="${esc(x&&x.by&&w==='date'?x.by:'')}" aria-label="Date"></div>`}
+${x?'':`<select class="kwsel" aria-label="${kind==='wait'?'Expect it':'When'}">${chips.map(([k,n])=>`<option value="${k}"${w===k?' selected':''}>${n}</option>`).join('')}</select>`}<input type="date" name="d" class="kdate"${w==='date'?'':' hidden'} value="${esc(x&&x.by&&w==='date'?x.by:'')}" aria-label="Date"></div>`}
 ${kind==='note'?'<input type="hidden" name="note">':`<div class="kwrow"><input class="knotein" name="note" value="${esc(x?x.note||'':'')}" placeholder="${kind==='wait'?'A note, if it helps (claim number, who to call…)':kind==='get'?'A note, if it helps':'A note, if it helps (a number, what to say…)'}" aria-label="Note">
 ${kind==='remind'?`<label class="krep"><input type="checkbox" name="every"${x&&x.every==='week'?' checked':''}> Every week</label>`:''}</div>`}
 <div class="kfb"><button class="btn pri">${x?'Save':kind==='note'?'Keep note':'Keep it in mind'}</button>${x?'<button type="button" class="btn ghost" data-act="k-cancel">Cancel</button>':''}</div></form>`}
@@ -6052,8 +6100,8 @@ function renderKeep(){const p=KP(),st=cache['planner/settings']||{};
  const gr=x=>x.sub==='often'?(x.last===today?-1:x.last?kSince(x)/(x.freq||7):1.5):x.done?-2:x.plan?0.4:0.5;
  const G=all.filter(x=>x.kind==='get'&&!(x.sub!=='often'&&x.done&&x.doneAt&&x.doneAt<today)).sort((a,b)=>gr(b)-gr(a)||(a.at||0)-(b.at||0));
  const wn=W.filter(x=>!x.done).length,rn=R.filter(x=>!x.done).length,gn=G.filter(x=>x.sub==='often'?kRipe(x)&&x.last!==today:!x.done).length;
- $('#hero').innerHTML=`<div class="hero"><div><h1>Keep in mind</h1><p class="sub">Little things you’re waiting for, want to remember or get to</p></div><div class="hctl">${aiBtn('keep')}</div></div>`;
- const col=(k,L)=>{const K=KKIND[k];return `<section class="kcol kc-${k}"><h2 class="khead"><span aria-hidden="true">${K.ic}</span>${K.n}<small>${(k==='get'?L.filter(x=>x.sub==='often'?kRipe(x)&&x.last!==today:!x.done):L.filter(x=>!x.done)).length||''}</small></h2>${L.length?L.map(kCard).join(''):`<p class="kempty">${k==='wait'?'Nothing on the way right now. When you’re expecting a check, a package or a reply, add it here so you’ll notice if it doesn’t come.':k==='get'?'Chores you keep putting off, and projects for someday. Nothing here yet.':'No reminders yet. Little things like “call Dad this week” live here, and show up above today on Days.'}</p>`}</section>`};
+ $('#hero').innerHTML=`<div class="hero"><div><h1>Keep in mind</h1><p class="sub shtag">A little less to carry in your head.</p></div><div class="hctl">${aiBtn('keep')}</div></div>`;
+ const col=(k,L)=>{const K=KKIND[k];return `<section class="kcol kc-${k}"><h2 class="khead"><span aria-hidden="true">${K.ic}</span>${K.n}<small>${(k==='get'?L.filter(x=>x.sub==='often'?kRipe(x)&&x.last!==today:!x.done):L.filter(x=>!x.done)).length||''}</small></h2>${L.length?L.map(kCard).join('')+`<button type="button" class="kmore2" data-act="k-addin" data-v="${k}">+ <u>Add another</u></button>`:`<p class="kempty">${k==='wait'?'Nothing on the way right now. When you’re expecting a check, a package or a reply, add it here so you’ll notice if it doesn’t come.':k==='get'?'Chores you keep putting off, and projects for someday. Nothing here yet.':'No reminders yet. Little things like “call Dad this week” live here, and show up above today on Days.'}</p>`}</section>`};
 
  $('#view').innerHTML=`<div class="wrap keep">${S.kedit?'':kFormHTML(null)}
 <div class="kboard">${col('wait',W)}${col('remind',R)}${col('get',G)}</div>
@@ -6358,6 +6406,7 @@ document.addEventListener('click',e=>{
  case'd-feelopen':S.dfeel=S.dfeel===b.dataset.dd?null:b.dataset.dd;{const y=scrollY;render();scrollTo(0,y)}break;
  case'd-jump':{const dd=b.dataset.dd,doc=cache[dpath(S.dmonth)];if(!(doc.entries||{})[dd]&&!(S.dmonth===today.slice(0,7)&&dd===today.slice(8))){(doc.entries=doc.entries||{})[dd]={t:' ',at:Date.now()};render()}const el=document.getElementById('dd-'+dd);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const ta=el.querySelector('textarea');ta&&ta.focus({preventScroll:true})}break}
  case'dprev':case'dnext':case'dtoday':S.dmonth=act==='dtoday'?today.slice(0,7):shiftMonth(S.dmonth||today.slice(0,7),act==='dprev'?-1:1);render();break;
+ case'k-addin':{const t=document.querySelector(`.keep .ktabs [data-act=k-kind][data-v=${b.dataset.v}]`);if(t){t.click();const g=$('.keep .kform');if(g){g.scrollIntoView({behavior:'smooth',block:'center'});g.t.focus()}}}break;
  case'k-kind':S.kkind=b.dataset.v;{const f=b.closest('form');const v=f.t.value,n=f.note.value,w=(f.querySelector('[data-act=k-w][aria-pressed=true]')||{}).dataset?.v;render();const g=$('.keep .kform');if(g){g.t.value=v;g.note.value=n;if(w){g.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q.dataset.v===w));g.d.hidden=w!=='date'}g.t.focus()}}break;
  case'k-w':{const f=b.closest('form');f.querySelectorAll('[data-act=k-w]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.d.hidden=b.dataset.v!=='date';if(!f.dataset.kf)S.kw=b.dataset.v;if(b.dataset.v==='date'){f.d.focus();f.d.showPicker&&f.d.showPicker()}break}
  case'k-sub':{const f=b.closest('form');f.querySelectorAll('[data-act=k-sub]').forEach(q=>q.setAttribute('aria-pressed',q===b));f.sub.value=b.dataset.v;f.querySelectorAll('.kfreq').forEach(r=>r.hidden=b.dataset.v!=='often');f.querySelector('.konce').hidden=b.dataset.v!=='once';if(!f.dataset.kf)S.ksub=b.dataset.v;break}
