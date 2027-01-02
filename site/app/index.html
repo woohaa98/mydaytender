@@ -2518,6 +2518,49 @@ section.day{border:1px solid var(--line)!important}
 .tibook .tiin textarea{flex:1;min-height:42px}
 @media(max-width:1000px){.efacts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:700px){.f-who.hascov{min-height:150px}.etools>span{width:100%}}
+
+/* shelf list, refined */
+.shtop2{flex-direction:row!important;align-items:center!important}
+.shtop2 .shtabs{flex:1 1 auto}
+.shtop2 .shsearch{height:40px!important;min-height:0!important;box-sizing:border-box;border-radius:999px!important;align-self:center;flex:0 1 300px!important;aspect-ratio:auto!important}
+@media(max-width:700px){.shtop2 .shsearch{flex:1 1 100%!important;max-width:none;margin:0 0 10px}}
+.shtl{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.shtag{font:italic 300 19px/1.3 var(--serif)!important;color:var(--mut);margin:0!important}
+.shtop2{display:flex;align-items:center;justify-content:space-between!important;text-align:left;gap:14px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:8px}
+.shtabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-start;margin:0}
+.shtabs button{border:0;background:none;font:inherit;font-size:15.5px;color:var(--mut);padding:12px 14px 12px;border-bottom:2px solid transparent;cursor:pointer;margin-bottom:-1px}
+.shtabs button[aria-pressed=true]{color:var(--ink);font-weight:600;border-bottom-color:var(--pri)}
+.shsearch{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;min-width:200px;max-width:320px;flex:1 1 200px;margin-left:auto;background:var(--card)}
+.shsearch svg{width:17px;height:17px;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round}
+.shsearch input{border:0;background:none;font:inherit;font-size:14.5px;flex:1;min-width:0;outline:none;padding:4px 0}
+.shsech{display:flex!important;align-items:center;gap:12px;width:100%}
+.shsech h2{font:400 28px/1.2 var(--serif)!important;margin:0}
+.shcnt{font-size:13px;font-weight:600;color:var(--pri);background:var(--sage);border-radius:999px;min-width:26px;height:26px;display:inline-grid;place-items:center;padding:0 8px}
+.shchev{width:20px;height:20px;margin-left:auto;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.shsec.col .shchev{transform:rotate(-90deg)}
+.shrows2{display:flex;flex-direction:column}
+.shrx{display:flex;align-items:center;gap:16px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.shrx.now{background:color-mix(in srgb,var(--sage) 75%,transparent);border-radius:8px;border-bottom:0;margin-bottom:6px}
+.shrxm{display:flex;align-items:center;gap:18px;flex:1;min-width:0;border:0;background:none;font:inherit;text-align:left;cursor:pointer;padding:0;color:inherit}
+.shrxm .shcv{width:62px!important;height:90px!important;flex:none;border-radius:4px}
+.shrxm .shcv.sq{height:62px!important}
+.shrxm .shct{display:flex;flex-direction:column;gap:3px;min-width:0}
+.shrxm .shct b{font:400 21px/1.25 var(--serif);color:var(--ink)}
+.shrxm .shby{font-size:14.5px;color:var(--ink)}
+.shrxm small{font-size:13.5px;color:var(--mut)}
+.shrxa{display:flex;align-items:center;gap:8px;flex:none}
+.shbt{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.shbt.on{border-color:var(--pri)}
+.shbt svg,.shpill svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.shbt.shmo{border:0;background:none;padding:6px}.shbt.shmo circle{fill:currentColor;stroke:none}
+.shpill{display:inline-flex;align-items:center;gap:7px;background:color-mix(in srgb,var(--pri) 10%,transparent);color:var(--pri);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.shkept{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+.shkept .shg{position:relative}
+.shgh{position:absolute;top:8px;right:8px;width:26px;height:26px;display:grid;place-items:center}
+.shgh svg{width:20px;height:20px;fill:#fff;stroke:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+@media(max-width:700px){.shsearch{min-width:0;width:100%}.shtabs button{padding:10px 10px;font-size:14.5px}
+ .shrx{flex-wrap:wrap;gap:10px;padding:12px 10px}.shrxa{width:100%;justify-content:flex-end}
+ .shrxm .shcv{width:52px!important;height:76px!important}.shrxm .shct b{font-size:18.5px}.shsech h2{font-size:24px!important}.shkept{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 </head>
 <body>
@@ -4672,32 +4715,37 @@ function shPanel(x){const T=S.sh,id=T.open,wide=matchMedia('(min-width:1000px)')
   const on=document.querySelector(`.shl [data-act=sh-open][data-id="${CSS.escape(id)}"]`);if(on)on.classList.add('shon')}
  finally{S.shNest=0;T.open=id}}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.view==='media'&&S.sh&&S.sh.open&&$('.shpn')){S.sh.open=null;render()}});
+function shRowX(x,mode){const g=shGrp(x.kind),VB={book:'Reading',film:'Watching',music:'Listening'}[g]||'With me',IC=g==='book'?'<path d="M12 7c-2-1.5-4.5-2-8-2v12c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V5c-3.5 0-6 .5-8 2z"/><path d="M12 7v12"/>':g==='film'?'<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z"/>':'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>';
+ const meta=[SHK[x.kind],x.year].filter(Boolean).join(' · ');
+ const acts=mode==='now'?`<span class="shpill"><svg viewBox="0 0 24 24" aria-hidden="true">${IC}</svg>${VB}</span>`:`${x.plan&&x.plan.date?`<button type="button" class="shbt on" data-act="sh-plan" data-id="${esc(x.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>${esc(shPlanTxt(x.plan))}</button>`:`<button type="button" class="shbt" data-act="sh-plan" data-id="${esc(x.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Plan a day</button>`}<button type="button" class="shbt" data-act="sh-start" data-id="${esc(x.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m10.5 9 4.5 3-4.5 3z"/></svg>Start</button>`;
+ return `<div class="shrx${mode==='now'?' now':''}"><button type="button" class="shrxm" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x)}<span class="shct"><b>${esc(x.t)}</b>${x.by?`<span class="shby">${esc(x.by)}</span>`:''}${meta?`<small>${esc(meta)}</small>`:''}</span></button><div class="shrxa">${acts}<button type="button" class="shbt shmo" data-act="sh-open" data-id="${esc(x.id)}" aria-label="Open ${esc(x.t)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button></div></div>`}
+document.addEventListener('input',e=>{if(e.target.id!=='shq')return;S.shQ=e.target.value;clearTimeout(S.shQt);S.shQt=setTimeout(()=>{const p=e.target.selectionStart;render();const q=$('#shq');if(q){q.focus();try{q.setSelectionRange(p,p)}catch(_){}}},160)});
 function renderMedia(){
  const p=SHLP();
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your shelf…</p>';load(p,{items:[]}).then(()=>S.view==='media'&&render());return}
  const all=shItems(),T=S.sh,f=T.f;
  if(T.open){const x=all.find(y=>y.id===T.open);if(x)return S.shNest?renderShelfItem(x):shPanel(x);T.open=null}
- $('#hero').innerHTML=`<div class="hero shhero"><div><p class="sub">The books, films and music that shape you</p><h1>Shelf</h1></div><div class="hctl shctl"><button type="button" class="btn ghost tipb" data-act="sh-ai" data-tip="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap." aria-description="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap.">Copy for AI</button><button type="button" class="btn pri" data-act="sh-add">+ Add</button></div></div>`;
- const tabs=[['now','Now'],['want','Want to'],['kept','Kept'],['close','Kept close']];
+ $('#hero').innerHTML=`<div class="hero shhero"><div class="shtl"><h1>Shelf</h1><p class="sub shtag">The stories, sounds and people that shape you.</p></div><div class="hctl shctl"><button type="button" class="btn ghost tipb" data-act="sh-ai" data-tip="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap." aria-description="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap.">Copy for AI</button><button type="button" class="btn pri" data-act="sh-add">+ Add</button></div></div>`;
+ const tabs=[['now','With me now'],['want','Want to'],['kept','Kept']],Q=(S.shQ||'').trim().toLowerCase();
  const fil=[['','All'],['book','Books'],['film','Films & shows'],['music','Music'],['people','People']];
- const inF=x=>!f||f==='people'||shGrp(x.kind)===f;
+ const inF=x=>(!f||f==='people'||shGrp(x.kind)===f)&&(!Q||(x.t+' '+(x.by||'')).toLowerCase().includes(Q));
  const secB=tab=>{let body='';if(tab==='close'){const L=all.filter(x=>x.close&&inF(x)&&x.kind!=='person'),P=shPeople(all.filter(x=>x.close)).slice(0,8);
   body=L.length?`<div class="shgrid">${L.map(x=>`<button type="button" class="shg" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x,'big')}<span>${esc(x.t)}</span></button>`).join('')}</div>`:'<p class="empty">Tap the heart on anything you finish and truly love. Your favorites gather here.</p>';
   if(P.length)body+=`<h2 class="shh2">People you love</h2><div class="shpr">${P.map(o=>`<button type="button" class="shpc" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></button>`).join('')}</div>`}
 else{const L=all.filter(x=>x.st===tab&&inF(x)&&x.kind!=='person');
   if(tab==='now'){const G=['book','film','music','other'].map(g=>[g,L.filter(x=>shGrp(x.kind)===g)]).filter(([,a])=>a.length);
-   body=G.length?G.map(([g,a])=>`<h3 class="shg3">${SHVERB[g]}</h3><div class="shlist">${a.map(shCard).join('')}</div>`).join('')+'<p class="shnote">When you finish something, it moves to Kept and waits for your words.</p>':'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
+   body=L.length?`<div class="shrows2">${L.map(x=>shRowX(x,'now')).join('')}</div>`:'<p class="empty">Nothing with you right now. When you start a book, a show or an album, add it here.</p>'}
   else{const s=tab==='kept'?[...L].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.at||0)-(a.at||0)):L;
    if(tab==='want')body+=`<div class="shprow"><button type="button" class="lnk" data-act="sh-paste">Paste a list</button><span>from your AI or anywhere</span></div>`;
-   body+=s.length?`<div class="shlist">${s.map(tab==='want'?shWant:shCard).join('')}</div>`:tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}return body};
+   body+=s.length?(tab==='want'?`<div class="shrows2">${s.map(x=>shRowX(x,'want')).join('')}</div>`:`<div class="shgrid shkept">${s.map(x=>`<button type="button" class="shg" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x,'big')}${x.close?`<i class="shgh" aria-label="Kept close"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></i>`:''}<span>${esc(x.t)}</span></button>`).join('')}</div>`):tab==='want'?'<p class="empty">Heard about something you\'d love? Add it here so it\'s waiting for you.</p>':'<p class="empty">Things you finish land here, with your words about them.</p>'}}return body};
  let body='';
  if(T.person){const o=shPeople(all).find(o=>o.n.toLowerCase()===T.person);const L=o?o.items:[];
   body=`<button type="button" class="shback" data-act="sh-person" data-p="">‹ Shelf</button><h2 class="shh">${esc(o?o.n:T.person)}</h2><p class="shsub">${o?esc(shRole(o)):''}</p><div class="shlist">${L.map(shCard).join('')||'<p class="empty">Nothing on your shelf by them yet.</p>'}</div>`}
  else if(f==='people'){const P=shPeople(all.filter(x=>x.st!=='want'||x.kind==='person'));
   body=P.length?`<div class="shppl">${P.map(o=>`<button type="button" class="shp" data-act="sh-person" data-p="${esc(o.n.toLowerCase())}"><span class="shav">${esc(o.n[0])}</span><span><b>${esc(o.n)}</b><small>${esc(shRole(o))}</small></span></button>`).join('')}</div>`:'<p class="empty">The authors, directors and musicians you love will gather here as your shelf grows.</p>'}
  else{const col=S.shCol||(S.shCol={});
-  body=tabs.filter(([k])=>k!=='now'||all.some(x=>x.st==='now'&&inF(x)&&x.kind!=='person')).map(([k,n])=>{const c=!!col[k];return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2><span>${c?'Show':'Hide'}</span></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
- $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop"><div class="shfil" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div></div>`}${body}</div>`;
+  body=tabs.filter(([k])=>k!=='now'||all.some(x=>x.st==='now'&&inF(x)&&x.kind!=='person')).map(([k,n])=>{const c=!!col[k];const cn=all.filter(x=>x.st===k&&inF(x)&&x.kind!=='person').length;return `<section class="shsec${c?' col':''}" id="shs-${k}"><button type="button" class="shsech" data-act="sh-col" data-k="${k}" aria-expanded="${!c}"><h2>${n}</h2>${cn?`<b class="shcnt">${cn}</b>`:''}<svg class="shchev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${c?'':`<div class="shsecb">${secB(k)}</div>`}</section>`}).join('')}
+ $('#view').innerHTML=`<div class="wrap shelf">${T.person?'':`<div class="shtop shtop2"><div class="shtabs" role="group" aria-label="Show">${fil.map(([k,n])=>`<button type="button" data-act="sh-f" data-k="${k}" aria-pressed="${f===k}">${n}</button>`).join('')}</div><label class="shsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input id="shq" type="search" value="${esc(S.shQ||'')}" placeholder="Search your shelf…" aria-label="Search your shelf"></label></div>`}${body}</div>`;
 }
 document.addEventListener('change',async e=>{const el=e.target;if(!el.dataset||el.dataset.shpic===undefined)return;const f=el.files&&el.files[0];if(!f)return;const x=(cache[SHLP()].items||[]).find(y=>y.id===el.dataset.shpic);if(!x)return;
  status('Saving the photo…');try{const tmp={id:x.id,img:{}};await imgPut(tmp,'p',f,'shelf');const old=x.pic;x.pic=tmp.img.p;if(old&&!/^data:|^https:/.test(old)&&S.sb)S.sb.storage.from('photos').remove([old]).catch(()=>{});save(SHLP());render();status(S.localOnly?'Saved in this browser':'Saved')}catch(err){console.error(err);status("Couldn't save the photo",1)}});
@@ -4717,7 +4765,7 @@ function renderShelfItem(x){
 <button type="button" class="shlove${x.close?' on':''}" data-act="sh-love" aria-pressed="${!!x.close}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>${x.close?'Kept close':'Keep close'}</button></div></div>
 ${(S.shC&&S.shC.id===x.id)?`<div class="shcands">${S.shC.busy?'<p class="mut sm">Looking for covers…</p>':S.shC.L.length?`<p class="mut sm">Tap one to use it</p><div class="shcg">${S.shC.L.map((c,i)=>`<button type="button" class="shcd${(x.img||x.sug&&x.sug.img)===c.img?' on':''}" data-act="sh-cpick" data-i="${i}"><img src="${esc(c.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>`).join('')}</div>`:'<p class="mut sm">No covers found. You can use your own photo.</p>'}<button type="button" class="lnk sm" data-act="sh-cclose">Close</button></div>`:''}
 <span class="seg shst" role="group" aria-label="Where is it for you">${st.map(([k,n])=>`<button type="button" data-act="sh-st" data-k="${k}" aria-pressed="${x.st===k}">${n}</button>`).join('')}</span>
-<div class="shrows">
+${x.st!=='want'?'<h3 class="shg3 shexp">My experience</h3>':''}<div class="shrows">
 ${x.st==='now'?`<label class="shrow"><span>Started</span><input type="date" data-shf="from" value="${esc(x.from||'')}"></label>`:''}
 ${x.st==='kept'?`<div class="shrow"><span>${verb}</span>${shDatePick(x.date)}</div>`:''}${x.st==='want'?`<div class="shrow"><span>Plan</span><button type="button" class="lnk" data-act="sh-plan" data-id="${esc(x.id)}">${x.plan&&x.plan.date?esc(shPlanTxt(x.plan)):'Plan a day'}</button></div>`:''}
 <details class="shmore"${S.shMore===x.id?' open':''}><summary data-act="sh-more" onclick="event.preventDefault()">More details</summary><label class="shrow"><span>With</span><input data-shf="with" value="${esc(x.with||'')}" placeholder="on my own, with J…"></label>
