@@ -2321,6 +2321,54 @@ section.day{border:1px solid var(--line)!important}
 .gpk.sheet{position:fixed;left:0;right:0;top:auto;bottom:calc(var(--nbh,64px) + env(safe-area-inset-bottom));width:auto!important;max-height:60vh;border-radius:10px 10px 0 0;border-bottom:0;padding:16px 20px 14px;box-shadow:0 -14px 40px -18px rgba(20,35,27,.35);z-index:32;animation:gpkup .22s ease}
 @keyframes gpkup{from{transform:translateY(20px);opacity:0}}
 .gpk.sheet .gpkt{min-height:42px;font-size:16px}
+/* projects side by side */
+.pjsplit{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(0,1.5fr);gap:32px;align-items:start;padding-bottom:60px}
+.pjsplit .wrap{max-width:none;padding:0;margin:0}
+.pjsplit .pjl .lgrid{grid-template-columns:1fr!important}
+.pjl .lcard.on{outline:2px solid var(--pri);outline-offset:-2px}
+.pjd{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border:1px solid var(--line);border-radius:3px;background:var(--card,#fff);padding:18px 24px 28px}
+.pjdh{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
+.pjdh .h1in{flex:1;min-width:0;font-size:30px!important}
+.pjdx{border:0;background:none;font-size:24px;line-height:1;color:var(--mut);cursor:pointer;min-width:36px;min-height:36px}
+.pjdet .pjmeta{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.lcnext{display:flex;flex-direction:column;gap:2px;margin-top:10px;width:100%}
+.lct{display:flex;align-items:flex-start;gap:9px;padding:4px 0;font-size:14.5px;line-height:1.4;color:var(--ink);cursor:pointer;text-align:left}
+.lct i{flex:none;width:13px;height:13px;border-radius:50%;border:1.3px solid color-mix(in srgb,var(--ink) 30%,transparent);margin-top:3px}
+.lctx{padding:0 3px;margin:0 -3px;border-radius:3px;background-image:linear-gradient(var(--hl),var(--hl));background-repeat:no-repeat;background-size:0% 100%;transition:background-size .4s ease;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lct.on .lctx{background-size:100% 100%;color:var(--hlink)}.lct.on i{background:var(--pri);border-color:var(--pri)}
+.lct:hover .lctx{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.lcnext small{font-size:12.5px;color:var(--mut);padding-left:22px}
+.lcard .lcnext{display:flex!important;flex-direction:column;-webkit-line-clamp:unset;overflow:visible;color:var(--ink);font-size:14.5px}
+.lcard .lct{display:flex!important;-webkit-line-clamp:unset;overflow:visible;color:var(--ink)}
+.lcard .lctx{display:inline!important;-webkit-line-clamp:unset;overflow:visible;color:var(--ink);font-size:14.5px}
+.lcard .lct.on .lctx{color:var(--hlink)}
+.lcard .lct i{display:block;width:13px;height:13px;border-radius:50%;border:1.3px solid color-mix(in srgb,var(--ink) 30%,transparent);background:none}
+.lcard .lct.on i{background:var(--pri);border-color:var(--pri)}
+
+@media(prefers-reduced-motion:reduce){.lctx{transition:none}}
+
+/* shelf item panel */
+.shsplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,440px);gap:28px;align-items:start;max-width:1240px;margin:0 auto;padding:0 24px 60px}
+.shsplit .shl .wrap{padding-left:0;padding-right:0}
+.shpn{background:var(--card,#fff);border:1px solid var(--line);border-radius:3px}
+.shsplit .shpn{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;margin-top:18px}
+.shpn .wrap{padding:0 22px 26px!important;max-width:none!important}
+.shpn .shback{display:none}
+.shpnh{position:sticky;top:0;display:flex;justify-content:flex-end;padding:6px 8px 0;background:inherit;z-index:2}
+.shpnx{border:0;background:none;font-size:24px;line-height:1;color:var(--mut);cursor:pointer;min-width:40px;min-height:40px}
+.shpn .shitem{display:block!important}
+.shpn .shhd{display:flex!important;gap:16px!important;align-items:flex-end!important;margin:0 0 16px!important}
+.shpn .shcvw{position:static!important;grid-column:auto!important;grid-row:auto!important;max-width:150px!important;width:auto!important;margin:0!important}
+.shpn .shcv.hero b{font-size:13px!important;letter-spacing:0!important}.shpn .shcv.hero{width:104px!important;height:154px!important;border-radius:6px!important;box-shadow:none!important}.shpn .shcv.hero.sq{height:104px!important}
+.shpn .shhd h1{font-size:26px!important;line-height:1.1!important}
+.shpn .shitem>*{grid-column:auto!important;grid-row:auto!important}
+.shon{outline:2px solid var(--pri);outline-offset:2px;border-radius:3px}
+.shscrim{position:fixed;inset:0;background:rgba(20,30,24,.28);z-index:40;animation:shfade .2s ease}
+.shsheet{position:fixed;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;z-index:41;border-radius:12px 12px 0 0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -14px 40px -18px rgba(20,35,27,.4);animation:shup .24s ease}
+.shgrab{display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 0}
+@keyframes shup{from{transform:translateY(24px);opacity:0}}@keyframes shfade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.shsheet,.shscrim{animation:none}}
+.lcard{border-radius:3px!important;box-shadow:none!important}
 </style>
 </head>
 <body>
@@ -4192,10 +4240,19 @@ ${past.map(dd=>card(dd,false)).join('')}${!isNow&&!past.length?'<p class="empty"
 /* ---------- list pages (projects, recipes, your own) ---------- */
 const lpath=k=>`lists/${k}`;
 S.lsel={};
+const pjWide=()=>matchMedia('(min-width:1000px)').matches;
+function pjNext(x){const T=(x.tasks||[]).filter(t=>!t.d).slice(0,3);if(!T.length)return '';return `<span class="lcnext">${T.map(t=>`<span role="button" tabindex="0" class="lct" data-act="pj-tt" data-pid="${esc(x.id)}" data-tid="${esc(t.id)}" title="Tap to light up"><i aria-hidden="true"></i><span class="lctx">${esc(t.t)}</span></span>`).join('')}${(x.tasks||[]).filter(t=>!t.d).length>3?`<small>and ${(x.tasks||[]).filter(t=>!t.d).length-3} more</small>`:''}</span>`}
+function pjSplit(key,it){const sel=S.lsel[key];S.pjNest=1;
+ try{renderList(key);const H=document.createElement('div');H.innerHTML=$('#hero').innerHTML;const ti=H.querySelector('.h1in'),det=$('#view').innerHTML;
+  S.lsel[key]=null;renderList(key);S.lsel[key]=sel;const list=$('#view').innerHTML;
+  $('#view').innerHTML=`<div class="wrap pjsplit"><div class="pjl">${list}</div><section class="pjd" aria-label="Project"><div class="pjdh">${ti?ti.outerHTML:''}<button type="button" class="pjdx" data-act="l-back" aria-label="Close">\u00d7</button></div>${det}</section></div>`;
+  const on=document.querySelector(`.pjl .lcard[data-id="${CSS.escape(sel)}"]`);if(on)on.classList.add('on')}
+ finally{S.pjNest=0;S.lsel[key]=sel}}
 function renderList(key){
  const info=pageInfo(key),L=info.list,p=lpath(key);
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening…</p>';load(p,{items:[]}).then(()=>S.view===key&&render());return}
  const items=cache[p].items,it=items.find(x=>x.id===S.lsel[key]);
+ if(it&&key==='projects'&&!S.pjNest&&pjWide()){pjSplit(key,it);return}
  if(it){
   $('#hero').innerHTML=`<div class="hero"><div><button class="back" data-act="l-back">‹ All ${esc(info.name)}</button><br><input class="h1in" data-lf="title" value="${esc(it.title)}" placeholder="Name this ${esc(L.one)}" aria-label="Title"></div></div>`;
   if(key==='projects'&&ltMigrate(it))save(p);const done=(it.tasks||[]).filter(t=>t.d).length;
@@ -4203,6 +4260,7 @@ function renderList(key){
 ${L.check?`<h2>${esc(L.check)}</h2><ul class="ltasks">${(it.tasks||[]).map(t=>ltRowHTML(t)).join('')}</ul><textarea class="addin ltaskin" id="ltask" rows="1" placeholder="Add to ${esc(L.check.toLowerCase())}. Type or paste a list, one per line" aria-label="Add to ${esc(L.check)}" style="margin-top:6px"></textarea><div class="ltadd" hidden><button class="btn" data-act="lt-addall">Add</button><span class="mut">Enter adds. Shift and Enter starts a new line.</span></div>`:''}
 ${L.felt&&!L.mark?`<h2>How it felt</h2><textarea id="lfelt" data-lf="felt" rows="2" placeholder="How it felt, what you want to remember…">${esc(it.felt||'')}</textarea>`:''}${L.mark?`<div class="pend">${markHTML(it,L)}</div>`:''}<div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
   if(L.someday){$('#view').innerHTML=`<div class="wrap ldet sdet"><label class="sr" for="lbody">${esc(L.body)}</label><textarea id="lbody" data-lf="body" rows="3" placeholder="A note or description, if it helps…">${esc(it.body||'')}</textarea>${sdPlanHTML(it)}${markHTML(it,L)}<div class="tacts" style="margin-top:30px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
+  if(key==='projects'){$('#view').innerHTML=`<div class="wrap ldet pjdet">${scopeHTML(it)}<div class="pjmeta">${prjStatusHTML(it)}${valsPickHTML(it)}${prjPlanHTML(it)}<h2>${esc(L.body)}</h2><label class="sr" for="lbody">${esc(L.body)}</label><textarea id="lbody" data-lf="body" rows="4" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea></div><div class="pend">${it.did?'':'<p class="mvt" style="margin:0 0 10px">When this project feels complete</p>'}${markHTML(it,L)}</div><div class="tacts" style="margin-top:34px"><button class="btn ghost" data-act="l-del">Delete this ${esc(L.one)}</button></div></div>`;return}
   $('#view').innerHTML=`<div class="wrap ldet">${L.cats?bucketCatHTML(it):''}${L.cats?photosHTML(it):''}${L.timeline?(key==='projects'?prjStatusHTML(it)+valsPickHTML(it)+prjPlanHTML(it):timelineHTML(it)):''}${L.mark&&key!=='projects'?markHTML(it,L):''}${L.cats?mePhotoHTML(it):''}<label class="sr" for="lbody">${esc(L.body)}</label><h2>${esc(L.body)}</h2><textarea id="lbody" data-lf="body" rows="6" placeholder="${esc(L.body)}…">${esc(it.body||'')}</textarea>
 ${key==='projects'?scopeHTML(it):L.check?`<h2>${esc(L.check)}</h2>
 <ul class="ltasks">${(it.tasks||[]).map(t=>ltRowHTML(t)).join('')}</ul>
@@ -4211,7 +4269,7 @@ ${key==='projects'?`<div class="pend">${it.did?'':'<p class="mvt" style="margin:
   return;
  }
  $('#hero').innerHTML=`<div class="hero"><div><h1>${esc(info.name)}</h1><p class="sub">${esc(info.about||'')}</p></div><div class="hctl">${info.custom?`<button class="btn ghost" data-act="cp-setup">Set up this page</button>`:''}${AITIP[key]?aiBtn(key):''}<button class="nb" data-act="l-new">+ New ${esc(L.one)}</button></div></div>`;
- const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;const ip=(L.cp&&L.cp.includes('photo')&&x.img&&x.img.cover)||L.cats&&((x.img&&((x.did&&x.img.me)||x.img.inspo))||(!x.nosug&&x.sug&&x.sug.src)),isrc=ip&&imgSrc(ip);if(L.cats&&key==='bucket')bkQueue(x);const pv=key==='projects'?prjVals(x)[0]:null;return `<button class="lcard${x.did?' did':''}${ip?' hasimg':''}${pv?' hasv':''}" data-act="l-open" data-id="${esc(x.id)}"${pv?` style="--vc:${pv.c}"`:''}><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span>${ip?`<span class="lcimg">${isrc?`<img src="${esc(isrc)}" alt="" loading="lazy">`:''}</span>`:''}<b><span class="hl">${esc(x.title||'Untitled')}</span></b>${key==='projects'&&!x.did?valsLine(x):''}${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.timeline&&(x.st||x.pri||x.due||(x.fdays||[]).length||(x.fdates||[]).some(z=>z>=today))?prjCardChips(x):L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:L.cp&&((L.cp.includes('date')&&x.date)||(L.cp.includes('tags')&&cpTags(x).length))?`<span class="lplan cpm">${L.cp.includes('date')&&x.date?esc(fmtLong(x.date)):''}${L.cp.includes('tags')?cpTags(x).map(t=>`<i>${esc(t)}</i>`).join(''):''}</span>`:''}${L.timeline?'':`<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>`}</button>`};
+ const card=x=>{const n=(x.tasks||[]).length,nd=(x.tasks||[]).filter(t=>t.d).length;const ip=(L.cp&&L.cp.includes('photo')&&x.img&&x.img.cover)||L.cats&&((x.img&&((x.did&&x.img.me)||x.img.inspo))||(!x.nosug&&x.sug&&x.sug.src)),isrc=ip&&imgSrc(ip);if(L.cats&&key==='bucket')bkQueue(x);const pv=key==='projects'?prjVals(x)[0]:null;return `<button class="lcard${x.did?' did':''}${ip?' hasimg':''}${pv?' hasv':''}" data-act="l-open" data-id="${esc(x.id)}"${pv?` style="--vc:${pv.c}"`:''}><span class="cgrip" aria-hidden="true" title="Drag to reorder">${I.grip}</span>${ip?`<span class="lcimg">${isrc?`<img src="${esc(isrc)}" alt="" loading="lazy">`:''}</span>`:''}<b><span class="hl">${esc(x.title||'Untitled')}</span></b>${key==='projects'&&!x.did?valsLine(x):''}${key==='projects'&&!x.did?pjNext(x):''}${x.did?`<span class="ldid">${esc(L.mark)} · ${esc(fmtLong(x.did))}</span>`:L.timeline&&(x.st||x.pri||x.due||(x.fdays||[]).length||(x.fdates||[]).some(z=>z>=today))?prjCardChips(x):L.someday&&x.plan?`<span class="lplan">On ${esc(fmtLong(x.plan.date))}</span>`:L.cp&&((L.cp.includes('date')&&x.date)||(L.cp.includes('tags')&&cpTags(x).length))?`<span class="lplan cpm">${L.cp.includes('date')&&x.date?esc(fmtLong(x.date)):''}${L.cp.includes('tags')?cpTags(x).map(t=>`<i>${esc(t)}</i>`).join(''):''}</span>`:''}${L.timeline?'':`<span>${esc(((L.felt&&x.did&&x.felt)||x.body||'').split('\n')[0])}</span>`}</button>`};
  let open=L.mark?items.filter(x=>!x.did):items;if(L.cp&&L.cp.includes('date'))open=open.map((x,i)=>[x,i]).sort((a,b)=>(a[0].date&&b[0].date?a[0].date.localeCompare(b[0].date):a[0].date?-1:b[0].date?1:0)||a[1]-b[1]).map(a=>a[0]);const fin=L.mark?items.filter(x=>x.did):[];
  if(L.timeline)open=open.map((x,i)=>[x,i]).sort((a,b)=>((PRI[a[0].pri]??3)-(PRI[b[0].pri]??3))||a[1]-b[1]).map(a=>a[0]);
  if(L.cats){const groups=BCATS.map(([k,n])=>[k,n,open.filter(x=>(x.cat||bcGuess(x.title))===k)]).filter(g=>g[2].length);
@@ -4454,11 +4512,19 @@ function shWant(x){return `<div class="shcw">${shCard(x)}<div class="shpa">${x.p
 function shCard(x){return `<button type="button" class="shcard" data-act="sh-open" data-id="${esc(x.id)}">${shCover(x)}<span class="shct"><span class="shtt"><b>${esc(x.t)}</b>${x.close?`<i class="shheart" aria-label="Kept close">${I.heart||'♥'}</i>`:''}</span>${x.by?`<span class="shby">${esc(x.by)}</span>`:''}<small>${esc(shMeta(x))}</small>${x.feel.length?`<span class="shfeels">${x.feel.slice(0,3).map(f=>`<i>${esc(f)}</i>`).join('')}</span>`:''}</span></button>`}
 function shPeople(L){const m=new Map();L.forEach(x=>{const names=x.kind==='person'?[x.t]:String(x.by||'').split(/\s*(?:,|&| and )\s*/).filter(Boolean).slice(0,2);names.forEach(n=>{const k=n.toLowerCase();if(!m.has(k))m.set(k,{n,items:[],close:0});const o=m.get(k);if(x.kind!=='person')o.items.push(x);if(x.close)o.close++})});return [...m.values()].sort((a,b)=>b.close-a.close||b.items.length-a.items.length||a.n.localeCompare(b.n))}
 function shRole(o){const k=o.items[0]?shGrp(o.items[0].kind):'';const n=o.items.length;return n?`${k==='book'?'Author':k==='film'?'Director':k==='music'?'Artist':'Creator'} · ${n} ${k==='book'?'book':k==='film'?'title':'piece'}${n===1?'':'s'}`:'Someone you love'}
+function shPanel(x){const T=S.sh,id=T.open,wide=matchMedia('(min-width:1000px)').matches;S.shNest=1;
+ try{renderShelfItem(x);const det=$('#view').innerHTML;T.open=null;renderMedia();T.open=id;const list=$('#view').innerHTML;
+  const body=`<div class="shpnh"><button type="button" class="shpnx" data-act="sh-close" aria-label="Close">\u00d7</button></div>${det}`;
+  if(wide)$('#view').innerHTML=`<div class="shsplit"><div class="shl">${list}</div><section class="shpn" aria-label="${esc(x.t)}">${body}</section></div>`;
+  else $('#view').innerHTML=`${list}<div class="shscrim" data-act="sh-close" aria-hidden="true"></div><section class="shpn shsheet" role="dialog" aria-label="${esc(x.t)}"><span class="shgrab" aria-hidden="true"></span>${body}</section>`;
+  const on=document.querySelector(`.shl [data-act=sh-open][data-id="${CSS.escape(id)}"]`);if(on)on.classList.add('shon')}
+ finally{S.shNest=0;T.open=id}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.view==='media'&&S.sh&&S.sh.open&&$('.shpn')){S.sh.open=null;render()}});
 function renderMedia(){
  const p=SHLP();
  if(!cache[p]){$('#view').innerHTML='<p class="loading">Opening your shelf…</p>';load(p,{items:[]}).then(()=>S.view==='media'&&render());return}
  const all=shItems(),T=S.sh,f=T.f;
- if(T.open){const x=all.find(y=>y.id===T.open);if(x)return renderShelfItem(x);T.open=null}
+ if(T.open){const x=all.find(y=>y.id===T.open);if(x)return S.shNest?renderShelfItem(x):shPanel(x);T.open=null}
  $('#hero').innerHTML=`<div class="hero shhero"><div><p class="sub">The books, films and music that shape you</p><h1>Shelf</h1></div><div class="hctl shctl"><button type="button" class="btn ghost tipb" data-act="sh-ai" data-tip="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap." aria-description="Copies your shelf so your own AI can suggest what to read, watch or listen to next, based on what you\u2019ve kept here. Its add links save a pick in one tap.">Copy for AI</button><button type="button" class="btn pri" data-act="sh-add">+ Add</button></div></div>`;
  const tabs=[['now','Now'],['want','Want to'],['kept','Kept'],['close','Kept close']];
  const fil=[['','All'],['book','Books'],['film','Films & shows'],['music','Music'],['people','People']];
@@ -4531,7 +4597,7 @@ function shAct(act,b){const T=S.sh,C=cache[SHLP()];
   case'sh-tab':T.tab=b.dataset.k;if(T.f==='people')T.f='';render();scrollTo(0,0);return true;
   case'sh-f':T.f=b.dataset.k;render();return true;
   case'sh-person':T.person=b.dataset.p||null;render();scrollTo(0,0);return true;
-  case'sh-open':T.open=b.dataset.id;render();scrollTo(0,0);return true;
+  case'sh-open':T.open=b.dataset.id;render();{const q=$('.shpn');if(q)q.scrollTop=0}return true;
   case'sh-close':T.open=null;render();return true;
   case'sh-add':shAddOpen();return true;
   case'sh-paste':shPasteOpen();return true;
@@ -6120,7 +6186,8 @@ document.addEventListener('click',e=>{
  case'ml-iput':mlMoveOpen({idea:+b.dataset.i});break;
  case'ml-sput':mlMoveOpen({sug:{t:b.dataset.t,ing:(b.dataset.ing||'').split('|').filter(Boolean)}});break;
  case'pj-go':pjGo(b.dataset.pp,b.dataset.pt);break;
- case'l-open':S.prjPick=false;S.lsel[S.view]=b.dataset.id;render();scrollTo(0,0);break;
+ case'pj-tt':{const D=cache[lpath('projects')],x=D&&D.items.find(q=>q.id===b.dataset.pid),t=x&&(x.tasks||[]).find(q=>q.id===b.dataset.tid);if(!t)break;t.d=!t.d;b.classList.add('on');save(lpath('projects'));const P=ltPl(t);if(P.length===1)ltDayItem(t,(A,i)=>{if(i>=0)A[i].d=t.d});tap&&tap();setTimeout(render,650);break}
+ case'l-open':S.prjPick=false;S.lsel[S.view]=b.dataset.id;render();if(S.view==='projects'&&pjWide()){const d=$('.pjd');if(d)d.scrollTop=0;const top=$('.pjsplit');if(top&&top.getBoundingClientRect().top<0)top.scrollIntoView({block:'start'})}else scrollTo(0,0);break;
  case'tk-open':{if(S.view!=='trackers'){S.tk=b.dataset.id;S.tkScrolled=false;if(getMenu().includes('trackers'))location.hash='#trackers';else{S.view='trackers';render()}scrollTo(0,0);break}S.tk=b.dataset.id;S.tkScrolled=false;S.tkSet=false;const t=cache[TKP].items.find(x=>x.id===S.tk),old=t&&tkKind(t)==='amount'&&t.rows?t.rows.map(r=>r.target):null;
   if(old&&tkBalance(t)){save(TKP);setTimeout(()=>toast(`Planned amounts adjusted to reach ${tkFmt(tkNum(t.goal))} ${t.unit||''}`,{label:'Undo',fn:()=>{t.rows.forEach((r,i)=>r.target=old[i]);save(TKP);render()}}),300)}render();scrollTo(0,0);break;}
  case'tk-back':S.tk=null;render();scrollTo(0,0);break;
