@@ -2397,6 +2397,28 @@ section.day{border:1px solid var(--line)!important}
  .mltt2{display:flex;flex-direction:column;border-top:1px solid var(--line);margin:8px 0 4px}
  .mltt{display:flex;gap:12px;align-items:baseline;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 0;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
  .mltt b{flex:none;width:76px;font-weight:600;font-size:13px;color:var(--mut)}.mltt span{font-size:15px}.mltt i{color:var(--mut);font-style:normal}}
+
+/* finance header */
+.fhero{align-items:flex-start!important}
+.fctl{gap:18px!important;align-items:center}
+.facts{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:14.5px;color:var(--mut);cursor:pointer;padding:6px 2px}
+.facts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.facts:hover{color:var(--ink)}
+.fhide[aria-pressed=true]{color:var(--ink)}
+.fctl .fshb{border:0!important;background:none!important;padding:6px 2px!important;font-size:14.5px;color:var(--mut);min-height:0}
+.fctl .fshb.on{color:var(--ink)}
+.ftabs{max-width:var(--wrapw,1180px);margin:0 auto;padding:0 24px}
+.ftabs .seg{display:flex!important;width:100%;margin:0!important}
+.ftabs .seg button{flex:0 0 auto;padding:10px 18px!important;font-size:15.5px}
+.fbar{max-width:var(--wrapw,1180px);margin:0 auto;padding:18px 24px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;justify-content:space-between}
+.fbar .mtitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fbar h2{font:400 26px/1.2 var(--serif);margin:0;color:var(--ink)}
+.fbar .fhead{margin:0;font-size:15.5px;color:var(--mut)}.fbar .fhead b{color:var(--ink)}
+.fbar .mnav{display:flex;align-items:center;gap:8px}
+.fshow{display:inline-flex;align-items:center;gap:12px;font-size:14px;color:var(--mut)}
+.fshow .lnk{color:var(--mut);text-decoration:none;border-bottom:1px solid transparent}
+.fshow .lnk.on{color:var(--ink);font-weight:600;border-bottom-color:var(--pri)}
+@media(max-width:700px){.fctl{width:100%;justify-content:flex-start;gap:14px!important;margin-top:6px}.ftabs{padding:0 16px}.ftabs .seg button{padding:10px 12px!important;font-size:15px}.fbar{padding:14px 16px 0}.fbar h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -3787,13 +3809,13 @@ async function finForAI(){const k=S.fmode==='long'?today.slice(0,7):S.fmonth||to
  return `Here's my ${MN[m-1]} ${y} money, from my planner:\nBudget: ${st.target?fmt(st.target):'no overall target'}, spent so far ${fmt(st.spent)}${st.target?`, ${fmt(st.target-st.spent)} left`:''}${isNow?(n=>` with ${n} day${n===1?'':'s'} to go`)(dim-(+today.slice(8))+1):''}.\n${cats.length?`By category:\n${cats.join('\n')}`:'No categories yet.'}${goals.length?`\n\nGoals:\n${goals.join('\n')}`:''}${up.length?`\n\nComing up in the next few months:\n${up.slice(0,8).join('\n')}`:''}\n\nPlease read this month back to me gently, in a few short, warm, plain sentences. Start with what went well. No judging, grades or warnings. If it helps, show how one goal could work out with a monthly amount. Offer at most two small, optional ideas. These are ideas to consider, not financial advice, and I decide.\n\nFor an idea I might keep, put a short add link right after it, as a markdown link with spaces written as %20:\n- A new savings goal: [+ Add a goal](${AB}?to=goal&t=NAME&amt=TARGET&mo=MONTHLY&d=YYYY-MM) (amt, mo and d are optional). For a goal I already have, just describe the monthly amount in words, with no link.\n- A reminder on a day: [+ Add to ${ltFd(addDays(today,3))}](${AB}?to=day&d=${addDays(today,3)}&t=TASK) (d is the date as YYYY-MM-DD)\n- Something to remember: [+ Keep in mind](${AB}?to=keep&t=THING)\nOnly include links for things you're actually suggesting.`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-act=fin-ai]');if(!b)return;e.preventDefault();finForAI().then(txt=>(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject())).then(()=>toast('Copied your month. Paste it into your AI, and tap its add links to keep what fits.'),()=>toast('Couldn\u2019t copy here.'))});
 const FINAI=()=>`<button type="button" class="btn ghost tipb" data-act="fin-ai" data-tip="Copies your budget, categories, goals and what\u2019s coming up, so your own AI can read your month back gently and offer an idea or two. Nothing else is shared.">Copy for AI</button>`;
+function finTop(sub,bar,hideOn){const P=cache[LVP],h=!!(P&&P.hide);return `<div class="hero fhero"><div><h1>Finance</h1><p class="sub">${sub}</p></div><div class="hctl fctl">${hideOn?`<button type="button" class="facts fhide" data-lv="hide" aria-pressed="${h}" title="${h?'Amounts are hidden. Tap to show them':'Tap to hide amounts, for when someone is looking'}">${h?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.6 9.6 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a16 16 0 0 1-3 3.7M6.6 6.6C4 8.4 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 0 0 4-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>'}<span>${h?'Amounts hidden':'Amounts'}</span></button>`:''}${finShareBtn()}${FINAI()}</div></div><div class="ftabs">${finSeg()}</div>${bar?`<div class="fbar">${bar}</div>`:''}`}
 function finHero(f){
  const k=S.fmonth,[y,m]=k.split('-').map(Number),st=finStats(f),left=st.target-st.spent;
  const isNow=k===today.slice(0,7),dim=new Date(y,m,0).getDate(),daysLeft=isNow?dim-(+today.slice(8))+1:0;
  const pct=st.target?Math.min(st.spent/st.target,1)*100:0;
  const head=st.target?(left>=0?`<b>${fmt(left)}</b> left to spend`:`<b>${fmt(-left)}</b> past your plan`):`<b>${fmt(st.spent)}</b> spent`;
- return `<div class="hero"><div><div class="mtitle"><h1>${MN[m-1]} budget${y!==+today.slice(0,4)?` <span class="myr">${y}</span>`:''}</h1><span class="mstep"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button><button class="nb" data-act="fnext" aria-label="Next month">›</button></span>${isNow?'':'<button class="nb mback" data-act="ftoday">Back to this month</button>'}</div><p class="sub fhead">${head}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p></div>
-<div class="hctl">${finSeg()}${finShareBtn()}${FINAI()}</div></div>`;
+ return finTop('Your month, spent and planned',`<div class="mtitle"><span class="mstep"><button class="nb" data-act="fprev" aria-label="Previous month">‹</button></span><h2>${MN[m-1]} ${y}</h2><span class="mstep"><button class="nb" data-act="fnext" aria-label="Next month">›</button></span>${isNow?'':'<button class="lnk mback" data-act="ftoday">Back to this month</button>'}</div><p class="fhead">${head}${daysLeft?` · ${daysLeft} day${daysLeft===1?'':'s'} to go`:''}</p>`,false);
 }
 function finHint(f,st){const u=st.target-st.alloc;return `Categories add up to <b>${fmt(st.alloc)}</b>${f.total!=null?` · ${u>=0?`${fmt(u)} not assigned yet`:`${fmt(-u)} more than the target`}`:' · leave the target blank to use this sum'}`}
 function finLeft(c,st){const s=st.by[c.id]||0,t=+c.target||0,l=t-s;return{cls:t&&l<0?'neg':'',html:`<span>${t&&l<0?'Past plan':'Left'}</span>${t?fmt(Math.abs(l)):'–'}`,bar:barClass(s,t),w:t?Math.min(s/t,1)*100:0}}
@@ -3911,7 +3933,7 @@ ${r?`<ul class="fshl">${r.members.map(m=>`<li><span>${esc(m)}</span><button clas
 ${S.fshOpen||!r?`<form class="fshf" id="fshf"><input type="email" id="fshem" value="${r?'':esc(sug)}" placeholder="Their email" autocomplete="email" aria-label="Partner's email"><button class="btn pri">${r?'Add':'Share'}</button>${r?`<button type="button" class="lnk mut" data-lv="fsh-stop">Stop sharing</button><button type="button" class="lnk" data-lv="fsh-open">Close</button>`:`<button type="button" class="lnk" data-lv="fsh-open">Not now</button>`}</form><p class="lvnote" id="fshm">${r?'':'They need a My DayTender account with this email, approved by you.'}</p>`:''}</section>`}
 function renderBal(){const P=cache[LVP],cm=curM();P.plans=P.plans||[];if(!cache[fpath(cm)]&&!S.budLoad){S.budLoad=1;load(fpath(cm),fdef()).then(()=>S.view==='finance'&&render())}const n=+P.bn||6,st=S.bstart&&S.bstart<cm?S.bstart:cm,ms=Array.from({length:n},(_,i)=>addM(st,i)),memo={},at=(a,m)=>lvProjAt(P,a,m,memo),cc=m=>m===cm?'now':m>cm?'fut':'';
  const mlab=(m,i)=>`${MS[+m.slice(5)-1]}${i===0||m.slice(5)==='01'?`<small>${m.slice(0,4)}</small>`:''}${m===cm?'<small>now</small>':''}`;
- $('#hero').innerHTML=`<div class="hero"><div><h1>Balances and the months ahead</h1><p class="sub">${ym(ms[0])} to ${ym(ms[n-1])} · what you have, and a sketch of what\u2019s coming</p></div><div class="hctl">${finSeg()}${finShareBtn()}<div class="mnav"><button class="nb" data-lv="bst" data-v="-1" aria-label="Earlier months">‹ Earlier</button>${st<cm?`<button class="nb" data-lv="bst" data-v="0">This month</button><button class="nb" data-lv="bst" data-v="1" aria-label="Later months">›</button>`:''}</div><span class="seg" role="group" aria-label="Months shown">${[3,6,12].map(k=>`<button type="button" data-lv="bn" data-v="${k}" aria-pressed="${n===k}">${k} mo</button>`).join('')}</span><button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
+ $('#hero').innerHTML=finTop(`${ym(ms[0])} to ${ym(ms[n-1])} · what you have, and a sketch of what\u2019s coming`,`<div class="mnav"><button class="nb" data-lv="bst" data-v="-1" aria-label="Earlier months">‹ Earlier</button>${st<cm?`<button class="nb" data-lv="bst" data-v="0">This month</button><button class="nb" data-lv="bst" data-v="1" aria-label="Later months">›</button>`:''}</div><span class="fshow" role="group" aria-label="Months shown"><span>Show</span>${[3,6,12].map(k=>`<button type="button" class="lnk${n===k?' on':''}" data-lv="bn" data-v="${k}" aria-pressed="${n===k}">${k} months</button>`).join('')}</span>`,true);
  const sumAt=(m,f)=>{let x=0,any=false;for(const a of P.acc)if(f(a)){const v=at(a,m);if(v!=null){x+=v;any=true}}return any?x:null};
  const pl=(a,m)=>P.plans.filter(p=>p.m===m&&+p.amt&&(p.from===a.id||p.to===a.id));
  const grp=owe=>{const L=P.acc.filter(a=>!!a.owe===owe);
@@ -3968,7 +3990,7 @@ function renderLong(){
  if(!cache[LVP]){$('#view').innerHTML='<p class="loading">Opening the long view…</p>';load(LVP,lvdef()).then(()=>{finAttach();S.view==='finance'&&render()});return}
  const P=cache[LVP];P.acc=P.acc||[];P.goals=P.goals||[];P.hist=P.hist||{};lvRestamp(P);const t=lvTot(P),has=P.acc.length;
  const ks=Object.keys(P.hist).sort(),pk=ks.filter(k=>k<today.slice(0,7)).pop();let prev=null,ch=0;if(pk){const hasB=P.acc.some(a=>Object.keys(a.bal||{}).length);if(hasB){for(const a of P.acc){const x=lvAt(P,a,pk),y=lvAt(P,a,curM());if(x!=null&&y!=null){prev=1;ch+=(a.owe?-1:1)*(y-x)}}}else{const h=P.hist[pk];prev=h;ch=t.net-(h.a-h.d)}}
- $('#hero').innerHTML=`<div class="hero"><div><h1>The long view</h1><p class="sub">Where you are, and where you\u2019re heading</p></div><div class="hctl">${finSeg()}${finShareBtn()}${FINAI()}<button class="nb lvhide" data-lv="hide" aria-pressed="${!!P.hide}">${P.hide?'Show amounts':'Hide amounts'}</button></div></div>`;
+ $('#hero').innerHTML=finTop('Where you are, and where you\u2019re heading','',true);
  const tile=(k,v,cls='',sub='',c='')=>`<button type="button" class="lvtile ${cls}${S.lvcat===c?' on':''}" data-lv="cat" data-c="${c}" aria-expanded="${S.lvcat===c}"><span>${k}<i aria-hidden="true">${S.lvcat===c?'⌃':'›'}</i></span><b class="amt">${fmt(v)}</b>${sub?`<small class="amt">${sub}</small>`:''}</button>`;
  const CATS={cash:a=>!a.owe&&a.kind==='cash',invest:a=>!a.owe&&a.kind==='invest',retire:a=>!a.owe&&a.kind==='retire',home:a=>a.kind==='home'||a.kind==='mortgage',other:a=>!a.owe&&a.kind==='other',debts:a=>a.owe&&a.kind!=='mortgage'};
  const catPanel=()=>{const c=S.lvcat;if(!c||!CATS[c])return '';const L=P.acc.filter(CATS[c]);const nm={cash:'Cash & savings',invest:'Investments',retire:'Retirement',home:'Home equity',other:'Other',debts:'Other debts'}[c];
