@@ -2455,6 +2455,41 @@ section.day{border:1px solid var(--line)!important}
 .shpn .shcv.hero.sq{height:92px!important}
 .shpn .shhd h1{font-size:24px!important}
 .shpn .shpicb{margin-top:8px}
+
+/* reflections journal */
+.rvk{margin:0 0 10px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rvl{margin:0 0 14px;font-size:16.5px;line-height:1.75;color:var(--ink)}
+.rvl i{font-style:normal;color:var(--mut);margin:0 6px}
+.rvals{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.rpriv{display:flex;gap:10px;align-items:center;margin:0;font:italic 300 16px/1.4 var(--serif);color:var(--mut)}
+.rpriv svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rlist{max-width:none!important;gap:0!important}
+@media(min-width:1101px){.rwrap .rlist{border-left:1px solid var(--line);padding-left:44px;min-height:60vh}}
+.rj{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:0 26px;padding:26px 0;border-bottom:1px solid var(--line)}
+.rj:first-child{padding-top:8px}
+.rjd{display:flex;flex-direction:column;align-items:center;text-align:center;padding-right:22px;border-right:3px solid color-mix(in srgb,var(--mc,#d8cc9a) 70%,#e7dfbf);line-height:1}
+.rjd span{font-size:13px;font-weight:600;letter-spacing:.1em;color:var(--mut);margin-top:4px}
+.rjd b{font:400 40px/1.1 var(--serif);color:var(--ink);margin:8px 0 6px}
+.rjd small{font-size:13.5px;color:var(--mut)}
+.rjb{cursor:pointer;min-width:0}
+.rjb .rtx{margin:0;font:400 19px/1.6 var(--serif);color:var(--ink);white-space:pre-line}
+.rjb .rwd{margin:12px 0 0;font:italic 400 16.5px/1.4 var(--serif);color:var(--mut)}
+.rjb .rg{margin:10px 0 0}
+.rjtrip{margin:0 0 6px;font-size:13px;color:var(--mut)}
+.rj.brief .rjb .rwd{margin-top:6px;font-size:18px;color:var(--ink)}
+.rja{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;gap:14px;min-width:96px}
+.rja .rmood{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);position:static!important;background:none!important;padding:0!important}
+.rja .rmood i{width:10px;height:10px;border-radius:50%;background:var(--mc,#d8cc9a);display:block}
+.rjbt{position:relative;display:flex;gap:6px}
+.rjic{border:0;background:none;color:var(--mut);cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.rjic:hover{color:var(--ink);background:var(--sage)}
+.rjic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rjic circle{fill:currentColor;stroke:none}
+.rjmenu{position:absolute;right:0;top:40px;z-index:5;display:flex;flex-direction:column;background:var(--card,#fff);border:1px solid var(--line);border-radius:4px;box-shadow:0 14px 30px -18px rgba(20,35,27,.35);padding:4px;min-width:170px}
+.rjmenu button{border:0;background:none;text-align:left;font:inherit;font-size:14.5px;padding:9px 12px;cursor:pointer;color:var(--ink);border-radius:3px}
+.rjmenu button:hover{background:var(--sage)}
+@media(max-width:700px){.rj{grid-template-columns:48px minmax(0,1fr);gap:0 16px;padding:20px 0}.rjd{padding-right:14px}.rjd b{font-size:30px}
+ .rja{grid-column:2;flex-direction:row;align-items:center;min-width:0;margin-top:10px}.rjb .rtx{font-size:17.5px}}
 </style>
 </head>
 <body>
@@ -4299,10 +4334,10 @@ function renderRefl(k,y,m){if(rLocked()){$('#view').innerHTML=`<div class="wrap"
  let ago='';if(cur&&mvOn('ago')){const ly=`${y-1}-${pad(m)}`,L=mDiary(ly),e=L&&(L.entries||{})[today.slice(8)];if(e&&rHas(e)&&(e.t||'').trim())ago=`<div class="rago"><button type="button" class="mhide" data-act="mv-hide" data-k="ago" aria-label="Hide this" title="Hide this">${I.del}</button><span class="rd" style="font-size:13px;color:var(--mut)">A year ago today</span><p class="rtx">${esc(e.t.trim())}</p></div>`}
  const card=dd=>{const date=`${k}-${dd}`,tn=rTripOn(date),e=en[dd],x=parse(date),w=rWords(e),tx=(e.t||'').trim(),gr=(e.g||'').trim();
   const fl=feelLv(e),fm=fl>0&&MOODS.find(q=>q[0]===fl);
-  return `<button type="button" class="rcard${tx?'':' brief'}${fm?' hasm':''}"${fm?` style="--mc:${fm[2]}"`:''} data-act="r-open" data-date="${date}" aria-label="${esc(rLab(date))}, open to read or edit"><span class="rch"><span class="rdn">${x.getDate()}</span><span class="rdm"><b>${WDL[x.getDay()]}</b><small>${MN[x.getMonth()]}${tn?` · ${esc(tn)}`:''}</small></span>${fm?`<span class="rmood"><i></i>${esc(fm[1])}</span>`:''}</span>${tx?`<p class="rtx">${esc(tx)}</p>`:''}${w.length?`<p class="rwd">${w.map(esc).join('<span aria-hidden="true"> · </span>')}</p>`:''}${gr?`<p class="rg">${ILEAF}<span>${esc(gr)}</span></p>`:''}</button>`};
+  return `<article class="rj${tx?'':' brief'}"${fm?` style="--mc:${fm[2]}"`:''}><div class="rjd" aria-hidden="true"><span>${MS[x.getMonth()].toUpperCase()}</span><b>${x.getDate()}</b><small>${WDL[x.getDay()].slice(0,3)}</small></div><div class="rjb" data-act="r-open" data-date="${date}" role="button" tabindex="0" aria-label="${esc(rLab(date))}, open to read or edit">${tn?`<p class="rjtrip">${esc(tn)}</p>`:''}${tx?`<p class="rtx">${esc(tx)}</p>`:''}${w.length?`<p class="rwd">${w.map(esc).join('<span aria-hidden="true"> · </span>')}</p>`:''}${gr?`<p class="rg">${ILEAF}<span>${esc(gr)}</span></p>`:''}</div><div class="rja">${fm?`<span class="rmood"><i></i>${esc(fm[1])}</span>`:'<span></span>'}<span class="rjbt"><button type="button" class="rjic" data-act="r-open" data-date="${date}" aria-label="Edit ${esc(rLab(date))}" title="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg></button><button type="button" class="rjic" data-act="rj-more" data-date="${date}" aria-label="More for ${esc(rLab(date))}" aria-expanded="${S.rjMore===date}" title="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg></button>${S.rjMore===date?`<span class="rjmenu" role="menu"><button type="button" role="menuitem" data-act="rj-copy" data-date="${date}">Copy the words</button><button type="button" role="menuitem" data-act="rj-day" data-date="${date}">Open the day</button></span>`:''}</span></div></article>`};
  const last=new Date(y,m,0).getDate(),ask=cur&&!rHas(en[today.slice(8)])?`<button type="button" class="rcard rask" data-act="r-open" data-date="${today}"><span>How was today?</span><small>A sentence, a word, or nothing at all</small></button>`:'';
  const aiB=k<today.slice(0,7)||+today.slice(8)>=20?`<button class="btn ghost" data-act="cf-open" data-k="${k}">Begin ${kName(nextK(k))} with my AI</button>`:'';
- $('#view').innerHTML=`<div class="wrap rwrap" style="padding-bottom:60px"><div class="rtop">${valLine()}<p class="mut" style="margin:0">How your days felt, in your own words. Only you can see these.</p><label class="fld"><span>Write for another day</span><input type="date" id="rpick" min="${k}-01" max="${cur?today:`${k}-${pad(last)}`}"></label>${aiB?`<p class="rsai">${aiB}</p>`:''}</div>
+ $('#view').innerHTML=`<div class="wrap rwrap" style="padding-bottom:60px"><div class="rtop">${(()=>{const v=myVals();return `<div class="rvals"><p class="rvk">What matters to you</p>${v.length?`<p class="rvl">${v.map(esc).join('<i aria-hidden="true"> · </i>')}</p><button type="button" class="lnk" data-act="val-open">Edit values</button>`:`<button type="button" class="lnk" data-act="val-open">Choose a few values</button>`}</div>`})()}<p class="rpriv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></svg><span>Your reflections are yours alone.</span></p><label class="fld"><span>Write for another day</span><input type="date" id="rpick" min="${k}-01" max="${cur?today:`${k}-${pad(last)}`}"></label>${aiB?`<p class="rsai">${aiB}</p>`:''}</div>
 <div class="rlist">${ask}${days.map(card).join('')}${!days.length&&!ask?`<p class="rempty">Nothing written this month. When you write how a day felt, it gathers here like a journal.</p>`:''}${ago}${aiB?`<p class="rbai" style="text-align:center;margin:10px 0 0">${aiB}</p>`:''}</div></div>`}
 function rMonthText(k){const D=cache[dpath(k)]||{},en=D.entries||{},[y,m]=k.split('-').map(Number),n=new Date(y,m,0).getDate(),L=[`My ${MN[m-1]} ${y}: what I did and how it felt`,''];
  for(let d=1;d<=n;d++){const date=`${k}-${pad(d)}`;if(date>today)break;const e=en[pad(d)],its=rDayItems(date),tn=rTripOn(date);if(!its.length&&!(e&&rHas(e)))continue;
@@ -5418,6 +5453,8 @@ function gpkDraw(keep){const old=$('#gpk');if(old&&keep){old.style.animation='no
  P.style.left=left+'px';P.style.top=cell.offsetTop+'px'}
 document.addEventListener('click',e=>{if(!S.gpk||!$('#gpk'))return;if(!e.target.isConnected)return;if(e.target.closest('#gpk,.gc'))return;S.gpk=null;gpkDraw()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.gpk&&$('#gpk')){S.gpk=null;gpkDraw()}});
+document.addEventListener('click',e=>{if(!S.rjMore||!e.target.isConnected||e.target.closest('.rjbt'))return;S.rjMore=null;render()});
+document.addEventListener('keydown',e=>{const t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.classList&&t.classList.contains('rjb')){e.preventDefault();t.click()}});
 addEventListener('resize',()=>{if(S.gpk&&$('#gpk'))gpkDraw(1)});
 function gridHTML(k,doc,y,m,n,cols){const first=(new Date(y,m-1,1).getDay()-wkS()+7)%7;let cells='';const st=cache['planner/settings']||{},mc=(cols.find(c=>c.id===st.mcol)||cols[0]).id;
  for(let i=0;i<first;i++)cells+='<div class="gc gx" aria-hidden="true"></div>';
@@ -6473,6 +6510,9 @@ document.addEventListener('click',e=>{
   const kind=P.r.kind;S.pa=null;S.ttab=S.ttab||{};S.ttab[t.id]=kind==='list'&&t.ideasOn?'ideas':['flight','car','stay','links'].includes(kind)?'ess':'plan';save('planner/trips');render();toast(`${n} change${n===1?'':'s'} made`,{label:'Undo',fn:()=>{const o=JSON.parse(snap);for(const k of Object.keys(t))if(!(k in o))delete t[k];Object.assign(t,o);save('planner/trips');render()}});break}
  case'more-pages':openPages();break;
  case'more-set':openSettings();break;
+ case'rj-more':S.rjMore=S.rjMore===b.dataset.date?null:b.dataset.date;render();break;
+ case'rj-copy':{const e=rOf(b.dataset.date),t=e?[(e.t||'').trim(),rWords(e).join(', ')].filter(Boolean).join('\n'):'';S.rjMore=null;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn\u2019t copy here.'));render();break}
+ case'rj-day':S.rjMore=null;goDay(b.dataset.date);break;
  case'r-open':rOpen(b.dataset.date);break;
  case'r-unlock':rUnlock().then(ok=>{if(ok)render()});break;
  case'x-open':S.xopen=true;render();setTimeout(()=>{const a=$('#xa');if(a)a.focus()},30);break;
