@@ -2881,7 +2881,7 @@ tr.bbot th,tr.bbot td{background:color-mix(in srgb,var(--pri) 9%,transparent)!im
 .day .items:empty+.add span{display:inline!important;opacity:.8!important;transform:none!important}
 .day .cell:hover .add span,.day .add:focus-visible span{display:inline!important}
 .dhero .mtitle{align-items:center!important}
-.day .items:empty+.add{font-size:17px}
+.day .items:empty+.add{font-size:15px}
 @media(max-width:700px){.dhero .mtitle h1{font-size:34px!important}}
 .hero .greet{font:italic 400 24px/1.3 var(--serif)!important;color:var(--ink)!important}
 @media(max-width:700px){.hero .greet{font-size:20px!important}}
@@ -2895,6 +2895,25 @@ tr.bbot th,tr.bbot td{background:color-mix(in srgb,var(--pri) 9%,transparent)!im
 .hline .hlx em.hbreath svg{width:16px;height:16px}
 .invskip{font-size:13.5px!important}
 @media(max-width:700px){.hline.hasph{padding:18px 20px!important}.hline .hlx b{font-size:24px!important}.hline .hlx .hsub{font-size:15px!important}}
+/* day and calendar type scale, balanced (Jan 2027) */
+.dhero .mtitle h1{font-size:clamp(34px,3.2vw,44px)!important}
+.dhero .dsub,.mhero .sub:first-child,.hero .greet{font-size:19px!important}
+.mstep .nb,.mtitle .mstep .nb{width:38px!important;height:38px!important;font-size:19px!important;border-radius:9px!important}
+.mback{font-size:14.5px!important;padding:8px 14px!important}
+.dwx{font-size:15px!important}.dwx svg{width:19px;height:19px}
+.yrq button{font-size:15px!important}
+.yrq b{font-size:22px!important}
+.dintw .dint small{font-size:14px!important}
+.dintw .dint b{font-size:clamp(21px,1.9vw,25px)!important}
+.dintw .dintl{font-size:14px!important}
+.hline .hlx small{font-size:11px!important}
+.hline .hlx b{font-size:clamp(21px,1.8vw,24px)!important}
+.hline .hlx .hsub{font-size:15px!important}
+.hline .hlx em.hbreath{font-size:14px!important;padding:6px 14px!important;margin-top:10px!important}
+.hline.hasph{padding:18px 24px!important}
+.mint #mintent{font-size:clamp(21px,1.9vw,25px)!important}
+.mint .klab{font-size:11.5px!important}
+@media(max-width:700px){.dhero .mtitle h1{font-size:30px!important}.dhero .dsub,.mhero .sub:first-child,.hero .greet{font-size:17px!important}.yrq b{font-size:20px!important}.dintw .dint b,.mint #mintent{font-size:21px!important}.hline .hlx b{font-size:21px!important}}
 </style>
 </head>
 <body>
